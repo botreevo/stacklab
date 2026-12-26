@@ -1,4 +1,4 @@
-/* GUESTS=1: networks of other shapes join the average in value() (eval.c). GUESTS=LIBRARY:NETWORK,... in the environment, a network prefixed m: sees the mirror image. LIBRARY is
+/* GUESTS=1: networks of other shapes join the average in value() (eval.c). GUESTS=2: they are the average, and the player's own network is left out. GUESTS=LIBRARY:NETWORK,... in the environment, a network prefixed m: sees the mirror image. LIBRARY is
    src/guest.c built with that network's own shape and -shared -fPIC -fvisibility=hidden -Wl,-Bsymbolic, one copy of the file for each network. */
 #include <dlfcn.h>
 static int guests=-1;static double (*guest[16])(const void*,int);

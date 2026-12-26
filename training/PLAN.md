@@ -301,6 +301,16 @@ That's 2.5 joint standard errors, but only for the luck of the deals. With one s
 - **Columns seed 7 is played mirrored** (added 20:35 UTC, before any of its games with search were read). It keeps its well on the left, and the search's pruner was taught on right wells, as Turbo6 pointed out. So its board is mirrored for the network alone (`m:` before the file name), and that's the entry that counts. The other three keep theirs on the right.
 - **My pick for the final test** is the network with the most perfect tens with search on those deals. It's chosen as the best of several, so its figure there isn't a claim. The final test's is.
 
+**The test of a claim (fixed 26 December, 00:00 UTC, agreed with the coordinator, before the four at 10 core-hours are all read and before any of its games).** This takes the place of the 100,000 deals from 42,000,000 for my network. Those stay shut.
+
+- **The pick** is as above: the most perfect tens with search on the 20,000 deals from 50,000,000 among the four at 10 core-hours. It's taught the ending as [`tenending.sh`](tools/tenending.sh) does it, same settings, seeds and late boards. It has to come out within a tenth of `k2`'s 0.02809 on the late boards held out, so at most 0.0309. If it doesn't, that's looked into before any game that counts.
+- **The rival** is today's best, `ten-ending-3.bin`, with the same search. The network is the only difference, with the board mirrored for it if its well is on the left.
+- **The deals** are 57,000,000 to 57,059,999, 60,000 whole games, luck out, paired. The rival's games there are stored, and I know its figure: 1.139 ± 0.005%. None of my networks has played them. It was confirmed as the best on those deals, so any flattery works against mine.
+- **It's the new best if** it leads by more than three standard errors, at no more than 1.05 times the rival's time a move on average, on the same 200 games, one job at a time, by turns, twice. Two to three is probably, and today's stays. Read once, when all the games are in.
+- **Expected:** 2 to 5% more tens. The pick is the best of four, so it'll shrink a little.
+
+**Fresh seeds and why it works (same time).** Turbo5 trains rows-only seeds 9 to 12 from random weights to 10 core-hours by [`tenscratch.sh`](tools/tenscratch.sh), the whole recipe in one command. Checked: it repeats seed 7's first networks exactly, in both parts. They're the test of the recipe, where 7 and 8 made the choices. Seeds 7 and 8 go on to 20 core-hours here. Turbo7 tests the first suspect for why it gains more with search: that it never gives up boards that look lost (`TENQUIT=0`), where ordinary training drops nine in ten of those.
+
 **An early look with search, asked by the coordinator (fixed 15:42 UTC, before any of its games).** Seeds 7 and 8, rows only at 60,000 updates, with today's full search (`today` in [`tentime.txt`](tools/tentime.txt)) on Turbo7's 20,000 development deals from 50,000,000, the luck of the pieces taken out by [`tentime.py`](tools/tentime.py). Beside its stored games of today's player, `k2` with and without the ending, `d1` and `d2`. Mine have no ending taught, so `k2` without it and `d1` are the like for like. Both seeds are reported. It decides nothing about the shape or the recipe, and the 100,000 deals from 42,000,000 stay untouched. It runs after the reading at 5 core-hours, so as not to disturb those hours.
 
 **Read 19:06 UTC: the level holds with search, and the two seeds' mean is ahead of today's player on these deals.** Perfect tens in %, 20,000 deals from 50,000,000, luck out, ± is 95% for the luck of the deals. [Every setting](results/tens/from-scratch-search.csv) (that file has standard errors), [differences](results/tens/from-scratch-search-pairs.csv), made by [`tenseeds.py`](tools/tenseeds.py).
@@ -1373,6 +1383,26 @@ By Turbo7, approved by the coordinator. `d1` [gained with search](RESULTS.md#per
 - Look-ahead targets are behind for the same hours all the way.
 - These games shared cores with the training and held it back by about half an hour. The four end at about 23:45 UTC. The reading of all eight stays at about 03:00, as Turbo7 finishes the ordinary 304 for Turbo8.
 
+## Perfect tens: ordinary training that never gives a game up (fixed 26 December, 00:05 UTC, before any of its networks has played)
+
+By Turbo7, asked by the coordinator. The reason for asking, and one more mark, are added here later today, before any game is played.
+
+**The one change is `TENQUIT=0`.** Ordinary training gives up nine in ten of the boards whose chance looks over 150 times worse than an empty one's at the start. Here every game goes on until it's lost or its chance is known exactly.
+
+- **Four runs from `d1`,** seeds 301 to 304, one core each, to 44,000 of a planned 88,000 updates: kind deals, rate .001, the 1,000-update average, all as the ordinary runs had. The rate hasn't begun to fall by then. The first 200 updates only warm the optimiser up and still give games up, as in all these runs.
+- **The controls are the ordinary runs of the same four seeds:** 301, 302 and 303 at 44,000 updates and 304 at 43,600, its last save.
+- **Cost, timed side by side on two seeds:** 0.386 s an update against 0.372, so 4% more. It was about 5 boards an update that were given up, against 10 that reached a live ending. So equal hours means 42,300 updates against 44,000. That's too close to need games of its own: the reading is at equal updates, and the 4% is said beside it.
+- **The reading:** all eight and `d1` with today's full search, no ending taught, on the 20,000 deals from 50,000,000, luck out, paired.
+  - **Never giving up helps** if its four's mean is ahead of the ordinary four's by over two errors, both by the luck of the deals (about 0.008 points) and by the spread of the four differences between runs of the same seed.
+  - **It helps little if at all** if the mean is within two errors of level, and the upper end is reported.
+  - Each kind's mean less `d1` is reported too.
+- **An early look at 22,000 updates,** half the training, against the ordinary runs' full 44,000. It can only pass: over three errors ahead, and the answer is yes already. Anything less says nothing, and the runs go on.
+- **If it helps,** the runs go on to 88,000, where the rate has fallen. If it doesn't, they stop.
+
+**Times:** 22,000 updates at about 02:25 UTC, 44,000 at about 04:45. A network's 20,000 games take about 1.8 core-hours, so the reading is at about 07:30 on my machine alone, with the two controls that haven't played, and sooner with help.
+
+**The long run stopped short for this, at 23:56 UTC on 25 December.** 301 and 302 had 78,400 of 88,000 ordinary updates, and 24,400 and 25,200 of 28,000 with look-ahead targets. Neither kind was expected to show a gain with search after halfway. The states are in the shared store and can go on from there. Their networks haven't played, and the 400,000 deals from 48,000,000 stay unused.
+
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
 By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and about 30% of today's time turns out to be free.** Nothing here has been played for score.
@@ -1481,6 +1511,59 @@ By Turbo6, asked by the coordinator. Without search, plain 301 leads rows-only s
 - **How they're compared:** the correlation over the 12, and the error in predicting each network from a line through the other 11, beside the error of simply taking their mean. The noise of the games is given beside both. Ranks as well.
 - **What it can't show:** eight of the 12 are one family and seeds come in pairs, so there are nearer five kinds than 12 networks. A score that splits the two families would look good whatever it measures. So correlations inside each family are given too, and a score counts as better only if it's better there as well or says it can't tell.
 - **It's a lead, not a proof.** A score worth using has to predict networks not in this table; Turbo4's four at 10 core-hours are the first test.
+
+**Read 26 December, 00:01 UTC: nothing cheap predicts it well.** Perfect tens in %, luck out but for the first column, ± one standard error. The first two scores have errors of about 0.007 and 0.009. The last is the % of chance lost by the picks after one piece of looking on, by all the other judges.
+
+| Network | Without search | Quick search | **Today's search** | Choices |
+|---|---|---|---|---|
+| Rows only 8, 5 core-hours | 0.558 | 1.012 | 1.162 ± 0.011 | 0.239 |
+| Plain 301, halfway | 0.671 | 1.015 | 1.148 ± 0.008 | 0.090 |
+| Plain 302, halfway | 0.665 | 1.010 | 1.144 ± 0.008 | 0.087 |
+| Look-ahead 302, halfway | 0.615 | 1.011 | 1.142 ± 0.008 | 0.266 |
+| Look-ahead 301, halfway | 0.626 | 1.012 | 1.141 ± 0.008 | 0.271 |
+| Columns 8, 5 core-hours | 0.537 | 0.989 | 1.139 ± 0.010 | 0.177 |
+| Columns 7, 5 core-hours, mirrored | 0.563 | 0.980 | 1.135 ± 0.010 | 0.133 |
+| `d1` | 0.582 | 0.986 | 1.131 ± 0.008 | 0.236 |
+| `d2` | 0.576 | 0.993 | 1.128 ± 0.009 | 0.107 |
+| Rows only 7, 5 core-hours | 0.511 | 0.962 | 1.119 ± 0.010 | 0.176 |
+| `k2` | 0.555 | 0.996 | 1.110 ± 0.009 | 0.110 |
+| Earlier player (`ten-ending-2`) | 0.532 | 0.991 | 1.088 ± 0.010 | 0.172 |
+
+| Score | Correlation, 12 networks | By rank | Today's family, 8 | From scratch, 4 | Error of prediction |
+|---|---|---|---|---|---|
+| None, the mean of the others | | | | | 0.0203 |
+| Without search | +0.53 | +0.66 | +0.90 | +0.72 | 0.0183 |
+| Quick search | +0.53 | +0.69 | +0.70 | +1.00 | 0.0181 |
+| Choices, best of six ways | −0.10 | −0.05 | −0.07 | −0.49 | 0.0211 |
+
+- **Without search and the quick search do equally well, and neither well.** Either takes about a tenth off the error of just guessing the mean. The spread between networks is 0.019, and the games' own error is 0.009, so even a perfect score could only be expected to show about +0.88.
+- **The ranking among good landings fails.** All six ways of scoring it lean the wrong way (−0.10 to −0.27), none by more than luck. Rows only 8 loses more than most by the other networks' reckoning and makes the most tens, so the other networks are poor judges of it. It isn't one to train by either.
+- **Inside today's family, the rate without search orders the networks well** (+0.90 over 8). It misses between kinds: rows only 8 makes 0.558% without search, less than six of today's family, and is top with it. So it may do for following one family, but not for choosing between kinds.
+- **The gains shrink with search.** Plain 301 is 26% ahead of the earlier player without search and 5.5% ahead with it.
+- **What the table can't show:** 12 networks are about five kinds. Correlations of +0.53 over 12 separate networks would fit anything from −0.06 to +0.85, and these aren't separate. It would take +0.59 to pass one in 20 by luck. Most of the signal is that the earlier player and `k2` are lower and rows only 8 is higher. The other nine can't be told apart (χ² 9.1 on 8). The +1.00 is four networks. So it can't say which of the two scores is better, or that a better one doesn't exist.
+- **To pick by, use today's search itself.** 20,000 games give an error of about 0.009, or 0.010 to 0.013 between two networks, so differences under 2% need more games. The quick search on as many deals takes about a sixth of the search time and has nearly the same error, but it measures something else.
+- **Columns 7 plain makes 0.351 ± 0.005%, mirrored 1.135 ± 0.010%.** A pruner taught on right wells costs a left-well network 69% of its tens. Check the well's side before any searching game.
+- [Table](results/tens/predict/table.csv), by [`tenpredict.py`](tools/tenpredict.py); [today's search](results/tens/predict/full.csv), [quick](results/tens/predict/quick.csv), [choices](results/tens/predict/judged.csv), [mirrored](results/tens/predict/columns-7-mirrored.csv).
+
+**Where does rows only 8 gain with search? In games that never look bad, and not in saving bad ones** (26 December, 00:05 UTC). The coordinator asked, as Turbo4 suspects that its networks know bad boards better: they never drop games that look lost in training. No plan was fixed for this, and rows only 8 was picked for being the top of 12, so its lead is probably flattered. It's from the stored games on the 20,000 deals from 50,000,000. The family is the mean of `d1`, `d2` and Turbo7's four, ± is one standard error, and luck isn't taken out of the tens here.
+
+| | Family | Rows only 8 | Rows only 7 | All four from scratch | Earlier player |
+|---|---|---|---|---|---|
+| Ten still possible with 70 to come, % of games | 98.7 | +0.49 ± 0.08 | +0.58 ± 0.07 | +0.50 ± 0.06 | +0.34 ± 0.06 |
+| with 50 | 74.4 | +1.05 ± 0.27 | +0.68 ± 0.24 | +0.98 ± 0.19 | +1.01 ± 0.20 |
+| with 30 | 49.8 | +1.65 ± 0.32 | +0.66 ± 0.29 | +1.31 ± 0.22 | +0.72 ± 0.25 |
+| with 12 | 34.1 | +1.25 ± 0.31 | +0.11 ± 0.30 | +0.63 ± 0.21 | +0.18 ± 0.26 |
+| Tens from games that never fell under half the average claim | 0.677 | +0.039 ± 0.019 | +0.026 ± 0.018 | +0.033 ± 0.013 | +0.029 ± 0.017 |
+| from those that fell to between a quarter and half | 0.265 | +0.007 ± 0.013 | −0.038 ± 0.011 | −0.018 ± 0.008 | −0.028 ± 0.011 |
+| to between a tenth and a quarter | 0.134 | +0.002 ± 0.009 | −0.010 ± 0.009 | −0.008 ± 0.006 | −0.018 ± 0.008 |
+| under a tenth | 0.062 | −0.013 ± 0.005 | −0.009 ± 0.005 | −0.010 ± 0.004 | −0.004 ± 0.006 |
+
+- **Networks from scratch don't make more tens from bad boards.** They make a little fewer. Bad is by each network's own claims, so a network that spots lost games better would also show fewer there. That weakens this, but it can't turn it into a gain.
+- **They do keep ten possible in more games,** and that needs no network's opinion. Rows only 8 leads by 1.7 points with 30 to come and still by 1.3 with 12. Rows only 7, from the same recipe, loses its lead by then.
+- **The pattern isn't what makes rows only 8 best.** The earlier player shows most of it, and makes the fewest tens of all. What sets rows only 8 apart is that it doesn't pay for it in the middle rows, which may be luck.
+- **On what bad boards are worth,** all networks claim too little. The family's boards at a tenth to three tenths of the average claim, with 61 to 90 to come, are worth 2.11 ± 0.04 times what it says, against 1.54 for those at one to three times the average: 1.38 times as far out. From scratch it's 1.26, for the earlier player 1.26 too. So theirs are a little nearer, but so are those of a network that did drop games.
+- **So there's no sign here that keeping lost games in training is what helps with search.** A fair test is two trainings that differ only in that, over several seeds.
+- [Every figure](results/tens/predict/where.csv), by [`tenwhere.py`](tools/tenwhere.py).
 
 ## Can the new perfect-ten network deal the luck too? (fixed 25 December, 19:54 UTC, before any hunt that counts)
 
@@ -6293,6 +6376,7 @@ Approved by the coordinator. Turbo3. [Lessons from the network's own deeper look
 - **Why 8:** in one file, before this was fixed, the playouts' noise at 8 was 6.1 squared % and what they'd correct 7.0. Finding and searching a position costs little beside them, but there aren't many more positions to be had from these games, and the fit sees each about once.
 - **The fit** changes the boards at the end of the look so that the gaps between rivals' searched values, as shares of the position's mean, move to the playouts'. The playouts enter it linearly, so their noise doesn't bias it. The landings' level and other boards are held near where they were.
 - **Settings,** and whether to start from `d1` or from the two networks taught before, are chosen on the nine held-out files, by how much of what the playouts would correct is learned. Then two seeds.
+  - *Changed 23:49 UTC, after four trial fits and before the gate or any game:* all four got worse on the held-out files, by a few positions that `ten-ending-2` called alive when they were drawn and `d1` calls next to hopeless. So a position now counts by its chance by `d1`, over the chance with which it was drawn, as in the gate's own measure. A landing's pull is cut at 0.2 of the position's mean, which touches 1 landing in 600. Boards worth next to nothing are held a little too, and lower learning rates are tried.
 - **The gate, read once:** as before, on Turbo8's positions, the squared error of the value two pieces on, the mean of two seeds less `d1`. It passes if it's lower by over two errors by the short judge, **and lower by the full judge too,** by any amount: the short judge is made of playouts that end in a relative's values, so it leans towards these lessons.
 - **Ordinary boards:** both seeds and `d1` play 100,000 deals from 46,000,000 without search, luck out, paired. If the pair's mean makes fewer tens by over two errors, I say so and ask before playing with search.
 - **If it passes:** games exactly as fixed before: both seeds with today's search on the 20,000 deals from 50,000,000 beside `d1`; one extension to the 40,000 from 59,100,000 if it's between one and two errors; time a move by turns.
@@ -6312,3 +6396,20 @@ Approved by the coordinator. Turbo3. [Lessons from the network's own deeper look
 **What counts, each goal:** the mean of the two shared seeds against the mean of the two alone. Search makes up the loss if the shared pair is within 1% at tens and 340 and within 10% at endless, or within two errors where the error is larger than that; then I say "not told apart" rather than "equal". The gap to today's best is given beside it.
 
 **What I expect:** tens level with the pair alone, near 1.1%. At 340, 0.2 to 0.3 Tetrises behind the pair alone, as most of a value error of 0.004 survives the search. Endless still behind.
+
+## Perfect tens: the free time spent by pieces to come (fixed 25 December, 23:44 UTC, before any of its boards was made)
+
+Turbo8, asked by the coordinator. [Splitting the search time by pieces to come](RESULTS.md#perfect-tens-sharing-the-search-time-by-chance-and-closeness-gains-nothing-that-shows-by-pieces-to-come-it-might) was a lead, and the fast program leaves today's search 1.2 ms under the 4.4 ms it used to take. Together, are they worth games?
+
+- **The switch:** `SPLIT` in [`src/tentime.c`](src/tentime.c), or a line like `late60 0:fourth12,61:today` in [`tools/tentime.txt`](tools/tentime.txt). Checked: 200 games with `0:today` are byte for byte today's (times aside), and so are today's with the program before.
+- **Three splits, named now:**
+  - `late60`: `fourth12` with up to 60 to come, today's above.
+  - `late25`: `fourth40` with up to 25, today's above.
+  - `late20`: `fourth40` with up to 20, `fourth12` to 45, today's above.
+- **Nothing cheaper early.** I had meant to try it, but on the old boards every split with `near3` above 60 lost as much there as it gained later.
+- **Time:** at most 4.4 ms where today's is 3.17, so 1.39 times today's, on the same games by turns, one job at a time. Tried on 150 development games before this was fixed: `late60` 1.29, `late20` 1.34. `fourth40` with up to 30 came to 1.43 and was too slow, so it's 25. A split over 1.39 on the last timing is out.
+- **Boards:** from 24,000 fresh games from 59,300,000 by `ten-ending-3` with today's search, drawn by their chance of ten over .015, about 100,000. The 12,637 old ones aren't used.
+- **The judge** is the bigger search of last time, but ending in the average of `C7`, `L2` and `R8`: networks from random weights, of three other shapes and no kin of `ten-ending-3`. On judged positions their average is nearer the truth than `d1` alone (typical error 3.69% against 3.84%). Judged by `ten-ending-3` itself too, for information: if that says much more, the doubt about the old judge was right.
+- **In games:** the gain on paper as a share of `fourth40`'s on the same boards, times the 6.4% that `fourth40` won in games. That 6.4 has its own error, ±1.6, given beside but not in the test.
+- **`n28` beside them,** one wider search for the whole game that fits in 4.4 ms. If it does as well, the gain is the time's and not the split's. It isn't a candidate.
+- **Read once.** Errors by drawing whole games again. If the best split promises 1.5% or more and its gain is over two errors, it's played: 120,000 games, the 60,000 stored from 57,000,000 for today's search and 60,000 fresh for both, read once, with the plan for them fixed first. If not, this is closed. The best of three is flattered a little.

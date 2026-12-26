@@ -1,0 +1,25 @@
+network,family,without_search,quick_search,se,todays_search,se,choices_alone_all,choices_one_piece_on_all,choices_today's_search_all,choices_alone_outside,choices_one_piece_on_outside,choices_today's_search_outside
+rows8,scratch,0.558,1.012,0.01005,1.162,0.01092,0.912,0.239,0.201,0.962,0.281,0.240
+plain301,today,0.671,1.015,0.007684,1.148,0.008137,0.674,0.090,0.065,0.689,0.138,0.119
+plain302,today,0.665,1.01,0.007617,1.144,0.008152,0.646,0.087,0.066,0.664,0.134,0.117
+ahead302,today,0.615,1.011,0.007278,1.142,0.0076,1.073,0.266,0.239,1.091,0.320,0.300
+ahead301,today,0.626,1.012,0.007267,1.141,0.007612,1.070,0.271,0.248,1.086,0.324,0.305
+cols8,scratch,0.537,0.9888,0.009586,1.139,0.01026,0.888,0.177,0.131,0.938,0.215,0.165
+cols7m,scratch,0.563,0.9799,0.008918,1.135,0.009781,0.813,0.133,0.082,0.846,0.152,0.100
+d1,today,0.582,0.9859,0.007536,1.131,0.008079,1.096,0.236,0.210,1.126,0.299,0.279
+d2,today,0.576,0.9927,0.008238,1.128,0.008561,0.746,0.107,0.086,0.781,0.170,0.154
+rows7,scratch,0.511,0.9619,0.008903,1.119,0.009769,0.875,0.176,0.129,0.914,0.208,0.160
+k2,today,0.555,0.9955,0.008994,1.11,0.009375,0.730,0.110,0.085,0.747,0.156,0.137
+today,today,0.532,0.9908,0.009596,1.088,0.01021,0.850,0.172,0.139,0.847,0.193,0.166
+
+spread of the rates 0.0194, errors of the games 0.0091, best correlation a perfect score could be expected to show 0.88, one in 20 by luck 0.59
+score,correlation,by_rank,todays_family,from_scratch,without_today,error_of_prediction
+mean of the others,,,,,,0.0203
+without search,+0.53,+0.66,+0.90,+0.72,+0.46,0.0183
+quick search,+0.53,+0.69,+0.70,+1.00,+0.66,0.0181
+choices alone judges all,-0.10,-0.05,-0.07,-0.49,-0.12,0.0211
+choices one piece on judges all,-0.20,-0.13,-0.08,-0.70,-0.29,0.0211
+choices today's search judges all,-0.21,+0.01,-0.12,-0.71,-0.29,0.0208
+choices alone judges outside,-0.15,-0.05,-0.10,-0.52,-0.13,0.0212
+choices one piece on judges outside,-0.27,-0.05,-0.19,-0.68,-0.28,0.0207
+choices today's search judges outside,-0.24,-0.06,-0.22,-0.68,-0.26,0.0205

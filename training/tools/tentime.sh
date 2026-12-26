@@ -1,6 +1,6 @@
 #!/bin/bash
 # Perfect tens against time a move (PLAN.md): whole games of one setting of src/tentime.c.   tools/tentime.sh OUT NAME FIRST GAMES [CORES]
-# NAME is a line of tools/tentime.txt (or SETTINGS=file): name top within SHAPE1 [TWO SHAPE2 [THREE SHAPE3]]. Files of 250 games in OUT, NAME-FIRST.csv and .trace (tools/tentime.py); finished ones are kept: run it again to go on.
+# NAME is a line of tools/tentime.txt (or SETTINGS=file): name top within SHAPE1 [TWO SHAPE2 [THREE SHAPE3]]. Or name from:setting,from:setting: another setting from so many pieces to come. Files of 250 games in OUT, NAME-FIRST.csv and .trace (tools/tentime.py); finished ones are kept: run it again to go on.
 # The fast build (SWIFT=1) is the default where the processor has AVX-512 (avx512f, avx512bw, avx512vbmi): the same games in 0.71 of the time for today, 0.65 for fourth40. SWIFT=0 is the ordinary one. SWIFT=2 is a little faster still, but its 16-bit sums turn near ties, so about one game in ten goes another way. The program is built once in OUT and kept: use one OUT folder a build, and the same build for both sides of a timing.
 # MODEL=file plays another network. TIMING=1 plays the GAMES once, one job at a time, and prints average and median ms a move. Needs build/table10.bin (make test-ten makes it, about 7 minutes on 4 cores).
 set -e; mkdir -p $1; export O=$(cd $1 && pwd) NAME=$2; cd "$(dirname "$0")/.."; [ -s build/table10.bin ] || make build/table10.bin
@@ -10,6 +10,7 @@ if [ -z "$SWIFT" ]; then SWIFT=1; for x in avx512f avx512bw avx512_vbmi; do grep
 [ -x $O/tentime ] || { gcc $F src/tentime.c -lm -o $O/tentime.x; mv $O/tentime.x $O/tentime; }
 export MARGIN=1 PRUNE=8,.95 REPLIES=3 TEN_TABLE=$PWD/build/table10.bin PRUNER_NET=$PWD/models/pruner/tetris-only-1-24000-avg3000-medium.net M=${MODEL:-models/hundred/ten-ending-2.bin}
 read -r n top within s1 two s2 three s3 < <(grep "^$2 " ${SETTINGS:-tools/tentime.txt}); [ "$n" = "$2" ]
+[[ $top != *:* ]] || { export SPLIT=$top SETTINGS=${SETTINGS:-tools/tentime.txt}; top=0; }
 [ "$top" = 0 ] || export ONE="$top $within" SHAPE1=$s1; [ -z "$two" ] || export TWO=$two SHAPE2=$s2; [ -z "$three" ] || export THREE=$three SHAPE3=$s3
 if [ "$TIMING" ]; then TRACE=$O/$2.timing $O/tentime $3 $4 $M > $O/$2.timed; python3 - $O/$2.timing $2 <<'P'
 import sys,struct,statistics as s

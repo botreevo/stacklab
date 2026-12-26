@@ -148,6 +148,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 78,000,000 | Kept for Turbo1: a network from self-play that searches, 60,000 to 78,059,999. Unread |
 | 79,000,000 | Kept for Turbo3: the larger network with its ending taught against `ten-ending-4` at equal time a move, 60,000 a side to 79,059,999, if it leads on development. Unread |
 | 83,000,000 | Turbo7: untidy, lucky and wrecked starts for the shown chance of `deep90`, to 83,319,999, and `ten-careless-1`'s games for it, 83,400,000 to 83,403,999 |
+| 84,000,000 | Turbo7: no-search games of the candidates for the app's networks, to 84,039,999 |
 
 **The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.
 

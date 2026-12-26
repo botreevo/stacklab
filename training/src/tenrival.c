@@ -16,7 +16,8 @@
    tenrival quarrels OLD.bin NEW.bin FIRST GAMES SHARE OUT       hunts with even pieces led by B (even numbers) and A (odd), no search. Where A's and B's favourites differ within the first 45 pieces, and not only as mirror images,
      it's kept with chance 1 in SHARE, whatever the claims. OUT: boards for src/tentime.c's FROM, two a quarrel: pos its number (the last six digits of the game x 100 + piece), landing 0 A's and 1 B's, each turned so that the lower edge column is on the right
      (level: the way round C claims more for). Standard output: pos,led,to come after it,A's landing as A and as B claim it x 12.25,B's landing the same
-   SHOWN=6,2,3,4: these rivals in `wild` and `jumps` in place of 0, 2, 3 and 4
+   tenrival landings OLD.bin NEW.bin BANK                        every landing of each board in a bank of src/tentime.c's (its piece dealt), with the claims x 12.25 of 0, 2, 3 and 4
+   SHOWN=6,2,3,4: these rivals in `wild`, `landings` and `jumps` in place of 0, 2, 3 and 4
    Build as src/tenboth.c. TEN_TABLE for all but says */
 #define INSIDE
 #include "tenpick.c"
@@ -47,6 +48,10 @@ int main(int argc,char**argv){
    fclose(c);fclose(f);}
   printf("looked,%ld\n",looked);return 0;}
  tenSetup();tenDepth=8;
+ if(!strcmp(argv[1],"landings")){
+  struct{int h,p;float v,take;Board b;}t;FILE*f=fopen(argv[4],"rb");assert(f);puts("board,landing,first,second,third,fourth");
+  for(int k=0;fread(&t,sizeof t,1,f)==1;k++){Board a[MAXC];int m=choices(&t.b,t.p,a);for(int i=0;i<m;i++){printf("%d,%d",k,i);for(int j=0;j<4;j++){float v=0;if(!dead(a+i,t.h-1)&&!(t.h-1<=8&&tenKnown(a+i,t.h-1,&v)&&(v*=12.25f,1)))v=ask(all[j],a+i,t.h-1);printf(",%.5g",v);}puts("");}}
+  return 0;}
  if(!strcmp(argv[1],"tries")){
   int tries=atoi(argv[4]);char line[900];for(uint64_t at=1;fgets(line,900,stdin);at++){line[strcspn(line,"\n")]=0;int n;char*rows=strrchr(line,',');if(!rows||sscanf(line,"%*[^,],%*d,%d",&n)!=1)continue;Board b={0};for(int y=0;y<20;y++){unsigned v;assert(sscanf(rows+1+3*y,"%3x",&v)==1);b.rows[y]=v;}columns(&b);
    printf("%s",line);for(int w=2;w<4;w++){double s=0,q=0;for(int i=0;i<tries;i++){double x=playOn(b,n,w,at*100000+i);s+=x;q+=x*x;}s/=tries;printf(",%.5g,%.3g",s,sqrt((q/tries-s*s)/tries));}puts("");fflush(stdout);}

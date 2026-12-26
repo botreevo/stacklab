@@ -7513,6 +7513,23 @@ Turbo7, asked by the coordinator after Andrew's question: why does the app's new
 - **Hopeless boards called likely** were counted by the claims without curves, so they can't change. I'll say what they now show.
 - If it misses a mark, I say which, and the coordinator decides.
 
+## The app's networks, chosen by how well they tell landings apart (fixed 23:21 UTC)
+
+Andrew: "Being accurate about the differences between positions probably matters more than getting the overall number correct, which is the same thing that the genuine strong ai needs." So the choice goes by this first, and by the truth of the shown percentage second. When I fixed this I'd read the truth scores and one count of wild landings, and none of what follows.
+
+Candidates: ten-ending-4, ten-ending-2, ten-careless-1, the pair the app has been offered (ten-ending-2 and ten-ending-4, averaged), ten-ending-4 and ten-careless-1 averaged, and the two that take the larger claim where a pair are over 30 times apart.
+
+1. **Perfect tens with no search**, each by its own best landing: 40,000 deals each from 84,000,000, the same for all, with the luck of the deals taken out by one slope for all. The pairs that take the larger claim can't be played by that program, and are judged by 2 alone.
+2. **Chance given up**: 4,000 boards, 1,000 each of strong play, overhangs, untidy play and wrecks. Every landing among any candidate's best four is searched four pieces deep, with values from two networks that aren't candidates, one at a time ([`tenapart.py`](tools/tenapart.py)). Boards whose best is under 0.01% are left out. The measure is the share of the best landing's chance given up by a candidate's favourite, each board alike and by chance. I also report how often it orders two landings rightly, whether its gaps are the right size, and mistakes missed and false alarms.
+3. **Must not fail**: hopeless landings called likely, sudden drops, overhang boards.
+
+- One candidate clearly beats another on 2 if it gives up less, by over two errors, under both judges over all boards, and isn't over two errors worse on any one kind. On 1, over two errors.
+- If a single network is level with or ahead of every pair on both, it's preferred: half the time for each move.
+- If ten-ending-4 with ten-careless-1 is level with the best, or ahead, and no single network is, it goes on.
+- Anything else goes to the coordinator before strengths are fitted.
+
+**What it can't say:** both judges learned from the same kinds of play as the candidates, so a blind spot they all share won't show.
+
 ## Which networks the app's chance goes by (fixed 26 December, 22:33 UTC, before any candidate's numbers but the present pair's)
 
 Turbo7, asked by the coordinator. Found while refitting: **`ten-ending-2` is blind to overhang boards,** where the outer two columns are open together and the second of them is roofed over higher up, to be filled from the side. `ten-ending-4` builds them on purpose. On 30,000 of `deep90`'s games, 3.8% of the boards with over 20 to come, in a third of the games: `ten-ending-4` claims 0.524%, `ten-ending-2` 0.0003%, their average 0.010%, and 1.199 ± 0.018% happened. What `ten-ending-4` claims there is as true as elsewhere. The test of `ten-both` missed it because its games were `ten-ending-2`'s. So the curves and the networks are chosen together, and the plan above goes on with the winner.

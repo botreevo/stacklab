@@ -1,0 +1,26 @@
+what,percent_points,se
+shared 1,1.1267,0.0105
+shared 2,1.1365,0.0105
+alone 1,1.1927,0.0108
+alone 2,1.1965,0.0109
+wider 2,1.1619,0.0114
+ten-ending-3,1.1748,0.0084
+teacher,1.2628,0.0104
+shared,1.1316,0.0077
+alone,1.1946,0.0080
+halfway,1.1972,0.0069
+alone less halfway,-0.0026,0.0094
+alone less shared,0.0630,0.0102
+alone 1 less shared 1,0.0660,0.0145
+alone 2 less shared 2,0.0600,0.0144
+alone less ten-ending-3,0.0198,0.0111
+alone 1 less ten-ending-3,0.0180,0.0133
+alone 2 less ten-ending-3,0.0217,0.0134
+alone less teacher,-0.0681,0.0120
+alone 1 less alone 2,-0.0038,0.0147
+wider 2 less shared 2,0.0254,0.0149
+wider 2 less shared,0.0303,0.0131
+wider 2 less ten-ending-3,-0.0129,0.0137
+wider 2 less alone 2,-0.0346,0.0152
+wider 2 less alone,-0.0327,0.0133
+wider 2 less teacher,-0.1008,0.0146

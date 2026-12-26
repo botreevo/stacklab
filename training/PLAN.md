@@ -7361,6 +7361,15 @@ The coordinator's question. Tonight's two taught networks play 340 pieces, endle
 
 **Two of the three miss (17:27 UTC), so by these marks it's not worth teaching.** 340 has 95.9%, endless 0.23 of the life, 10,000 pieces 98.5%. [The table](RESULTS.md#three-goals-without-perfect-tens-dont-fit-this-shared-layer-either).
 
+**The same for a layer twice as wide (added 20:35 UTC, about when its teaching ended and before any of its games).** Turbo1 has taught seed 2 again with 128 units instead of 64. The same games, teachers and marks as in the table. What's different, as there is one seed:
+
+- **Its fair partner is the narrow seed 2,** which was taught on the same boards. That narrow one had 96.0% at 340, 0.35 of the endless life and 98.8% at 10,000 pieces, so the gain is read against those, not against the mean.
+- **A pass is a hint.** One seed can pass by luck, above all on the endless life, where seeds 1 and 2 were a factor of 2 apart. It would call for a second seed, not for self-play yet.
+- **A miss at 340 is firmer:** the two narrow seeds were within 0.2% of each other there.
+- **The programs were checked first:** the narrow seed 2 with 64 idle units added plays the same endless replays as without them, to the last digit.
+
+**Read 20:57 UTC: two of three pass, but the endless life still misses, 0.36 of the teacher's (0.25 to 0.53).** 340 has 97.2%, 10,000 pieces 98.5%. By the rule above, endless would keep a file of its own as well, and sharing between the other two saves too little. [The table](RESULTS.md#twice-the-width-helps-at-340-pieces-and-nowhere-else-here).
+
 **Step 2, self-play:** `GOALS_="t340 ten live long" tools/together.sh WORK joint SEED 60000 …`, a tens game never given up. **Gate at 20,000 updates:** tens and 340 with search, on the same deals and blocks as after step 1, both ahead of step 1 in the mean of the two seeds. If one isn't, I stop and say so.
 
 **Step 3, with search, once, at 60,000 updates.** The marks are the table's above, each for the mean of two seeds:
@@ -7403,9 +7412,11 @@ Whether the control passes the gate itself, above 1.175, is said too. If it does
 - **Room isn't what's missing** if it's level or behind.
 - If the control fails and the wider one is well ahead, the narrow shape learns the teacher badly, shared or not, though the teacher itself has that shape.
 
-A wider network also costs time: a move takes about twice as long. All games here get the same search, not the same time, so a pass would still have to be weighed against that.
+A wider network could also cost time a move. All games here get the same search, not the same time, so a pass would still have to be weighed against that. (Corrected at the reading: I first wrote that a move takes twice as long. It takes the same time.)
 
 **What I expect:** the control about 1.20, some of both, as in [the last shared network](RESULTS.md#with-search-one-shared-first-layer-costs-03-at-340-pieces-about-15-of-the-perfect-tens-and-no-clear-part-of-an-endless-life) copying alone cost about 3% and sharing 1.5%. The wider one about 1.16.
+
+**Read 26 December, 20:58 UTC: [half copying, half sharing; the wider one +0.025 ± 0.015, open](RESULTS.md#why-it-makes-too-few-perfect-tens-half-is-lost-in-the-copying-half-in-the-sharing-a-wider-layer-isnt-shown-to-help).** The control makes 1.195 ± 0.008%, 0.3 errors from halfway.
 
 ## Perfect tens from random weights: a falling rate, and a larger network (fixed 26 December, 02:04 UTC, before any of it was trained)
 
@@ -7436,6 +7447,13 @@ Turbo3, asked by the coordinator, from Turbo4's [recipe](tools/tenscratch.sh) an
 - **The same with the new pruner, fixed 26 December, 18:28 UTC, before any of these games and before the 134,000 networks exist.** Readings are moving to it, and a number with one pruner is never set against one with the other, so both sides are played. `taught90`, `PRUNE=8,.90`, `BELIEVE=1.5`, `ten-ending-4-by-chance-1.net`, no floor, as for seeds 9 and 10 of Turbo8's columns; the same 20,000 deals. If the coordinator settles on other settings before the first game, those are used throughout and noted here. In this order: larger at 60,000 (for Turbo4's larger columns), larger at 134,000, small at 133,000 and 134,000. Small at 281,000 is Turbo8's to play.
   - The two comparisons and their marks are the same as with today's pruner. If the two pruners disagree, both are reported, and the new pruner's is the one to build on. The larger pair at 60,000 is not compared with the small one here, as nobody has played that with the new pruner.
   - **Luck is counted as in `tensturdy.py`** (added 19:42 UTC, with the first of these games just begun and none read), as [the one setting](#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc) says. The readings with the old pruner used `tentime.py`'s way, which counts all of it. Both ways are given here, and `tensturdy.py`'s decides. A pair's chance and luck are each the mean of its two networks' games on the deal, after the luck has stopped being counted in each game by its own rule.
+- **What follows the new-pruner reading, fixed 26 December, 20:29 UTC, with the 134,000 games being played and none read.** Only if the larger pair at 134,000 leads the small pair at 281,000 by over two errors with both seeds ahead. If it doesn't, neither is done without asking the coordinator. Everything here is by [the one setting](#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc).
+  1. **Equal time a move.** The larger pair's search is narrowed until its average move takes no longer than the small pair's. Only one thing changes: the share of the pruner's odds kept, .90 everywhere in the search, goes down in steps of .05. It's picked by time alone, on 200 deals from 59,500,000, three rounds by turns with nothing else running: the largest share at no more than 1.02 times. Then 20,000 deals from 50,000,000 for each seed, against small at 281,000 with .90. *The mark:* over two errors ahead, both seeds ahead. Level or behind means the size pays only for training, not for playing.
+  2. **A candidate against `ten-ending-4`** (the coordinator's ask). The larger seed with more tens in the new-pruner reading is taught the last pieces by [`tenending.sh`](tools/tenending.sh) with the usual settings, seeds and late boards, turned left for right if it's seed 8. Its fit on the late boards held out is reported. The limit of 0.0309 came from networks with columns, and a rows-only one missed it before, so a miss is reported and the games decide.
+     - *Development:* 20,000 deals from 50,000,000 against `ten-ending-4`, both with .90. `ten-ending-4` is played here too: its stored games there have another setting (181 of the first 250 differ). The candidate was picked on these deals, which flatters it, so nothing is claimed from them.
+     - *Time:* both by turns as above. If the candidate takes over 1.02 times as long, its share goes down as in 1, before its games.
+     - *The mark to go on:* over two errors ahead at equal time. Then the coordinator is asked for fresh deals and sets the final mark. Otherwise `ten-ending-4` stays.
+  - **What I expect:** 1 about level. 2 has a fair chance of a small lead: rows only is quicker a move than columns, so the larger one may need no narrowing there. But teaching the ending gave the small rows-only pair only 0.010 ± 0.007 points ([figures](results/tens/from-scratch-ending-pairs.csv)).
 
 **Judged only by full search:** `today`, no ending taught, the 20,000 deals from 50,000,000, luck out, paired by deal. The error of a difference between two pairs should be about 0.008 points, so two errors is about 1.4% more tens. Without search is only for spotting a broken run. The reading games are played after the training or on another machine, not beside it.
 

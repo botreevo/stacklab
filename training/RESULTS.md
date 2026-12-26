@@ -948,10 +948,33 @@ Squared error among good landings of the value two pieces on, in squared % of th
 | **Shared, mean** | **1.132 ± 0.008%** | **−0.043 ± 0.011** |
 
 - **It loses 10% of its teacher's tens.** The final mark is 97% of them, so self-play would have to win back about 70% of the gap. In [the last shared network](#after-self-play-for-all-three-goals-one-shared-first-layer-still-costs-little-01-at-340-and-about-14-of-the-perfect-tens-it-doesnt-reach-the-records) it won back about 40%.
-- **Not known:** how much of the loss is the sharing and how much the copying. No network was taught `ten-ending-4`'s tens alone in the same way. The pruner was made for `ten-ending-4`, which may favour it.
+- **Half of the loss is copying and half sharing,** as [the next section](#why-it-makes-too-few-perfect-tens-half-is-lost-in-the-copying-half-in-the-sharing-a-wider-layer-isnt-shown-to-help) found. The pruner was made for `ten-ending-4`, which may favour it.
 - **The other goals weren't played.** Tens can keep a file of its own while the other three share.
 
 All with the pruner that knows tens, `PRUNE=8,.90` and `BELIEVE=1.5`.
+
+### Why it makes too few perfect tens: half is lost in the copying, half in the sharing. A wider layer isn't shown to help
+
+26 December, Turbo1. The same teacher's tens were taught alone, nothing shared, on the same two seeds, and the four goals were taught again with 128 hidden units for 64. [The marks](PLAN.md#its-first-gate-failed-why-two-teachings-side-by-side-fixed-1715-utc-26-december-in-their-first-minutes-and-before-any-of-their-games) came first. **The copy with a network to itself lands exactly halfway between the shared pair and the teacher.**
+
+| The gate's 20,000 deals, same search, luck out | Seed 1 | Seed 2 | Mean | Of its teacher's tens |
+|---|---:|---:|---:|---:|
+| The teacher, `ten-ending-4` | | | 1.263 ± 0.010% | |
+| **Tens taught alone** | 1.193 | 1.197 | **1.195 ± 0.008%** | 95% |
+| The four goals, 64 hidden units | 1.127 | 1.136 | 1.132 ± 0.008% | 90% |
+| **The four goals, 128 hidden units** | | 1.162 | **1.162 ± 0.011%** | 92% |
+| *`ten-ending-3`, the gate's mark* | | | *1.175 ± 0.008%* | |
+
+- **Copying costs 0.068 ± 0.012 points and sharing another 0.063 ± 0.010.** So copying is 52 ± 7% of the loss. Both seeds say the same, 0.066 and 0.060 for sharing.
+- **Sharing costs more here than before:** 5% of the tens, where [the last shared network](#with-search-one-shared-first-layer-costs-03-at-340-pieces-about-15-of-the-perfect-tens-and-no-clear-part-of-an-endless-life) lost 1.5 ± 0.9%. That one had three goals and weaker teachers. Which of the two matters wasn't tested.
+- **Even alone the copy only just clears the gate,** by 0.020 ± 0.011, 1.8 errors. So sharing had next to nothing to spare after this teaching.
+- **Twice the hidden units: +0.025 ± 0.015 on the same seed, 1.7 errors, so open.** One seed can't settle it, and it's still 0.033 ± 0.013 behind tens alone. If the gain is real it wins back under half of what sharing costs, for twice the weights.
+- **Its search takes no longer:** 3.3 ms a move for both, each played with the machine to itself.
+- **More steps would help slowly.** By its teacher's values the copy alone still loses 0.031 and 0.033 a move at the end, against 0.037 halfway. The shared one loses 0.045, the wider one 0.039.
+
+**What it means:** neither a better copy nor more room alone reaches 97% of the teacher. The cheapest way on is for tens to keep a file of its own. Sharing it would take both a better copy, or tens trained by its own games from the start, and a cheaper way to share.
+
+[Every reading](results/shared-layers/four/tens-why.csv), by [`tensturdy.py`](tools/tensturdy.py)'s rule for luck. In the shared store: `turbo1/tens-alone-and-wider-gate-61m.tgz` (the games), `turbo1/tens-alone-taught.tgz` and `turbo1/shared-four-wide-s2-taught.tgz` (the networks).
 
 ### Three goals without perfect tens don't fit this shared layer either
 
@@ -972,6 +995,27 @@ The same two taught networks at their other goals, **without search**, beside th
 - **The endless player never aims at Tetrises:** 3 or 4 in 1.2 million lines.
 
 8,192 races at 340, luck out. Endless by replays, two seeds each. 10,000 pieces from 16 million pieces of play each, with 91, 118 and 120 deaths. [Every number](results/shared-layers/four).
+
+### Twice the width helps at 340 pieces, and nowhere else here
+
+26 December. Turbo1 taught seed 2 again with 128 units in the shared layers instead of 64. The same games as above, **without search**, by [marks fixed before them](PLAN.md#would-the-other-three-goals-do-with-one-shared-layer-fixed-1712-utc-before-any-of-these-games). One seed. The narrow seed 2 was taught on the same boards.
+
+| | Teacher | Narrow, seed 2 | Wide, seed 2 | Wide's share of the teacher's | Mark | |
+|---|---:|---:|---:|---:|---:|---|
+| 340 pieces, Tetrises | 22.47 | 21.57 | **21.83** | 97.2 ± 0.1% | 97% | passes, just |
+| Tetris rate | 71.5% | 68.9% | 69.6% | | | |
+| Endless, pieces a life | 1.3 billion | 0.46 billion | 0.49 billion | 0.36 (0.25 to 0.53) | 0.5 | misses |
+| Tetris rate | 0% | 0% | 0% | | | |
+| 10,000 pieces, Tetrises a race | 595.5 | 588.4 | 586.8 | 98.5 ± 0.4% | 97% | passes |
+| Tetris rate | 61.3% | 61.1% | 61.1% | | | |
+| Dies within a race | 5.5% | 7.2% | 7.9% | | | |
+
+- **At 340 the width wins back 0.26 ± 0.02 Tetrises,** 29% of what the narrow one lost. The error is over races; another seed could move it.
+- **Endless and 10,000 pieces show no gain.** Endless is 1.05 times the narrow one's life, with a factor of 1.4 as one error, so a real gain or loss of half could hide there.
+- **By the marks three goals still don't fit one layer:** endless would need its own file. The coarse endless measure can't rule out that this one has the half it needed, but it doesn't show it.
+- **It costs time:** more weights a move. Not measured on a quiet machine.
+
+8,192 races at 340, luck out. Endless by two replay seeds. 10,000 pieces from 16 million pieces of play, with 131 deaths. [Every number](results/shared-layers/four/wide).
 
 ## Training with careless games in it cures most of the hopeless boards called likely, at no cost in perfect tens
 

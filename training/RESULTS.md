@@ -702,6 +702,23 @@ Squared error among good landings on Turbo8's 1,286 judged positions, in squared
 
 [Every fit](results/tens/leaves/fits.csv) · [the gate](results/tens/leaves/gate.txt). [`src/tenleaves.c`](src/tenleaves.c) makes the lessons, [`fitted/tenleaffit.c`](fitted/tenleaffit.c) teaches them, and [`tools/tenleafgate.py`](tools/tenleafgate.py) is the gate. The networks are in the shared store as `turbo3/ten-leaves-1.bin` and `-2.bin`.
 
+### Perfect tens: a network half as large again makes 4.4% more after equal training
+
+The first of four readings, at 60,000 updates (26 December). [Plan](PLAN.md). Two networks from random weights by the rows-only recipe, with every part grown by half: 82,238 weights against 37,034. Today's full search, 20,000 deals from 50,000,000, luck out, no ending taught. The small ones are Turbo4's, at the same number of updates. Turbo7 played the larger ones' games.
+
+| | Small | Larger | Larger less small, points |
+|---|---|---|---|
+| Seed 7 | 1.119% | 1.189% | +0.071 ± 0.013 |
+| Seed 8 | 1.162% | 1.193% | +0.029 ± 0.013 |
+| **Mean of two** | **1.141%** | **1.191%** | **+0.050 ± 0.009** (+4.4 ± 0.8%) |
+
+With the luck left in, the gain is +0.047 ± 0.020. ([Table](results/tens/larger-60000.csv).)
+
+- **It passes this check:** ahead by 5.3 errors with both seeds ahead, where the rule asks for two.
+- **Not yet known: whether it's worth its cost.** An update takes nearly twice as long, and so does valuing a board, so at equal time a move it searches less. Equal core-hours is read at 75,000 updates, and equal time a move after 134,000. The time a move in the table can't be compared, as the games were played on different machines.
+- **The errors are the luck of the deals only.** Two seeds can't say how the next would do.
+- Larger seed 8 keeps its well on the left and is played mirrored, which was fixed before its games were read.
+
 ## The same boards taught by playouts: clearly better values, but no more perfect tens that we can see
 
 **With search the taught pair makes 0.7 ± 0.7% more perfect tens than `d1`: 0.9 errors, so by [the rule](PLAN.md#the-same-boards-taught-by-playouts-fixed-25-december-2251-utc-before-any-network-was-taught-by-them) it isn't better, and no more games are played.** That's though its values are nearer the truth by five errors, and it makes 6% more without search.

@@ -412,7 +412,7 @@ That's 2.5 joint standard errors, but only for the luck of the deals. With one s
 
 - **The error with the seeds in it** is 0.0099 for the deals and 0.0079 for the seeds' own spread (0.016 between seeds), added as squares. The spread has some of the deals' luck in it already, so this is a little too wide.
 - **All four are ahead of `d1`,** though seed 9 by only 1.2 errors.
-- **It's less than seeds 7 and 8 showed:** the four are 0.016 ± 0.008 points behind their 1.181 by the deals alone, and about 0.016 ± 0.014 with the seeds' spread. So +0.047 was probably a little lucky, and 0.03 is the fairer figure for what the recipe gives over `d1`.
+- **It's less than seeds 7 and 8 showed:** the four are 0.016 ± 0.008 points behind their 1.181 by the deals alone, and 0.016 ± 0.016 with the seeds' spread. So +0.047 was probably a little lucky, and 0.03 is the fairer figure for what the recipe gives over `d1`.
 - **Against today's player** it isn't read here, as that has the ending taught and these don't.
 - [Figures](results/tens/from-scratch-fresh-seeds.csv). They go on to their own 10 core-hours for the second reading.
 

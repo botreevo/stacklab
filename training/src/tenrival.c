@@ -1,6 +1,7 @@
 /* Rivals for the chances the app goes by, all with the cap: which one is fooled least by wrecked boards? PLAN.md, "Which way round to ask".
      0 today: the first network one way round, no cap    1 the second network, both ways, the larger    A 2 the second, the way its lower edge says    B 3 the first, the same way
      C 4 A and B averaged in the logarithm               5 the same, but never more than sqrt 3 times the lower one
+     6 A and B averaged, but the larger alone where one is over 30 times the other: ten-ending-2 calls boards hopeless that have the outer two columns open under an overhang, and they aren't
    tenrival hunts OLD.bin NEW.bin RIVAL STRENGTH FIRST GAMES     games led by one's own favourite landings, no search, dealt by luck of that strength on its own claims, 0: even
      game,chance x 12.25 when 8 or fewer are to come with one Tetris to make,pieces placed when it was lost (0: it wasn't)
    tenrival wrecks OLD.bin NEW.bin FIRST BOARDS TRIES            boards of 3 to 25 pieces, half of them mirrored: kind 0 careless (three landings in ten are any that keeps the ten possible), kind 1 to 3 led by A's, B's or C's (4) favourites alone
@@ -22,7 +23,7 @@
 static float ask(int w,const Board*b,int n){
  if(dead(b,n))return 0;if(!w){capped=0;return says(b,n,net,tab);}
  capped=1;Board m;mirror(b,&m);if(w==1)return fmaxf(says(b,n,net+1,tab+1),says(&m,n,net+1,tab+1));if(w==2)return sided(b,&m,n,net+1,tab+1);if(w==3)return sided(b,&m,n,net,tab);
- float x=sided(b,&m,n,net+1,tab+1),y=sided(b,&m,n,net,tab),u=sqrtf(x*y);return w==4?u:fminf(u,1.7320508f*fminf(x,y));}
+ float x=sided(b,&m,n,net+1,tab+1),y=sided(b,&m,n,net,tab),u=sqrtf(x*y);if(w==6)return fmaxf(x,y)>30*fminf(x,y)?fmaxf(x,y):u;return w==4?u:fminf(u,1.7320508f*fminf(x,y));}
 static int pickOf(int w,const Board*a,int m,int n,float*top){int best=-1;*top=0;for(int i=0;i<m;i++){float v;if(dead(a+i,n))continue;if(n<=8&&tenKnown(a+i,n,&v))v*=12.25f;else v=ask(w,a+i,n);if(v>*top)*top=v,best=i;}return best;}
 static double playOn(Board b,int n,int w,uint64_t seed){Pieces r={mix64(seed)};float v,t;while(!tenKnown(&b,n,&v)){Board a[MAXC];int m=choices(&b,nextPiece(&r),a),k=pickOf(w,a,m,--n,&t);if(k<0)return 0;b=a[k];}return 12.25*v;}
 static void loadNet(int k,const char*name){FILE*f=fopen(name,"rb");assert(f&&fread(net+k,sizeof*net,1,f)==1&&fgetc(f)==EOF);fclose(f);build(net+k,tab+k);}

@@ -7495,7 +7495,7 @@ Set by the coordinator for every reading from now on, so that everyone's games p
 - **By** [`tools/tentime.sh`](tools/tentime.sh), with `SCRATCH=rows` or `columns` and `SHAPE` for the network, left wells played mirrored (`m:`). Luck out by [`tools/tensturdy.py`](tools/tensturdy.py).
 - **What doesn't pair with it:** games with `today` and the old pruner, and Turbo7's 1.260% and 1.268%, which were played with `taught90near3` and, by the coordinator's account, the floor.
 
-## The chance the app shows, fitted again to the best player (fixed 26 December, 22:24 UTC, before any test game was read)
+## The chance the app shows, fitted again to the best player (fixed 26 December, 22:20 UTC, before any test game was read)
 
 Turbo7, asked by the coordinator after Andrew's question: why does the app's new network show 1.10% for an empty board, when we make 1.3%? Because [`ten-both`'s curves](app-luck/ten-both/README.md) were fitted to games by `ten-ending-2` with a third piece on 1% of moves, which makes about 1.1%. The best player, [`deep90`](RESULTS.md), makes 1.338 ± 0.008%. Only the two curves change. The networks, the way round, the cap, the average, the exact count from 8 to come and luck, which goes by the claims without curves, all stay.
 
@@ -7512,6 +7512,19 @@ Turbo7, asked by the coordinator after Andrew's question: why does the app's new
   6. **Sudden drops** (to under a fifth in one step, in Turbo2's 7,200 hunts at +12) in what's shown are no more common than with the curves now, by two errors. More of what's said never shows less.
 - **Hopeless boards called likely** were counted by the claims without curves, so they can't change. I'll say what they now show.
 - If it misses a mark, I say which, and the coordinator decides.
+
+## Which networks the app's chance goes by (fixed 26 December, 22:35 UTC, before any candidate's numbers but the present pair's)
+
+Turbo7, asked by the coordinator. Found while refitting: **`ten-ending-2` is blind to overhang boards,** where the outer two columns are open together and the second of them is roofed over higher up, to be filled from the side. `ten-ending-4` builds them on purpose. On 30,000 of `deep90`'s games, 3.8% of the boards with over 20 to come, in a third of the games: `ten-ending-4` claims 0.524%, `ten-ending-2` 0.0003%, their average 0.010%, and 1.199 ± 0.018% happened. What `ten-ending-4` claims there is as true as elsewhere. The test of `ten-both` missed it because its games were `ten-ending-2`'s. So the curves and the networks are chosen together, and the plan above goes on with the winner.
+
+- **Candidates,** each asked by the lower edge, with the cap, and with curves of its own: C, the present pair. A, `ten-ending-4` alone. K, `ten-careless-1` alone. AK, those two averaged. C6 and K6, `ten-ending-2` averaged with A or with K, but the larger alone where one is over 30 times the other.
+- **Chosen on fitting games only:** `deep90` from empty boards (10,000 games), untidy, lucky, and 4,000 fresh wrecked boards, half of them led by `ten-ending-2`'s, `ten-ending-4`'s and their average's favourites and half by `ten-ending-4`'s, `ten-careless-1`'s and theirs, with careless ones in both (from 83,300,000). Curves fitted on one half are scored on the other ([`tools/tencombine.py`](tools/tencombine.py)). Overhang boards are a class of their own everywhere.
+- **The choice:** the best score, with strong, untidy, lucky and wrecked boards having an equal say, among those that call no more hopeless boards likely than the present pair by two errors (`tenrival wild`, on `deep90`'s and untidy boards, judged by columns 8 and then played on). Level within two errors: the one with less to compute, then the averaged one.
+- **Then the test above, read once,** with all its marks, today's pair with its curves now as what's to beat, and three more:
+  7. **Overhang boards** in strong play: what's shown within 5% of what happened or two errors.
+  8. **Another habit:** 4,000 games led by `ten-careless-1` with `taught90`'s search, from 83,400,000: each range within 5% or two errors.
+  9. **Hopeless boards called likely,** on boards not used for the choice: no more than the present pair by two errors.
+- **Then luck's strengths** for the new claims, on the same grid as before, and fresh hunts from 760,000: the push within 3% of what's set or two errors at every level.
 
 ## Does the larger rows-only network keep getting better with twice the training? (fixed 26 December, 21:57 UTC, before any of this training)
 

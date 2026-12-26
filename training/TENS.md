@@ -106,13 +106,15 @@ Play the same deals and take the difference of `chance`, game by game.
 | 48,000,000 | Turbo7: the long run's networks without search, 400,000 fresh deals, read once |
 | 48,400,000 | Turbo7: ordinary training twice as long, without search, 400,000 fresh deals, read once |
 | 50,000,000 | Turbo7: networks with search and the luck out, 20,000 whole games each, development |
+| 50,020,000 | Turbo6: a second development block with search and the luck out, 20,000 whole games each, to 50,039,999, for close calls on the one above |
 | 52,000,000 | Turbo3: tens against time a move, 20,000. 56,000,000 is kept for its confirmation, 40,000 |
 | 54,000,000 | Turbo5: the average d1+d2+L2+R8 against d1 without search, 400,000 fresh deals, read once. Played |
 | 57,000,000 | Turbo2: today's best against the next one, 60,000 whole games each, luck out, to 57,059,999 |
-| 57,000,000 | Turbo4: a network from random weights against `ten-ending-3`'s stored games there, 60,000, read once. Not played yet |
+| 57,000,000 | Turbo4: a network from random weights against `ten-ending-3`'s stored games there, 60,000, read once. Played |
 | 59,000,000 | Turbo2: 2,000 for development |
 | 59,200,000 | Turbo8: 12,000 games of `ten-ending-3` with today's search, only for the boards they pass through (sharing the search time), to 59,211,999. No result of theirs is read |
 | 59,300,000 | Turbo8: 24,000 games of `ten-ending-3` with today's search, only for the boards they pass through (search time by pieces to come), to 59,323,999. No result of theirs is read |
+| 61,000,000 | Turbo4: the same network against `ten-ending-3`, 40,000 whole games each, to 61,039,999, read once |
 
 **The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.
 

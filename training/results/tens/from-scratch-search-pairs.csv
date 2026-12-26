@@ -50,3 +50,4 @@ rows only seed 7 at 10 core-hours with the ending taught,rows only seed 7 at 10 
 rows only seed 8 at 10 core-hours (134000),rows only seed 7 at 10 core-hours (133000),-0.0058,0.0257
 columns seed 8 at 10 core-hours (66000),columns seed 7 at 10 core-hours (66000) mirrored,-0.0268,0.0257
 columns seed 7 at 10 core-hours (66000) mirrored,rows only seed 7 at 10 core-hours (133000),0.0143,0.0254
+columns seed 7 at 10 core-hours with the ending taught mirrored,columns seed 7 at 10 core-hours (66000) mirrored,0.0109,0.0187

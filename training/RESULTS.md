@@ -126,6 +126,28 @@ The late deaths cost the student about 19 points a race and may be gambles worth
 - Each uses a pruner made for [its well side](#pruning-the-searchs-replies): today's for the left (4.9% of best replies lost), the 5x network's for the right (4.8%). The search tables are the confirmed player's. [Every race](results/averaged-search-races.csv).
 - **The best player's borrowed pruner is nearly as good as its own.** On 60,000 held-out boards of its own games, at 80%, the borrowed one loses 4.9% of best replies and keeps 1.87. Its own, fitted by the same recipe, loses 4.6% and keeps 1.80. Twice the labels and fitting time give 3.9% and 1.72. A pruner for the wrong side loses 18.8%. None has been raced, and one fit of each doesn't say how much is luck. [Every rule](results/averaged-pruner-screen.csv).
 
+## The race to ten Tetrises: a network of its own
+
+**It finishes from an empty board in 146.2 ± 0.2 pieces, 1.9 ± 0.2 fewer than the 340-piece network told a good number of pieces left. From careless boards it takes 120.7 ± 0.4 against 138.4.** The first to ten Tetrises wins and a top-out loses. 20,000 fresh games of each kind, 26 December, 02:57 UTC. The network is [`longer-2.bin`](models/race/longer-2.bin), and [how to run it](app/README.md#the-race-to-ten-tetrises) is with the app's files.
+
+| Pieces to a finish | Empty board | Topped out | Careless boards | Topped out |
+|---|---:|---:|---:|---:|
+| The 340-piece network, told 10 x Tetrises to go + 40 | 148.1 ± 0.2 | 2.0% | 138.4 ± 0.5 | 23.1% |
+| Trained for the race, 6,000 updates with messy boards | 147.2 ± 0.2 | 0.8% | 122.7 ± 0.4 | 5.9% |
+| **18,000 updates more, seed 2** | **146.2 ± 0.2** | 0.8% | **120.7 ± 0.4** | 5.4% |
+
+Seed 1 trained as long is level with seed 2. The careless boards were made by a network drawing some bad landings, not by people.
+
+What's worth keeping for next time:
+
+- **Most of the gain is on messy boards.** From an empty board, being told the right number of pieces left already gets the 340-piece network within two pieces.
+- **Without a price on it, the network tops out on purpose:** starting over is cheaper than clearing a bad board. A top-out priced 150 pieces above starting over stops that in training.
+- **Trained from its own play only, it was 13 pieces slower on careless boards than the 340-piece network.** Starting some training games on messy boards turned that into 15 pieces faster.
+- **The priced number isn't the one to show.** It says 16.6 pieces for moves that cost 8.2. A second output, fitted by a straight line on the same hidden sums to what really came, says 8.8.
+- **It has a favourite side for its well,** so each board is valued both ways round.
+
+[The plan and every reading](PLAN.md#the-race-to-ten-tetrises-a-network-of-its-own-fixed-25-december-2210-utc-before-its-training-and-before-any-game-of-either-test), [empty](results/race-to-ten/fourth-test-empty.csv), [careless](results/race-to-ten/fourth-test-careless.csv), [move costs](results/race-to-ten/costs-by-output.csv).
+
 ## The 10,000-piece player loses to the app's AI in its matches
 
 **The app's matches are short, about 60 pieces each, and care doesn't pay in them.** The 10,000-piece player packaged for the app wins 35.7 ± 1.5% against the app's present AI. The larger one wins 40.3 ± 1.5%. Turned down to play as if 340 or 100 pieces were left, the larger one is level, so its care looks like the whole reason. The app's own network does a little better told that 100 pieces are left, not 340: 52.4 ± 0.8%.

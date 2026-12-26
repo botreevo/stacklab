@@ -7306,6 +7306,7 @@ Turbo4, asked by the coordinator. Turbo3's larger rows-only network is [4.4 ± 0
 - **It has to win at equal time a move in the end.** It looks at fewer boards then, so after reading 3 the search is narrowed until a move takes at most 1.05 times the ordinary one's, on the same games by turns, before any game that counts. A rough time is measured at the start.
 - **If Turbo8's columns fail their own reading** at 20 core-hours, I ask the coordinator before going past 60,000.
 - **Leaves the ground?** If a seed makes no tens by 1,500 updates I say so, and it counts as zero.
+- **First checks** (26 December, 15:20 UTC, at 5,000 updates, no reading yet): all four seeds have left the ground, with points an update like ordinary columns' at 1,500, 3,000 and 5,000. The wells of seeds 7 and 10 are on the right, 8 and 9 on the left. The fast build plays the ordinary one's games (100 of 100). A rough time a move, with training on every core: about 1.13 times ordinary columns' (4.7 ms against 4.1, 40 games, three turns each, seeds 7 and 8; medians 1.17). These are early networks that play different games, so the ratio is only a guide.
 
 **Two seeds** can't say how the next would do, and these deals have been used for every reading. What wins is a candidate for fresh deals.
 

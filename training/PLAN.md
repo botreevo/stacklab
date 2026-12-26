@@ -6778,6 +6778,20 @@ Known beforehand, from others: in one game of 100,000 it claimed a plain chance 
 
 **Read 26 December, 10:15 UTC, once: don't swap.** On the strong player's boards it's behind by 0.035 ± 0.018 above 20 to come and ahead by 0.439 ± 0.034 from 9 to 20, with 3 of 45 bands off where 2 were allowed. On untidy boards it's behind by 0.142 ± 0.058 above 20. The cap touches no real claim, but still shows 3% on the wild game's lost boards ([results](RESULTS.md#should-the-app-show-the-newest-perfect-ten-networks-chances-no-no-truer-early-on-worse-on-untidy-boards-and-wildly-wrong-on-rare-ones)). Point 5 wasn't run.
 
+### Two small changes to the live %: count from 9, and the refitted near curve (fixed 26 December, 10:22 UTC, before any count or any shown number was compared)
+
+Asked by the coordinator, Turbo2. The app counts exactly from 8 pieces to come and shows a corrected estimate before that. Is it worth handing over (a) counting from 9, (b) the present network's near curve fitted again, or both?
+
+Known already: (b) makes what happened likelier by 0.39 ± 0.05 on the strong player's test games and by 0.30 ± 0.09 on untidy boards, and nearly all of it is at 9 to come. Neither set was used to fit it. Not known: how far any shown number moves.
+
+- **Boards:** those with 9 to 20 to come in the two test samples, the strong player's games from 45,000,000 and the untidy ones from 62,000,000. No curve was fitted on either. Each counts for as often as it comes up.
+- **Noticeable:** a shown number moves by at least 1 percentage point and at least a tenth of itself.
+- **(a) is worth it** if at least 1 in 10 of the boards with 9 to come and a real chance of 1% or more, shown now or counted, move noticeably, in both sets. And it has to be fast enough: with [`ten-luck.js`](app-luck/ten-luck.js) in Chromium slowed 6 times, 99 in 100 counts within 1 s, and the worst, giving up at 20,000 boards included, within 3 s.
+- **(b) is worth it** by the same 1 in 10, on the boards (a) leaves: 10 to 20 to come if (a) goes in, 9 to 20 if not. And it has to be likelier than the present curve there by over two errors in both sets.
+- If neither passes, the app is left alone.
+
+I expect (a) to move many numbers at 9, (b) to move almost none from 10 up, and the slow count to be the question.
+
 ## The app's perfect-ten network, swapped for the new best (fixed 25 December, 19:50 UTC, before any of these games was compared with a curve)
 
 Asked by the coordinator, for the app that has a perfect-ten hunt. `ten-ending-3.bin` has the same shape as `ten-ending-2.bin`, so its file can take the old one's place. The live % is fitted to a player, though, so the old curves may be wrong for the new one. Turbo3.

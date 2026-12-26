@@ -1,14 +1,11 @@
-/* Good landings on the boards a player's own games pass through, for the judge (src/tenteachers.c full).
-     tenspots MODEL MOST SHARE < BANK > SPOTS     BANK: boards kept by tentime with BANK= and SHARE=. For each, the MOST best landings by MODEL that keep at least SHARE of its best one's chance, as the Spots tenteachers reads.
-   position is the board's place in BANK and landing its place in choices(), so the same landing has the same name whichever network lists it: join the lists of several networks (tools/tenownboards.py) to favour none.
-   Built and set as src/tenteachers.c. */
-#define QUICKONLY
-#include "tenquick.c"
-typedef struct{int32_t pos,landing,n;Board b;}Spot;typedef struct{int h,p;float v,take;Board b;}Taken; // as in tenteachers.c and tentime.c
+/* Boards for src/tentime.c's FROM:   tenspots MODEL FIRST OUT < LINES     A line: pieces to come, then twenty rows from the top as numbers, the leftmost cell worth 512. Built as src/tentime.c.
+   BANK=1: OUT is a bank for src/tentime.c's scores and judge instead, with a piece drawn evenly for each.
+   Each is turned so that its lower edge column is on the right, where the player keeps its empty one; level, the way round MODEL gives more. pos is FIRST and up: with EACH=1 and SEED every board has pieces of its own. */
+#define TENPLAY_MAIN
+#include "tenplay.c"
 int main(int argc,char**argv){
- assert(argc==4);char*f[3]={0,0,argv[1]};setup(3,f);tenSetup();searchSetup();int most=atoi(argv[2]);float keeps=atof(argv[3]);Taken t;static Spot s;
- for(int pos=0;fread(&t,sizeof t,1,stdin)==1;pos++){
-  static Board a[MAXC];float u[MAXC],top=0;int m=choices(&t.b,t.p,a);for(int j=0;j<m;j++){u[j]=value(a[j],t.h-1);if(u[j]>top)top=u[j];}
-  for(int k=0;top>0&&k<most&&k<m;k++){int i=0;for(int j=1;j<m;j++)if(u[j]>u[i])i=j;if(u[i]<keeps*top)break;u[i]=-1;s.pos=pos;s.landing=i;s.n=t.h-1;s.b=a[i];assert(fwrite(&s,sizeof s,1,stdout)==1);}
- }
-}
+ assert(argc==4);char*mine[3]={argv[0],argv[0],argv[1]};setup(3,mine);struct{int32_t pos,landing,n;Board b;}s;memset(&s,0,sizeof s);s.pos=atoi(argv[2]);FILE*o=fopen(argv[3],"wb");assert(o);int n,k=0;
+ while(scanf("%d",&n)==1){Board b={0};int cells=4*n;for(int y=0;y<20;y++){int r;assert(scanf("%d",&r)==1);b.rows[y]=r;for(int x=0;x<10;x++)if(r>>(9-x)&1)b.cols[x]|=1u<<(19-y),cells++;}
+  assert(cells%40==0&&cells<=400);b.tetrises=10-cells/40;Board f=flipped(b);int l=0,r=0;for(int y=19;y>=0;y--){if(b.rows[y]>>9&1)l=20-y;if(b.rows[y]&1)r=20-y;}
+  s.b=l<r||(l==r&&value(f,n)>value(b,n))?f:b;s.n=n;if(getenv("BANK")){struct{int h,p;float v,take;Board b;}t={n,(int)(mix64(s.pos+0xba9cull)%7),1,1,s.b};assert(fwrite(&t,sizeof t,1,o)==1);}else assert(fwrite(&s,sizeof s,1,o)==1);s.pos++;k++;}
+ fprintf(stderr,"%d boards\n",k);return fclose(o);}

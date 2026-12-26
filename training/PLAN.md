@@ -7482,10 +7482,12 @@ Turbo3, asked by the coordinator, from Turbo4's [recipe](tools/tenscratch.sh) an
 - **The same with the new pruner, fixed 26 December, 18:28 UTC, before any of these games and before the 134,000 networks exist.** Readings are moving to it, and a number with one pruner is never set against one with the other, so both sides are played. `taught90`, `PRUNE=8,.90`, `BELIEVE=1.5`, `ten-ending-4-by-chance-1.net`, no floor, as for seeds 9 and 10 of Turbo8's columns; the same 20,000 deals. If the coordinator settles on other settings before the first game, those are used throughout and noted here. In this order: larger at 60,000 (for Turbo4's larger columns), larger at 134,000, small at 133,000 and 134,000. Small at 281,000 is Turbo8's to play.
   - The two comparisons and their marks are the same as with today's pruner. If the two pruners disagree, both are reported, and the new pruner's is the one to build on. The larger pair at 60,000 is not compared with the small one here, as nobody has played that with the new pruner.
   - **Luck is counted as in `tensturdy.py`** (added 19:42 UTC, with the first of these games just begun and none read), as [the one setting](#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc) says. The readings with the old pruner used `tentime.py`'s way, which counts all of it. Both ways are given here, and `tensturdy.py`'s decides. A pair's chance and luck are each the mean of its two networks' games on the deal, after the luck has stopped being counted in each game by its own rule.
-- **Read with the new pruner, 21:49 UTC: [ahead of small at 281,000](RESULTS.md#the-new-pruner-agrees-22-more-tens-at-about-equal-training-time) by 0.027 ± 0.009 points,** 3.0 errors, both seeds ahead. So both steps below go ahead, with seed 8 as the one to be taught the ending. Small at 133,000 and 134,000 is still being played.
+- **Read with the new pruner, 21:49 UTC: [ahead of small at 281,000](RESULTS.md#the-new-pruner-agrees-22-more-tens-at-about-equal-training-time) by 0.027 ± 0.009 points,** 3.0 errors, both seeds ahead. So both steps below go ahead, with seed 8 as the one to be taught the ending. At equal updates, read 22:34 UTC: ahead by 0.050 ± 0.009, 5.5 errors, both seeds ahead.
 - **What follows the new-pruner reading, fixed 26 December, 20:29 UTC, with the 134,000 games being played and none read.** Only if the larger pair at 134,000 leads the small pair at 281,000 by over two errors with both seeds ahead. If it doesn't, neither is done without asking the coordinator. Everything here is by [the one setting](#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc).
   1. **Equal time a move.** The larger pair's search is narrowed until its average move takes no longer than the small pair's. Only one thing changes: the share of the pruner's odds kept, .90 everywhere in the search, goes down in steps of .05. It's picked by time alone, on 200 deals from 59,500,000, three rounds by turns with nothing else running: the largest share at no more than 1.02 times. Then 20,000 deals from 50,000,000 for each seed, against small at 281,000 with .90. *The mark:* over two errors ahead, both seeds ahead. Level or behind means the size pays only for training, not for playing.
+     - *Picked by time, 22:57 UTC, before any of its games: .85.* Average ms a move, three rounds, mean of the two seeds: small 2.83 at .90; larger 3.14 at .90 (1.11 times), **2.70 at .85 (0.95)**, 2.41 at .80, 2.25 at .75 ([times](results/tens/larger-shares-times.csv)).
   2. **A candidate against `ten-ending-4`** (the coordinator's ask). The larger seed with more tens in the new-pruner reading is taught the last pieces by [`tenending.sh`](tools/tenending.sh) with the usual settings, seeds and late boards, turned left for right if it's seed 8. Its fit on the late boards held out is reported. The limit of 0.0309 came from networks with columns, and a rows-only one missed it before, so a miss is reported and the games decide.
+     - *Its search stays at .90:* untaught, larger seed 8 takes 3.12 ms a move there and `ten-ending-4` 4.03, so 0.77 times. That's checked again with its ending taught.
      - *Development:* 20,000 deals from 50,000,000 against `ten-ending-4`, both with .90. `ten-ending-4` is played here too: its stored games there have another setting (181 of the first 250 differ). The candidate was picked on these deals, which flatters it, so nothing is claimed from them.
      - *Time:* both by turns as above. If the candidate takes over 1.02 times as long, its share goes down as in 1, before its games.
      - *The mark to go on:* over two errors ahead at equal time. Then the coordinator is asked for fresh deals and sets the final mark. Otherwise `ten-ending-4` stays.
@@ -7507,6 +7509,54 @@ Set by the coordinator for every reading from now on, so that everyone's games p
 - **Wild claims:** `BELIEVE=1.5`.
 - **By** [`tools/tentime.sh`](tools/tentime.sh), with `SCRATCH=rows` or `columns` and `SHAPE` for the network, left wells played mirrored (`m:`). Luck out by [`tools/tensturdy.py`](tools/tensturdy.py).
 - **What doesn't pair with it:** games with `today` and the old pruner, and Turbo7's 1.260% and 1.268%, which were played with `taught90near3` and, by the coordinator's account, the floor.
+
+## The chance the app shows, fitted again to the best player (fixed 26 December, 22:20 UTC, before any test game was read)
+
+Turbo7, asked by the coordinator after Andrew's question: why does the app's new network show 1.10% for an empty board, when we make 1.3%? Because [`ten-both`'s curves](app-luck/ten-both/README.md) were fitted to games by `ten-ending-2` with a third piece on 1% of moves, which makes about 1.1%. The best player, [`deep90`](RESULTS.md), makes 1.338 ± 0.008%. Only the two curves change. The networks, the way round, the cap, the average, the exact count from 8 to come and luck, which goes by the claims without curves, all stay.
+
+- **The boards of Turbo6's stored games,** found again by [`src/tenreplay.c`](src/tenreplay.c): the deal gives the pieces and the stored claim after each move says which landing was played. No search is repeated.
+- **Elsewhere the lead can differ,** so `deep90` also plays on, one game each, from boards that aren't its own ([`src/tenspots.c`](src/tenspots.c), pieces of their own): untidy ones (the first 10 to 60 pieces by `ten-ending-2` without search, one in ten badly), lucky ones (the first 10 to 80 dealt at +20, or at +10 for a quarter) and wrecked ones (the 3,930 and 10,452 already used, in that order, the first 10,000). Starts from 83,000,000 to 83,215,999.
+- **What happened** is the exact chance at the end of a game, less the luck of the pieces since the board, counted as in [`tools/tensturdy.py`](tools/tensturdy.py) and times the slope found on the fitting games. The mean stays right and the error is several times smaller.
+- **Fit:** `far` and `near` as for `ten-both` ([`tools/tenshown.py`](tools/tenshown.py), smoothing 100, every board alike), on `deep90`'s 40,000 games of 56,000,000, 10,000 untidy and 5,000 lucky ones. `taught90`'s games are added, at a level of their own, only if that does better on halves of the fitting games. The rows for 3 to 8 to come, which nothing uses, stay as they are.
+- **Test, read once:** `deep90`'s 40,000 of 64,000,000, 8,812 untidy, 5,000 lucky, 10,000 wrecked. Errors by game. *Marks:*
+  1. **By pieces to come:** in each of the eight ranges of `ten-both`'s table, what's shown is within 3% of what happened or within two errors for strong play, and within 5% or two errors for untidy and lucky boards.
+  2. **By size of chance:** no more than 1 in 20 of the finer cells (range of pieces by size of what's shown, 300 games or more) are off by over three errors.
+  3. **The empty board** shows within two errors of what's made on 64,000,000.
+  4. **Truer than the curves now** by over two errors on strong play, and not behind by two on untidy, lucky or wrecked boards.
+  5. **Wrecked boards:** the average of both networks isn't behind today's network, asked the same way and with its curves fitted again on the same games, by two errors, on careless wrecks and on all.
+  6. **Sudden drops** (to under a fifth in one step, in Turbo2's 7,200 hunts at +12) in what's shown are no more common than with the curves now, by two errors. More of what's said never shows less.
+- **Hopeless boards called likely** were counted by the claims without curves, so they can't change. I'll say what they now show.
+- If it misses a mark, I say which, and the coordinator decides.
+
+## The app's networks, chosen by how well they tell landings apart (fixed 23:21 UTC)
+
+Andrew: "Being accurate about the differences between positions probably matters more than getting the overall number correct, which is the same thing that the genuine strong ai needs." So the choice goes by this first, and by the truth of the shown percentage second. When I fixed this I'd read the truth scores and one count of wild landings, and none of what follows.
+
+Candidates: ten-ending-4, ten-ending-2, ten-careless-1, the pair the app has been offered (ten-ending-2 and ten-ending-4, averaged), ten-ending-4 and ten-careless-1 averaged, and the two that take the larger claim where a pair are over 30 times apart.
+
+1. **Perfect tens with no search**, each by its own best landing: 40,000 deals each from 84,000,000, the same for all, with the luck of the deals taken out by one slope for all. The pairs that take the larger claim can't be played by that program, and are judged by 2 alone.
+2. **Chance given up**: 4,000 boards, 1,000 each of strong play, overhangs, untidy play and wrecks. Every landing among any candidate's best four is searched four pieces deep, with values from two networks that aren't candidates, one at a time ([`tenapart.py`](tools/tenapart.py)). Boards whose best is under 0.01% are left out. The measure is the share of the best landing's chance given up by a candidate's favourite, each board alike and by chance. I also report how often it orders two landings rightly, whether its gaps are the right size, and mistakes missed and false alarms.
+3. **Must not fail**: hopeless landings called likely, sudden drops, overhang boards.
+
+- One candidate clearly beats another on 2 if it gives up less, by over two errors, under both judges over all boards, and isn't over two errors worse on any one kind. On 1, over two errors.
+- If a single network is level with or ahead of every pair on both, it's preferred: half the time for each move.
+- If ten-ending-4 with ten-careless-1 is level with the best, or ahead, and no single network is, it goes on.
+- Anything else goes to the coordinator before strengths are fitted.
+
+**What it can't say:** both judges learned from the same kinds of play as the candidates, so a blind spot they all share won't show.
+
+## Which networks the app's chance goes by (fixed 26 December, 22:33 UTC, before any candidate's numbers but the present pair's)
+
+Turbo7, asked by the coordinator. Found while refitting: **`ten-ending-2` is blind to overhang boards,** where the outer two columns are open together and the second of them is roofed over higher up, to be filled from the side. `ten-ending-4` builds them on purpose. On 30,000 of `deep90`'s games, 3.8% of the boards with over 20 to come, in a third of the games: `ten-ending-4` claims 0.524%, `ten-ending-2` 0.0003%, their average 0.010%, and 1.199 ± 0.018% happened. What `ten-ending-4` claims there is as true as elsewhere. The test of `ten-both` missed it because its games were `ten-ending-2`'s. So the curves and the networks are chosen together, and the plan above goes on with the winner.
+
+- **Candidates,** each asked by the lower edge, with the cap, and with curves of its own: C, the present pair. A, `ten-ending-4` alone. K, `ten-careless-1` alone. AK, those two averaged. C6 and K6, `ten-ending-2` averaged with A or with K, but the larger alone where one is over 30 times the other.
+- **Chosen on fitting games only:** `deep90` from empty boards (10,000 games), untidy, lucky, and 4,000 fresh wrecked boards, half of them led by `ten-ending-2`'s, `ten-ending-4`'s and their average's favourites and half by `ten-ending-4`'s, `ten-careless-1`'s and theirs, with careless ones in both (from 83,300,000). Curves fitted on one half are scored on the other ([`tools/tencombine.py`](tools/tencombine.py)). Overhang boards are a class of their own everywhere.
+- **The choice:** the best score, with strong, untidy, lucky and wrecked boards having an equal say, among those that call no more hopeless boards likely than the present pair by two errors (`tenrival wild`, on `deep90`'s and untidy boards, judged by columns 8 and then played on). Level within two errors: the one with less to compute, then the averaged one.
+- **Then the test above, read once,** with all its marks, today's pair with its curves now as what's to beat, and three more:
+  7. **Overhang boards** in strong play: what's shown within 5% of what happened or two errors.
+  8. **Another habit:** 4,000 games led by `ten-careless-1` with `taught90`'s search, from 83,400,000: each range within 5% or two errors.
+  9. **Hopeless boards called likely,** on boards not used for the choice: no more than the present pair by two errors.
+- **Then luck's strengths** for the new claims, on the same grid as before, and fresh hunts from 760,000: the push within 3% of what's set or two errors at every level.
 
 ## Does the larger rows-only network keep getting better with twice the training? (fixed 26 December, 21:57 UTC, before any of this training)
 
@@ -7659,3 +7709,31 @@ Turbo1, asked by the coordinator. The networks learn from games played without s
 **What it can't say:** two sets of deals from one network, so the ± covers the luck of the deals and not how such runs vary. And the values learned are still those of a player who picks without search. Only the boards are the searcher's.
 
 **What I expect:** searching ahead by about 0.01 points, so most likely open.
+
+## Principles a person can use at a 40% trick rate: the first three (fixed 26 December, 23:18 UTC, before any test board was looked at)
+
+Turbo5, asked by the coordinator. Six strong networks for endless play at a 40% trick rate, each from its own random start and its own games. Where they all prefer the same kind of landing, is there a reason a person could use?
+
+**The networks** ([`tools/guide.sh`](tools/guide.sh)): A and B (115,670 weights), C (318,862), D (37,238), E (37,034, sees rows only), F (13,342). Each says what a landing is worth looking one piece ahead, in tricks, topping out already counted against it.
+
+**A blind spot known beforehand:** all six keep the open column at the right-hand edge because starts were picked for that. So they can't say that an edge is the place for it. They're also taught by the same method, so a mistake of the method would be shared. The playouts below check against that, in part: they count tricks and top-outs, whoever's opinion was asked.
+
+**The boards** ([`tools/guide/collect.sh`](tools/guide/collect.sh)): about 37,000, one in a hundred from each network's own games: tidy, with 3% and 10% of moves at random, and with 30% of moves by a simple player who only wants few covered gaps and a flat low stack. The rules were found on one set (seed 21 for every network) and are tested on another (seed 5021).
+
+**The rules,** as programs in [`tools/guide/rules.py`](tools/guide/rules.py). Each finds pairs of landings of one piece on one board by what can be seen, before any network is asked. "Rough" is the sum of the steps between neighbouring columns 1 to 9; a deep slot is 3 or more below both neighbours.
+
+1. **Keep the column beside the open one low.** Column 9 at least level with column 10; both landings cover nothing, clear nothing, stay out of column 10. The smoothest that leaves column 9 alone, up to 2 rougher, over the smoothest that builds on it.
+2. **Wait or burn.** *Tidy:* nothing covered, height 10 or less: the smoothest landing that clears nothing (and isn't on column 9) over the smoothest that clears 1 to 3 lines, if it's at most 1 rougher. *Covered gap:* fewer than 3 rows ready: the smoothest landing that clears 1 to 3 lines and thins or opens the cover, over the smoothest that waits, if it's no rougher.
+3. **Don't make a slot three deep.** The best such landing to the simple player's taste against the best that makes a slot.
+
+On the boards they were found on, all six agree on 84%, 73%, 69% and 83% of pairs (the two halves of rule 2 apart), and five or more on 88%, 90%, 75% and 86%.
+
+**The marks, for each of the four:**
+
+- **It holds** if every network prefers the rule's landing on at least 75% of the test pairs, and at least five of six agree on at least 70%.
+- **It's worth telling** if playing on from both landings also puts the rule's ahead by over two errors, in tricks or in topping out, and not behind by over two in the other.
+- One that fails either is reported as failed. Rules aren't changed after the test boards are read. A changed rule needs new boards.
+
+**The playouts** ([`src/guideask.c`](src/guideask.c), `roll`): 400 test pairs a rule at random, agreed on or not. From both boards, 128 playouts of 100 pieces, the same pieces for both, by A, E and F, each as itself and with 30% of moves by the simple player (a careless hand, so that topping out is common enough to count). Read: tricks in 100 pieces, tricks counting .99 as much for each later piece plus what the end is worth to the networks that weren't playing, and the share topped out. Errors are over pairs.
+
+**The reasons,** counted by [`tools/guide/whys.py`](tools/guide/whys.py): how many of the seven pieces have a clean place, or can clear a line cleanly, on each board of a pair. On the finding boards, for rule 1, 3.0 pieces of 7 can clear a line on the better board against 1.7; for rule 3, 75% of boards have a place for every piece against 64%.

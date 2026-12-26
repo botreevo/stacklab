@@ -9095,6 +9095,22 @@ With Zen #38: [every level](results/luck/app-levels.csv), [every game](results/l
 
 [Levels -4 to 6, and 10](results/luck/dealt-100-pieces.csv). [`tools/luckdealt.sh`](tools/luckdealt.sh), [`src/dealtbest.c`](src/dealtbest.c) for whole games, not run.
 
+#### The careless network can take `ten-ending-4`'s place in the app's pair: truer on careless wrecks, level in perfect tens
+
+**On data nobody had read, [`ten-careless-1`](#training-with-careless-games-in-it-cures-most-of-the-hopeless-boards-called-likely-at-no-cost-in-perfect-tens) averaged with `ten-ending-2` passed all three [marks set beforehand](PLAN.md#the-careless-network-in-the-apps-pair-on-data-nobody-has-read-fixed-26-december-1941-utc-before-any-of-it-was-played) against the present pair, `ten-ending-4` with `ten-ending-2`.** 26 December, Turbo7. Andrew decides whether the app gets it. Its luck strengths come next.
+
+| | Played or judged | New pair | Present pair | Difference | Mark | |
+|---|---|---|---|---|---|---|
+| Perfect tens with the small search | 60,000 games each, from 77,000,000 | 1.109 ± 0.006% | 1.110 ± 0.006% | +0.000 ± 0.006 with luck out | not behind by two errors, and no worse than -2.5% of the tens at two errors (it's -1.1%) | met |
+| Careless wrecks, hundredths of a point per ten | 7,452 boards, 80 games on each | | | **+1.03 ± 0.18** | truer by two errors | met |
+| Led wrecks, the same score | 3,000 boards | | | -0.06 ± 0.04 | not behind by two errors | met, though behind by 1.5 |
+
+- **The gain is on careless wrecks only,** and it's there whichever network led the play-outs: +0.78 ± 0.26 with the new one leading, +1.34 ± 0.24 with `ten-ending-4`. The first reading, +1.42 ± 0.57, was the best of four networks and so likely flattered.
+- **Early losses, which decide nothing** (80,000 hunts each without search, luck 0, from 75,100,000): 387 ± 124 fewer lost by piece 45 and 342 ± 149 fewer by 80, about 2% and 0.6%. The first reading was a good deal larger.
+- **Those same hunts made no more tens:** 0.047 against 0.052%, -0.006 ± 0.004. Without search that's 1.3 errors behind, and it isn't one of the marks.
+
+[Tens](results/tens/careless-pair/tens.csv), [wrecks, all](results/tens/careless-pair/wrecks-all.csv) and [led only](results/tens/careless-pair/wrecks-led.csv), [each board](results/tens/careless-pair/wrecks.csv.gz), [hunts](results/tens/careless-pair/hunts.csv), with their errors. Run by [`tools/tenpair.sh`](tools/tenpair.sh), read by [`tools/tenpair.py`](tools/tenpair.py).
+
 #### `ten-ending-4`'s early landings aren't blunders: they make at least as many tens as the present network's
 
 **Where the two networks' favourites differ in the first 45 pieces, `ten-ending-4`'s landings made 0.71 ± 0.43% more perfect tens than the present network's.** 26 December, Turbo7. By the [marks set beforehand](PLAN.md#are-ten-ending-4s-early-landings-good-risks-or-blunders-fixed-26-december-1725-utc-before-any-game-that-counts) that's **unsettled**: 1.7 errors isn't better, and for level the difference with two errors either side had to stay within 1.5%, where it reaches 1.6%. But worse by more than 0.2% is ruled out at two errors, though these landings go with 3% more hunts lost by piece 45. So **losses by piece 45 don't show who plays better, and later networks should be judged by tens.**

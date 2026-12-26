@@ -7243,6 +7243,7 @@ Turbo7, asked by the coordinator. [`ten-careless-1`](RESULTS.md#training-with-ca
 - **Led wrecks,** 69,090,000 to 69,093,999, about 3,000, mixed the same way. **Mark:** not behind by two errors.
 - **Early losses,** 80,000 hunts by each from 75,100,000 at luck 0 without search, lost by 45 and 80. Reported, deciding nothing.
 - **It passes if all three marks are met.** Then its luck strengths are found as for the present pair. Played boards aren't read again: the two pairs were level there (0.00 ± 0.01). Andrew decides what the app gets.
+- **Done, 21:32 UTC: [it passes all three](RESULTS.md#the-careless-network-can-take-ten-ending-4s-place-in-the-apps-pair-truer-on-careless-wrecks-level-in-perfect-tens).** Its luck strengths are being found: the same 29 strengths and 3,000 hunts each from 750,000, then fresh hunts from 760,000, with the same mark, within 3% of the set push or two errors at every level.
 
 ## A perfect-ten network that also knows bad boards (fixed 26 December, 14:28 UTC, before any of its training)
 
@@ -7572,3 +7573,41 @@ If it passes at some levels only, I list which. If no price passes, the curve of
 **A third round, 26 December, 21:50 UTC, still before any test hunt.** The two numbers barely helped at +20: 96.9% at a price of 0.1 where the approved design makes 99.5% on the same development hunts. The estimate is too hopeful. It puts a hunt at +20 and 0.05 at 0.87 where hunts really come to 0.68. So a third network trains on 8,000 more hunts of its own (3,110,000 on), and 15% of the aim is how the hunt really ended (`ENDS`). This is the last change. The test takes the third network or the second, whichever does better on the development hunts.
 
 **What I expect:** a pass at +5 and +10 with 35 to 40% and 82 to 86%. At +1 and +2 the push is what binds, so there the price should hardly matter.
+
+## Perfect tens: training games that search (fixed 26 December, 21:33 UTC, in the training's first minutes and before any game that counts)
+
+Turbo1, asked by the coordinator. The networks learn from games played without search, which make about 0.8% tens, and are used in a search that makes 1.26%. So they mostly see the boards of a weaker player. **Does a network that trains on a searching player's boards make more tens with search?**
+
+**What's been done before:** training games have searched already, a little. `TENAHEAD=1` picked their moves by the mean over the next piece of the best reply, for `d1`, in the long run after it and [from random weights](RESULTS.md#perfect-tens-from-random-weights-10-to-20-core-hours-more-training-still-pays-a-little-look-ahead-doesnt), where it came to −0.007 ± 0.009 at 20 core-hours. But it changed the targets with the moves, so it says nothing sure about the moves alone, and it looked one piece less far than here. The other searching self-play was at 340 pieces, also with searched targets: [+0.059 ± 0.019 Tetrises](RESULTS.md#a-searching-finish-for-the-record-network) at equal updates, [no gain](RESULTS.md#self-play-after-the-playouts-undoes-part-of-what-they-taught) from the record network.
+
+**Only the moves differ here.** `TENSEARCH=1` ([`src/tensearch.h`](src/tensearch.h)) plays each training move by search. Targets stay the ordinary ones: the mean over seven pieces of the best landing by the network's own word, and the trace from the game's next board.
+
+**Which search,** chosen on columns 7 at 66,000 updates, 8,000 development games each from 47,100,000, luck out, ± 0.015. All but the first use the pruner that knows tens, and stop looking under a chance of 0.000002:
+
+| | Perfect tens | Of the gain | Time a move in play |
+|---|---:|---:|---:|
+| No search | 0.775% | 0 | 0.34 ms |
+| Best 2, half the pruner's odds | 1.131% | 73% | 0.57 |
+| **Best 3 within 1, one reply a piece looked at further** | **1.175%** | **82%** | **0.69** |
+| Best 5 within 1.5, the same | 1.189% | 85% | 0.86 |
+| The same, near ties a piece further | 1.238% | 95% | 1.03 |
+| `taught50` | 1.239% | 95% | 1.11 |
+| `taught90`, as in every reading | 1.263% | 100% | 2.22 |
+
+- **The third row trains.** It keeps four fifths of the gain and makes an update take 2.0 times as long (0.44 s against 0.22). The 1.238% one would take about 3 times.
+- **Checked:** the training search plays [`src/tentime.c`](src/tentime.c)'s own games move for move, 500 of 500 for each of three settings, down to 12 to come ([`tests/tensearch.sh`](tests/tensearch.sh)). Training in legs gives the unbroken run's numbers.
+
+**The runs,** [`tools/tenseek.sh`](tools/tenseek.sh): from columns 7 at 66,000 updates, before its ending was taught, turned round exactly so its well is on the right, where the pruner knows it. Deals 901 and 902, each once with search and once without. Rate .001 throughout, rising from nothing over the first 200 updates, 1,000-update averages, no game given up, even deals. **Five hours on one core each,** all four side by side: about 41,000 searching updates and 82,000 ordinary ones. What's read is the last network saved within five hours of training.
+
+**The reading:** [the one setting](#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc), the 20,000 deals from 50,000,000, luck out, paired by deal. The start plays them too. Each network's well side is checked first.
+
+- **It passes** if the searching pair's mean is ahead of the ordinary pair's by over two errors, both seeds ahead. The error should be about 0.009 points, so it takes about 1.5%.
+- **It hurts** if it's behind by as much. In between it's open, and I give the range.
+- **If it passes, a confirmation:** both pairs again on 78,000,000 to 78,059,999, which nobody has read.
+- **At equal updates, deciding nothing:** the ordinary pair at the searching pair's number of updates. That says whether searched games teach more an update, even if they cost too much.
+- **Did anything move?** Either pair less the start says whether five more hours gain at all. Columns gained little from 10 to 20 core-hours, so both could end level with the start, and then the comparison has little to show.
+- Without search the networks are only looked at. Breakdowns are counted by [`tenbreaks.py`](tools/tenbreaks.py). If a run breaks down for good, it's reported and counts.
+
+**What it can't say:** two sets of deals from one network, so the ± covers the luck of the deals and not how such runs vary. And the values learned are still those of a player who picks without search. Only the boards are the searcher's.
+
+**What I expect:** searching ahead by about 0.01 points, so most likely open.

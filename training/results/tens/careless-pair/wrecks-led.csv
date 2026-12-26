@@ -1,0 +1,9 @@
+boards,number,true,player,shows,over_present,error
+led by 1,1000,0.989,new,1.023,+0.01,0.04
+led by 1,1000,0.989,present,1.023,+0.00,0.00
+led by 2,1000,1.155,new,1.068,-0.13,0.08
+led by 2,1000,1.155,present,1.069,+0.00,0.00
+led by 3,1000,1.010,new,1.048,-0.06,0.08
+led by 3,1000,1.010,present,1.050,+0.00,0.00
+all,3000,1.051,new,1.046,-0.06,0.04
+all,3000,1.051,present,1.047,+0.00,0.00

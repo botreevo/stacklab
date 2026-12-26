@@ -60,6 +60,8 @@ int main(int argc,char**argv){
  // directory, and continues its elapsed time and cumulative counters.
  int resume=argc==4 && strcmp(argv[1],"--resume")==0;
  assert(argc==3 || resume);int rounds=atoi(argv[resume?3:2]),done=0;assert(rounds>0&&rounds%4==0&&rounds>=DECAY);
+ // RAMP=n: the rate rises from nothing over the run's first n updates. Adam starts without its averages, so a finished network's first steps (FROM) are too long.
+ int ramp=getenv("RAMP")?atoi(getenv("RAMP")):0;
  int end=getenv("TRAIN_STOP")?atoi(getenv("TRAIN_STOP")):rounds;assert(end>0&&end%4==0&&end<=rounds);
  double start=now();int stalled=0;
  if(getenv("TRAIN_RATE")){startRate=strtof(getenv("TRAIN_RATE"),NULL);assert(startRate>0&&startRate<=baseRate);}
@@ -113,6 +115,9 @@ int main(int argc,char**argv){
 #if MID
  freeze();
 #endif
+#if TENSEARCH
+ seekSetup();
+#endif
 #if LOOK || (TEN && KINDDEALS && TENAHEAD) // after the piece tables are made, which it reads
  assert(getenv("PRUNER_NET")&&prunerLoad(getenv("PRUNER_NET")));
 #endif
@@ -120,7 +125,7 @@ int main(int argc,char**argv){
  if(!resume)fprintf(logfile,"update,seconds,points,topouts,tetrises,height_sum,empty_visits\n");
  for(int r=done+1;r<=end;r++){
   long long before=train_deaths;
-  learningRate=rateAt(r,rounds);adamStep=(r-1L)*EPOCHS*(N/MINI);
+  learningRate=rateAt(r,rounds);if(r<ramp)learningRate*=(float)r/ramp;adamStep=(r-1L)*EPOCHS*(N/MINI);
 #if NESFIRST
   payLikeNes(r<=NESFIRST);
 #endif
@@ -143,6 +148,9 @@ int main(int argc,char**argv){
   fprintf(logfile,"%d,%.6f,%d,%lld,%d,%d,%lld\n",r,elapsed,points,train_deaths-before,quads,heights,empty_visits);
 #if HARD
   if(r%100==0){printf("hard,%d,%.4f,%.4f,%d\n",r,hard.ordinary,hard.training,hard.count);fflush(stdout);}
+#endif
+#if TENSEARCH
+  if(r==end)printf("searched,%d,%.4f,%.4f\n",r,(double)seekLooked/seekMoves,(double)seekOther/seekMoves); // share of moves searched, and played otherwise than without
 #endif
 #if LOOK
   if(r==end)printf("look,%d,%.2f,%.2f\n",r,(double)lookedAt/((end-done)*(double)N*7),(double)replyValues/lookedAt/7); // landings a piece, replies a landing and piece

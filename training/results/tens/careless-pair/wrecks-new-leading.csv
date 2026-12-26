@@ -1,0 +1,11 @@
+boards,number,true,player,shows,over_present,error
+careless,3741,0.197,new,0.177,+0.78,0.26
+careless,3741,0.197,present,0.176,+0.00,0.00
+led by 1,500,0.943,new,1.045,-0.06,0.07
+led by 1,500,0.943,present,1.042,+0.00,0.00
+led by 2,500,1.263,new,1.064,-0.14,0.14
+led by 2,500,1.263,present,1.066,+0.00,0.00
+led by 3,500,0.967,new,1.028,-0.13,0.14
+led by 3,500,0.967,present,1.028,+0.00,0.00
+all,5241,0.444,new,0.426,+0.17,0.10
+all,5241,0.444,present,0.425,+0.00,0.00

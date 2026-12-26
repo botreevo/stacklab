@@ -7254,6 +7254,8 @@ The tens mark is worth 1.18%, still over `ten-ending-3`'s 1.140%. Missing one go
 - **Gate: tens.** 20,000 whole games each on 61,000,000 to 61,019,999, beside `ten-ending-3` and `ten-ending-4` on the same deals, all with the search and pruner of step 3. It passes if the mean of the two seeds is above `ten-ending-3`. If it isn't, everything stops and the coordinator hears before ten more hours a seed go on tens from random weights.
 - **The other goals** are only looked at, without search.
 
+**The gate failed (17:07 UTC), and everything stopped.** The mean of the two seeds is 0.043 ± 0.011 points under `ten-ending-3`, 3.9 errors. [The numbers](RESULTS.md#the-shared-network-for-four-goals-stops-at-its-first-gate-too-few-perfect-tens). The self-play begun beside the gate's games was stopped, and none of it counts.
+
 **Step 2, self-play:** `GOALS_="t340 ten live long" tools/together.sh WORK joint SEED 60000 …`, a tens game never given up. **Gate at 20,000 updates:** tens and 340 with search, on the same deals and blocks as after step 1, both ahead of step 1 in the mean of the two seeds. If one isn't, I stop and say so.
 
 **Step 3, with search, once, at 60,000 updates.** The marks are the table's above, each for the mean of two seeds:

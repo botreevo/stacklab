@@ -7000,6 +7000,15 @@ Turbo8, asked by the coordinator, from Turbo4's states. With today's search, Tur
 - **If the lead is real it's small,** about 1.3% more tens, and rests on two seeds a shape. Seeds of one shape differ by as much.
 - **Columns do still gain:** 3.8 errors on both blocks, over two on each. Rows gain about half as much, 2.1 errors on both.
 - **By the plan nothing starts,** and what the cores do next is the coordinator's choice.
+- **The coordinator's choice (12:03 UTC):** the shape isn't worth 18 hours to settle. Columns 7 and 8 go on to 214,000 updates, 30 core-hours, as the best networks there are. The other two cores teach columns 7 its ending first (below), then train fresh seeds 9 and 10 to 140,000. Those two readings stay as fixed above.
+
+**Columns 7 at 20 core-hours with the ending taught, against `ten-ending-4` (fixed 26 December, 12:06 UTC, before it's taught or has played with it).** `ten-ending-4` is the same network at 10 core-hours, taught the ending.
+
+- **The network:** columns 7 at 140,000 updates, taught by [`tenending.sh`](tools/tenending.sh) with the same settings, seeds and late boards. Its fit on the late boards held out has to be at most 0.0309, as before. If it isn't, that's looked into before it plays. The same command on the network at 66,000 should give `ten-ending-4` to the last byte, which checks my set-up.
+- **The search is `ten-ending-4`'s:** `today025`, `FLOOR=1e-6`, today's pruner, mirrored. Nothing is tuned.
+- **The deals:** 61,000,000 to 61,039,999, 40,000 whole games, against `ten-ending-4`'s stored ones. Neither network was chosen there. `ten-ending-4` was confirmed on them, so any flattery works against the new one. Luck counted by [`tensturdy.py`](tools/tensturdy.py). Read once, when all are in.
+- **The mark:** over two errors ahead, at no more than 1.05 times its time a move on the same 200 games from 59,500,000, by turns, twice. Then it's a candidate, and the coordinator is asked for 60,000 fresh deals, where a new best needs over three errors. Otherwise `ten-ending-4` stays, and the network at 30 core-hours is the next to try.
+- **What I expect: probably not enough.** Untaught, 20 core-hours less 10 for this seed was +0.012 ± 0.009 points on the two development blocks together. The error here should be about 0.009, so a gain of that size would pass about one time in four.
 
 ## One shared first layer: self-play for all three goals on top (fixed 26 December, 01:55 UTC, before any of this training)
 

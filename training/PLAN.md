@@ -7078,6 +7078,19 @@ It was behind by 0.008 at 15 core-hours too. A gain of over about 0.011 points, 
 - **The pruner may favour `ten-ending-4` a little,** as it was taught on that network's own games. So what it loses on the candidate's boards is worked out on paper first and given beside the result. That changes nothing about whether the games are played.
 - **On paper it favours neither side enough to matter (13:40 UTC).** At share .90 it loses 0.048 ± 0.002% of the chance on each reply on the candidate's boards and 0.041 ± 0.001% on `ten-ending-4`'s. With as many landings kept as the old one, 0.024 and 0.020%, where the old one loses about 1.5% on both ([numbers](results/tens/longer/pruner-on-paper.csv)). About 250,000 fresh boards for each network, by `tenprunedata 881 240 NETWORK`.
 
+**Read once 26 December, 14:55 UTC, all 40,000 games in: it doesn't pass, `ten-ending-4` stays.** Luck out by `tensturdy.py`, ± one standard error ([games](results/tens/longer/ending-20h.csv), [times](results/tens/longer/ending-20h-times.csv)).
+
+| | Perfect tens | ms a move, two rounds |
+|---|---:|---:|
+| `ten-ending-4`, 10 core-hours | 1.216 ± 0.007% | 3.97, 4.37 |
+| Columns 7 at 20 core-hours, ending taught | 1.219 ± 0.007% | 4.41, 3.55 |
+| **Difference** | **+0.003 ± 0.009** | 0.95 of the time |
+
+- **Level.** Untaught, the same ten hours were worth +0.012 or so for this seed, which this neither shows nor rules out: 95% is -0.015 to +0.020.
+- **The clocks are rough,** with training on the other cores: the rounds disagree by more than the networks do. Neither is over 1.05 on average.
+- **The 60,000 deals from 65,000,000 weren't played** and are free again.
+- **Next:** seeds 9 and 10 started from random weights at 14:56 UTC, and columns 7 and 8 go on to 30 core-hours, as fixed above.
+
 ## One shared first layer: self-play for all three goals on top (fixed 26 December, 01:55 UTC, before any of this training)
 
 **Question:** the shared networks were only ever taught. If all three goals go on by playing their own games, does the shared layer hold them back, and do they reach today's best with search?

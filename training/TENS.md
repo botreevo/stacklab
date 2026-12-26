@@ -126,13 +126,12 @@ Play the same deals and take the difference of `chance`, game by game.
 | 59,200,000 | Turbo8: 12,000 games of `ten-ending-3` with today's search, only for the boards they pass through (sharing the search time), to 59,211,999. No result of theirs is read |
 | 59,300,000 | Turbo8: 24,000 games of `ten-ending-3` with today's search, only for the boards they pass through (search time by pieces to come), to 59,323,999. No result of theirs is read |
 | 61,000,000 | Turbo4: the same network against `ten-ending-3`, 40,000 whole games each, to 61,039,999, read once. Played |
-| 61,000,000 | Turbo8: columns 7 at 20 core-hours with the ending, against `ten-ending-4`'s stored games there, to 61,039,999. Development |
+| 61,000,000 | Turbo8: columns 7 at 20 core-hours with the ending, against `ten-ending-4`'s stored games there, to 61,039,999. Development. Played |
 | 62,000,000 | Turbo2: untidy boards for the live % of `ten-ending-4`, 100,000 games to 62,099,999, the first 10 to 60 pieces placed carelessly |
 | 63,000,000 | Turbo6: the player with the pruner taught by chance against the old one, 60,000 whole games each, to 63,059,999, read once. Played |
 | 64,000,000 | Turbo6: kept for the confirmation of a player at 22 ms a move with the pruner taught by chance, 40,000 whole games each, to 64,039,999 |
 | 64,900,000 | Turbo6: timing, 200 games |
 | 64,910,000 | Turbo6: boards for picking that player's search, 10,000 |
-| 65,000,000 | Turbo8: kept for the confirmation of columns 7 at 20 core-hours with the ending against `ten-ending-4`, both with the pruner taught by chance, 60,000 whole games each, to 65,059,999, read once. Only played if the candidate passes on 61,000,000 |
 | 66,000,000 | Turbo2: the app's network against the new one, choosing landings without a search, 100,000 deals, to 66,099,999. Read once |
 | 67,000,000 | Turbo2: the shared network for four goals against `ten-ending-4`, 40,000 whole games each, to 67,039,999. Read once |
 | 68,000,000 | Turbo2: which way round the app should ask its new network, to 69,099,999 |

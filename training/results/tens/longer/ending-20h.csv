@@ -1,0 +1,4 @@
+network,updates,percent_points,se,ci95,errors
+ten-ending-4,66000,1.2155,0.0072,0.0140,169.84
+columns 7 with the ending,140000,1.2190,0.0070,0.0137,175.02
+difference,,0.0027,0.0088,0.0172,0.31

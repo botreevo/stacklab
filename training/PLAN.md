@@ -305,6 +305,8 @@ That's 2.5 joint standard errors, but only for the luck of the deals. With one s
 
 - **The pick** is as above: the most perfect tens with search on the 20,000 deals from 50,000,000 among the four at 10 core-hours. It's taught the ending as [`tenending.sh`](tools/tenending.sh) does it, same settings, seeds and late boards. It has to come out within a tenth of `k2`'s 0.02809 on the late boards held out, so at most 0.0309. If it doesn't, that's looked into before any game that counts.
   - **It didn't, for rows seed 7** (00:48 UTC, before the pick is known): 0.0358, where the limit is 0.0309. The limit came from networks with columns, which have two fifths more weights, so a coarser fit isn't a surprise. What counts is the games. So the taught network plays the 20,000 deals from 50,000,000 with search, beside itself untaught. The one with more tens goes to the test. If the pick is another network, the same is done for it.
+  - **Rows seed 8 is taught the ending as well** (Turbo6, at the coordinator's request, 26 December, 02:44 UTC, before any of its games). It's a second candidate, and shows whether the ending is worth the same on another network. Same command as seed 7's, which I repeated to the last byte. On the held-out late boards it comes out at 0.0354, as seed 7 did (0.0358). It plays the 20,000 deals from 50,000,000 with today's search beside itself untaught, luck out. Seed 7 gained 0.024 ± 0.011. It's worth having by itself over two errors, and the two seeds' mean is given too.
+  - **Read 03:01 UTC: on seed 8 the ending gains nothing.** 1.172 ± 0.010% taught, 1.180 ± 0.010% untaught, -0.004 ± 0.010 with the luck out deal by deal. Seed 7 gained 0.024 ± 0.011. The two together: +0.010 ± 0.007, 1.4 errors, so it isn't shown to be worth teaching to networks of this shape. The seeds differ by 1.9 errors, which chance could do. Untaught seed 8 is as good a second candidate as taught, and taught seed 7 has the higher figure of the four, as the best of four would. [Rates](results/tens/from-scratch-ending.csv), [differences](results/tens/from-scratch-ending-pairs.csv).
 - **The rival** is today's best, `ten-ending-3.bin`, with the same search. The network is the only difference, with the board mirrored for it if its well is on the left.
 - **The deals** are 57,000,000 to 57,059,999, 60,000 whole games, luck out, paired. The rival's games there are stored, and I know its figure: 1.139 ± 0.005%. None of my networks has played them. It was confirmed as the best on those deals, so any flattery works against mine.
 - **It's the new best if** it leads by more than three standard errors, at no more than 1.05 times the rival's time a move on average, on the same 200 games, one job at a time, by turns, twice. Two to three is probably, and today's stays. Read once, when all the games are in.
@@ -326,6 +328,7 @@ That's 2.5 joint standard errors, but only for the luck of the deals. With one s
 - **The shape:** columns less rows is −0.004 ± 0.018 at 5 core-hours and +0.005 ± 0.018 at 10. By the rule the recipe is rows only, the simpler one. Turbo8 takes the columns runs on to 20 core-hours, so it's looked at again there.
 - **20 core-hours:** the gain from 5 to 10 passes the mark, so rows only seeds 7 and 8 are training on.
 - **The pick for the test is columns seed 7,** by the rule, as it has the most tens of the four. Its lead on the others is within the luck. It's being taught the ending now. Its well is on the left, so it's taught on the same late boards mirrored, and it plays mirrored.
+- **Without search** (400,000 deals from 46,000,000, for the curve only): rows only 0.577 and 0.571, columns 0.658 and 0.601. Columns leads by 0.056 ± 0.013 there and by nothing with search, so the cheap score would have picked a shape for no gain.
 - **What the ending is worth,** on rows seed 7: 1.207 against 1.182 untaught, +0.024 ± 0.021, though its fit missed the limit. So the taught rows seed 7 has the highest figure so far, and it still isn't the pick: the rule compares the four untaught.
 
 **How the fresh seeds are read (fixed 01:58 UTC, before any of them is scored).** Turbo5's machine takes 0.157 s an update where this one takes 0.245 to 0.27, so equal core-hours aren't equal training. Core-hours in this section are this machine's.
@@ -1426,7 +1429,7 @@ By Turbo7, asked by the coordinator.
   - **Never giving up helps** if its four's mean is ahead of the ordinary four's by over two errors, both by the luck of the deals (about 0.008 points) and by the spread of the four differences between runs of the same seed.
   - **It helps little if at all** if the mean is within two errors of level, and the upper end is reported.
   - Each kind's mean less `d1` is reported too.
-- **An early look at 22,000 updates,** half the training, against the ordinary runs' full 44,000. It can only pass: over three errors ahead, and the answer is yes already. Anything less says nothing, and the runs go on.
+- **An early look at 22,000 updates,** half the training, against the ordinary runs' full 44,000. It can only pass: over three errors ahead, and the answer is yes already. Anything less says nothing, and the runs go on. **Skipped (02:05 UTC): no machine is free, and playing it here would hold the training back.**
 - **If it helps,** the runs go on to 88,000, where the rate has fallen. If it doesn't, they stop.
 
 **Times (00:50 UTC, updates now take 0.42 s):** 22,000 updates at about 02:35 UTC, 44,000 at about 05:10. Turbo6 plays the two controls that hadn't played. A network's 20,000 games take about 1.8 core-hours, so the reading is at about 07:00.
@@ -6390,6 +6393,17 @@ On careless boards they save 27.6 and 27.2 ± 0.7 pieces against the priced one,
 
 **Read out 26 December, 01:22 UTC, for seed 1:** with both on, no top-out by choice in 20,000 careless games, 0.7 ± 0.2 pieces fewer there and 0.6 ± 0.2 more from an empty board. The honest number is within 1.2 pieces for every number to go, on held-out games. It's also the best for what a move costs: 8.5 pieces said where 8.1 came, against 16.7 by the output that chooses the moves. Sent to the app, with [all of it here](app/README.md#the-race-to-ten-tetrises).
 
+**The longer ones, read out 26 December, 02:57 UTC: both pass both marks,** and seed 2, the lower on both, takes the shorter one's place in the app. Both switches on for all four, 20,000 fresh games each way.
+
+| Pieces to a finish | From an empty board | Less the rule | Topped out | From careless boards | Less the shorter one | Topped out |
+|---|---:|---:|---:|---:|---:|---:|
+| Told 10 x to go + 40 | 148.1 ± 0.2 | | 2.0% | 138.4 ± 0.5 | +15.7 ± 0.4 | 23.1% |
+| Messy boards, seed 1, 6,000 updates | 147.2 ± 0.2 | -0.9 ± 0.2 | 0.8% | 122.7 ± 0.4 | | 5.9% |
+| 18,000 more, seed 1 | 146.4 ± 0.2 | -1.7 ± 0.2 | 0.7% | 120.9 ± 0.4 | -1.9 ± 0.3 | 5.6% |
+| **18,000 more, seed 2** | **146.2 ± 0.2** | **-1.9 ± 0.2** | 0.8% | **120.7 ± 0.4** | **-2.0 ± 0.3** | 5.4% |
+
+The two seeds can't be told apart. No one topped out by choice. No third round. [Empty](results/race-to-ten/fourth-test-empty.csv), [careless](results/race-to-ten/fourth-test-careless.csv).
+
 ## The most perfect tens from the same push (fixed 25 December, 07:15 UTC, after 500 games a level to try the program, before any that count)
 
 Point 18's target B, for hunts. [Today's approved rule](RESULTS.md#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it) makes the odds softmax(strength x ln chance). At the same push, how many more tens can another rule make?
@@ -6493,6 +6507,8 @@ The sentence I'd promised for this case, that better values for this size look c
 
 **What counts, each goal:** the mean of the two shared seeds against the mean of the two alone. Search makes up the loss if the shared pair is within 1% at tens and 340 and within 10% at endless, or within two errors where the error is larger than that; then I say "not told apart" rather than "equal". The gap to today's best is given beside it.
 
+**Read 26 December, 01:55 UTC, endless 02:06:** [340 within 0.3% of the pair alone; tens −1.5 ± 0.9% and endless 0.85 times, neither told apart](RESULTS.md#with-search-one-shared-first-layer-costs-03-at-340-pieces-about-15-of-the-perfect-tens-and-no-clear-part-of-an-endless-life). Better than I expected at 340.
+
 **What I expect:** tens level with the pair alone, near 1.1%. At 340, 0.2 to 0.3 Tetrises behind the pair alone, as most of a value error of 0.004 survives the search. Endless still behind.
 
 ## Perfect tens: the free time spent by pieces to come (fixed 25 December, 23:44 UTC, before any of its boards was made)
@@ -6546,7 +6562,7 @@ Turbo8, asked by the coordinator, from Turbo4's states. With today's search, Tur
 **How a step is shared:** three programs, one a goal, each with its own games and its own top. At every step they meet, and the shared part (46,584 weights) moves by the mean of the three gradients, each divided by its own running size, so each goal has an equal say. [`src/together.h`](src/together.h), [`tools/together.sh`](tools/together.sh). In a trial of 400 updates all 46,584 stayed the same to the last bit.
 
 - **Four arms:** from Turbo1's shared networks of seeds 1 and 2, each either **shared**, or **alone**: the same start, games, rate and updates, but each goal keeps its whole network to itself from there. So the only difference is having to share.
-- **Training:** 12,000 updates an arm, ordinary self-play. 340 for Tetrises only, tens on ordinary deals, endless for its risk of dying at a discount of .99. Rate .0005 for all, falling to 3% over the last 3,000, and the first 200 at next to none. The last network, an average over about 1,000 updates, is what's judged.
+- **Training:** 12,000 updates an arm, ordinary self-play. 340 for Tetrises only, tens on ordinary deals, endless for its risk of dying at a discount of .99. Rate .0005 for all, falling to 3% over the last 3,000, and the first 200 at next to none. The last network, an average over about 1,000 updates, is what's judged. **Changed 02:08 UTC, 400 updates in, before anything was read:** the tens goal never gives up a game that looks lost (`TENQUIT=0`), and all arms start again. Giving up has made tens training collapse in other runs, and here a collapse could spoil the layer that all three share. The coordinator's suggestion.
 - **Judged as in part 1, with search:** 340 on blocks 348 to 363 with the best player's search, tens on the 20,000 deals from 50,000,000 with today's, endless by `tools/raredeaths.py` with best 3 above -10, replay seeds 1 and 2. These are development games, and today's best and part 1's networks are there already.
 - **Sharing costs nothing much** if the shared pair is within 1% of the pair alone at 340 and tens, and within 10% at endless, or not told apart within two errors where that's wider. The gain over part 1's shared pair and the gap to today's best are given beside it.
 - **If the shared pair is still rising** (its last 4,000 updates gave tens or 340 without search over two errors), going on is worth it, and I'll say what it costs. A look without search at 4,000 and 8,000 changes nothing.
@@ -6573,3 +6589,30 @@ Turbo3, asked by the coordinator, from Turbo4's [recipe](tools/tenscratch.sh) an
 **Two seeds** can't say how the next would do: seeds of one recipe have differed by 0.04 points. What wins here is a candidate for fresh deals.
 
 **What I expect:** the falling rate is worth 0 to 2%, as the model is already an average over 1,000 updates. The larger one is behind at equal hours at 10 and about level at equal updates.
+
+## Perfect tens from random weights: is it never giving up, and do starts part-way help? (fixed 26 December, 02:08 UTC, before any of this training)
+
+Turbo1, asked by the coordinator, from Turbo4's [recipe](tools/tenscratch.sh). Its rows-only networks from random weights make 1.181% at 10 core-hours with today's search, where `d1` makes 1.131%, and every way of mending `d1` has given about 1% or nothing. Which part of the recipe does it isn't known.
+
+**One change in each arm, one core a run, seeds 7 and 8.** Both begin at Turbo4's own networks after 9,600 updates of Tetrises. This machine repeats the first 100 updates of its seed 7 to the last digit, so its two runs are the controls, at equal updates.
+
+1. **Giving up put back:** `TENQUIT=2e-6`, as in the ordinary training. Nine in ten of the boards that look over 150 times worse than an empty one at the start are dropped.
+   - **It may not leave the ground.** With 4,800 updates of Tetrises none of four did so with giving up, and with 9,600 it wasn't tried. A run is alive by Turbo4's mark: 20 live endings or more in updates 1,401 to 1,500. If either seed is dead, both start again with giving up from update 3,000 of the plain recipe, where a run has about a third of its rate without search. If one dies there too, that's the answer: this recipe can't be trained with giving up, and no games are played.
+   - **Read 02:14 UTC: seed 8 is dead and seed 7 alive,** so both start again from 3,000. Seed 8 has no live ending after update 100, where the control has 53 to 115 in every hundred. Seed 7 had 108 in updates 1,501 to 1,600, about the control's. So never giving up is needed to leave the ground safely. Whether it matters after that is what the new start tests. "Alive" there is 20 live endings or more in updates 4,401 to 4,500.
+   - **Read 02:31 UTC: both live,** with 104 and 113 live endings there against the controls' 105 and 125, so both go to full length.
+2. **Half the training starts part-way.** Of the 64 games played at once, 32 always start on a board from the middle of a real game. The other 32 start as before: half whole games, half on an empty board with 20 to 90 to come.
+   - **The boards:** 280,000 from the 200,000 stored games of the third-piece player, deals from 42,000,000 and 45,000,000, one board in five. 40,000 for each ten pieces to come from 20 to 89. Taken if the player's own chance there is between 1/20 and 3/4 of what the best tenth of boards with as many to come have. That's about 45% of them. [`tools/tenstarts.py`](tools/tenstarts.py), `TENFROM=1` in [`src/zen.c`](src/zen.c).
+   - **Why half:** it's the share that made the race network 27 pieces better on messy boards, and it cost 0.7 from an empty one. With two seeds a small dose couldn't be told from luck. The price is half as much practice from the start of a game.
+   - **It hasn't been tried for tens.** The nearest is practice on kind deals, which gave no clear gain. That brings more boards near their best, and this brings the middling ones.
+   - The network still learns from random weights. Only boards come from another player, not values or moves.
+
+**The reading:** seed 7 at 133,000 updates and seed 8 at 134,000, as the controls were read. Today's full search (`today`), no ending taught, the 20,000 deals from 50,000,000, luck out, paired by deal. Each arm's mean of two less the controls' mean. Its error by the luck of the deals should be about 0.008 points. A network with its well on the left is played mirrored.
+
+- **Never giving up is a reason for the gain** if arm 1 is behind by over two errors and both seeds are behind. It's the main one if arm 1 is also behind by at least 0.025, half the lead over `d1`. It isn't the main one if arm 1 is behind by less than 0.025 at the far end of two errors. Otherwise it's open.
+- **Starts part-way help** if arm 2 is ahead by over two errors and both seeds are ahead. **They hurt** the same way round. Otherwise the range is given.
+- **Halfway, at 60,000,** where the controls have been played too (1.119 and 1.162%), all four are read the same way if a machine is free for the 7 core-hours. It decides nothing by itself.
+- **Breakdowns,** from the training logs, as Turbo7 counts them, but in blocks of 1,000 updates and not 100, as even deals give only about 110 live endings in 100 (changed 02:23 UTC on Turbo7's advice, before any count): blocks from update 5,000 on under three quarters of the run's median of live endings. The controls and both arms, reported beside the rest.
+- **Two seeds** can't say how the next would do: seeds of one recipe have differed by 0.04 points. What wins here is a candidate for fresh deals.
+- **States kept** at 66,000 and 134,000 updates.
+
+**What I expect:** giving up costs less than half of the lead, as Turbo6 finds that these networks gain in games that never look bad. Starts part-way give between -1% and +2% more tens. In the race they did best where play had gone wrong, and most tens here come from games that never do.

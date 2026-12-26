@@ -346,6 +346,8 @@ That's 2.5 joint standard errors, but only for the luck of the deals. With one s
 - **The two tests aren't pooled for the verdict.** The figure over all 100,000 is given afterwards, for size only.
 - **It's the new best if** it leads by more than three standard errors by that rule, on those 40,000 alone. The time a move is measured already. Read once, when all are in. The lead without any luck taken out is given beside it.
 
+**Read 26 December, 05:10 UTC: it's the new best.** The pick makes 1.216 ± 0.014%, `ten-ending-3` 1.140 ± 0.011%, both 95%: +0.076 ± 0.018, 8.4 errors where the rule asked for more than three. With no luck taken out it's +0.123 ± 0.039, 6.1 errors. Turbo6's 26,000 deals and my 14,000 agree: +0.067 ± 0.022 and +0.094 ± 0.030. Over all 100,000 deals, for size only, +0.074 ± 0.011. It's [`ten-ending-4.bin`](models/hundred/ten-ending-4.bin). [Results](RESULTS.md#the-best-perfect-ten-player-now-comes-from-random-weights-67-more-tens).
+
 **Does a network claim far too much on boards it had given up? Hardly ever, and mostly it claims too little** (asked by the coordinator, 04:19 UTC, from games already read). A game counts once its claim has been under 1 in 10,000 with over 12 to come. Then, the first time it's back over a mark: what the network claims, and what those games came to. [All twelve networks](results/tens/revived-boards.csv), by [`tenrevived.py`](tools/tenrevived.py).
 
 | | Games | Back over 1 in 1,000 | Claimed there | Came to | Largest claim, over 12 to come |

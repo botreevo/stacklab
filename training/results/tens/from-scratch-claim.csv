@@ -1,8 +1,15 @@
-comparison,luck,percent_points,se,ci95,errors
-ten-ending-3,all of it (the rule fixed beforehand),1.1388,0.0047,0.0092,242.73
-columns seed 7 taught,all of it (the rule fixed beforehand),1.1909,0.0194,0.0380,61.50
-columns seed 7 taught less ten-ending-3,all of it (the rule fixed beforehand),0.0542,0.0182,0.0356,2.99
-columns seed 7 taught less ten-ending-3,none taken out,+0.0723,0.0167,0.0328,4.32
-ten-ending-3,sturdy (chosen after the reading),1.1380,0.0048,0.0094,237.66
-columns seed 7 taught,sturdy (chosen after the reading),1.2085,0.0060,0.0117,202.60
-columns seed 7 taught less ten-ending-3,sturdy (chosen after the reading),0.0727,0.0075,0.0148,9.66
+deals,comparison,luck,percent_points,se,ci95,errors
+57000000,ten-ending-3,all of it (the rule fixed beforehand),1.1388,0.0047,0.0092,242.73
+57000000,columns seed 7 taught,all of it (the rule fixed beforehand),1.1909,0.0194,0.0380,61.50
+57000000,columns seed 7 taught less ten-ending-3,all of it (the rule fixed beforehand),0.0542,0.0182,0.0356,2.99
+57000000,columns seed 7 taught less ten-ending-3,none taken out,+0.0723,0.0167,0.0328,4.32
+57000000,ten-ending-3,sturdy (chosen after the reading),1.1380,0.0048,0.0094,237.66
+57000000,columns seed 7 taught,sturdy (chosen after the reading),1.2085,0.0060,0.0117,202.60
+57000000,columns seed 7 taught less ten-ending-3,sturdy (chosen after the reading),0.0727,0.0075,0.0148,9.66
+61000000,ten-ending-3,sturdy (the rule fixed beforehand),1.1398,0.0058,0.0114,196.55
+61000000,columns seed 7 taught,sturdy (the rule fixed beforehand),1.2155,0.0072,0.0140,169.84
+61000000,columns seed 7 taught less ten-ending-3,sturdy (the rule fixed beforehand),0.0762,0.0091,0.0178,8.37
+61000000,ten-ending-3,all of it,1.1403,0.0057,0.0112,200.45
+61000000,columns seed 7 taught,all of it,1.2172,0.0071,0.0139,171.19
+61000000,columns seed 7 taught less ten-ending-3,all of it,0.0772,0.0090,0.0177,8.57
+61000000,columns seed 7 taught less ten-ending-3,none taken out,0.1228,0.0201,0.0394,6.10

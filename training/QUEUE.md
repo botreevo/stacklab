@@ -14,7 +14,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Turbo7 | **A:** its last four long runs | Its four judged with search, by Turbo6 | runs done ~01:10 to 02:00; read ~04:00 |
+| Turbo7 | **A:** ordinary training from `d1` that never gives a game up, four seeds. Its long runs stopped short, states kept | Its four against the ordinary four, with full search | 22,000 updates ~02:25; trained ~04:45; read ~07:30 |
 | Turbo1 | **Asked for by Andrew:** a network for the race to ten Tetrises. Done: two seeds finish 3.2 pieces sooner than the best simple rule, but top out on purpose after bad starts. Training two again with 150 pieces added to the price of a top-out | Two seeds that also start on messy boards, and a second output for the honest number of pieces. Then the file for the app | priced test ~23:50; file ~01:30 |
 | Turbo2 | **C:** the shared first layer with full search, against the separate networks and the records. Done: **the faster program is worth only about 1% more tens as extra search, so its speed is taken instead** | Self-play for all three goals in the one network: two seeds shared, two with each goal alone, about 2 hours a run | today's best ~00:45; all ~02:00 |
 | Turbo3 | **A:** teaching the landings the search compares, by playouts. Done: **teaching them the network's own values two pieces on doesn't pass its check (5% less error, 1.4 errors), so no games were played** | Two seeds with full search on 20,000 deals, if the check passes | check ~01:30; games ~02:15 |

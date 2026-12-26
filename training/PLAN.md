@@ -1373,6 +1373,26 @@ By Turbo7, approved by the coordinator. `d1` [gained with search](RESULTS.md#per
 - Look-ahead targets are behind for the same hours all the way.
 - These games shared cores with the training and held it back by about half an hour. The four end at about 23:45 UTC. The reading of all eight stays at about 03:00, as Turbo7 finishes the ordinary 304 for Turbo8.
 
+## Perfect tens: ordinary training that never gives a game up (fixed 26 December, 00:05 UTC, before any of its networks has played)
+
+By Turbo7, asked by the coordinator. The reason for asking, and one more mark, are added here later today, before any game is played.
+
+**The one change is `TENQUIT=0`.** Ordinary training gives up nine in ten of the boards whose chance looks over 150 times worse than an empty one's at the start. Here every game goes on until it's lost or its chance is known exactly.
+
+- **Four runs from `d1`,** seeds 301 to 304, one core each, to 44,000 of a planned 88,000 updates: kind deals, rate .001, the 1,000-update average, all as the ordinary runs had. The rate hasn't begun to fall by then. The first 200 updates only warm the optimiser up and still give games up, as in all these runs.
+- **The controls are the ordinary runs of the same four seeds:** 301, 302 and 303 at 44,000 updates and 304 at 43,600, its last save.
+- **Cost, timed side by side on two seeds:** 0.386 s an update against 0.372, so 4% more. It was about 5 boards an update that were given up, against 10 that reached a live ending. So equal hours means 42,300 updates against 44,000. That's too close to need games of its own: the reading is at equal updates, and the 4% is said beside it.
+- **The reading:** all eight and `d1` with today's full search, no ending taught, on the 20,000 deals from 50,000,000, luck out, paired.
+  - **Never giving up helps** if its four's mean is ahead of the ordinary four's by over two errors, both by the luck of the deals (about 0.008 points) and by the spread of the four differences between runs of the same seed.
+  - **It helps little if at all** if the mean is within two errors of level, and the upper end is reported.
+  - Each kind's mean less `d1` is reported too.
+- **An early look at 22,000 updates,** half the training, against the ordinary runs' full 44,000. It can only pass: over three errors ahead, and the answer is yes already. Anything less says nothing, and the runs go on.
+- **If it helps,** the runs go on to 88,000, where the rate has fallen. If it doesn't, they stop.
+
+**Times:** 22,000 updates at about 02:25 UTC, 44,000 at about 04:45. A network's 20,000 games take about 1.8 core-hours, so the reading is at about 07:30 on my machine alone, with the two controls that haven't played, and sooner with help.
+
+**The long run stopped short for this, at 23:56 UTC on 25 December.** 301 and 302 had 78,400 of 88,000 ordinary updates, and 24,400 and 25,200 of 28,000 with look-ahead targets. Neither kind was expected to show a gain with search after halfway. The states are in the shared store and can go on from there. Their networks haven't played, and the 400,000 deals from 48,000,000 stay unused.
+
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
 By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and about 30% of today's time turns out to be free.** Nothing here has been played for score.

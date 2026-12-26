@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 26 Dec, 17:10. **New main targets (Andrew, 25 December): A, more perfect tens; B, the most from the same push.** Then C, a first part shared by all the networks. Everything else is second ([PLAN.md, point 18](PLAN.md)). **Turbo9 to Turbo15 have all stopped** (Andrew, 25 December) and get no new work until Andrew says so. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 26 Dec, 17:31. **New main targets (Andrew, 25 December): A, more perfect tens; B, the most from the same push.** Then C, a first part shared by all the networks. Everything else is second ([PLAN.md, point 18](PLAN.md)). **Turbo9 to Turbo15 have all stopped** (Andrew, 25 December) and get no new work until Andrew says so. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -14,9 +14,9 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Turbo7 | **Are `ten-ending-4`'s early landings good risks or blunders?** 96,000 early quarrels with the present network, both landings played on. Done: alone it does lose more hunts by piece 45 (+675 ± 140 of 80,000), but fewer in all, and it makes more tens | - | ~19:35 |
-| Turbo1 | **Shared network: why it loses tens.** `ten-ending-4` taught to a network of its own the same way, and the four goals with a first layer twice as wide | Tens from both on the gate's 20,000 deals | to be measured, ~20:00 |
-| Turbo2 | **Shared network, four goals: failed its gate,** 1.132 ± 0.008% perfect tens against the 1.175% it needed (its teacher makes 1.263), so self-play stopped. Now its other three goals, without search | Three goals with tens apart, a wider layer, or stop: after Turbo1's answer | ~18:30 |
+| Turbo7 | **`ten-ending-4`'s early risks:** are its choices better or worse for tens where it and the present network disagree? Done: **alone it loses more hunts by piece 45 (+675 ± 140 of 80,000), but fewer by piece 80 and makes more tens** | - | ~19:35 |
+| Turbo1 | **Shared network: why it loses tens.** `ten-ending-4` taught to a network of its own the same way, and the four goals with a first layer twice as wide | Tens from both on the gate's 20,000 deals | taught ~19:30 and ~20:20; read ~21:30 |
+| Turbo2 | **A: does an average of the newest networks beat `ten-ending-4` with search, and would it teach better?** Done: **the shared network's other goals miss too, 95.9% of the teacher at 340 pieces and about a quarter of an endless life; 10,000 pieces keeps 98.5%** | The wider shared network's other three goals | ~20:00; ~21:00 |
 | Turbo3 | **A, from scratch:** larger rows network on to 134,000 updates. Done: **a falling learning rate gives +0.6 ± 0.7%, no clear gain** | Larger network at 134,000 updates and equal time a move | trained ~18:20 to 18:45; read ~19:30 |
 | Turbo6 | **A: does a slower setting still pay with the new pruner?** 17.1 against 2.65 ms a move, on 40,000 development deals. Confirmed: **the 2.65 ms player makes 1.272 ± 0.012% (95%), 1 in 79, against 1.217% with the old pruner; or 1.238% at 1.26 ms** | Fresh deals, only if it leads by 2% and two errors | ~17:30 |
 | Turbo4 | **A:** a larger network in the columns shape (80,632 weights), from scratch, seeds 7 to 10, straight on past 60,000 updates to 134,000 (slower machine since 15:04) | Its readings at equal training time and at 134,000 updates | 60,000 at ~00:30 to 02:40, then games |

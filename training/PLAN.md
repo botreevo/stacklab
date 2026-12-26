@@ -1626,6 +1626,17 @@ By Turbo7, asked by the coordinator. Turbo6 teaches a new pruner on `ten-ending-
 - **Reported:** how many more landings are searched, and the time a move.
 - **The mark:** it passes if the player at equal time makes more tens by over two errors. Then fresh deals decide. If only the first passes, it isn't worth its time at this speed, and may be with `fourth40`. The error should be about 0.6% of the tens, so a gain under about 1.2% won't show.
 
+## Perfect tens: a pruner taught on the new line's landings (fixed 26 December, 08:05 UTC, before any training or game)
+
+Asked for by the coordinator, from Turbo7's finding that [the pruner cuts the landing that roofs a gap over](#perfect-tens-is-the-slide-under-a-roof-why-starting-over-works-fixed-26-december-0745-utc-before-any-count-or-game). Today's pruner learned from a points player of 340 pieces. It has never been told what a ten is worth, nor seen a network from random weights play.
+
+- **Labels:** [`src/tenprunedata.c`](src/tenprunedata.c). `ten-ending-4` plays its own games without search, its board mirrored for its left well, and every landing of all seven pieces is valued by it on boards the search would ask about: up to three landings on from the game. A landing's label is the % of the piece's best chance that it loses. A piece counts for what its best landing is worth. The deals are the program's own, and none is used by any test.
+- **Fit:** [`src/prunetrain.c`](src/prunetrain.c) with `WORTH=1`, the same size and speed, from `tetris-only-1-by-losses-3-medium.net`. On a first look at 60,000 boards that one already loses 1.09% of the chance where today's loses 1.49%, at equal landings kept, but it's as blind to roofs. Four short fits pick the softness of the labels and the weight on what's lost, on boards kept apart for that. One long fit follows, 40,000 steps.
+- **First test, without games:** the chance lost to pruning at equal landings kept (today's at .95, at most 8), on fresh games of the same kind, and on Turbo7's boards from `ten-ending-4`'s searched games on 61,020,000 to 61,039,999 by `src/tenpruned.c`. **The marks:** less lost over all boards by more than two errors, and the loss just before a roof at least halved, from 2.78% to 1.39% or less, with no more lost than today's on boards without a gap. If the first fails, there are no games.
+- **Games:** 61,000,000 to 61,019,999, with `today025` and `FLOOR=1e-6`, paired with `ten-ending-4`'s stored games there and with Turbo7's rule that always keeps a roof. They're development deals here. Equal time: the new pruner's share is set so that 200 games by turns take at most 1.02 times as long.
+- **The mark for games:** a lead over plain `ten-ending-4` of more than two errors. Then it's a candidate, for fresh deals. Against the rule the same: if neither leads by two errors, the rule is simpler and wins the tie. Both together are played only if each leads plain.
+- **My guess:** the loss on paper falls by a third, and games gain 1 to 2% of the rate. That's about the error of 20,000 deals, so level is likely.
+
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
 By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and about 30% of today's time turns out to be free.** Nothing here has been played for score.

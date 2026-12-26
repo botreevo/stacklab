@@ -4,13 +4,21 @@
    the pruner is losing on it now, 1 + SECOND x (value lost by its best-scored landing / 100), at most 1 + 10 x SECOND.
    WITHIN=share in the environment: the value lost by the best of those kept at that share of the odds instead, which is what a search loses.
      prunetrain judge NET RECORDS > CSV    block,holes (0, 1 or 2 for more),mass,pieces,replies kept,best lost,value lost, as sums. A block is a tenth of a file: 10 in all
+     prunetrain ten NET RECORDS > CSV      with WORTH=1: block,kind (0 no gap, 1 open, 2 roofed, 3 the replies whose best landing makes a roof),share,weight,kept,lost: at most 8 kept, lost in % of the chance after that piece, sums weighted by what's at stake
    UNIT in the environment is what a unit of the records' values is in points, 1 for prunedata's. KINDS=1: judge sorts boards by the records' pieces left, 0 to 2, in place of holes.
    Build: gcc -O3 -march=native -mprefer-vector-width=512 -ffast-math -fopenmp and the -D flags of prunescreen.
    Soft cross-entropy against softmax(-regret / T) over each piece's landings, T=40 in the environment. The rate falls in a straight line to 3%. OUT is an average that follows. */
 #include "board.h"
 #include <omp.h>
 #include "pruner.h"
+#ifndef WORTH // WORTH=1: records of src/tenprunedata.c, where a piece counts for what its best landing is worth, and "prunetrain ten"
+#define WORTH 0
+#endif
+#if WORTH
+typedef struct {uint16_t rows[20],lines,left;_Float16 g[LANDINGS],worth[7],count;uint16_t kind,roofs;} Rec;
+#else
 typedef struct {uint16_t rows[20],lines,left;_Float16 g[LANDINGS];} Rec;
+#endif
 enum {Params=sizeof(Pruner)/4,Batch=1024};
 static Pruner net,ema,m1,m2;static Pruner *part;
 static const int first[8]={0,40,60,140,220,260,300,380};
@@ -50,6 +58,9 @@ static double slope(const Rec *d,const float *z,float *dz){ // the loss, and its
   if(within){ // the least lost among the best-scored that hold this share of the odds
    float got=0;char used[80]={0};for(;got<within*sp;){int m=-1;for(int i=a;i<b;i++)if(d->g[i]>=0&&!used[i-a]&&(m<0||z[i]>z[m]))m=i;if(m<0)break;used[m-a]=1;got+=P[m-a];lost=fminf(lost,d->g[m]*unit);}}
   float w=1+second*fminf(lost/100,10);
+#if WORTH
+  w*=d->worth[p];
+#endif
   for(int i=a;i<b;i++)if(d->g[i]>=0){float x=P[i-a]/sp,y=Q[i-a]/sq;dz[i]=w*(x-y)/7;if(y>0)loss-=y*log(fmaxf(x,1e-30f))/7;}
  }
  return loss;
@@ -66,6 +77,21 @@ int main(int c,char **v){
   run(&net,&d,&t);for(int i=0;i<LANDINGS;i++)printf("%.5f\n",t.z[i]);static Pruner g;float dz[LANDINGS];slope(&d,t.z,dz);back(&net,&t,dz,&g);
   for(int k=0;k<12;k++){long i=(k*7919L*31+k%3*50)%Params;if(k<4)i=k*37;float keep=((float*)&net)[i],e=2e-3f;double l[2];for(int s=0;s<2;s++){((float*)&net)[i]=keep+(s?e:-e);run(&net,&d,&t);float x[LANDINGS];l[s]=slope(&d,t.z,x);}((float*)&net)[i]=keep;fprintf(stderr,"weight %ld: %.6f by steps, %.6f here\n",i,(l[1]-l[0])/(2*e),((float*)&g)[i]);}
   return 0;}
+#if WORTH
+ if(c==4&&!strcmp(v[1],"ten")){
+  initTables();if(!prunerLoad(v[2]))return 1;int f=open(v[3],O_RDONLY);struct stat st;if(f<0||fstat(f,&st))return 1;long n=st.st_size/sizeof(Rec);const Rec *d=mmap(0,st.st_size,PROT_READ,MAP_SHARED,f,0);if(d==MAP_FAILED)return 1;
+  enum {M=60};static double sum[20][4][M][3]; // shares .5 to .9999
+#pragma omp parallel for reduction(+:sum) schedule(static)
+  for(long i=0;i<n;i++){
+   uint32_t col[10]={0};for(int j=0;j<10;j++)for(int y=0;y<20;y++)col[j]|=(uint32_t)(d[i].rows[y]>>(9-j)&1)<<(19-y);float z[LANDINGS];prunerPass(col,d[i].rows,d[i].lines,z);
+   for(int p=0;p<7;p++){float y[80],e[80];int k=0,o[80];for(int q=first[p];q<first[p+1];q++)if(d[i].g[q]>=0)y[k]=z[q],e[k++]=d[i].g[q];if(!k)continue;
+    float w=d[i].count,top=y[0],all=0,got=0,x=100;for(int j=1;j<k;j++)top=fmaxf(top,y[j]);for(int j=0;j<k;j++)all+=expf(y[j]-top);k=prunerKeep(y,k,8,2,o);int kept=0;
+    for(int m=0;m<M;m++){float mass=1-.5f*powf(.865f,m);while(kept<k&&(!kept||got<mass*all)){got+=expf(y[o[kept]]-top);x=fminf(x,e[o[kept]]);kept++;}
+     for(int h=0;h<2;h++)if(!h||d[i].roofs>>p&1){double *t=sum[i*20/n][h?3:d[i].kind][m];t[0]+=w;t[1]+=w*kept;t[2]+=w*x*(h?1:(float)d[i].worth[p]);}}}
+  }
+  puts("block,kind,share,weight,kept,lost");for(int b=0;b<20;b++)for(int h=0;h<4;h++)for(int m=0;m<M;m++)printf("%d,%d,%.5f,%.6g,%.6g,%.6g\n",b,h,1-.5*pow(.865,m),sum[b][h][m][0],sum[b][h][m][1],sum[b][h][m][2]);
+  return 0;}
+#endif
  if(c==4&&!strcmp(v[1],"judge")){
   initTables();if(!prunerLoad(v[2]))return 1;int kinds=getenv("KINDS")!=0;int f=open(v[3],O_RDONLY);struct stat st;if(f<0||fstat(f,&st))return 1;long n=st.st_size/sizeof(Rec);const Rec *d=mmap(0,st.st_size,PROT_READ,MAP_SHARED,f,0);if(d==MAP_FAILED)return 1;
   enum {M=41};static double sum[10][3][M][4]; // masses .5 to .9999, even steps in the logarithm of what's left out

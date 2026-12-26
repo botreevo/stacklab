@@ -6576,7 +6576,7 @@ Turbo3, asked by the coordinator, from Turbo4's [recipe](tools/tenscratch.sh) an
 
 **What I expect:** the falling rate is worth 0 to 2%, as the model is already an average over 1,000 updates. The larger one is behind at equal hours at 10 and about level at equal updates.
 
-## Perfect tens from random weights: is it never giving up, and do starts part-way help? (fixed 26 December, 02:15 UTC, before any of this training)
+## Perfect tens from random weights: is it never giving up, and do starts part-way help? (fixed 26 December, 02:08 UTC, before any of this training)
 
 Turbo1, asked by the coordinator, from Turbo4's [recipe](tools/tenscratch.sh). Its rows-only networks from random weights make 1.181% at 10 core-hours with today's search, where `d1` makes 1.131%, and every way of mending `d1` has given about 1% or nothing. Which part of the recipe does it isn't known.
 
@@ -6584,6 +6584,7 @@ Turbo1, asked by the coordinator, from Turbo4's [recipe](tools/tenscratch.sh). I
 
 1. **Giving up put back:** `TENQUIT=2e-6`, as in the ordinary training. Nine in ten of the boards that look over 150 times worse than an empty one at the start are dropped.
    - **It may not leave the ground.** With 4,800 updates of Tetrises none of four did so with giving up, and with 9,600 it wasn't tried. A run is alive by Turbo4's mark: 20 live endings or more in updates 1,401 to 1,500. If either seed is dead, both start again with giving up from update 3,000 of the plain recipe, where a run has about a third of its rate without search. If one dies there too, that's the answer: this recipe can't be trained with giving up, and no games are played.
+   - **Read 02:14 UTC: seed 8 is dead and seed 7 alive,** so both start again from 3,000. Seed 8 has no live ending after update 100, where the control has 53 to 115 in every hundred. Seed 7 had 108 in updates 1,501 to 1,600, about the control's. So never giving up is needed to leave the ground safely. Whether it matters after that is what the new start tests. "Alive" there is 20 live endings or more in updates 4,401 to 4,500.
 2. **Half the training starts part-way.** Of the 64 games played at once, 32 always start on a board from the middle of a real game. The other 32 start as before: half whole games, half on an empty board with 20 to 90 to come.
    - **The boards:** 280,000 from the 200,000 stored games of the third-piece player, deals from 42,000,000 and 45,000,000, one board in five. 40,000 for each ten pieces to come from 20 to 89. Taken if the player's own chance there is between 1/20 and 3/4 of what the best tenth of boards with as many to come have. That's about 45% of them. [`tools/tenstarts.py`](tools/tenstarts.py), `TENFROM=1` in [`src/zen.c`](src/zen.c).
    - **Why half:** it's the share that made the race network 27 pieces better on messy boards, and it cost 0.7 from an empty one. With two seeds a small dose couldn't be told from luck. The price is half as much practice from the start of a game.

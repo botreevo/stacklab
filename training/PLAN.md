@@ -7569,4 +7569,6 @@ If it passes at some levels only, I list which. If no price passes, the curve of
 - **The old practice hunts don't have them,** so it trains on 24,000 new ones dealt by the round-two dealer at random levels and prices (3,070,000 on), then again with 8,000 of its own (3,100,000 on).
 - The marks stay as they are.
 
+**A third round, 26 December, 21:50 UTC, still before any test hunt.** The two numbers barely helped at +20: 96.9% at a price of 0.1 where the approved design makes 99.5% on the same development hunts. The estimate is too hopeful. It puts a hunt at +20 and 0.05 at 0.87 where hunts really come to 0.68. So a third network trains on 8,000 more hunts of its own (3,110,000 on), and 15% of the aim is how the hunt really ended (`ENDS`). This is the last change. The test takes the third network or the second, whichever does better on the development hunts.
+
 **What I expect:** a pass at +5 and +10 with 35 to 40% and 82 to 86%. At +1 and +2 the push is what binds, so there the price should hardly matter.

@@ -1,5 +1,6 @@
 /* Trains the dealer of dealp.h: dealptrain OUT STEPS SEED FILE...     FILE: deals kept by pushten.c (KEEP). + in front: this rule dealt them, each hunt at its own level and price.
    As dealvtrain.c, which says how a step goes, but every deal drawn also gets a price, from .01 to 1, and the aim is the chance of a ten less price x unlikeliness. The two sides of level 0 aren't tied. FROM, SLOW, OWN, DOWN and LR as there.
+   ENDS=.15: for 7 in 10 of the deals taken as they really were, with the hunt's own price and purse, that share of the aim is how the hunt really ended. Without it the estimate feeds on itself for 97 deals and comes out too hopeful.
    The hunts must have been kept with WORTH=dealp, which puts the Tetrises still to make in the first of a board's 64 numbers.
    Build: gcc -O3 -march=native -ffast-math -fopenmp src/dealptrain.c -lm */
 #include "dealernet.h"
@@ -24,20 +25,24 @@ static void back(const DealP*d,const PCache*c,const float*dz,DealP*g){
  float e2[PHide],e1[PHide];for(int j=0;j<PHide;j++){float s=0;for(int k=0;k<VOut;k++)s+=dz[k]*d->o[j][k],g->o[j][k]+=dz[k]*c->h2[j];float a=1-fabsf(c->h2[j]);e2[j]=s*a*a;}for(int k=0;k<VOut;k++)g->o[PHide][k]+=dz[k];
  for(int i=0;i<PHide;i++){float s=0;for(int j=0;j<PHide;j++)s+=e2[j]*d->b[i][j],g->b[i][j]+=e2[j]*c->h1[i];float a=1-fabsf(c->h1[i]);e1[i]=s*a*a;}
  for(int j=0;j<PHide;j++)g->b[PHide][j]+=e2[j],g->a[PIn][j]+=e1[j];for(int i=0;i<PIn;i++)for(int j=0;j<PHide;j++)g->a[i][j]+=e1[j]*c->x[i];}
+static float*real; // for the hunts this rule dealt: how each one ended, less price x the luck it got from this deal on
+static inline float priceOf(int game){return pPractice((mix(game+0x9e1ceull-0x9e3779b97f4a7c15ull)>>11)*0x1p-53);}
+static void reality(void){real=malloc(count*sizeof*real);for(long i=count-1;i>=0;i--){const Slim*d=deals+i;if(d->purse==-1)continue;int sign=d->purse<0?-1:1;float price=priceOf(d->game);if(d->left==4){real[i]=aim(d,sqrtf(fabsf(d->purse)),price,sign);continue;}
+  float next=i+1<count&&d[1].game==d->game&&d[1].left==d->left-1?real[i+1]:0;real[i]=next-sign*pPrice(price,sign)*logf(7*d->odds);}}
 static int*order;static long upto[102];
 int main(int argc,char**argv){
- assert(argc>4);long steps=atol(argv[2]),seed=atol(argv[3]);float lr=getenv("LR")?atof(getenv("LR")):.002f,follow=getenv("SLOW")?atof(getenv("SLOW")):.005f,own=getenv("OWN")?atof(getenv("OWN")):.75f,down=getenv("DOWN")?atof(getenv("DOWN")):.4f;int from=getenv("FROM")!=0;
+ assert(argc>4);long steps=atol(argv[2]),seed=atol(argv[3]);float lr=getenv("LR")?atof(getenv("LR")):.002f,follow=getenv("SLOW")?atof(getenv("SLOW")):.005f,own=getenv("OWN")?atof(getenv("OWN")):.75f,down=getenv("DOWN")?atof(getenv("DOWN")):.4f;float ends=getenv("ENDS")?atof(getenv("ENDS")):0;int from=getenv("FROM")!=0;
  for(int i=4;i<argc;i++){int ours=argv[i][0]=='+';FILE*f=fopen(argv[i]+ours,"rb");assert(f);fseek(f,0,SEEK_END);long n=ftell(f)/sizeof(Deal);rewind(f);deals=realloc(deals,(count+n)*sizeof(Slim));static Deal part[512];long got;while((got=fread(part,sizeof(Deal),512,f))>0)for(long k=0;k<got;k++){Slim*to=deals+count;memcpy(to,part+k,offsetof(Slim,make));for(int q=0;q<8;q++)to->make[q]=part[k].f[q][0];assert(to->make[7]>0&&to->make[7]<11&&to->make[7]==part[k].f[7][0]);if(!ours)deals[count].purse=-1;count++;}fclose(f);}
  float*w=now.a[0],*v=slow.a[0];if(from)assert(pRead(&now,getenv("FROM")));else{for(int i=0;i<PIn*PHide;i++)now.a[i/PHide][i%PHide]=(unit(seed*1000003+i)*2-1)*2;for(int j=0;j<PHide;j++)now.a[PIn][j]=unit(seed*1000003+500+j)*2-1;for(int i=0;i<PHide*PHide;i++)now.b[i/PHide][i%PHide]=(unit(seed*1000003+99999+i)*2-1)*sqrtf(6.f/PHide);for(int j=1;j<VOut;j++)now.o[PHide][j]=-1;}
  slow=now;omp_set_num_threads(Threads);double t0=omp_get_wtime(),seen=0;printf("%ld deals, %d weights\n",count,Weights);
- order=malloc(count*sizeof*order);for(int h=0;h<=100;h++){long n=h?upto[h-1]:0;if(h>3)for(long i=0;i<count;i++)if(deals[i].left==h)order[n++]=i;upto[h]=n;}
+ reality();order=malloc(count*sizeof*order);for(int h=0;h<=100;h++){long n=h?upto[h-1]:0;if(h>3)for(long i=0;i<count;i++)if(deals[i].left==h)order[n++]=i;upto[h]=n;}
  const Slim*first=deals;while(first->left!=100)first++;
  for(long s=1;s<=steps;s++){int far=from?100:4+(int)(96*fminf(1,s/(.6f*steps))),near=far>12?far-8:3;
   memset(grad,0,sizeof grad);float rate=lr*powf(.1f,(float)s/steps);double miss=0;
 #pragma omp parallel for schedule(dynamic,32) reduction(+:miss)
   for(int i=0;i<Batch;i++){uint64_t z=mix(seed*7919+s*Batch+i);int at=0;if(i%4==1&&far<100)at=near+1+z%(far-near);else if(i%2)at=4*powf((far+.99f)/4,unit(z+2));const Slim*d=deals+order[at?upto[at-1]+z/128%(upto[at]-upto[at-1]):z%upto[far]];
-   float price=pPractice(unit(z+6));int sign=unit(z+5)<down?-1:1,mine=d->purse!=-1&&unit(z+3)<own;if(mine)sign=d->purse<0?-1:1,price=fmaxf(.005f,pPractice((mix(d->game+0x9e1ceull-0x9e3779b97f4a7c15ull)>>11)*0x1p-53)*expf(.6f*(unit(z+7)-.5f)));float b=mine?fminf(9.4f,sqrtf(fabsf(d->purse))*expf(.2f*(unit(z+1)+unit(z+4)-1))):9.4f*powf(unit(z+1),1.5f),h[VC],f[VC],g[VOut]={0};
-   float t=aim(d,b,price,sign);PCurve c;PCache k;pCurve(&now,d->lnq[7],d->left,d->make[7],price,sign,&c,&k);float p=worth(&c,b,price,sign),P=1/(1+expf(4.8f-2.4f*sign*b)),most=price*(logf(.0085f)+1/price+logf(1+expf(-1/price)/.0085f));P=fminf(P,most);float e=(p-t)/(P*(1-P)+(sign>0?.01f:.003f))/(1+b);e=fmaxf(-100,fminf(100,e));
+   float price=pPractice(unit(z+6));int as=ends>0&&unit(z+8)<.7f;int sign=unit(z+5)<down?-1:1,mine=d->purse!=-1&&unit(z+3)<own;if(mine)sign=d->purse<0?-1:1,price=priceOf(d->game)*(as?1:expf(.6f*(unit(z+7)-.5f)));float b=mine?fminf(9.4f,sqrtf(fabsf(d->purse))*(as?1:expf(.2f*(unit(z+1)+unit(z+4)-1)))):9.4f*powf(unit(z+1),1.5f),h[VC],f[VC],g[VOut]={0};
+   float t=aim(d,b,price,sign);if(mine&&as&&d->left>4)t+=ends*(real[d-deals]-t);PCurve c;PCache k;pCurve(&now,d->lnq[7],d->left,d->make[7],price,sign,&c,&k);float p=worth(&c,b,price,sign),P=1/(1+expf(4.8f-2.4f*sign*b)),most=price*(logf(.0085f)+1/price+logf(1+expf(-1/price)/.0085f));P=fminf(P,most);float e=(p-t)/(P*(1-P)+(sign>0?.01f:.003f))/(1+b);e=fmaxf(-100,fminf(100,e));
    vBasis(b,h,f);int o=1+(sign<0?VC:0);for(int j=0;j<VC;j++)g[o+j]=sign*e*h[j]/(1+expf(-k.o[o+j]))/Batch;
    g[0]=e/Batch;
    back(&now,&k,g,(DealP*)grad[omp_get_thread_num()]);miss+=(p-t)*(p-t);}

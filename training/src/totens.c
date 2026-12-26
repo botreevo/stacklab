@@ -12,6 +12,8 @@
    totens costs PLAYER SEED BOARDS PLAYS with FROM: on each of the file's first boards, a random piece's best landing and another at random, both played on PLAYS times on the same pieces,
                                           the best landing at once each time. A line each: board,to go,piece,which (0 best, 1 other),to go after,rows after,value now,one piece further,mean pieces to come,error,
                                           topped out,and the mean difference from the best and its error. RESTART=n (145.5) is what a top-out adds to the pieces that come
+   totens pick PLAYER SEED BOARDS - with FROM: every landing of a random piece on the file's first boards: board,to go,piece (IOJLSZT),rows before,rows after,to go after,topped out,
+                                          pieces to come now,one piece further (its own pieces only; the mean over seven of 1 + the least after the best reply),picked with LOOK
    FROM=FILE, with play: game n starts on the file's board n (counted round). ODD=1 also counts, at the end of a line: the starting height, landings that topped out although another
    didn't, and moves. DUMP=FILE keeps one board in 8 after a landing: int32 game, pieces so far, to go; then the last hidden sums and the output, for tools/racetrue.py
    FROM=FILE, with train: half the boards played at once start their games on the file's boards, and the rest on empty ones
@@ -33,12 +35,13 @@ static void player(const char *text){
 }
 static float says(Board b,int n){Cache c;b.horizon=n<1?1:n;return cached(&b,&s.target,&c);}
 static int both,safe;
-static float worthNow(const Board *b,int go){if(!go)return 0;float y=says(*b,told[go]);if(both)y=fmaxf(y,says(flipped(*b),told[go]));return y-base[go];} // -pieces to come / q
+static float heard(const Board *b,int n){float y=says(*b,n);return both?fmaxf(y,says(flipped(*b),n)):y;}
+static float worthNow(const Board *b,int go){return go?heard(b,told[go])-base[go]:0;} // -pieces to come / q
 static void emptyWorth(void){Board b={0};lost=worthNow(&b,Goal)-extra/each;}
 // What a landing is worth, in thousands of points or their like. go: to make before it. left: pieces the counting network is told, after it
 static float landing(const Board *a,int go,int left){
  if(racer)return a->finished?lost:worthNow(a,go-(a->tetrises>0));
- return .001f*a->score+(a->finished||left<1?0:says(*a,left));
+ return .001f*a->score+(a->finished||left<1?0:heard(a,left));
 }
 static int landings(const Board *b,int piece,int go,int left,Board *a,float *u){
  Board x=*b;x.score=x.linesCleared=x.tetrises=x.finished=0;x.horizon=100;int n=choices(&x,piece,a);
@@ -98,6 +101,16 @@ static void costs(unsigned seed,int boards,int plays){
    printf(",%.4f,%.4f,%.3f,%.3f,%.4f,%.3f,%.3f\n",-each*u[at[w]],far,sum/plays,sqrt((sq/plays-sum/plays*sum/plays)/(plays-1)),die/plays,ds/plays,sqrt((dq/plays-ds/plays*ds/plays)/(plays-1)));
   }fflush(stdout);}
 }
+static void pick(unsigned seed,int boards){
+ Pieces p={seed};assert(starts>=boards&&racer);
+ for(int i=0;i<boards;i++){
+  Board b=from[i].b,a[MAXC],to;float u[MAXC];int k=from[i].go,piece=nextPiece(&p),n=landings(&b,piece,k,0,a,u);best(&b,piece,k,0,&to);
+  for(int j=0;j<n;j++){
+   int then=k-(a[j].tetrises>0);double far=0;if(a[j].finished)far=-each*lost;else if(then)for(int q=0;q<7;q++){float v=best(a+j,q,then,0,0);far+=(1-each*v)/7;}
+   printf("%d,%d,%d,",i,k,piece);for(int y=0;y<20;y++)printf("%03x",b.rows[y]);putchar(',');for(int y=0;y<20;y++)printf("%03x",a[j].rows[y]);
+   printf(",%d,%d,%.6f,%.6f,%d\n",then,a[j].finished,-each*u[j],far,!memcmp(a[j].rows,to.rows,sizeof to.rows)&&a[j].finished==to.finished);}
+ }
+}
 static void makeRule(long first,int games,const char *out){
  double pieces[Goal+1]={0},dead[Goal+1]={0};
  for(int k=1;k<=Goal;k++)for(int g=0;g<games;g++){Pieces p={(unsigned)(first+g)*2654435761u+1};Board b={0};int go=k,d=0;while(go&&!d){Board a;best(&b,nextPiece(&p),go,told[go]-1,&a);pieces[k]+=1./games;d=a.finished;if(a.tetrises)go--;b=a;}dead[k]+=(double)d/games;}
@@ -140,5 +153,5 @@ static void trainer(char **v){
 }
 int main(int c,char **v){
  settings();assert(c==6);init(c>3?atoi(v[3]):1);player(v[2]);if(racer)emptyWorth();ahead=getenv("LOOK")?atoi(getenv("LOOK")):0;
- if(!strcmp(v[1],"rule"))makeRule(atol(v[3]),atoi(v[4]),v[5]);else if(!strcmp(v[1],"costs")){ahead=0;costs(atoi(v[3]),atoi(v[4]),atoi(v[5]));}else if(!strcmp(v[1],"mess"))mess(atoi(v[3]),atoi(v[4]));else if(!strcmp(v[1],"play"))play1(atoi(v[3]),atol(v[4]),atoi(v[5]));else trainer(v);
+ if(!strcmp(v[1],"rule"))makeRule(atol(v[3]),atoi(v[4]),v[5]);else if(!strcmp(v[1],"costs")){ahead=0;costs(atoi(v[3]),atoi(v[4]),atoi(v[5]));}else if(!strcmp(v[1],"pick"))pick(atoi(v[3]),atoi(v[4]));else if(!strcmp(v[1],"mess"))mess(atoi(v[3]),atoi(v[4]));else if(!strcmp(v[1],"play"))play1(atoi(v[3]),atol(v[4]),atoi(v[5]));else trainer(v);
 }

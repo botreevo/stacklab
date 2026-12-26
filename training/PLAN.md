@@ -1441,6 +1441,8 @@ By Turbo7, asked by the coordinator.
 
 **The long run stopped short for this, at 23:56 UTC on 25 December.** 301 and 302 had 78,400 of 88,000 ordinary updates, and 24,400 and 25,200 of 28,000 with look-ahead targets. Neither kind was expected to show a gain with search after halfway. The states are in the shared store and can go on from there. Their networks haven't played, and the 400,000 deals from 48,000,000 stay unused.
 
+**Training is done (04:58 UTC): no breakdown in any of the four.** From update 200 to 43,600, the ordinary four spent 37 of 1,736 blocks of 100 updates with under three quarters of their usual live endings (9, 9, 14 and 5), the worst at a twentieth. The four that never give a game up had none, and their worst block kept 89%. [Both counts a block](results/tens/never-give-up-breaks.csv). All four still have their well on the right, so the pruner suits them. That's steadier training, not yet better play: the searching games decide, and they began at 04:58.
+
 ## Are the networks from random weights nearer the truth on boards from their own games? (fixed 26 December, 03:25 UTC, before any board of theirs was judged)
 
 By Turbo7, asked by the coordinator after [Turbo3's reading](RESULTS.md#why-do-the-networks-from-random-weights-make-more-perfect-tens-not-from-truer-values-among-good-landings). Turbo4's networks make about 4% more tens than `d1`, but their values are no nearer the truth on boards from the older line's games. Are they on the boards that they steer to?

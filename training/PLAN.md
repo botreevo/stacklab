@@ -1426,7 +1426,7 @@ By Turbo7, asked by the coordinator.
   - **Never giving up helps** if its four's mean is ahead of the ordinary four's by over two errors, both by the luck of the deals (about 0.008 points) and by the spread of the four differences between runs of the same seed.
   - **It helps little if at all** if the mean is within two errors of level, and the upper end is reported.
   - Each kind's mean less `d1` is reported too.
-- **An early look at 22,000 updates,** half the training, against the ordinary runs' full 44,000. It can only pass: over three errors ahead, and the answer is yes already. Anything less says nothing, and the runs go on.
+- **An early look at 22,000 updates,** half the training, against the ordinary runs' full 44,000. It can only pass: over three errors ahead, and the answer is yes already. Anything less says nothing, and the runs go on. **Skipped (02:05 UTC): no machine is free, and playing it here would hold the training back.**
 - **If it helps,** the runs go on to 88,000, where the rate has fallen. If it doesn't, they stop.
 
 **Times (00:50 UTC, updates now take 0.42 s):** 22,000 updates at about 02:35 UTC, 44,000 at about 05:10. Turbo6 plays the two controls that hadn't played. A network's 20,000 games take about 1.8 core-hours, so the reading is at about 07:00.
@@ -6492,6 +6492,8 @@ The sentence I'd promised for this case, that better values for this size look c
 - **Endless:** best 3 above log risk -10, lives estimated by `tools/raredeaths.py`, seeds 1 and 2, if one network takes under half an hour.
 
 **What counts, each goal:** the mean of the two shared seeds against the mean of the two alone. Search makes up the loss if the shared pair is within 1% at tens and 340 and within 10% at endless, or within two errors where the error is larger than that; then I say "not told apart" rather than "equal". The gap to today's best is given beside it.
+
+**Read 26 December, 01:55 UTC, endless 02:06:** [340 within 0.3% of the pair alone; tens −1.5 ± 0.9% and endless 0.85 times, neither told apart](RESULTS.md#with-search-one-shared-first-layer-costs-03-at-340-pieces-about-15-of-the-perfect-tens-and-no-clear-part-of-an-endless-life). Better than I expected at 340.
 
 **What I expect:** tens level with the pair alone, near 1.1%. At 340, 0.2 to 0.3 Tetrises behind the pair alone, as most of a value error of 0.004 survives the search. Endless still behind.
 

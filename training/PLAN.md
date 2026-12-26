@@ -1763,6 +1763,15 @@ Asked for by the coordinator, from Turbo7's finding that [the pruner cuts the la
 
 **Confirmed (read 12:34 UTC, once): `taught90` leads by 0.054 ± 0.007, 7.5 errors, and `taught50` by 0.021 ± 0.008.** Both marks are passed: the 95% interval of `taught50`'s lead is +0.006 to +0.036, where -0.025 was allowed. The largest luck figure of a game was 0.032, and no game had a wild claim. Turbo2 played 10,000 of the deals, and 250 of those repeat exactly here. [Results](RESULTS.md#a-pruner-that-knows-tens-44-more-perfect-tens-in-the-same-time-or-a-little-more-in-half).
 
+## Perfect tens: what does the pruner that knows tens buy at 22 ms a move? (fixed 26 December, 12:36 UTC, before any setting was scored)
+
+Asked for by the coordinator. `ten-ending-4` with `BELIEVE=1.5` throughout, and the pruner of [the confirmation above](RESULTS.md#a-pruner-that-knows-tens-44-more-perfect-tens-in-the-same-time-or-a-little-more-in-half).
+
+- **The setting is picked without games:** 14 wide ones on about 23,000 boards from 64,910,000 to 64,919,999. Each one's landing is judged by a search four pieces ahead that ends in another network, columns 8. The one that gains most in no more time than `fourth40` with the old pruner is played. If its time by turns on 60 games is over 1.02 times `fourth40`'s, the next one down is.
+- **Development:** 56,000,000 to 56,039,999, against Turbo4's stored games of `fourth40` with the old pruner, which had no wild claims, and against `taught90` on the same deals. The mark: over two errors ahead of `fourth40`.
+- **If it passes, a confirmation** of the same three on 64,000,000 to 64,039,999, read once, with the same mark. The lead over `taught90` is reported with it: that's what eight times the time buys.
+- **My guess:** 0.03 over `fourth40`, and 0.03 over `taught90`.
+
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
 By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and about 30% of today's time turns out to be free.** Nothing here has been played for score.

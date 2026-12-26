@@ -846,6 +846,15 @@ Squared error among good landings of the value two pieces on, in squared % of th
 
 [Every figure](results/tens/scratch-look/fulljudge.csv), also for a network's own value and for one and three pieces on. [`tools/tenfulljudge.py`](tools/tenfulljudge.py), with playouts by `tenteachers full` in [`src/tenteachers.c`](src/tenteachers.c). The playouts are in the shared store as `turbo3/tens-full-playouts-judged-positions.tgz`.
 
+## A new perfect-ten network for the app: right both ways round, where today's fails on mirrored boards
+
+`ten-ending-4`, asked about a board and its mirror image, with the larger claim counted, a cap on each and two new curves. This follows the "no" below, which was for the network as it comes, asked one way round. [The plan](PLAN.md), fixed before any of these games was read; [every number, and the files](app-luck/ten-ending-4/README.md).
+
+- **On mirrored boards today's network shows 0.05% where 1.15 to 2.5% happens,** with 21 to 80 pieces to come in 36,000 fresh strong games. The new one shows what it shows for the board itself, within 0.02 points of what happened.
+- **On boards as they come the two are about equal:** the new one is truer from 9 to 20 to come (+0.68 ± 0.09 hundredths of a point per ten) and a shade less true above 20 (−0.10 ± 0.04). Untidy games (80,000) and lucky ones (12,000) say much the same.
+- **Choosing landings by it without a search** makes 0.570 against 0.510% perfect tens on 100,000 deals, a difference of 0.060 ± 0.037: not settled.
+- **It takes twice the network time,** and wild claims under the cap remain: 1 landing in 20,000 to 100,000, none on a board that came up in play.
+
 ## Should the app show the newest perfect-ten network's chances? No: no truer early on, worse on untidy boards, and wildly wrong on rare ones
 
 26 December, Turbo2. [The plan](PLAN.md#are-the-new-perfect-ten-networks-chances-honest-enough-for-the-app-fixed-26-december-0613-utc-before-any-of-its-claims-was-compared-with-what-happened) and marks came first, and each test was read once. **Don't swap.** `ten-ending-4` makes the most perfect tens, but the app asks its network only for chances. There it misses two of the marks, and it calls some lost boards a certain ten.
@@ -8858,6 +8867,32 @@ With Zen #38: [every level](results/luck/app-levels.csv), [every game](results/l
 - **It's uneven:** a tenth of the games hold about a third of the luck dealt at +1.
 
 [Levels -4 to 6, and 10](results/luck/dealt-100-pieces.csv). [`tools/luckdealt.sh`](tools/luckdealt.sh), [`src/dealtbest.c`](src/dealtbest.c) for whole games, not run.
+
+#### Luck in hunts by the app's new network: it deals what the levels mean, to within 1%
+
+**With its own strengths `ten-ending-4` deals within 1% of the set push at every level from +1 to +20, and within 2.3% below 0. Today's network deals 14% too much at +1, 7% at +3 and 1 to 3% from +5 up, with the same strong player.** 26 December, Turbo7. The rule is the approved one, unchanged; only the network behind the chances is new.
+
+![Push and perfect tens by level](results/luck/strengths/ten-ending-4/levels.avif)
+
+| Level | Push, new, % off | Push, today's, % off | Tens, new, % | Tens, today's, % | Difference |
+|---:|---:|---:|---:|---:|---:|
+| +1 | +0.5 | +13.8 | 2.6 | 2.8 | -0.3 ± 0.2 |
+| +2 | -0.5 | +9.8 | 5.3 | 5.7 | -0.4 ± 0.3 |
+| +3 | -0.3 | +7.2 | 9.9 | 10.6 | -0.7 ± 0.4 |
+| +5 | -0.6 | +3.3 | 26.9 | 28.8 | -1.8 ± 0.7 |
+| +7 | +0.3 | +1.8 | 49.5 | 53.0 | -3.5 ± 0.9 |
+| +10 | +0.7 | +0.9 | 81.8 | 82.2 | -0.5 ± 0.7 |
+| +15 | +0.2 | +1.0 | 98.1 | 97.9 | +0.2 ± 0.3 |
+| +20 | 0.0 | +1.4 | 99.7 | 99.4 | +0.3 ± 0.1 |
+
+4,000 hunts a level for each, the same draws, deals 760,000 on, `ten-ending-4` playing with 1.5 ms of search and never told the level. Errors are one standard error; of push, 0.3 to 0.4%. The other levels had 1,000 hunts of the new network.
+
+- **Why today's deals too much:** its strengths were found with a weaker player, `ten-ending-2`. A push depends a little on whose boards are dealt to. Below 0 it's 27% over at -2 and 45% at -10, which the app doesn't use in hunts.
+- **Fewer tens at +5 and +7.** The smaller push explains nearly all of it at +5 and, by the slope between levels, about 1.4 of the 3.5 points at +7. The other 2 points are 2.4 errors, so not settled.
+- **The strengths** are 1 to 4% above today's from +1 to +20 and rise smoothly. The first piece's odds are now even between mirror images, 14.7% for J and L at +20.
+- **Luck needs the cap on wild claims too.** Without it about 0.6% of deals with 12 or more to come go by a claim over [the cap](app-luck/ten-ending-4/README.md), in 3 hunts of 10. The other way round says about 0.45 of it and today's network a third, and no such claim at +20 looks true. At +20 they move some piece's odds by 0.24 in the median. With the cap on each way round, those deals go by the other way or another landing, all others are the same, and the push moves by 0.1 to 0.2%, so the strengths hold.
+
+[Strengths](results/luck/strengths/ten-ending-4/hunts.csv), [first piece](results/luck/strengths/ten-ending-4/first-odds.csv), [every level](results/luck/strengths/ten-ending-4/levels.csv), [claims over the cap](results/luck/strengths/ten-ending-4/over-the-cap.csv), [claims of 1 or more](results/luck/strengths/ten-ending-4/wild.csv), [the plan](PLAN.md#strengths-for-the-apps-new-perfect-ten-network-fixed-26-december-1150-utc-before-any-game-but-20-to-test-the-program). [`tools/luckswap.sh`](tools/luckswap.sh), [`tools/luckswap.py`](tools/luckswap.py), [`tools/luckcap.py`](tools/luckcap.py). The hunts are in the shared store as `turbo7/luck-hunts-ten-ending-4.tgz`.
 
 #### Luck in every mode: the strength for each level, and a perfect ten under it
 

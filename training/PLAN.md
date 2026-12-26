@@ -6471,6 +6471,11 @@ Approved by the coordinator. Turbo3. [Lessons from the network's own deeper look
 - **If this gives nothing either,** I'll say that better values for a network of this size look close to used up at this search.
 - **What I expect:** the gate passes, with 10 to 15% off the squared error, and 0 to 2% more tens in games.
 
+**Read 26 December. The gate, 00:31 UTC: passed.** 0.94 ± 0.19 squared % off 7.27 by the short judge, 1.09 ± 0.36 by the full one. **Ordinary boards, 01:21: better,** 6.2 ± 0.5% more tens without search. **Games with search, 01:58: not better.** The mean of the two is ahead of `d1` by 0.0076 ± 0.0085 points, 0.9 errors. That's under one, so no more games, by the rule. [Results](RESULTS.md#the-same-boards-taught-by-playouts-clearly-better-values-but-no-more-perfect-tens-that-we-can-see).
+
+The sentence I'd promised for this case, that better values for this size look close to used up, doesn't hold: the same evening [Turbo4's rows-only networks from random weights](#the-best-perfect-ten-network-from-random-weights-25-december-0644-utc-before-any-of-its-training) came out 0.047 ± 0.011 points ahead of `d1` with search. What looks used up is mending `d1` with lessons of this kind.
+
+
 ## One shared first layer: does search make up what it loses? (25 December, 23:08 UTC, before any of these games)
 
 [Turbo1's shared networks](RESULTS.md), taught by finished players: kernel, row, column and board reading the same for all three goals. Without search they keep 98%, 98% and 77% of what networks taught alone make. Nothing is trained here.

@@ -659,6 +659,29 @@ Squared error among good landings on Turbo8's 1,286 judged positions, in squared
 
 [Every fit](results/tens/leaves/fits.csv) · [the gate](results/tens/leaves/gate.txt). [`src/tenleaves.c`](src/tenleaves.c) makes the lessons, [`fitted/tenleaffit.c`](fitted/tenleaffit.c) teaches them, and [`tools/tenleafgate.py`](tools/tenleafgate.py) is the gate. The networks are in the shared store as `turbo3/ten-leaves-1.bin` and `-2.bin`.
 
+## The same boards taught by playouts: clearly better values, but no more perfect tens that we can see
+
+**With search the taught pair makes 0.7 ± 0.7% more perfect tens than `d1`: 0.9 errors, so by [the rule](PLAN.md#the-same-boards-taught-by-playouts-fixed-25-december-2251-utc-before-any-network-was-taught-by-them) it isn't better, and no more games are played.** That's though its values are nearer the truth by five errors, and it makes 6% more without search.
+
+| | `d1` | Taught, seed 1 | Taught, seed 2 | Mean less `d1` |
+|---|---:|---:|---:|---:|
+| **Today's search,** 20,000 deals, luck out | 1.131% | 1.139% | 1.136% | **+0.008 ± 0.009 points, +0.7 ± 0.7%** |
+| The same, plain | 1.115% | 1.139% | 1.147% | +0.028 ± 0.021 |
+| No search, 100,000 deals, luck out | 0.679% | 0.718% | 0.724% | +0.042 ± 0.004, **+6.2 ± 0.5%** |
+| Squared error, two pieces on, short judge | 7.27 | 6.28 | 6.37 | **-0.94 ± 0.19** |
+| The same, full judge | 17.05 | 15.94 | 15.99 | -1.09 ± 0.36 |
+| Time a move, by turns, three rounds of 100 games | 2.95 ms | 2.92 ms | 2.80 ms | the same within the noise |
+
+± is one standard error, for the luck of the deals and positions, not for other seeds.
+
+- **What it learned from:** landings within 15% of the best by the search's first look, from 410,725 positions, each landing played on eight times for six pieces by `d1` alone, luck out. The fit moved the 49 boards at the end of each look until the gaps between rivals matched the playouts'. It learned 17% of what the playouts would correct on held-out games. It started from [the first lessons' networks](#teaching-the-perfect-ten-network-the-boards-where-the-search-ends-most-of-the-gain-is-gone-once-it-searches), which the held-out files preferred to `d1`.
+- **It isn't shown to be useless either.** Up to about 2% more tens would fit what was seen. That is about what I'd expected at best.
+- **The gate was a poor guide,** as such scores have been before: 13% less squared error went with less than 1% more tens. One reason may be that today's search looks a third piece ahead at near ties, where less is gained (11%). Another is that the judge only looks at landings within 10% of the best, and mistakes there are cheap.
+- **Networks of this size can still be better.** Turbo4's rows-only pair from random weights came out [0.047 points ahead of `d1`](PLAN.md#the-best-perfect-ten-network-from-random-weights-25-december-0644-utc-before-any-of-its-training) on the same deals the same evening. So a fresh start did more than mending `d1`'s last errors did.
+- **On the way:** the first trial fits got worse on held-out games, because positions `d1` calls hopeless counted as much as real chances. Weighing by the chance and capping one landing's pull mended that, before the gate was read.
+
+[The gate](results/tens/leaves/gate-playouts.txt) · [every fit](results/tens/leaves/fits-playouts.csv) · [games with search](results/tens/leaves/games-search.csv), [without](results/tens/leaves/games-no-search.csv) · [times](results/tens/leaves/turns.csv). In the shared store: the networks, `turbo3/ten-leaves-playouts-1.bin` and `-2.bin`, and their games, `turbo3/ten-leaves-playouts-search-50m.tgz`.
+
 ## Should the app's live % move to the new network? Not by the rule: truer near the end, no better elsewhere
 
 25 December, Turbo3. The app asks its perfect-ten network for chances only: the live %, warnings about a landing, and luck's odds. Nothing in it places pieces by the network, so [3.6% more tens in play](#the-best-perfect-ten-player-confirmed-36-more-tens) says nothing about whether `ten-ending-3` is better there. [The rule](PLAN.md#the-apps-perfect-ten-network-swapped-for-the-new-best-fixed-25-december-1950-utc-before-any-of-these-games-was-compared-with-a-curve), fixed first, asked for a truer % in one part of the game without losing in the other. **It's truer from 9 to 20 pieces to come and a hair worse above 20, so by the rule there's no reason to swap.**

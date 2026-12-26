@@ -132,6 +132,8 @@ Play the same deals and take the difference of `chance`, game by game.
 | 64,000,000 | Turbo6: kept for the confirmation of a player at 22 ms a move with the pruner taught by chance, 40,000 whole games each, to 64,039,999 |
 | 64,900,000 | Turbo6: timing, 200 games |
 | 64,910,000 | Turbo6: boards for picking that player's search, 10,000 |
+| 64,920,000 | Turbo6: boards for where a deeper search gains, 30,000 |
+| 65,000,000 | Turbo6: kept for the confirmation of a search that goes deeper only where it pays, 60,000 whole games each, to 65,059,999 |
 | 66,000,000 | Turbo2: the app's network against the new one, choosing landings without a search, 100,000 deals, to 66,099,999. Read once |
 | 67,000,000 | Turbo2: the shared network for four goals against `ten-ending-4`, 40,000 whole games each, to 67,039,999. Read once |
 | 68,000,000 | Turbo2: which way round the app should ask its new network, to 69,099,999 |

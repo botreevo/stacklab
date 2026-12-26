@@ -1815,6 +1815,21 @@ Asked for by the coordinator. `ten-ending-4` with `BELIEVE=1.5` throughout, and 
 - Turbo3 played the last 7,500 deals. 250 games of each player, played on both machines, came out the same.
 - Data: [both](results/tens/pruner/deep-56m.csv), [the sturdy way](results/tens/pruner/deep-56m-sturdy.csv), which the figures above use. Next: `deep90` against `taught90` on 64,000,000 to 64,039,999, read once when all are in, for over two errors.
 
+## Perfect tens: most of the deep search's gain at 5 ms a move? (written 26 December, 20:00 UTC, before `deep90`'s confirmation was read)
+
+Asked for by the coordinator. `deep90` takes 17 ms a move where `taught90` takes 2.6. Which of its decisions carry the gain, and can they be had alone? Same network and pruner throughout, `BELIEVE=1.5`; only the search differs.
+
+**A first look, at the 23,000 boards `deep90` was picked on:** half of what it gains on paper, 1.2 of 2.3%, comes with 35 pieces or fewer to come, which take 14% of its extra time. [By pieces to come](results/tens/pruner/where-first.txt). Turbo8 found the same with the network and pruner before these, as [`late25`](RESULTS.md#perfect-tens-the-free-time-spent-late-in-the-game-promises-14-just-under-the-mark). It changes `taught90`'s landing on 2.4% of what's at stake.
+
+1. **Where the gain is:** about 70,000 fresh boards from `taught90`'s games on 64,920,000 to 64,949,999. [Fourteen settings](results/tens/pruner/settings-where.txt), from `taught90` to `deep90`, that go deeper on narrower or wider ties. Each landing is judged as before, by a search four pieces ahead ending in columns 8. Read by pieces to come and by closeness.
+2. **One setting:** any of the fourteen, or `taught90` with one of them from 25, 35 or 50 to come. Of those that take at most 5 ms by turns on quiet games, the two that gain most on paper play 20,000 development deals from 56,000,000, where both ends of the range are already played. The better one there is kept. If neither is ahead of `taught90` there, it stops.
+3. **Confirmation:** that one against `taught90` on 65,000,000 to 65,059,999, 60,000 whole games each, read once. The mark: over two errors ahead.
+4. **Does the pruner throw away what `deep90` would pick?** The setting `kept98` is `deep90` with .98 of the odds kept, not .90. If it gains over 1% more on paper by over two errors, a pruner taught by the stronger player is worth a plan. If not, that's closed.
+
+**If `deep90` doesn't confirm,** steps 2 and 3 are dropped, and 1 and 4 say whether search or the network is the limit.
+
+**My guess:** two thirds of the gain at 5 ms, nearly all of it late, and nothing from the pruner.
+
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
 By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and about 30% of today's time turns out to be free.** Nothing here has been played for score.

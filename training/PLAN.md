@@ -1727,6 +1727,26 @@ Asked for by the coordinator, from Turbo7's finding that [the pruner cuts the la
 - **Next, on 61,000,000 to 61,019,999 with `BELIEVE=1.5`:** `taught90` again, which decides the test at equal time, then `taught70`. The mark is the same for each: over two errors ahead of plain, at 1.02 times its time or less by turns.
 - **The luck of a game stops being counted as `tools/tensturdy.py` says,** and wild claims are counted for every set.
 
+**The pruner passes at equal time (10:44 UTC): 1.262 against 1.230%, +0.033 ± 0.012 points, 2.7 errors, in 0.98 of the time.** All on the 20,000 deals from 61,000,000, less plain `ten-ending-4`, luck counted sturdily, ± one error. Time is the mean of four rounds of 200 games by turns, but `taught50`'s, from the five above.
+
+| Setting | Share kept | Perfect tens | Less plain | Time over plain's | Wild claims |
+|---|---|---|---|---|---|
+| `today025`, today's pruner | .95 | 1.230 ± 0.010% | | 1 | 0 |
+| `taught50` (without `BELIEVE`) | .50 | 1.243 ± 0.010% | +0.013 ± 0.013 | 0.46 | 0 |
+| `taught90` | .90 | 1.263 ± 0.010% | +0.033 ± 0.012 | 0.98 | 0, against 22 without `BELIEVE` |
+| `taught70`, more near-ties | .70 | 1.266 ± 0.010% | +0.036 ± 0.013 | 1.05 | 0 |
+
+- **`taught70` doesn't pass:** it's over the 1.02 allowed, and no better than `taught90` for it.
+- **Turbo4's freak game on 57,000,000 is a wild claim too.** With `BELIEVE=1.5` its luck goes from 0.637 to -0.0005 in chance, and the other 249 games around it stay the same. It wasn't used to choose the 1.5. It was the only one in those 60,000 games.
+
+**The confirmation (fixed 10:44 UTC, before any game there):** 60,000 deals, 63,000,000 to 63,059,999, once, read when all are in. `ten-ending-4` for all three players, `FLOOR=1e-6`, `BELIEVE=1.5`: `today025` with today's pruner, `taught90`, and `taught50`. Luck counted by `tools/tensturdy.py`, the largest luck figure and the wild claims looked at first.
+
+- **`taught90` is the new best player at today's speed** if it leads plain by over two errors.
+- **`taught50` is as good as today's best in half the time** if the 95% interval of its lead stays above -0.025 points, 2% of the rate.
+- **Expected:** an error of about 0.007. A lead picked for passing flatters, so 0.02 to 0.03 for `taught90`.
+
+[Games](results/tens/pruner/games-61m-sturdy.csv), [times](results/tens/pruner/times.csv).
+
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
 By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and about 30% of today's time turns out to be free.** Nothing here has been played for score.

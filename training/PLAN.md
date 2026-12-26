@@ -6401,7 +6401,7 @@ On careless boards they save 27.6 and 27.2 ± 0.7 pieces against the priced one,
 | 18,000 more, seed 1 | 146.4 ± 0.2 | -1.7 ± 0.2 | 0.7% | 120.9 ± 0.4 | -1.9 ± 0.3 | 5.6% |
 | **18,000 more, seed 2** | **146.2 ± 0.2** | **-1.9 ± 0.2** | 0.8% | **120.7 ± 0.4** | **-2.0 ± 0.3** | 5.4% |
 
-The two seeds can't be told apart. No one topped out by choice. No third round. [Empty](results/race-to-ten/fourth-test-empty.csv), [careless](results/race-to-ten/fourth-test-careless.csv).
+The two seeds can't be told apart. No one topped out by choice. No third round. **Delivered 04:10 UTC, and the race work is closed:** seed 2's honest number is within 1.7 pieces for every number to go on held-out games, where 3 was asked, and it says 8.8 pieces for moves that cost 8.2 ± 0.3. [Empty](results/race-to-ten/fourth-test-empty.csv), [careless](results/race-to-ten/fourth-test-careless.csv).
 
 ## The most perfect tens from the same push (fixed 25 December, 07:15 UTC, after 500 games a level to try the program, before any that count)
 

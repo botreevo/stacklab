@@ -7211,6 +7211,17 @@ Turbo7, asked by the coordinator. [Alone it loses more hunts early](RESULTS.md#t
 - **A's landings are better** if they make more tens by over two errors, with neither half (A playing on, B playing on) against them by two. **Worse,** the same the other way. **Level** if neither, and the difference with two errors either side is within 1.5% of the tens made. Otherwise unsettled.
 - **Also shown,** deciding nothing: each half, hunts led by each, and pieces 1 to 15, 16 to 30 and 31 to 45.
 - Read once, when all are in. [`tools/tenquarrel.sh`](tools/tenquarrel.sh), [`tools/tenquarrel.py`](tools/tenquarrel.py).
+- **Read 26 December, 19:39 UTC: unsettled by the marks, +0.71 ± 0.43%, but no blunders.** [Result](RESULTS.md#ten-ending-4s-early-landings-arent-blunders-they-make-at-least-as-many-tens-as-the-present-networks).
+
+## The careless network in the app's pair, on data nobody has read (fixed 26 December, 19:48 UTC, before any of it was played)
+
+Turbo7, asked by the coordinator. [`ten-careless-1`](RESULTS.md#training-with-careless-games-in-it-cures-most-of-the-hopeless-boards-called-likely-at-no-cost-in-perfect-tens) in `ten-ending-4`'s place in the app's average looked better on careless wrecks (+1.42 ± 0.57) and lost fewer games early (184 ± 62 of 20,000), but it was the best of four read on the same data. New pair: it and `ten-ending-2`. Present pair: `ten-ending-4` and `ten-ending-2`. Each network by the lower edge and under its cap, averaged in the logarithm.
+
+- **Tens, not early losses, are the main mark,** as [early losses don't show who plays better](RESULTS.md#ten-ending-4s-early-landings-arent-blunders-they-make-at-least-as-many-tens-as-the-present-networks). 60,000 whole games by each pair from 77,000,000, with the small search (`taught50`, the pruner taught by chance, `BELIEVE=1.5`), luck out by [`tools/tensturdy.py`](tools/tensturdy.py). The pairs play with the empty column on the right there, as the players do. **Mark:** not behind by two errors, and the difference less two errors no worse than -2.5% of the tens.
+- **Careless wrecks,** what the new one is for: about 8,000 boards by `tenrival wrecks`, `KIND=0`, from 69,050,000 to 69,081,999, 80 games on each. In every other lot of 500 the network that leads with `ten-ending-2` is `ten-careless-1`, and in the rest `ten-ending-4`, so neither pair is favoured. **Mark:** truer by two errors, by [`tools/tenwrecks.py`](tools/tenwrecks.py) with the scale fixed at Turbo2's 1.869 and each pair's own curves.
+- **Led wrecks,** 69,090,000 to 69,093,999, about 3,000, mixed the same way. **Mark:** not behind by two errors.
+- **Early losses,** 80,000 hunts by each from 75,100,000 at luck 0 without search, lost by 45 and 80. Reported, deciding nothing.
+- **It passes if all three marks are met.** Then its luck strengths are found as for the present pair. Played boards aren't read again: the two pairs were level there (0.00 ± 0.01). Andrew decides what the app gets.
 
 ## A perfect-ten network that also knows bad boards (fixed 26 December, 14:28 UTC, before any of its training)
 

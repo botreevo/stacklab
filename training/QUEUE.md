@@ -14,7 +14,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Turbo7 | **`ten-ending-4`'s early risks:** are its choices better or worse for tens where it and the present network disagree? Done: **alone it loses more hunts by piece 45 (+675 ± 140 of 80,000), but fewer by piece 80 and makes more tens** | One confirmation of `ten-careless-1` in the app's average, on 80,000 fresh hunts and fresh wrecked boards | ~19:35; then ~22:00 |
+| Turbo7 | **For the app, later: `ten-careless-1` in `ten-ending-4`'s place in the pair,** on fresh whole games, wrecked boards and hunts. Done: `ten-ending-4`'s early landings aren't blunders, so tens are the main mark | Its luck strengths, if it passes | ~22:00 |
 | Turbo1 | **Shared network: why it loses tens.** `ten-ending-4` taught to a network of its own the same way, and the four goals with a first layer twice as wide | Tens from both on the gate's 20,000 deals | taught ~19:30 and ~20:20; read ~21:30 |
 | Turbo2 | **A: does an average of the newest networks beat `ten-ending-4` with search, and would it teach better?** Done: **the shared network's other goals miss too, 95.9% of the teacher at 340 pieces and about a quarter of an endless life; 10,000 pieces keeps 98.5%** | The wider shared network's other three goals | ~20:15; the wide one's goals ~21:00 |
 | Turbo3 | **A, from scratch:** the larger rows network at 134,000 updates, trained and now played. Done: **a falling learning rate gives +0.6 ± 0.7%, no clear gain** | It and the 60,000 pair again with the one new setting, for Turbo4 | ~19:30; ~20:15 |

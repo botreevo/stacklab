@@ -4,6 +4,7 @@
    tenrival hunts OLD.bin NEW.bin RIVAL STRENGTH FIRST GAMES     games led by one's own favourite landings, no search, dealt by luck of that strength on its own claims, 0: even
      game,chance x 12.25 when 8 or fewer are to come with one Tetris to make,pieces placed when it was lost (0: it wasn't)
    tenrival wrecks OLD.bin NEW.bin FIRST BOARDS TRIES            boards of 3 to 25 pieces, half of them mirrored: kind 0 careless (three landings in ten are any that keeps the ten possible), kind 1 to 3 led by A's, B's or C's (4) favourites alone
+     KIND=0: only that kind, the other numbers are passed over
      kind,to come,the claims x 12.25 of all six,then for TRIES games each led on by A's and by B's favourites: the mean chance x 12.25 and its error, and the rows as hex
    tenrival jumps OLD.bin NEW.bin FIRST GAMES                    does a claim fall when a player changes sides? Hunts at +12, 45 pieces, game % 3 led by 0, 4 or 3; game / 3 % 3: plain, changes sides after 10 to 25 pieces, careless (one landing in ten is any with a tenth of the best claim)
      game,player,kind,to come,the claims x 12.25 of 0, 2, 3 and 4 for every board after a landing
@@ -79,8 +80,9 @@ int main(int argc,char**argv){
       if(d<0||(!d&&says(&m,h,net,tab)*says(&m,h,net+1,tab+1)>says(&s.b,h,net,tab)*says(&s.b,h,net+1,tab+1)))s.b=m;assert(fwrite(&s,sizeof s,1,o)==1);}}}
     b=a[g&1?x:y];}}
   fprintf(stderr,"%ld moves, %ld with another favourite\n",moves,differ);assert(!fclose(o));return 0;}
- assert(!strcmp(argv[1],"wrecks"));int tries=atoi(argv[6]);
+ assert(!strcmp(argv[1],"wrecks"));int tries=atoi(argv[6]),only=getenv("KIND")?atoi(getenv("KIND")):-1;
  for(int g=atoi(argv[4]),e=g+atoi(argv[5]);g<e;g++){
+  if(only>=0&&g%4!=only)continue;
   Pieces r={mix64(g+0x7e4ull)};Board b={0};int kind=g%4,many=3+(int)(23*uniform(&r)),h=100,lost=0,led=kind?1+kind:2+(g/4&1);
   for(int i=0;i<many&&!lost;i++){Board a[MAXC];int m=choices(&b,nextPiece(&r),a);float t;h--;int k=pickOf(led,a,m,h,&t);
    if(!kind&&uniform(&r)<.3){int n=0;for(int j=0;j<m;j++)n+=!dead(a+j,h);int z=(int)(uniform(&r)*n);for(int j=0;j<m;j++)if(!dead(a+j,h)&&!z--){k=j;break;}}

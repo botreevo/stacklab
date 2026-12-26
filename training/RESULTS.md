@@ -8993,6 +8993,27 @@ With Zen #38: [every level](results/luck/app-levels.csv), [every game](results/l
 
 [Levels -4 to 6, and 10](results/luck/dealt-100-pieces.csv). [`tools/luckdealt.sh`](tools/luckdealt.sh), [`src/dealtbest.c`](src/dealtbest.c) for whole games, not run.
 
+#### `ten-ending-4`'s early landings aren't blunders: they make at least as many tens as the present network's
+
+**Where the two networks' favourites differ in the first 45 pieces, `ten-ending-4`'s landings made 0.71 ± 0.43% more perfect tens than the present network's.** 26 December, Turbo7. By the [marks set beforehand](PLAN.md#are-ten-ending-4s-early-landings-good-risks-or-blunders-fixed-26-december-1725-utc-before-any-game-that-counts) that's **unsettled**: 1.7 errors isn't better, and for level the difference with two errors either side had to stay within 1.5%, where it reaches 1.6%. But worse by more than 0.2% is ruled out at two errors, though these landings go with 3% more hunts lost by piece 45. So **losses by piece 45 don't show who plays better, and later networks should be judged by tens.**
+
+| 97,470 quarrels from 28,632 hunts | `ten-ending-4`'s landing | The present network's | Difference, of the tens made |
+|---|---:|---:|---:|
+| **All** | 0.944% | 0.938% | **+0.7 ± 0.4%** |
+| `ten-ending-4` plays on | 1.022% | 1.000% | **+2.1 ± 0.5%** |
+| The present network plays on | 0.867% | 0.875% | -1.0 ± 0.6% |
+| Pieces 1 to 15 | 1.117% | 1.117% | 0.0 ± 0.6% |
+| Pieces 16 to 30 | 0.862% | 0.852% | +1.1 ± 0.8% |
+| Pieces 31 to 45 | 0.807% | 0.794% | +1.7 ± 0.9% |
+
+Perfect tens with luck taken out, ± one standard error. Both landings of each quarrel were played on once by each network, with a small search and the same pieces. The hunts are fresh, without search, half led by each.
+
+- **Each network does best with its own landings.** `ten-ending-4` gains 2% a quarrel by its own, and the present network seems to lose by them. A landing is part of a plan the other one doesn't follow.
+- **They differ often:** on 15% of early landings, 6.5 times a hunt.
+- **Read early by mistake:** I looked at the first 50 of 60 lots (+0.6 ± 0.5%) when a wait ran out. Nothing was changed or stopped by it.
+
+[Counts](results/tens/quarrels/early.csv). [`tools/tenquarrel.sh`](tools/tenquarrel.sh) and [`tools/tenquarrel.py`](tools/tenquarrel.py). The games are in the shared store as `turbo7/ten-early-quarrels-76m.tgz`.
+
 #### `ten-ending-4` alone does lose more hunts early, though fewer in all, and it makes more tens
 
 **In 80,000 fresh hunts without luck it lost 675 ± 140 more by piece 45 than the present network (23,498 against 22,823, 4.8 errors), so it misses the early-loss mark again.** 26 December, Turbo7. The [mark](PLAN.md#is-ten-ending-4-alone-really-worse-early-on-fixed-26-december-1658-utc-before-any-of-these-hunts) was not to be behind by two errors. ± is one standard error.
@@ -9008,7 +9029,7 @@ With Zen #38: [every level](results/luck/app-levels.csv), [every game](results/l
 
 Same deals for both, 75,000,000 on, each led by its own favourite landings without a search, asked by the lower edge with the cap ([`src/tenrival.c`](src/tenrival.c)). With the first 20,000 pooled in: +829 ± 157 by piece 45, -937 ± 176 by piece 80, tens +0.011 ± 0.004.
 
-- **More early losses needn't mean worse play.** It wins the losses back by piece 60, is ahead by piece 80 and makes about a quarter more tens. A player going for the ten may do well to risk more early. Whether these are good risks or blunders isn't tested: that takes the boards before the losses, played on by both.
+- **More early losses needn't mean worse play.** It wins the losses back by piece 60, is ahead by piece 80 and makes about a quarter more tens. A player going for the ten may do well to risk more early. [They aren't blunders](#ten-ending-4s-early-landings-arent-blunders-they-make-at-least-as-many-tens-as-the-present-networks).
 - **Without a search only.** The hunter searches, which should catch many of the blunders if that's what they are.
 
 [Counts](results/tens/app-new/early.csv), [its hunts](results/tens/app-new/early-alone.csv.gz), [the present network's](results/tens/app-new/early-present.csv.gz), [`tools/earlyloss.py`](tools/earlyloss.py).

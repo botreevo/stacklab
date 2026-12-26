@@ -7472,7 +7472,9 @@ Turbo3, asked by the coordinator, from Turbo4's [recipe](tools/tenscratch.sh) an
 - **Read with the new pruner, 21:49 UTC: [ahead of small at 281,000](RESULTS.md#the-new-pruner-agrees-22-more-tens-at-about-equal-training-time) by 0.027 ± 0.009 points,** 3.0 errors, both seeds ahead. So both steps below go ahead, with seed 8 as the one to be taught the ending. At equal updates, read 22:34 UTC: ahead by 0.050 ± 0.009, 5.5 errors, both seeds ahead.
 - **What follows the new-pruner reading, fixed 26 December, 20:29 UTC, with the 134,000 games being played and none read.** Only if the larger pair at 134,000 leads the small pair at 281,000 by over two errors with both seeds ahead. If it doesn't, neither is done without asking the coordinator. Everything here is by [the one setting](#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc).
   1. **Equal time a move.** The larger pair's search is narrowed until its average move takes no longer than the small pair's. Only one thing changes: the share of the pruner's odds kept, .90 everywhere in the search, goes down in steps of .05. It's picked by time alone, on 200 deals from 59,500,000, three rounds by turns with nothing else running: the largest share at no more than 1.02 times. Then 20,000 deals from 50,000,000 for each seed, against small at 281,000 with .90. *The mark:* over two errors ahead, both seeds ahead. Level or behind means the size pays only for training, not for playing.
+     - *Picked by time, 22:57 UTC, before any of its games: .85.* Average ms a move, three rounds, mean of the two seeds: small 2.83 at .90; larger 3.14 at .90 (1.11 times), **2.70 at .85 (0.95)**, 2.41 at .80, 2.25 at .75 ([times](results/tens/larger-shares-times.csv)).
   2. **A candidate against `ten-ending-4`** (the coordinator's ask). The larger seed with more tens in the new-pruner reading is taught the last pieces by [`tenending.sh`](tools/tenending.sh) with the usual settings, seeds and late boards, turned left for right if it's seed 8. Its fit on the late boards held out is reported. The limit of 0.0309 came from networks with columns, and a rows-only one missed it before, so a miss is reported and the games decide.
+     - *Its search stays at .90:* untaught, larger seed 8 takes 3.12 ms a move there and `ten-ending-4` 4.03, so 0.77 times. That's checked again with its ending taught.
      - *Development:* 20,000 deals from 50,000,000 against `ten-ending-4`, both with .90. `ten-ending-4` is played here too: its stored games there have another setting (181 of the first 250 differ). The candidate was picked on these deals, which flatters it, so nothing is claimed from them.
      - *Time:* both by turns as above. If the candidate takes over 1.02 times as long, its share goes down as in 1, before its games.
      - *The mark to go on:* over two errors ahead at equal time. Then the coordinator is asked for fresh deals and sets the final mark. Otherwise `ten-ending-4` stays.
@@ -7694,3 +7696,31 @@ Turbo1, asked by the coordinator. The networks learn from games played without s
 **What it can't say:** two sets of deals from one network, so the ± covers the luck of the deals and not how such runs vary. And the values learned are still those of a player who picks without search. Only the boards are the searcher's.
 
 **What I expect:** searching ahead by about 0.01 points, so most likely open.
+
+## Principles a person can use at a 40% trick rate: the first three (fixed 26 December, 23:18 UTC, before any test board was looked at)
+
+Turbo5, asked by the coordinator. Six strong networks for endless play at a 40% trick rate, each from its own random start and its own games. Where they all prefer the same kind of landing, is there a reason a person could use?
+
+**The networks** ([`tools/guide.sh`](tools/guide.sh)): A and B (115,670 weights), C (318,862), D (37,238), E (37,034, sees rows only), F (13,342). Each says what a landing is worth looking one piece ahead, in tricks, topping out already counted against it.
+
+**A blind spot known beforehand:** all six keep the open column at the right-hand edge because starts were picked for that. So they can't say that an edge is the place for it. They're also taught by the same method, so a mistake of the method would be shared. The playouts below check against that, in part: they count tricks and top-outs, whoever's opinion was asked.
+
+**The boards** ([`tools/guide/collect.sh`](tools/guide/collect.sh)): about 37,000, one in a hundred from each network's own games: tidy, with 3% and 10% of moves at random, and with 30% of moves by a simple player who only wants few covered gaps and a flat low stack. The rules were found on one set (seed 21 for every network) and are tested on another (seed 5021).
+
+**The rules,** as programs in [`tools/guide/rules.py`](tools/guide/rules.py). Each finds pairs of landings of one piece on one board by what can be seen, before any network is asked. "Rough" is the sum of the steps between neighbouring columns 1 to 9; a deep slot is 3 or more below both neighbours.
+
+1. **Keep the column beside the open one low.** Column 9 at least level with column 10; both landings cover nothing, clear nothing, stay out of column 10. The smoothest that leaves column 9 alone, up to 2 rougher, over the smoothest that builds on it.
+2. **Wait or burn.** *Tidy:* nothing covered, height 10 or less: the smoothest landing that clears nothing (and isn't on column 9) over the smoothest that clears 1 to 3 lines, if it's at most 1 rougher. *Covered gap:* fewer than 3 rows ready: the smoothest landing that clears 1 to 3 lines and thins or opens the cover, over the smoothest that waits, if it's no rougher.
+3. **Don't make a slot three deep.** The best such landing to the simple player's taste against the best that makes a slot.
+
+On the boards they were found on, all six agree on 84%, 73%, 69% and 83% of pairs (the two halves of rule 2 apart), and five or more on 88%, 90%, 75% and 86%.
+
+**The marks, for each of the four:**
+
+- **It holds** if every network prefers the rule's landing on at least 75% of the test pairs, and at least five of six agree on at least 70%.
+- **It's worth telling** if playing on from both landings also puts the rule's ahead by over two errors, in tricks or in topping out, and not behind by over two in the other.
+- One that fails either is reported as failed. Rules aren't changed after the test boards are read. A changed rule needs new boards.
+
+**The playouts** ([`src/guideask.c`](src/guideask.c), `roll`): 400 test pairs a rule at random, agreed on or not. From both boards, 128 playouts of 100 pieces, the same pieces for both, by A, E and F, each as itself and with 30% of moves by the simple player (a careless hand, so that topping out is common enough to count). Read: tricks in 100 pieces, tricks counting .99 as much for each later piece plus what the end is worth to the networks that weren't playing, and the share topped out. Errors are over pairs.
+
+**The reasons,** counted by [`tools/guide/whys.py`](tools/guide/whys.py): how many of the seven pieces have a clean place, or can clear a line cleanly, on each board of a pair. On the finding boards, for rule 1, 3.0 pieces of 7 can clear a line on the better board against 1.7; for rule 3, 75% of boards have a place for every piece against 64%.

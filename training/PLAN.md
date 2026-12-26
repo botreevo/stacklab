@@ -1492,7 +1492,7 @@ By Turbo6, asked by the coordinator. Without search, plain 301 leads rows-only s
 - **What it can't show:** eight of the 12 are one family and seeds come in pairs, so there are nearer five kinds than 12 networks. A score that splits the two families would look good whatever it measures. So correlations inside each family are given too, and a score counts as better only if it's better there as well or says it can't tell.
 - **It's a lead, not a proof.** A score worth using has to predict networks not in this table; Turbo4's four at 10 core-hours are the first test.
 
-**Read 26 December, 00:05 UTC: nothing cheap predicts it well.** Perfect tens in %, luck out but for the first column, ± one standard error. The first two scores have errors of about 0.007 and 0.009. The last is the % of chance lost by the picks after one piece of looking on, by all the other judges.
+**Read 26 December, 00:01 UTC: nothing cheap predicts it well.** Perfect tens in %, luck out but for the first column, ± one standard error. The first two scores have errors of about 0.007 and 0.009. The last is the % of chance lost by the picks after one piece of looking on, by all the other judges.
 
 | Network | Without search | Quick search | **Today's search** | Choices |
 |---|---|---|---|---|

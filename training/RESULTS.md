@@ -799,6 +799,22 @@ With the luck left in, +0.012 ± 0.020. ([Table](results/tens/larger-75000.csv).
 - **The larger pair had about 11% more time.** 75,000 updates was picked from a few minutes' timing. Two hours side by side, with the Tetrises before the tens counted, put equal time at about 67,000. I found this after the games were played and before reading them, and it makes the case for the larger one weaker, not stronger.
 - **Whether it ends up higher isn't known.** From 60,000 to 75,000 it gained 0.005 ± 0.008 points, which can't be told from nothing. The small pair gained 0.040 from 60,000 to 134,000, so the lead at equal updates may close. That's the reading at 134,000.
 
+### Perfect tens: letting the learning rate fall gains nothing that shows
+
+Read 26 December, 14:39 UTC. [Plan](PLAN.md). Turbo4's two rows-only networks from random weights, carried on two ways to 281,000 updates, about 20 core-hours: at the same rate as before (Turbo4's own), and with the rate falling in a straight line to a tenth, from 136,000 updates for seed 7 and 124,000 for seed 8. Today's full search, 20,000 deals from 50,000,000, luck out, no ending taught.
+
+| | Same rate | Falling rate | Falling less same, points |
+|---|---|---|---|
+| Seed 7 | 1.194% | 1.205% | +0.011 ± 0.012 |
+| Seed 8 | 1.191% | 1.194% | +0.004 ± 0.012 |
+| **Mean of two** | **1.192%** | **1.199%** | **+0.008 ± 0.009** (+0.6 ± 0.7%) |
+
+With the luck left in, +0.011 ± 0.018. ([Table](results/tens/falling-rate-281000.csv).)
+
+- **Open, by the rule:** both seeds are ahead, but by 0.9 errors together where it asks for two. The 95% range is from 0.8% fewer tens to 2.0% more. I expected 0 to 2%.
+- **It costs nothing extra to train,** but that's no reason to call it a gain.
+- **What it leaves out:** a fall that starts or ends elsewhere, and a larger network. Turbo4's shorter fall, from 48,000 to 60,000 updates, showed nothing either, without search.
+
 ## The same boards taught by playouts: clearly better values, but no more perfect tens that we can see
 
 **With search the taught pair makes 0.7 ± 0.7% more perfect tens than `d1`: 0.9 errors, so by [the rule](PLAN.md#the-same-boards-taught-by-playouts-fixed-25-december-2251-utc-before-any-network-was-taught-by-them) it isn't better, and no more games are played.** That's though its values are nearer the truth by five errors, and it makes 6% more without search.

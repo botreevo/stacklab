@@ -1722,6 +1722,11 @@ Asked for by the coordinator, from Turbo7's finding that [the pruner cuts the la
 
 **What changes (fixed 09:54 UTC, before any game with it but two sets of 250 to test the program):** `BELIEVE=1.5` in [`src/tentime.c`](src/tentime.c). With over 11 to come, a board given more than 1.5 times the most that any board had with as many to come, in 20,000 games of `ten-ending-3`, counts as no chance. Those most run from 0.063% with 100 to come to 0.96% with 12, plain chances, so nothing real is near it in ordinary games. It mustn't be used as it stands where luck is pushed. Plain play is the same with it (250 games), and it's off unless set. The test at equal time is played again with it, with the same mark. The setting that spends the saved time is picked with it too, by landings alone, on 9,360 boards from 64,910,000: what each setting's landing is worth by a deep search that ends in another network (columns 8), for each ms.
 
+**The setting that spends the saved time (chosen 10:02 UTC, before any of its games): `taught70`,** .70 of the odds kept, and landings within .12 looked at a level deeper in place of .025. Of 31 settings it's the best on paper within today's time: 2.58 ms where `today025` takes 2.78, four jobs at once ([all of them](results/tens/pruner/settings.csv)). Settings differ on only 929 of the 9,337 boards, so neighbours can't be told apart. The sizes flatter the new pruner, as the judge prunes with it too: on paper the fast player gains 3.7 ± 1.0%, and in games it was 1.0 ± 1.1%. So only the order among settings with the new pruner was used.
+
+- **Next, on 61,000,000 to 61,019,999 with `BELIEVE=1.5`:** `taught90` again, which decides the test at equal time, then `taught70`. The mark is the same for each: over two errors ahead of plain, at 1.02 times its time or less by turns.
+- **The luck of a game stops being counted as `tools/tensturdy.py` says,** and wild claims are counted for every set.
+
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
 By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and about 30% of today's time turns out to be free.** Nothing here has been played for score.

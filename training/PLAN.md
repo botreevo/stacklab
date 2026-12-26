@@ -322,6 +322,26 @@ That's 2.5 joint standard errors, but only for the luck of the deals. With one s
 - **The rival's stored games stay as they are.** It'd make the same tens with the floor, give or take a few hundredths of a per cent of them.
 - **What this changes about the claim:** the player tested is the network with these two settings, not the network alone. Neither can add tens to speak of, so a lead would be the network's.
 
+**Read 26 December, 04:17 UTC: ahead by 2.99 errors where the rule asks for more than three, so it's "probably", and `ten-ending-3` stays.** One game out of 60,000 made that error, and it's not a game either player gained from.
+
+| 57,000,000 to 57,059,999, less `ten-ending-3` | Lead | Errors |
+|---|---|---|
+| **By the rule fixed beforehand, luck out** | **+0.054 ± 0.036** | **2.99** |
+| No luck taken out | +0.072 ± 0.033 | 4.3 |
+| Luck counted by the sturdier rule below, chosen after the reading | +0.073 ± 0.015 | 9.7 |
+
+± is 95% for the luck of the deals. With the sturdier rule the pick makes 1.209 ± 0.012% and the rival 1.138 ± 0.009%. [Numbers](results/tens/from-scratch-claim.csv).
+
+- **The game:** 57,034,281. With 84 to 86 pieces to come, on a board it had all but given up, the network suddenly claimed a chance of 0.5 to 0.7, where the largest claim that early in its 20,000 development games was 0.007. The game died with nothing. Its luck, measured by those claims, came out at 0.64, where the next largest of the 60,000 is 0.027. That one figure makes the luck's error four times as large.
+- **What that says about the network:** it can badly misread a board unlike those it has learned from. One game in 60,000 can't cost tens to notice.
+- **Why it isn't called the best now:** the third row is a rule chosen after seeing the result. The second needs no such rule and still passes, but it isn't the one that was fixed.
+
+**The luck counted sturdily, and a second test (fixed at the same time, before any of its games).**
+
+- **The rule:** a game's luck stops being counted before the first move with over 12 to come whose board the network gives a chance under 1 in 100,000 or over 0.02. When to stop is known before the piece is dealt, so the luck still averages nothing and the lead stays right on average. It was chosen on the development deals by the size of the errors alone: 0.0131 against 0.0129 for all of the luck. [`tensturdy.py`](tools/tensturdy.py).
+- **Fresh deals:** 40,000 that nobody has played, for both players, from a block the coordinator names. Same two players, networks, search and settings as in the test above.
+- **It's the new best if** it leads by more than three standard errors by that rule, on those 40,000 alone. The time a move is measured already. Read once, when all are in. The lead without any luck taken out is given beside it.
+
 **Fresh seeds and why it works (same time).** Turbo5 trains rows-only seeds 9 to 12 from random weights to 10 core-hours by [`tenscratch.sh`](tools/tenscratch.sh), the whole recipe in one command. Checked: it repeats seed 7's first networks exactly, in both parts. They're the test of the recipe, where 7 and 8 made the choices. Seeds 7 and 8 go on to 20 core-hours here. Turbo7 tests the first suspect for why it gains more with search: that it never gives up boards that look lost (`TENQUIT=0`), where ordinary training drops nine in ten of those.
 
 **Read 26 December, 01:57 UTC: twice the hours buys more tens in both shapes, and the shapes are still level.** Perfect tens in % with search, 20,000 deals from 50,000,000, luck out, 95% for the luck of the deals. [Every network](results/tens/from-scratch-search.csv) (that file has standard errors), [differences](results/tens/from-scratch-search-pairs.csv).

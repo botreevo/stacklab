@@ -1,0 +1,8 @@
+comparison,luck,percent_points,se,ci95,errors
+ten-ending-3,all of it (the rule fixed beforehand),1.1388,0.0047,0.0092,242.73
+columns seed 7 taught,all of it (the rule fixed beforehand),1.1909,0.0194,0.0380,61.50
+columns seed 7 taught less ten-ending-3,all of it (the rule fixed beforehand),0.0542,0.0182,0.0356,2.99
+columns seed 7 taught less ten-ending-3,none taken out,+0.0723,0.0167,0.0328,4.32
+ten-ending-3,sturdy (chosen after the reading),1.1380,0.0048,0.0094,237.66
+columns seed 7 taught,sturdy (chosen after the reading),1.2085,0.0060,0.0117,202.60
+columns seed 7 taught less ten-ending-3,sturdy (chosen after the reading),0.0727,0.0075,0.0148,9.66

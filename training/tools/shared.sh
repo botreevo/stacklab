@@ -3,7 +3,7 @@
 #   shared.sh WORK build               the three programs, and the table of exact endings that ten needs (about 7 minutes on four cores)
 #   shared.sh WORK fit STEPS [SEED]    all 27, CORES at once (4). Rerun to resume: a finished fit isn't done again
 #   shared.sh WORK play               how each finished fit plays, to WORK/play. Rerun to resume
-#   shared.sh WORK joint STEPS [SEED]  the second check: a first part trained by all three goals, by each two, and the third goal learned on those two's
+#   shared.sh WORK joint STEPS [SEED]  (every 1,000 steps are kept, SAVE; rerun to go on from there) the second check: a first part trained by all three goals, by each two, and the third goal learned on those two's
 #                                      ALL=64: only the one by all three, at that cut
 #   shared.sh WORK alone STEPS [SEED]  each goal alone, nothing frozen
 #   FOUR=1 before joint (at cut 64) or alone: 340, tens, endless and 10,000 pieces, from the players of PLAN.md's "The next shared network"
@@ -30,7 +30,8 @@ alone) export STEPS=$3 SEED=${4:-1} # each goal alone, nothing frozen, as the fi
 joint) export STEPS=$3 SEED=${4:-1}
  joint(){ # CUT NAME GOAL TEACHER GOAL TEACHER...
   c=$1 n=$2; shift 2; [ -e "$W/$n-$c-s$SEED.done" ] && return; J=$W/$n-$c.meeting; rm -f "$J"; k=0 all=$(($#/2)) ids=
-  while [ $# -gt 0 ]; do o=$W/$1-joint$c-$n-s$SEED; JOINT=$J GOALS=$all GOAL=$k JOINTCUT=$c "$W/$1" $SEED $STEPS "$M/$2" "$o" > "$o.log" & ids="$ids $!"; k=$((k+1)); shift 2; done
+  export SAVE=${SAVE:-1000} RESUME=0; for f in "$W/$1-joint$c-$n-s$SEED".save-*[0-9]; do [ -e "$f" ] || continue; at=${f##*-}; [ $(ls "$W"/*-joint$c-$n-s$SEED.save-$at | wc -l) = $all ] && [ $at -gt $RESUME ] && RESUME=$at; done; [ $RESUME = 0 ] || echo "goes on from step $RESUME" 
+  while [ $# -gt 0 ]; do o=$W/$1-joint$c-$n-s$SEED; JOINT=$J GOALS=$all GOAL=$k JOINTCUT=$c "$W/$1" $SEED $STEPS "$M/$2" "$o" >> "$o.log" & ids="$ids $!"; k=$((k+1)); shift 2; done
   bad=0; for i in $ids; do wait $i || bad=1; done; rm -f "$J"; [ $bad = 0 ] && touch "$W/$n-$c-s$SEED.done"; }; export -f joint
  third(){ # GOAL TEACHER CUT NAME FROM
   o=$W/$1-$3-from$4-s$SEED; [ -e "$o.done" ] && return; CUT=$3 FIRST=$W/$5-joint$3-$4-s$SEED-4.bin "$W/$1" $SEED $STEPS "$M/$2" "$o" > "$o.log" && touch "$o.done"; }; export -f third

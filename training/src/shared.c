@@ -9,6 +9,7 @@
    JOINT=file GOALS=n GOAL=0..n-1 with JOINTCUT=592 or 64: n of these programs at once, one a goal, share that first part and train it together
    through the file, in step. Each keeps its own top. A goal's gradient for the shared part is divided by its usual size, so all count alike, or WEIGHT times as much.
    -DHID=96 is a wider network. The teacher still has 64.
+   SAVE=1000: every so many steps all that's needed to go on is kept in OUT_PREFIX.save-STEP, the last one only. RESUME=STEP goes on from there, to the bit.
    Build for the goal: as for its self-play, with TEN=1, or CAP=1 for a survivor, whose output is a log risk; else points. DELTA=2, CACHES=2, SURVIVAL=0.
    Values are in thousands of points, or in natural logs of the chance or risk.
    -DLONG=1, with CAP=1, TETRIS_ONLY=1 and the player's DISCOUNT, is the 10,000-piece player at one price on dying, PRICE in points a life (772496): two outputs,
@@ -166,6 +167,15 @@ static void judge(int argc,char **argv){
  }
  for(int k=0;k<nets;k++){double m=lost[k]/asks;printf("%s,%ld,%.5f,%.5f,%.4f\n",argv[5+k],asks,m,sqrt((square[k]/asks-m*m)/asks),other[k]/asks);}
 }
+// Everything that changes from step to step. x: loss sums and the time so far
+static void state(const char *prefix,int step,int out,Slot *slot,Pieces *coin,double *x,long *count){
+ char name[600],part[620];snprintf(name,sizeof name,"%s.save-%d",prefix,step);snprintf(part,sizeof part,"%s.part",name);FILE *f=fopen(out?part:name,out?"wb":"rb");assert(f);
+#define KEEP(p,n) assert((out?fwrite(p,n,1,f):fread(p,n,1,f))==1)
+ KEEP(&s.net,sizeof(Net));KEEP(&s.m,sizeof(Net));KEEP(&s.v,sizeof(Net));KEEP(&adamStep,sizeof adamStep);KEEP(&correctM,sizeof correctM);KEEP(&correctV,sizeof correctV);KEEP(&usual,sizeof usual);
+ KEEP(slot,Slots*sizeof *slot);KEEP(coin,sizeof *coin);KEEP(x,5*sizeof *x);KEEP(count,sizeof *count);
+#undef KEEP
+ if(out)fsync(fileno(f));assert(!fclose(f)&&(!out||!rename(part,name)));
+}
 int main(int argc,char **argv){
 #if TEN
  tenSetup();
@@ -178,8 +188,9 @@ int main(int argc,char **argv){
  {double sum=0,sumRisk=0;long k=0;for(int i=0;i<Slots;i++){Board a[MAXC];float w[200],y[200],u[200];int ask[200],best;Slot z=slot[i];int n=worths(&z,nextPiece(&z.p),a,w,ask,y,u,&best);for(int j=0;j<n;j++)if(ask[j]){sum+=y[j];if(LONG)sumRisk+=risks[j];k++;}}s.net.out[D]=sum/k;if(LONG)s.net.win[D]=sumRisk/k;} // the level is given
  build(&s.net,&online);
  {Cache x,y;Board b={0};for(int i=0;cut&&i<6;i++){Board a[MAXC];b.horizon=1;int n=choices(&b,i%7,a);b=a[n/2];b.horizon=1;float p=learner(&b,&x),q=forward(&b,&s.net,&online,&y);if(fabsf(p-q)>1e-3f*(1+fabsf(q))){printf("tables differ: %g %g\n",p,q);return 1;}}}
- double t0=now(),lc=0,ll=0,lr=0,lk=0;long count=0;
- for(int step=1;step<=steps;step++){
+ double t0=now(),lc=0,ll=0,lr=0,lk=0;long count=0;int every=getenv("SAVE")?atoi(getenv("SAVE")):0,from=getenv("RESUME")?atoi(getenv("RESUME")):0,kept=from;assert(!cut||(!every&&!from));
+ if(from){double x[5];state(argv[4],from,0,slot,&coin,x,&count);lc=x[0];ll=x[1];lr=x[2];lk=x[3];t0-=x[4];build(&s.net,&online);}
+ for(int step=from+1;step<=steps;step++){
   memset(&grad,0,sizeof grad);memset(&dt,0,sizeof dt);
   for(int d=0;d<Decisions;d++){
    Slot *z=slot+((long)(step-1)*Decisions+d*61)%Slots;Board a[MAXC];float worth[200],y[200],u[200],e[200],w[200];int ask[200],best,n=worths(z,nextPiece(&z->p),a,worth,ask,y,u,&best);
@@ -202,5 +213,8 @@ int main(int argc,char **argv){
   hold(&grad);together(&grad);learningRate=peak*(step<500?step/500.f:1)*(.02f+.98f*.5f*(1+cosf((float)M_PI*step/steps)));update(&grad);
   if(step%(steps/20)==0){printf("%d,%.0f,%.5f,%.5f,%.5f",step,now()-t0,sqrt(lc/count),sqrt(ll/count),lr/count);if(LONG)printf(",%.4f",sqrt(lk/count));puts("");fflush(stdout);lc=ll=lr=lk=count=0;}
   for(int k=1;k<=4;k++)if(step==steps>>(4-k)){char name[600];snprintf(name,sizeof name,"%s-%d.bin",argv[4],k);FILE *f=fopen(name,"wb");assert(f&&fwrite(&s.net,sizeof(Net),1,f)==1&&!fclose(f));}
+  if(every&&step%every==0&&step<steps){double x[5]={lc,ll,lr,lk,now()-t0};state(argv[4],step,1,slot,&coin,x,&count);if(meet)pthread_barrier_wait(&meet->bar); // the last one goes only when all goals have the new one
+   if(kept){char name[600];snprintf(name,sizeof name,"%s.save-%d",argv[4],kept);remove(name);}kept=step;}
  }
+ if(kept){if(meet)pthread_barrier_wait(&meet->bar);char name[600];snprintf(name,sizeof name,"%s.save-%d",argv[4],kept);remove(name);}
 }

@@ -46,15 +46,16 @@ A is `ten-ending-4`, B is today's network, C is the average. All three are asked
 | The player changes sides | 4.17% | 0.18% | 0.22% | 0.20% |
 | Careless, one landing in ten | 1.18% | 0.51% | 0.66% | 0.56% |
 
-**Hopeless boards called likely:** landings where it says 1% or more and an unrelated network, both ways round, says a tenth of that or less.
+**Hopeless boards called likely:** landings where it says 1% or more and an unrelated network, both ways round, says a tenth of that or less. That network can be the wrong one, so each was played on 800 times. In the table: how many made at most a tenth of what was said, of how many so picked out.
 
 | | Landings looked at | The app until now | A | B | C |
 |---|---:|---:|---:|---:|---:|
-| Strong games | 1.30 million | 15 | 22 | 4 | **2** |
-| Untidy | 3.17 million | 41 | 75 | 14 | **7** |
-| Began at luck +20 | 1.03 million | 26 | 67 | 14 | **6** |
+| Strong games | 1.30 million | 14 of 15 | 9 of 22 | 3 of 4 | **2 of 2** |
+| Untidy | 3.17 million | 37 of 41 | 28 of 75 | 10 of 14 | **3 of 7** |
+| Began at luck +20 | 1.03 million | 24 of 26 | 24 of 67 | 12 of 14 | **4 of 6** |
+| All | 5.50 million | 75 of 82 | 61 of 164 | 25 of 32 | **9 of 15** |
 
-The two networks are seldom wrong about the same board, so the average brings the worst claims down.
+The two networks are seldom wrong about the same board, so the average brings the worst claims down. Most of what A was alone in calling likely really was. [Every one of them](../../results/tens/app-new/wild.csv).
 
 ## What it costs, and what stays weak
 

@@ -9,6 +9,7 @@
      game,player,kind,to come,the claims x 12.25 of 0, 2, 3 and 4 for every board after a landing
    tenrival wild OLD.bin NEW.bin EVERY JUDGES.bin,... PREFIX...  hopeless boards called likely: over every landing on one in EVERY boards, 12 or more to come, where 0, 2, 3 or 4 says 1% or more and ten times what the judges (other networks, both ways, the larger) all say
      prefix,board,to come,piece,the claims x 12.25 of 0, 2, 3 and 4,the judges' largest,the rows as hex. Last: landings looked at
+   tenrival tries OLD.bin NEW.bin TRIES < LINES                  a line of `wild` comes back with the mean chance x 12.25 and its error over TRIES games each led by A's and by B's favourites
    tenrival says OLD.bin NEW.bin RIVAL PREFIX OUT                as src/tenboth.c's five numbers a board
    Build as src/tenboth.c. TEN_TABLE for the first two */
 #define INSIDE
@@ -22,7 +23,7 @@ static int pickOf(int w,const Board*a,int m,int n,float*top){int best=-1;*top=0;
 static double playOn(Board b,int n,int w,uint64_t seed){Pieces r={mix64(seed)};float v,t;while(!tenKnown(&b,n,&v)){Board a[MAXC];int m=choices(&b,nextPiece(&r),a),k=pickOf(w,a,m,--n,&t);if(k<0)return 0;b=a[k];}return 12.25*v;}
 static void loadNet(int k,const char*name){FILE*f=fopen(name,"rb");assert(f&&fread(net+k,sizeof*net,1,f)==1&&fgetc(f)==EOF);fclose(f);build(net+k,tab+k);}
 int main(int argc,char**argv){
- assert(argc>=6);init(1);loadNet(0,argv[2]);loadNet(1,argv[3]);
+ assert(argc>=5);init(1);loadNet(0,argv[2]);loadNet(1,argv[3]);
  if(!strcmp(argv[1],"says")){
   int w=atoi(argv[4]);char name[500];snprintf(name,500,"%s.claims",argv[5]);FILE*c=fopen(name,"rb");snprintf(name,500,"%s.boards",argv[5]);FILE*f=fopen(name,"rb"),*o=fopen(argv[6],"wb");assert(c&&f&&o);float q[3];uint16_t r[20];
   while(fread(q,4,3,c)==3){assert(fread(r,2,20,f)==20);int n=q[0];float v[5]={0};Board x={0};for(int y=0;y<20;y++)x.rows[y]=r[y];columns(&x);
@@ -40,6 +41,10 @@ int main(int argc,char**argv){
    fclose(c);fclose(f);}
   printf("looked,%ld\n",looked);return 0;}
  tenSetup();tenDepth=8;
+ if(!strcmp(argv[1],"tries")){
+  int tries=atoi(argv[4]);char line[900];for(uint64_t at=1;fgets(line,900,stdin);at++){line[strcspn(line,"\n")]=0;int n;char*rows=strrchr(line,',');if(!rows||sscanf(line,"%*[^,],%*d,%d",&n)!=1)continue;Board b={0};for(int y=0;y<20;y++){unsigned v;assert(sscanf(rows+1+3*y,"%3x",&v)==1);b.rows[y]=v;}columns(&b);
+   printf("%s",line);for(int w=2;w<4;w++){double s=0,q=0;for(int i=0;i<tries;i++){double x=playOn(b,n,w,at*100000+i);s+=x;q+=x*x;}s/=tries;printf(",%.5g,%.3g",s,sqrt((q/tries-s*s)/tries));}puts("");fflush(stdout);}
+  return 0;}
  if(!strcmp(argv[1],"jumps")){
   static const int by[3]={0,4,3};static const double strength[3]={.70464,.7147,.70464};
   for(int g=atoi(argv[4]),e=g+atoi(argv[5]);g<e;g++){

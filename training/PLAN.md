@@ -6297,6 +6297,8 @@ On careless boards they save 27.6 and 27.2 ± 0.7 pieces against the priced one,
 
 **Landings that top out are ruled out while another doesn't** (`SAFE=1`), and **each board is valued both ways round** (`BOTH=1`), as the network has a favourite side: the mirror image of a board from its own play is judged 18 pieces worse. Both are tested in play before the file is sent.
 
+**Read out 26 December, 01:22 UTC, for seed 1:** with both on, no top-out by choice in 20,000 careless games, 0.7 ± 0.2 pieces fewer there and 0.6 ± 0.2 more from an empty board. The honest number is within 1.2 pieces for every number to go, on held-out games. It's also the best for what a move costs: 8.5 pieces said where 8.1 came, against 16.7 by the output that chooses the moves. Sent to the app, with [all of it here](app/README.md#the-race-to-ten-tetrises).
+
 ## The most perfect tens from the same push (fixed 25 December, 07:15 UTC, after 500 games a level to try the program, before any that count)
 
 Point 18's target B, for hunts. [Today's approved rule](RESULTS.md#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it) makes the odds softmax(strength x ln chance). At the same push, how many more tens can another rule make?

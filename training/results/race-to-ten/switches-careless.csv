@@ -1,0 +1,4 @@
+player,tries,topped_out_pct,pieces_when_finished,pieces_to_a_finish,error,less_the_first,error,lines_otherwise,cells_left,topped_out_by_choice
+both switches on,20000,6.07,119.21,123.08,0.43,,,26.0,43.2,0
+both off,20000,6.74,120.06,123.81,0.43,+0.72,0.23,26.4,43.0,872
+told 10 x to go + 40,20000,25.30,122.95,138.38,0.45,+15.30,0.38,25.9,44.5,4290

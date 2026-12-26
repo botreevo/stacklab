@@ -6806,6 +6806,18 @@ Turbo8, asked by the coordinator, from Turbo4's states. With today's search, Tur
 - **What I expect:** little. From `d1` look-ahead made better players without search per update but not per hour, and with search showed no clear gain. These networks are less far along, which is the reason to try.
 - **Time:** 15 core-hours at about 05:50 UTC, 20 at about 11:15. A network's 20,000 games take about 1.8 core-hours.
 
+**At 15 core-hours (08:32 UTC, Turbo6 played the games): nothing stops, and the reading at 20 decides as planned.** One standard error, two seeds a mean ([numbers](results/tens/longer/ahead-columns-15h.csv)):
+
+| 20,000 deals, `today` | Seed 7 | Seed 8 | Mean | Less the controls |
+|---|---:|---:|---:|---:|
+| Rows, more of the same (controls) | 1.184% | 1.184% | 1.184 ± 0.007% | |
+| Rows, look-ahead | 1.166% | 1.182% | 1.174 ± 0.007% | -0.008 ± 0.009 |
+| Columns, more of the same | 1.205% | 1.216% | 1.211 ± 0.008% | +0.027 ± 0.009 |
+
+- **Look-ahead** is behind by 0.9 errors, and both seeds are behind. That isn't the two errors that would stop it.
+- **The controls** have gained 0.004 ± 0.009 points since 10 core-hours, after 0.040 between 5 and 10.
+- **Columns** have gained 0.025 ± 0.009 since 10, where they were level with rows. That's 2.9 errors, as is their lead over the rows, but this isn't the reading that decides, and both seeds' games are on the same deals each time.
+
 ## One shared first layer: self-play for all three goals on top (fixed 26 December, 01:55 UTC, before any of this training)
 
 **Question:** the shared networks were only ever taught. If all three goals go on by playing their own games, does the shared layer hold them back, and do they reach today's best with search?

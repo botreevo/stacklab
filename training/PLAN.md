@@ -1801,6 +1801,20 @@ Asked for by the coordinator. `ten-ending-4` with `BELIEVE=1.5` throughout, and 
 
 **When to confirm it (the coordinator's rule, written 13:18 UTC, before any of these games was read):** fresh deals are opened only if `deep90` leads `taught90` on the 40,000 by over two errors and by at least 2% of the tens. Then it's `deep90` against `taught90` alone on 64,000,000 to 64,039,999, without `fourth40`. Otherwise the answer is "no clear gain from 6.5 times the time", and it stops there: the network is the limit then, not the search. This replaces the marks against `fourth40` above. That lead is still reported.
 
+**Read (17:29 UTC): it goes ahead.** `deep90` leads `taught90` by 0.057 ± 0.009 points on the 40,000 deals, 6.7 errors, which is 4.5% more tens. The rule asked for two errors and 2%.
+
+| Deals 56,000,000 to 56,039,999 | Perfect tens, luck out | Luck left in | Time a move, by turns |
+|---|---:|---:|---:|
+| `taught90` | 1.276 ± 0.007% | 1.285 ± 0.017% | 2.6 ms |
+| `deep90` | **1.332 ± 0.008%** | 1.344 ± 0.017% | 17.1 ms |
+| `fourth40`, the old pruner (Turbo4's games) | 1.272 ± 0.007% | 1.278 ± 0.017% | 21.7 ms |
+
+- ± is one standard error. No wild claims in any of the 120,000 games, and the largest luck of a single piece with over 11 to come was a plain 0.008.
+- **It leads `fourth40` by 0.061 ± 0.009,** 6.6 errors, in 0.79 of the time. `taught90` is level with `fourth40`, 0.004 ± 0.010, in an eighth of it.
+- **The boards promised 2.3%, half of what the games gave,** so "looking deeper may have little left to give" above was too gloomy. My guess was 0.03 over each.
+- Turbo3 played the last 7,500 deals. 250 games of each player, played on both machines, came out the same.
+- Data: [both](results/tens/pruner/deep-56m.csv), [the sturdy way](results/tens/pruner/deep-56m-sturdy.csv), which the figures above use. Next: `deep90` against `taught90` on 64,000,000 to 64,039,999, read once when all are in, for over two errors.
+
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
 By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and about 30% of today's time turns out to be free.** Nothing here has been played for score.

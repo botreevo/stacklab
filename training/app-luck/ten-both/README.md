@@ -36,6 +36,26 @@ A is `ten-ending-4`, B is today's network, C is the average. All three are asked
 
 36,000 strong games and 60,000 untidy ones. A board's mirror image shows the same, where the app until now shows 0.03 to 0.25%.
 
+## Jumps and hopeless boards
+
+**How often the claim falls to under a fifth in one step,** in 7,200 hunts at +12, a third of them led by C, a third by B and a third by the app until now:
+
+| | The app until now | A | B | C |
+|---|---:|---:|---:|---:|
+| Plain play | 0.50% | 0.01% | 0.01% | 0.01% |
+| The player changes sides | 4.17% | 0.18% | 0.22% | 0.20% |
+| Careless, one landing in ten | 1.18% | 0.51% | 0.66% | 0.56% |
+
+**Hopeless boards called likely:** landings where it says 1% or more and an unrelated network, both ways round, says a tenth of that or less.
+
+| | Landings looked at | The app until now | A | B | C |
+|---|---:|---:|---:|---:|---:|
+| Strong games | 1.30 million | 15 | 22 | 4 | **2** |
+| Untidy | 3.17 million | 41 | 75 | 14 | **7** |
+| Began at luck +20 | 1.03 million | 26 | 67 | 14 | **6** |
+
+The two networks are seldom wrong about the same board, so the average brings the worst claims down.
+
 ## What it costs, and what stays weak
 
 - **A second network,** 104 KB, and twice the network time. With level edges both networks are asked both ways, four times the time.

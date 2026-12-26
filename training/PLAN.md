@@ -7516,3 +7516,27 @@ Turbo1, asked by the coordinator, from Turbo4's [recipe](tools/tenscratch.sh). I
 - The arms trained on a machine that restarted twice. Each time the runs went on from their saves, and the updates trained again matched the old log to the last digit.
 
 **What I expect:** giving up costs less than half of the lead, as Turbo6 finds that these networks gain in games that never look bad. Starts part-way give between -1% and +2% more tens. In the race they did best where play had gone wrong, and most tens here come from games that never do.
+
+## A trained dealer with a price on unlikely luck (fixed 26 December, 20:15 UTC, before any hunt by it)
+
+By Turbo5, asked by the coordinator. Research for [target B](#what-counts-decided-by-andrew-23-december-sydney), nothing for the app.
+
+**The question:** what lies between [`small-1.bin`](RESULTS.md#turbo5s-small-trained-dealer-on-10000-hunts-a-level), thrifty with push but with pieces 1 in 32,000 at +10, and [the limit on unlikeliness](RESULTS.md#a-limit-on-how-unlikely-a-hunt-is-against-the-same-push), thrifty with luck but not with push? Is there a price that makes more tens than the approved design at the same push, with a typical 1 in N no worse?
+
+- **The dealer** ([`src/dealp.h`](src/dealp.h)): every hunt starts with small-1's push, 100 x (0.0425 x level)², and also pays a price for unlikely luck. It deals what makes most of the chance of a ten less price x (sum of p ln 7p), now and later. One network, 1,069 weights, for every level and every price from 0.01 to 1. The player is blind to it, and there's no switch at any level: at 0 there's nothing to spend, whatever the price.
+- **Below 0** it makes least of the chance plus a hundredth of the price, since only about 1 fair hunt in 100 is at stake.
+- **Training** ([`src/dealptrain.c`](src/dealptrain.c)): from random weights on the 34,000 practice hunts kept from the earlier dealers (3,000,000 to 3,057,999), then again with 8,000 of its own at random levels and prices (3,060,000 on). A third round if tens at any level on the development hunts move by over two errors.
+- **Solving a deal:** small-1's way of finding the best x can jump about when a deal wants nearly all the purse. This one halves in on it instead. Against a slow search on 400 made-up deals it loses 0.00001 of the worth above 0 and 0.0001 below.
+- **Choosing the price:** on 1,000 hunts a level from 610,000 on, where small-1 was looked at too. One price for all levels if one will do. If not, one smooth curve of the level, and I say so.
+- **The count that matters:** 5,000 new hunts a level from 1,240,000 on at +1, +2, +5, +10 and +20, played once. The approved design, small-1, the chosen price, and one price on either side of it, all on the same hunts with the same player and simulator. Then 2,000 at -1, -2 and -5 for the chosen price and small-1, and the approved design at -5.
+- **Given for each:** tens, push, 1 in N (typical and 95th percentile), its mean ln, and the best piece's odds in the strongest deal.
+
+**It beats the approved design** if, on those hunts:
+
+- tens are ahead by over two errors, paired by hunt, at +2, +5 and +10, and not behind by over two at +1 and +20;
+- its push is no more than 3% over the approved design's at any level;
+- its typical 1 in N is no higher than the approved design's at any level. Within one error of the median counts as level.
+
+If it passes at some levels only, I list which. If no price passes, the curve of tens against 1 in N at each level is the result.
+
+**What I expect:** a pass at +5 and +10 with 35 to 40% and 82 to 86%. At +1 and +2 the push is what binds, so there the price should hardly matter.

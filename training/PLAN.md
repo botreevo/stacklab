@@ -7572,6 +7572,8 @@ If it passes at some levels only, I list which. If no price passes, the curve of
 
 **A third round, 26 December, 21:50 UTC, still before any test hunt.** The two numbers barely helped at +20: 96.9% at a price of 0.1 where the approved design makes 99.5% on the same development hunts. The estimate is too hopeful. It puts a hunt at +20 and 0.05 at 0.87 where hunts really come to 0.68. So a third network trains on 8,000 more hunts of its own (3,110,000 on), and 15% of the aim is how the hunt really ended (`ENDS`). This is the last change. The test takes the third network or the second, whichever does better on the development hunts.
 
+**What's tested, fixed 26 December, 22:10 UTC, before any test hunt:** the third network, `results/luck/trained/priced-1.bin`, which was 2.6 ± 0.8 points better at +20 at a price of 0.05 and level elsewhere. The price is **0.1** at every level, where the mean ln(1 in N) is about the approved design's, with 0.05 and 0.13 on either side. On the development hunts none of them passes every mark, so I don't expect one to here. At 0.1 a typical hunt at +10 was 1 in 141 against 97, and at 0.13, where the typical hunts match, it made 80% against 78%. At +20 every price was behind.
+
 **What I expect:** a pass at +5 and +10 with 35 to 40% and 82 to 86%. At +1 and +2 the push is what binds, so there the price should hardly matter.
 
 ## Perfect tens: training games that search (fixed 26 December, 21:33 UTC, in the training's first minutes and before any game that counts)

@@ -15,6 +15,7 @@
    WORTH=net: the trained dealer (dealernet.h), DEALER=file, S the level. S below 0: each game has a level of its own, from .5 to 22, for practice. S below 0 with WORTH=tilt: each game has a K of its own, from 2 to 5,000
    WORTH=purse: the same budget for every hunt by the trained dealer (pursenet.h), DEALER=file. S=0: each game has a budget of its own, for a level from .5 to 22
    WORTH=dealv: the small trained dealer, one rule above and below level 0 (dealv.h), DEALER=file. S the budget, below 0 for a level below 0. S=0: a budget of its own for each game, on either side
+   WORTH=dealp: the trained dealer with a price on unlikely luck too (dealp.h), DEALER=file, PRICE from .01 to 1. S as with dealv. S=0: a budget and a price of its own for each game
    BOARDS=file, with DUMP: the board before each of its deals, twenty uint16 from the top
    FEEL=file: every deal's odds, for tools/feelluck.py: game, pieces to come, the piece, seven odds
    KEEP=file: every deal but the third from last, for src/dealertrain.c (Deal in dealernet.h)
@@ -29,6 +30,8 @@
 static Purse purseNet;
 #include "dealv.h"
 static DealV dealV;
+#include "dealp.h"
+static DealP dealP;
 #include "dealernet.h"
 static Dealer dealer;
 static int worksOf(const Board*b){int n=0;static Board a[MAXC];for(int q=0;q<7;q++){int m=choices(b,q,a),ok=0;for(int j=0;j<m&&!ok;j++)ok=exact(a+j,2)>0;n+=ok;}return n;} // the types that keep a ten third from last
@@ -43,11 +46,11 @@ static void byTable(const double*q,int h,double*w){double v[7],x[2][7],j[2];int 
  for(int s=0;s<2;s++){for(int i=0;i<7;i++)x[s][i]=s*2.5*((i==top)-1/7.);j[s]=climb(v,x[s]);}memcpy(w,x[j[1]>j[0]],7*sizeof*w);}
 int main(int argc,char**argv){
  assert(argc==6);double s=atof(argv[1]);int first=atoi(argv[2]),games=atoi(argv[3]),look=atoi(argv[4]);char*both[]={argv[3],argv[4],argv[5],getenv("DEALMODEL"),0};int own=both[3]!=0;char*plus=own?strchr(both[3],'+'):0;if(plus)*plus=0,both[4]=plus+1;setup(own?plus?5:4:3,both);tenSetup();searchSetup();pushSetup();double under=getenv("UNDER")?atof(getenv("UNDER")):.001,slip=getenv("SLIP")?atof(getenv("SLIP")):0;
- int solved=tenDepth;assert(solved==8);char*worth=getenv("WORTH");int tilt=worth&&!strcmp(worth,"tilt"),table=worth&&!strcmp(worth,"table"),bend=worth&&!strcmp(worth,"bend"),net=worth&&!strcmp(worth,"net"),budget=worth&&!strcmp(worth,"budget"),small=worth&&!strcmp(worth,"dealv"),trained=small||(worth&&!strcmp(worth,"purse")),byChance=worth&&!tilt&&!table&&!bend&&!net&&!budget&&!trained,third=getenv("THIRD")!=0;double raise=getenv("RAISE")?atof(getenv("RAISE")):1;FILE*feel=getenv("FEEL")?fopen(getenv("FEEL"),"wb"):0;FILE*dump=getenv("DUMP")?fopen(getenv("DUMP"),"wb"):0;FILE*boards=dump&&getenv("BOARDS")?fopen(getenv("BOARDS"),"wb"):0;static double left[101][4],step[9][4];double spent=0;long long moves=0;
- if(trained){assert(small?vRead(&dealV,getenv("DEALER")):purseRead(&purseNet,getenv("DEALER")));budget=1;budSign=small&&s<0?-1:1;}else if(budget){budgetSetup(getenv("TABLE"),getenv("PACE"));budSign=s<0?-1:1;}double purse=0;float ps7[7];FILE*twin=getenv("TWIN")?fopen(getenv("TWIN"),"wb"):0;assert(!own||(!net&&!trained&&!getenv("KEEP")));assert(!twin||(own&&!worth));
+ int solved=tenDepth;assert(solved==8);char*worth=getenv("WORTH");int tilt=worth&&!strcmp(worth,"tilt"),table=worth&&!strcmp(worth,"table"),bend=worth&&!strcmp(worth,"bend"),net=worth&&!strcmp(worth,"net"),budget=worth&&!strcmp(worth,"budget"),withPrice=worth&&!strcmp(worth,"dealp"),small=withPrice||(worth&&!strcmp(worth,"dealv")),trained=small||(worth&&!strcmp(worth,"purse")),byChance=worth&&!tilt&&!table&&!bend&&!net&&!budget&&!trained,third=getenv("THIRD")!=0;double raise=getenv("RAISE")?atof(getenv("RAISE")):1;FILE*feel=getenv("FEEL")?fopen(getenv("FEEL"),"wb"):0;FILE*dump=getenv("DUMP")?fopen(getenv("DUMP"),"wb"):0;FILE*boards=dump&&getenv("BOARDS")?fopen(getenv("BOARDS"),"wb"):0;static double left[101][4],step[9][4];double spent=0;long long moves=0;
+ if(trained){if(withPrice)assert(getenv("PRICE")||s==0);assert(withPrice?pRead(&dealP,getenv("DEALER")):small?vRead(&dealV,getenv("DEALER")):purseRead(&purseNet,getenv("DEALER")));budget=1;budSign=small&&s<0?-1:1;}else if(budget){budgetSetup(getenv("TABLE"),getenv("PACE"));budSign=s<0?-1:1;}double purse=0;float ps7[7],price=withPrice&&getenv("PRICE")?atof(getenv("PRICE")):0;FILE*twin=getenv("TWIN")?fopen(getenv("TWIN"),"wb"):0;assert(!own||(!net&&!trained&&!getenv("KEEP")));assert(!twin||(own&&!worth));
  if(table){FILE*f=fopen(getenv("TABLE"),"r");assert(f&&fscanf(f,"%lf%lf%lf%lf",&priced,lastY+1,lastY+2,lastY+3)==4);for(int h=4;h<=100;h++)for(int k=0;k<=240;k++)assert(fscanf(f,"%lf",leaves[h]+k)==1);fclose(f);}
  FILE*keep=getenv("KEEP")?fopen(getenv("KEEP"),"wb"):0;if(net)assert(dealRead(&dealer,getenv("DEALER")));double every=s,secs=0;long deals=0;
- for(int g=first;g<first+games;g++){double peak=0;purse=fabs(s);if(trained&&s==0){double level=.5*pow(44,(mix64(g+0x1e7e1ull)>>11)*0x1p-53);purse=.180625*level*level;if(small){budSign=mix64(g+0x51617ull)&1?1:-1;if(dealV.cost){double b=3.8*((mix64(g+0x1e7e1ull)>>11)*0x1p-53);purse=b*b;}}}
+ for(int g=first;g<first+games;g++){double peak=0;purse=fabs(s);if(trained&&s==0){double level=.5*pow(44,(mix64(g+0x1e7e1ull)>>11)*0x1p-53);purse=.180625*level*level;if(small){budSign=mix64(g+0x51617ull)&1?1:-1;if(withPrice)price=pPractice((mix64(g+0x9e1ceull)>>11)*0x1p-53);if(dealV.cost){double b=3.8*((mix64(g+0x1e7e1ull)>>11)*0x1p-53);purse=b*b;}}}
   if(every<0&&(net||tilt)){double u=(mix64(g+0x1e7e1ull)>>11)*0x1p-53;s=tilt?2*pow(2500,u):.5*pow(44,u);}float force=net?dealStrength(&dealer,s):0;
   Pieces r={mix64(g+0x9c57ull)},blunder={mix64(g+0x51199ull)};Board b={0};Push t={0};int works=0,floored=0,dealt=0,there=0;double ms3=0,ten3=0,due3=0;
   for(int h=100;h>=3;h--){
@@ -59,7 +62,7 @@ int main(int argc,char**argv){
    tenDepth=solved;if(!(top>0))break;
    if(h==3){for(int q=0;q<7;q++)works+=best[q]>0;assert(works<=4);
     if(third){assert(!pushEach);for(int q=0;q<7;q++)assert(!(best[q]>0)||fabs(best[q]-top)<1e-6*top); // whichever works, the ten is then sure, so all that work are worth the same
-     float gap,spent3;dealLast(&dealer,works,force,&gap,&spent3);double y=net?gap:budget?small&&dealV.cost?(budMode=5,budLast(works,purse/2)):budLast(works,purse):table?s*lastY[works&3]:tilt?raise*log1p(s):bend?raise/(1+s):byChance?s:-s*log(under),in=y*(1-works/4.),out=-y*works/4.,a=works*exp(in-fmax(in,out)),z=(4-works)*exp(out-fmax(in,out)); // apart by y: worths ln 1 and ln UNDER, or 1 and 0, or ln(1+S) and 0
+     float gap,spent3;dealLast(&dealer,works,force,&gap,&spent3);double y=net?gap:budget?withPrice?pGap(works,sqrt(purse),price,budSign):small&&dealV.cost?(budMode=5,budLast(works,purse/2)):budLast(works,purse):table?s*lastY[works&3]:tilt?raise*log1p(s):bend?raise/(1+s):byChance?s:-s*log(under),in=y*(1-works/4.),out=-y*works/4.,a=works*exp(in-fmax(in,out)),z=(4-works)*exp(out-fmax(in,out)); // apart by y: worths ln 1 and ln UNDER, or 1 and 0, or ln(1+S) and 0
      if(dump){int head[3]={g,3,-1};float f[7];for(int q=0;q<7;q++)f[q]=best[q]>0;fwrite(head,4,3,dump);fwrite(f,4,7,dump);if(boards)for(int y=0;y<20;y++){uint16_t row=b.rows[y];fwrite(&row,2,1,boards);}}
      there=1;ms3=(works*in*in+(4-works)*out*out)/4;ten3=a/(a+z);due3=(works?ten3*log(4*ten3/works):0)+(works<4&&ten3<1?(1-ten3)*log(4*(1-ten3)/(4-works)):0);left[3][0]++;left[3][1]+=ms3;}
     break;}
@@ -70,7 +73,9 @@ int main(int argc,char**argv){
      dealOdds(&dealer,u,force,xs,ps);for(int q=0;q<7;q++)w[q]=xs[q];}
     clock_gettime(CLOCK_MONOTONIC,&t1);secs+=t1.tv_sec-t0.tv_sec+1e-9*(t1.tv_nsec-t0.tv_nsec);deals++;}
    if(table){double c[7];for(int q=0;q<7;q++)c[q]=fmin(1,12.25*best[q]);byTable(c,h,w);}
-   if(small){struct timespec b0,b1;clock_gettime(CLOCK_MONOTONIC,&b0);VCurve c[7];float xs[7];for(int q=0;q<7;q++)if(!(best[q]>0))vDead(c+q);else if(h==4)vLast(lround(4*exp(d.lnq[q])),budSign,dealV.cost,c+q);else vCurve(&dealV,d.lnq[q],h-1,budSign,c+q,0);
+   if(withPrice){PCurve c[7];float xs[7],luck;for(int q=0;q<7;q++)if(!(best[q]>0))pDead(c+q);else if(h==4)pLast(lround(4*exp(d.lnq[q])),c+q);else pCurve(&dealP,d.lnq[q],h-1,price,budSign,c+q,0);
+    purse=fmax(0,purse-pDeal(c,purse,price,budSign,xs,ps7,6,&luck));for(int q=0;q<7;q++)w[q]=xs[q];}
+   else if(small){struct timespec b0,b1;clock_gettime(CLOCK_MONOTONIC,&b0);VCurve c[7];float xs[7];for(int q=0;q<7;q++)if(!(best[q]>0))vDead(c+q);else if(h==4)vLast(lround(4*exp(d.lnq[q])),budSign,dealV.cost,c+q);else vCurve(&dealV,d.lnq[q],h-1,budSign,c+q,0);
     purse=fmax(0,purse-vDeal(c,purse,budSign,dealV.cost,xs,ps7,50));for(int q=0;q<7;q++)w[q]=xs[q];clock_gettime(CLOCK_MONOTONIC,&b1);budUsed+=b1.tv_sec-b0.tv_sec+1e-9*(b1.tv_nsec-b0.tv_nsec);budN++;}
    else if(trained){struct timespec b0,b1;clock_gettime(CLOCK_MONOTONIC,&b0);PurseCurve c[7];float xs[7];for(int q=0;q<7;q++){if(!(best[q]>0)){c[q].z=-99;continue;}if(h==4)purseLast(lround(4*exp(d.lnq[q])),c+q);else{float f[64];for(int j=0;j<64;j++)f[j]=((float)d.f[q][j]-purseNet.mean[j])*purseNet.scale[j];purseChance(&purseNet,f,d.lnq[q],h-1,c+q,0);}}
     purse=fmax(0,purse-purseDeal(c,purse,xs,ps7,50));for(int q=0;q<7;q++)w[q]=xs[q];clock_gettime(CLOCK_MONOTONIC,&b1);budUsed+=b1.tv_sec-b0.tv_sec+1e-9*(b1.tv_nsec-b0.tv_nsec);budN++;}

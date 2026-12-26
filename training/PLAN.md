@@ -1815,6 +1815,23 @@ Asked for by the coordinator. `ten-ending-4` with `BELIEVE=1.5` throughout, and 
 - Turbo3 played the last 7,500 deals. 250 games of each player, played on both machines, came out the same.
 - Data: [both](results/tens/pruner/deep-56m.csv), [the sturdy way](results/tens/pruner/deep-56m-sturdy.csv), which the figures above use. Next: `deep90` against `taught90` on 64,000,000 to 64,039,999, read once when all are in, for over two errors.
 
+## Perfect tens: most of the deep search's gain at 5 ms a move? (written 26 December, 20:00 UTC, before `deep90`'s confirmation was read)
+
+Asked for by the coordinator. `deep90` takes 17 ms a move where `taught90` takes 2.6. Which of its decisions carry the gain, and can they be had alone? Same network and pruner throughout, `BELIEVE=1.5`; only the search differs.
+
+**A first look, at the 23,000 boards `deep90` was picked on:** half of what it gains on paper, 1.2 of 2.3%, comes with 35 pieces or fewer to come, which take 14% of its extra time. [By pieces to come](results/tens/pruner/where-first.txt). Turbo8 found the same with the network and pruner before these, as [`late25`](RESULTS.md#perfect-tens-the-free-time-spent-late-in-the-game-promises-14-just-under-the-mark). It changes `taught90`'s landing on 2.4% of what's at stake.
+
+1. **Where the gain is:** about 100,000 fresh boards from `taught90`'s games on 64,920,000 to 64,949,999. [Fifteen settings](results/tens/pruner/settings-where.txt), from `taught90` to `deep90`, that go deeper on narrower or wider ties. Each landing is judged as before, by a search four pieces ahead ending in columns 8. Read by pieces to come and by closeness.
+2. **One setting:** any of the fifteen, or `taught90` with one of them from 25, 35 or 50 to come. Of those that take at most 5 ms by turns on quiet games, the two that gain most on paper play 20,000 development deals from 56,000,000, where both ends of the range are already played. The better one there is kept. If neither is ahead of `taught90` there, it stops.
+3. **Confirmation:** that one against `taught90` on 65,000,000 to 65,059,999, 60,000 whole games each, read once. The mark: over two errors ahead.
+4. **Does the pruner throw away what `deep90` would pick?** The setting `kept98` is `deep90` with .98 of the odds kept, not .90. If it gains over 1% more on paper by over two errors, a pruner taught by the stronger player is worth a plan. If not, that's closed.
+
+**Added at 20:28 UTC, before any of these boards was scored:** `near067`, Turbo2's setting, `taught90` with near ties within 6.7% and not 2.5%. On 20,000 other deals it leads `taught90` by 0.020 ± 0.004 points at 1.4 times the time. It plays the development games whatever the boards say of it: that's the one to beat.
+
+**If `deep90` doesn't confirm,** steps 2 and 3 are dropped, and 1 and 4 say whether search or the network is the limit.
+
+**My guess:** two thirds of the gain at 5 ms, nearly all of it late, and nothing from the pruner.
+
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
 By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and about 30% of today's time turns out to be free.** Nothing here has been played for score.
@@ -2029,6 +2046,8 @@ By Turbo2, asked by the coordinator. Twice before, averages gained nothing with 
 - **If neither does,** averaging is closed for tens with search.
 
 **What I expect:** about 1% more tens for either, short of the mark.
+
+**Read once, 20:23 UTC: neither passes, so averaging is closed for tens with search.** [Results](RESULTS.md#averaging-the-newest-networks-gains-little-with-search-the-same-time-spent-looking-gains-as-much). The deals from 73,000,000 stay unread.
 
 ## Do two networks from separate random starts play better together with search? (fixed 26 December, 00:59 UTC, before any of its games but 250 to test the program)
 
@@ -7213,7 +7232,7 @@ Turbo7, asked by the coordinator. [Alone it loses more hunts early](RESULTS.md#t
 - Read once, when all are in. [`tools/tenquarrel.sh`](tools/tenquarrel.sh), [`tools/tenquarrel.py`](tools/tenquarrel.py).
 - **Read 26 December, 19:39 UTC: unsettled by the marks, +0.71 ± 0.43%, but no blunders.** [Result](RESULTS.md#ten-ending-4s-early-landings-arent-blunders-they-make-at-least-as-many-tens-as-the-present-networks).
 
-## The careless network in the app's pair, on data nobody has read (fixed 26 December, 19:48 UTC, before any of it was played)
+## The careless network in the app's pair, on data nobody has read (fixed 26 December, 19:41 UTC, before any of it was played)
 
 Turbo7, asked by the coordinator. [`ten-careless-1`](RESULTS.md#training-with-careless-games-in-it-cures-most-of-the-hopeless-boards-called-likely-at-no-cost-in-perfect-tens) in `ten-ending-4`'s place in the app's average looked better on careless wrecks (+1.42 ± 0.57) and lost fewer games early (184 ± 62 of 20,000), but it was the best of four read on the same data. New pair: it and `ten-ending-2`. Present pair: `ten-ending-4` and `ten-ending-2`. Each network by the lower edge and under its cap, averaged in the logarithm.
 
@@ -7508,3 +7527,27 @@ Turbo1, asked by the coordinator, from Turbo4's [recipe](tools/tenscratch.sh). I
 - The arms trained on a machine that restarted twice. Each time the runs went on from their saves, and the updates trained again matched the old log to the last digit.
 
 **What I expect:** giving up costs less than half of the lead, as Turbo6 finds that these networks gain in games that never look bad. Starts part-way give between -1% and +2% more tens. In the race they did best where play had gone wrong, and most tens here come from games that never do.
+
+## A trained dealer with a price on unlikely luck (fixed 26 December, 20:15 UTC, before any hunt by it)
+
+By Turbo5, asked by the coordinator. Research for [target B](#what-counts-decided-by-andrew-23-december-sydney), nothing for the app.
+
+**The question:** what lies between [`small-1.bin`](RESULTS.md#turbo5s-small-trained-dealer-on-10000-hunts-a-level), thrifty with push but with pieces 1 in 32,000 at +10, and [the limit on unlikeliness](RESULTS.md#a-limit-on-how-unlikely-a-hunt-is-against-the-same-push), thrifty with luck but not with push? Is there a price that makes more tens than the approved design at the same push, with a typical 1 in N no worse?
+
+- **The dealer** ([`src/dealp.h`](src/dealp.h)): every hunt starts with small-1's push, 100 x (0.0425 x level)², and also pays a price for unlikely luck. It deals what makes most of the chance of a ten less price x (sum of p ln 7p), now and later. One network, 1,069 weights, for every level and every price from 0.01 to 1. The player is blind to it, and there's no switch at any level: at 0 there's nothing to spend, whatever the price.
+- **Below 0** it makes least of the chance plus a hundredth of the price, since only about 1 fair hunt in 100 is at stake.
+- **Training** ([`src/dealptrain.c`](src/dealptrain.c)): from random weights on the 34,000 practice hunts kept from the earlier dealers (3,000,000 to 3,057,999), then again with 8,000 of its own at random levels and prices (3,060,000 on). A third round if tens at any level on the development hunts move by over two errors.
+- **Solving a deal:** small-1's way of finding the best x can jump about when a deal wants nearly all the purse. This one halves in on it instead. Against a slow search on 400 made-up deals it loses 0.00001 of the worth above 0 and 0.0001 below.
+- **Choosing the price:** on 1,000 hunts a level from 610,000 on, where small-1 was looked at too. One price for all levels if one will do. If not, one smooth curve of the level, and I say so.
+- **The count that matters:** 5,000 new hunts a level from 1,240,000 on at +1, +2, +5, +10 and +20, played once. The approved design, small-1, the chosen price, and one price on either side of it, all on the same hunts with the same player and simulator. Then 2,000 at -1, -2 and -5 for the chosen price and small-1, and the approved design at -5.
+- **Given for each:** tens, push, 1 in N (typical and 95th percentile), its mean ln, and the best piece's odds in the strongest deal.
+
+**It beats the approved design** if, on those hunts:
+
+- tens are ahead by over two errors, paired by hunt, at +2, +5 and +10, and not behind by over two at +1 and +20;
+- its push is no more than 3% over the approved design's at any level;
+- its typical 1 in N is no higher than the approved design's at any level. Within one error of the median counts as level.
+
+If it passes at some levels only, I list which. If no price passes, the curve of tens against 1 in N at each level is the result.
+
+**What I expect:** a pass at +5 and +10 with 35 to 40% and 82 to 86%. At +1 and +2 the push is what binds, so there the price should hardly matter.

@@ -1,28 +1,20 @@
-"""Where one perfect-ten network gains on another with search (PLAN.md): python3 tools/tenwhere.py OUT FIRST GAMES BASE=NAME,NAME... GROUP=NAME,NAME...   from tools/tentime.sh's files, no new games
-what=alive: % of games in which ten is still possible with `at` to come, and each group's lead over BASE, game by game.
-what=tens: perfect tens in % of all games, from the games whose own claim fell at its lowest (90 to 20 to come) to between `at` and `to` times that network's average claim at that point; and the lead.
-what=truth: the final chance less the luck from there, over what the network claimed, on boards it claims between `at` and `to` times its average. One standard error beside each."""
-import csv, sys, numpy as np
-O, first, M = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); G = {g.split('=')[0]: g.split('=')[1].split(',') for g in sys.argv[4:]}; base = next(iter(G))
-def load(n):
-    V, L, C, g = np.zeros((M, 101), 'f4'), np.zeros((M, 101), 'f4'), np.zeros(M), 0
-    for f in range(first, first + M, 250):
-        p = f'{O}/{n}-{f}'; t = np.fromfile(p + '.trace', '<f4').reshape(-1, 4); a = 0
-        for r, z in zip(csv.DictReader(open(p + '.csv')), np.flatnonzero(t[:, 0] == 0)):
-            m = t[a:z]; a = z + 1; h = m[:, 0].astype(int); V[g, h] = m[:, 1]; L[g, h] = m[:, 2]; C[g] = float(r['chance']); g += 1
-    V *= 1225; L *= 1225; m = V.mean(0); low = np.min([V[:, h] / m[h] for h in range(20, 91)], 0); return V, L.cumsum(1), C * 1225, m, low
-D = {n: load(n) for l in G.values() for n in l}; se = lambda x: x.std(ddof=1) / M ** .5
-def show(what, at, to, f):
-    b = np.mean([f(*D[n]) for n in G[base]], 0); print(what, at, to, base, '%.4g,%.2g,,' % (b.mean(), se(b)), sep=',')
-    for g in list(G)[1:]: x = np.mean([f(*D[n]) for n in G[g]], 0); print(what, at, to, g, '%.4g,%.2g,%+.3g,%.2g' % (x.mean(), se(x), (x - b).mean(), se(x - b)), sep=',')
-print('what,at,to,group,value,se,lead,se')
-for h in 70, 60, 50, 40, 30, 20, 12: show('alive', h, '', lambda V, L, C, m, low: 100. * (V[:, h] > 0))
-for a, z in (0, .1), (.1, .25), (.25, .5), (.5, 99): show('tens', a, z, lambda V, L, C, m, low: np.where((low >= a) & (low < z), C, 0.))
-for s, e in (61, 90), (41, 60), (21, 40):
-    for a, z in (.03, .1), (.1, .3), (.3, 1), (1, 3):
-        for g in G:
-            num, den = np.zeros(M), np.zeros(M)
-            for n in G[g]:
-                V, L, C, m, _ = D[n]
-                for h in range(s, e + 1, 5): k = (V[:, h] >= a * m[h]) & (V[:, h] < z * m[h]); num += np.where(k, C - L[:, h], 0); den += np.where(k, V[:, h], 0)
-            q = num.sum() / den.sum(); print(f'truth {s}-{e} to come', a, z, g, '%.3f,%.2g,,' % (q, np.sum((num - q * den) ** 2) ** .5 / den.sum()), sep=',')
+import csv,sys,numpy as np
+"""How often setting Y changes setting X, and what the changes are worth, by pieces to come: python3 tools/tenwhere.py FOLDER X Y   from `tentime scores` (all0-3.csv) and `tentime judge` (judged0-3.csv)."""
+K=sys.argv[1];X,Y=sys.argv[2:4];A=[];J={}
+for i in range(4):
+    r=list(csv.DictReader(open(f'{K}/all{i}.csv')));A+=r
+    for x in csv.DictReader(open(f'{K}/judged{i}.csv')):J[x['board']]=x
+D=[]
+for a in A:
+    j=J.get(a['board']);rel=0
+    if j:
+        t=max(float(v) for k,v in j.items() if k!='board')
+        if t<=0:continue
+        rel=(float(j[Y])-float(j[X]))/t
+    c=float(a['count']);D.append((int(a['left']),c,rel,a[X]!=a[Y],float(a[X+'_ms']),float(a[Y+'_ms']),c/float(a['chance'])))
+D=np.array(D);L,c,g,ch,mx,my,w=D.T
+print('left boards  %of stake  changed%(by stake)  gain%/game  se   ms',X,Y,' share of extra time')
+T=(w*(my-mx)).sum()
+for lo,hi in [(11,15),(16,20),(21,25),(26,35),(36,50),(51,70),(71,85),(86,100),(11,100)]:
+    m=(L>=lo)&(L<=hi);G=89*100*(c*g)[m].sum()/c.sum();se=89*100*np.sqrt(((c*g)[m]**2).sum())/c.sum()
+    print(f'{lo:3d}-{hi:3d} {m.sum():6d} {100*c[m].sum()/c.sum():6.1f} {100*(c*ch)[m].sum()/c[m].sum():6.2f} {G:7.2f} {se:.2f}  {(w*mx)[m].sum()/w[m].sum():6.2f} {(w*my)[m].sum()/w[m].sum():6.2f} {100*(w*(my-mx))[m].sum()/T:6.1f}')

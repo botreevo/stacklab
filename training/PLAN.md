@@ -6546,3 +6546,25 @@ Turbo8, asked by the coordinator, from Turbo4's states. With today's search, Tur
 - **Sharing costs nothing much** if the shared pair is within 1% of the pair alone at 340 and tens, and within 10% at endless, or not told apart within two errors where that's wider. The gain over part 1's shared pair and the gap to today's best are given beside it.
 - **If the shared pair is still rising** (its last 4,000 updates gave tens or 340 without search over two errors), going on is worth it, and I'll say what it costs. A look without search at 4,000 and 8,000 changes nothing.
 - **What I expect:** endless gains most, several times its life, as a network of this shape trained only by its own games for 12,000 updates played a billion pieces without dying. 340 gains about 0.05, tens a few per cent. The shared pair ends about 1% behind the pair alone at 340 and doesn't reach `d1` at tens, which had far more training for that one goal.
+
+## Perfect tens from random weights: a falling rate, and a larger network (fixed 26 December, 02:04 UTC, before any of it was trained)
+
+Turbo3, asked by the coordinator, from Turbo4's [recipe](tools/tenscratch.sh) and states. One core a run, seeds 7 and 8 of each.
+
+**What's known.** The recipe holds its rate at .001 for tens and never lowers it. Turbo4 tried a finish falling to 3% from 48,000 to 60,000 updates: -0.008 ± 0.012 points (95%), only without search. These runs show none of the breaks Turbo7 saw from `d1`: in some 3,900 blocks of 100 updates the worst makes 58% of its run's mean, so breaks aren't a reason here. A larger network was tried by Turbo5 after an hour of teaching and 6,000 updates, a null. From random weights at this length it hasn't been.
+
+**1. A falling rate.** Rows only, seed 7 from 136,000 updates and seed 8 from 124,000, the last states kept. The rate falls in a straight line from .001 there to .0001 at 281,000, in steps of 1,000 updates. Nothing else changes, and the build is the same. **Controls:** Turbo4's own two runs going on at .001.
+- **Read at 281,000 updates,** about 20 core-hours on Turbo4's machine. At 207,000 it's looked at without search for a broken run only: with the rate still at half, a reading there says little about a finish.
+- **It helps** if the two seeds' mean is ahead of the controls' by over two errors, and both are ahead. **It doesn't** if the mean is level or behind. In between it's open, and I give the range.
+
+**2. A larger network,** from random weights, by the recipe from its first step: 24 channels, 36 for the rows, 96 hidden, 82,238 weights against 37,034. All three parts grow by half.
+- **At equal updates:** at 60,000 against Turbo4's rows only at 60,000 (1.141%), and at 134,000 against theirs at 133,000 and 134,000 (1.181%). **At equal core-hours:** its last network before 10 core-hours, against the same 1.181%, where hours are counted in the small one's updates, by the ratio of the two's times side by side on this machine.
+- **Leaves the ground?** All six of Turbo4's did. If a seed makes no tens by 1,500 updates, I say so and it counts as zero.
+- **It learns better** if it's ahead by over two errors at equal updates, both seeds ahead. **It's worth its cost** if that also holds at equal core-hours, and with search at equal time a move: it looks at fewer boards then, so the search is narrowed until a move takes the same time as the small one's, on the same games by turns, before any game that counts.
+- **Stops early** if at 60,000 its mean is behind the small one's at 60,000 by over two errors.
+
+**Judged only by full search:** `today`, no ending taught, the 20,000 deals from 50,000,000, luck out, paired by deal. The error of a difference between two pairs should be about 0.008 points, so two errors is about 1.4% more tens. Without search is only for spotting a broken run. The reading games are played after the training or on another machine, not beside it.
+
+**Two seeds** can't say how the next would do: seeds of one recipe have differed by 0.04 points. What wins here is a candidate for fresh deals.
+
+**What I expect:** the falling rate is worth 0 to 2%, as the model is already an average over 1,000 updates. The larger one is behind at equal hours at 10 and about level at equal updates.

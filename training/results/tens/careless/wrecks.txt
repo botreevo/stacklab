@@ -1,0 +1,4 @@
+scale 1.87 3930 boards
+new over ten-ending-4 careless, led, all +3.04±1.06 +0.05±0.15 +0.21±0.16
+new over the average careless, led, all +0.59±0.92 +1.18±0.48 +1.14±0.46
+new averaged over the average careless, led, all +1.43±0.59 +0.04±0.08 +0.12±0.08

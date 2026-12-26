@@ -1,0 +1,6 @@
+#!/bin/bash
+# Trains a perfect-ten network on with careless games in it, as models/hundred/ten-careless-1.bin was made from ten-ending-4 (PLAN.md, "A perfect-ten network that also knows bad boards"). One core, about 1.5 hours:
+#   tools/tencareless.sh OUT FROM.bin [RATE [FLAGS]]      RATE .00025, FLAGS "-DSIDE=1 -DCLUMSY=50". Its state is saved each 1,000 of the 20,000 updates: run it again to go on. FROM: a network by tools/tenscratch.sh with columns and its well on the left
+set -e; f=$(realpath $2); mkdir -p $1; cd "$(dirname "$0")/.."; T=$PWD; cd - > /dev/null; cd $1; export TEN_TABLE=$T/build/table10.bin FROM=$f TRAIN_RATE=${3:-.00025}
+[ -x tens ] || gcc -std=gnu11 -O3 -march=native -mprefer-vector-width=512 -fopenmp-simd -I$T/src -DWIDTH=16 -DCAP=100 -DROLL=0 -DSLIDING=0 -DDECAY=6000 -DBANDROWS=5 -DSPATIAL=1 -DDELTA=2 -DEXPECT=1 -DAVERAGE=1000 -DSURVIVAL=0 -DTEN=1 -DTENQUIT=0 -DRESTART=2 -DTRACE=.5f -DRATE=.001f -DLATEEACH=10 -DFAST=1 -DSWIFT=1 ${4:--DSIDE=1 -DCLUMSY=50} $T/src/pool.c -o tens -lm
+while :; do u=0; r=1; if [ -s at ]; then u=$(cat at); r="--resume state.bin"; awk -F, -v u=$u 'NR==1||(NF==7&&$1<=u)' training.csv > t; mv t training.csv; fi; [ $u -lt 20000 ] || break; TRAIN_STOP=$((u+1000)) ./tens $r 20000 >> out 2>> err; echo $((u+1000)) > at; done

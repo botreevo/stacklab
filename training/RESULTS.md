@@ -933,6 +933,35 @@ The same two taught networks at their other goals, **without search**, beside th
 
 8,192 races at 340, luck out. Endless by replays, two seeds each. 10,000 pieces from 16 million pieces of play each, with 91, 118 and 120 deaths. [Every number](results/shared-layers/four).
 
+## Training with careless games in it cures most of the hopeless boards called likely, at no cost in perfect tens
+
+26 December, Turbo5. [The plan and marks](PLAN.md#a-perfect-ten-network-that-also-knows-bad-boards-fixed-26-december-1428-utc-before-any-of-its-training) came first. `ten-ending-4` was trained on for 20,000 updates, 1.5 hours on one core, with blind slips in half its games, and asked about every board the way the app asks. **The new network, [`ten-careless-1`](models/hundred/ten-careless-1.bin), belongs in `ten-ending-4`'s place in [the app's average](app-luck/ten-both/README.md). Alone it isn't enough.**
+
+| | App's average now | New, averaged with `ten-ending-2` | New alone | `ten-ending-4` alone |
+|---|---:|---:|---:|---:|
+| Games lost within 45 pieces, luck 0, of the same 20,000 | 5,577 | **5,393** | 5,799 | 5,769 |
+| The same at luck +12, of 3,000 | 5 | 7 | 9 | 12 |
+| Truth on 3,930 wrecked boards, over the app's average | 0 | +0.10 ± 0.06 | **+1.08 ± 0.43** | +0.93 ± 0.43 |
+| On the 930 careless ones | 0 | **+1.42 ± 0.57** | +1.03 ± 0.92 | −2.46 ± 0.77 |
+| On strong players' boards | 0 | 0.00 ± 0.01 | −0.05 ± 0.02 | |
+| On untidy boards | 0 | 0.00 ± 0.01 | −0.05 ± 0.03 | |
+| Hopeless, of boards called likely against an unrelated network | 0 of 3 | 0 of 5 | **2 of 34** | 13 of 38 |
+| Perfect tens with search, 20,000 deals | | | 1.207 ± 0.010% | 1.208 ± 0.010% |
+
+± is one standard error. Truth is the likelihood of what happened, in hundredths of a point per ten made.
+
+- **In the average it passes everything:** behind in nothing by two errors, and 184 ± 62 fewer early losses on the same deals, 3.0 errors. It costs the app nothing: the same size and time, another file, and new curves.
+- **Alone it misses two marks:** 222 ± 71 more early losses than the app's average, and it's a shade less true on strong players' boards, by 2.5 errors. The first is `ten-ending-4`'s own weakness, and the training didn't touch it.
+- **Against `ten-ending-4` on all wrecked boards it's +0.21 ± 0.16,** where the mark asked for two errors. So that mark is missed. Nearly all of the gain is on careless boards, +3.04 ± 1.06.
+- **Hopeless boards** are landings where a network says 1% or more and an unrelated one a tenth of that, and 800 games for each of two leaders make at most a tenth of what's said. From 1.56 million landings on 10,000 untidy games of my own.
+- **Perfect tens didn't suffer:** −0.002 ± 0.013 points against `ten-ending-4`, both with the search and pruner of 24 December.
+- **Teaching both ways round costs 7%** of the perfect tens (−0.088 ± 0.014 points). Asking by the lower edge gives the same for nothing.
+- **The four versions:** half or a quarter of the games careless, or half the learning rate, all came out alike. The pick, by a rule fixed beforehand, was hardly better than the next two on my own wrecks, so it isn't special.
+
+**What it can't say:** the wrecks and played boards have now been read for five candidates, so a last check on boards nobody has read is still due. The network has no luck strengths yet. Careless play here is blind slips by a program, not people.
+
+[Perfect tens](results/tens/careless/tens-search.csv), [early losses](results/tens/careless/hunts.txt) and [every game](results/tens/careless/hunts.csv.gz), [wrecks](results/tens/careless/wrecks.txt), [Turbo2's scores on played boards](results/tens/careless/scores.txt), [hopeless boards](results/tens/careless/hopeless.txt), [the choice between the four](results/tens/careless/development-wrecks.txt), curves [averaged](results/tens/careless/curves-averaged.json) and [alone](results/tens/careless/curves-alone.json). Made by [`tools/tencareless.sh`](tools/tencareless.sh).
+
 ## The app's perfect-ten chance: two networks averaged are fooled least by wrecked boards
 
 Today's network and `ten-ending-4`, each asked the way its lower edge column says, then averaged in the logarithm. [The marks](PLAN.md) were fixed first; [the table and the files](app-luck/ten-both/README.md).

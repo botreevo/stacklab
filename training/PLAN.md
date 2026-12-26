@@ -6845,6 +6845,24 @@ Turbo8, asked by the coordinator, from Turbo4's states. With today's search, Tur
 - **If columns don't hold,** none of that starts, and the cores wait for the coordinator.
 - **Luck:** the largest single figure of each set is looked at first. If any is over 0.05, all sets are read by [`tensturdy.py`](tools/tensturdy.py), as on the second block before.
 
+**Columns against rows at 20 core-hours (12:02 UTC, all games in, read once): open.** Columns lead on both blocks, by over two errors on the second only. Perfect tens in %, luck out, ± one standard error. The largest luck of any game is 0.038 ([numbers](results/tens/longer/columns-20h.csv)).
+
+| | 50,000,000 | 50,020,000 | Both |
+|---|---:|---:|---:|
+| Columns 7, mirrored | 1.203 ± 0.009 | 1.231 ± 0.010 | 1.218 ± 0.007 |
+| Columns 8 | 1.200 ± 0.009 | 1.218 ± 0.010 | 1.209 ± 0.007 |
+| Rows only 7 | 1.194 ± 0.010 | 1.219 ± 0.010 | 1.206 ± 0.007 |
+| Rows only 8 | 1.191 ± 0.010 | 1.189 ± 0.010 | 1.190 ± 0.007 |
+| **Columns less rows** | +0.010 ± 0.009 | +0.021 ± 0.009 | **+0.016 ± 0.006** |
+| **Columns, 20 less 10 core-hours** | +0.018 ± 0.009 | +0.030 ± 0.009 | **+0.024 ± 0.006** |
+| Rows, 20 less 10 | +0.013 ± 0.009 | +0.014 ± 0.009 | +0.013 ± 0.006 |
+| Columns less `d1` | +0.071 ± 0.011 | +0.092 ± 0.011 | +0.082 ± 0.008 |
+
+- **The lead shrank on the first block,** from 0.027 at 15 core-hours to 0.010 at 20. Columns there went from 1.211 to 1.201 while rows went from 1.184 to 1.192, all within the noise of one reading. So the reading at 15 flattered columns.
+- **If the lead is real it's small,** about 1.3% more tens, and rests on two seeds a shape. Seeds of one shape differ by as much.
+- **Columns do still gain:** 3.8 errors on both blocks, over two on each. Rows gain about half as much, 2.1 errors on both.
+- **By the plan nothing starts,** and what the cores do next is the coordinator's choice.
+
 ## One shared first layer: self-play for all three goals on top (fixed 26 December, 01:55 UTC, before any of this training)
 
 **Question:** the shared networks were only ever taught. If all three goals go on by playing their own games, does the shared layer hold them back, and do they reach today's best with search?

@@ -444,7 +444,16 @@ That's 2.5 joint standard errors, but only for the luck of the deals. With one s
 - **More training probably helps, but it isn't shown:** the gain from 133,000 is 1.7 errors with the seeds' spread in it. By the deals alone it's 3.5, which speaks for these four networks and not for the recipe.
 - **It's level with seeds 7 and 8 at 281,000,** −0.007 ± 0.008 by the deals alone. So the gap between the two groups at 133,000 was probably mostly luck, as thought.
 - **A seed's place doesn't last:** seed 12 went from first to last. So a lead among networks this close says little about which seed to train further.
-- The networks at 5 core-hours, 106,000 updates, are read next. [Figures](results/tens/from-scratch-fresh-seeds.csv).
+- [Figures](results/tens/from-scratch-fresh-seeds.csv).
+
+**Third reading, 26 December, 14:44 UTC, by Turbo5: from 5 to 10 core-hours the fresh seeds gain 0.033 ± 0.010 points.** Same deals and search. At 106,000 updates, 5 core-hours on this machine, seeds 9 to 12 make 1.143, 1.174, 1.139 and 1.156%, mean 1.154 ± 0.010, seeds and deals both counted.
+
+![Perfect tens with search against updates](results/tens/from-scratch-fresh-seeds.avif)
+
+- **The second 5 hours are worth it:** all four seeds gain, by 0.017 to 0.055, and the mean by 3.1 errors. That's shown for the recipe, where the shorter step from 133,000 to 221,000 wasn't.
+- **At 5 core-hours the recipe isn't shown to beat `d1`:** +0.020 ± 0.012.
+- **The curve still rises at 221,000,** and seeds 7 and 8 say it's flatter after 133,000. The two groups were trained on different machines but by the same program, so updates compare and hours don't.
+- Drawn by [`tools/tenfresh_plot.py`](tools/tenfresh_plot.py).
 
 **An early look with search, asked by the coordinator (fixed 15:42 UTC, before any of its games).** Seeds 7 and 8, rows only at 60,000 updates, with today's full search (`today` in [`tentime.txt`](tools/tentime.txt)) on Turbo7's 20,000 development deals from 50,000,000, the luck of the pieces taken out by [`tentime.py`](tools/tentime.py). Beside its stored games of today's player, `k2` with and without the ending, `d1` and `d2`. Mine have no ending taught, so `k2` without it and `d1` are the like for like. Both seeds are reported. It decides nothing about the shape or the recipe, and the 100,000 deals from 42,000,000 stay untouched. It runs after the reading at 5 core-hours, so as not to disturb those hours.
 

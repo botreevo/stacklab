@@ -1,4 +1,17 @@
 updates,core_hours_on_turbo5s_machine,what,points,error
+106000,5.0,seed 9,1.1427,0.0098
+106000,5.0,seed 10,1.1735,0.0106
+106000,5.0,seed 11,1.1388,0.0100
+106000,5.0,seed 12,1.1565,0.0099
+106000,5.0,d1,1.1310,0.0081
+106000,5.0,mean of the four,1.1540,0.0059
+106000,5.0,mean of the four less d1,0.0199,0.0097
+106000,5.0,seed 9 less d1,0.0108,0.0125
+106000,5.0,seed 10 less d1,0.0416,0.0133
+106000,5.0,seed 11 less d1,0.0034,0.0127
+106000,5.0,seed 12 less d1,0.0229,0.0127
+106000,5.0,spread between seeds (sd),0.0157,
+106000,5.0,mean of the four: error by the spread of the seeds alone,0.0078,
 133000,6.2,seed 9,1.1467,0.0101
 133000,6.2,seed 10,1.1603,0.0104
 133000,6.2,seed 11,1.1635,0.0100
@@ -38,3 +51,11 @@ updates,core_hours_on_turbo5s_machine,what,points,error
 221000,10,seed 12 less itself at 133000,-0.0122,0.0120
 221000,10,the four less themselves at 133000,0.0215,0.0062
 221000,10,the four less themselves at 133000: error by the spread of the seeds alone,0.0114,
+221000,10,seed 9 less itself at 106000,0.0346,0.0123
+221000,10,seed 10 less itself at 106000,0.0250,0.0127
+221000,10,seed 11 less itself at 106000,0.0549,0.0129
+221000,10,seed 12 less itself at 106000,0.0166,0.0126
+221000,10,the four less themselves at 106000,0.0328,0.0064
+221000,10,the four less themselves at 106000: error by the spread of the seeds alone,0.0082,
+133000,6.2,the four less themselves at 106000,0.0112,0.0059
+133000,6.2,the four less themselves at 106000: error by the spread of the seeds alone,0.0098,

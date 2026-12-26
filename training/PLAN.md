@@ -7245,6 +7245,7 @@ Turbo3, asked by the coordinator, from Turbo4's [recipe](tools/tenscratch.sh) an
 **1. A falling rate.** Rows only, seed 7 from 136,000 updates and seed 8 from 124,000, the last states kept. The rate falls in a straight line from .001 there to .0001 at 281,000, in steps of 1,000 updates. Nothing else changes, and the build is the same. **Controls:** Turbo4's own two runs going on at .001.
 - **Read at 281,000 updates,** about 20 core-hours on Turbo4's machine. At 207,000 it's looked at without search for a broken run only: with the rate still at half, a reading there says little about a finish.
 - **It helps** if the two seeds' mean is ahead of the controls' by over two errors, and both are ahead. **It doesn't** if the mean is level or behind. In between it's open, and I give the range.
+- **Read 26 December, 14:39 UTC: [+0.6 ± 0.7%, open](RESULTS.md#perfect-tens-letting-the-learning-rate-fall-gains-nothing-that-shows).** Both seeds ahead, by 0.9 errors together.
 
 **2. A larger network,** from random weights, by the recipe from its first step: 24 channels, 36 for the rows, 96 hidden, 82,238 weights against 37,034. All three parts grow by half.
 - **At equal updates:** at 60,000 against Turbo4's rows only at 60,000 (1.141%), and at 134,000 against theirs at 133,000 and 134,000 (1.181%). **At equal core-hours:** its last network before 10 core-hours, against the same 1.181%, where hours are counted in the small one's updates, by the ratio of the two's times side by side on this machine.

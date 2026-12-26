@@ -846,6 +846,15 @@ Squared error among good landings of the value two pieces on, in squared % of th
 
 [Every figure](results/tens/scratch-look/fulljudge.csv), also for a network's own value and for one and three pieces on. [`tools/tenfulljudge.py`](tools/tenfulljudge.py), with playouts by `tenteachers full` in [`src/tenteachers.c`](src/tenteachers.c). The playouts are in the shared store as `turbo3/tens-full-playouts-judged-positions.tgz`.
 
+## A new perfect-ten network for the app: right both ways round, where today's fails on mirrored boards
+
+`ten-ending-4`, asked about a board and its mirror image, with the larger claim counted, a cap on each and two new curves. This follows the "no" below, which was for the network as it comes, asked one way round. [The plan](PLAN.md), fixed before any of these games was read; [every number, and the files](app-luck/ten-ending-4/README.md).
+
+- **On mirrored boards today's network shows 0.05% where 1.15 to 2.5% happens,** with 21 to 80 pieces to come in 36,000 fresh strong games. The new one shows what it shows for the board itself, within 0.02 points of what happened.
+- **On boards as they come the two are about equal:** the new one is truer from 9 to 20 to come (+0.68 ± 0.09 hundredths of a point per ten) and a shade less true above 20 (−0.10 ± 0.04). Untidy games (80,000) and lucky ones (12,000) say much the same.
+- **Choosing landings by it without a search** makes 0.570 against 0.510% perfect tens on 100,000 deals, a difference of 0.060 ± 0.037: not settled.
+- **It takes twice the network time,** and wild claims under the cap remain: 1 landing in 20,000 to 100,000, none on a board that came up in play.
+
 ## Should the app show the newest perfect-ten network's chances? No: no truer early on, worse on untidy boards, and wildly wrong on rare ones
 
 26 December, Turbo2. [The plan](PLAN.md#are-the-new-perfect-ten-networks-chances-honest-enough-for-the-app-fixed-26-december-0613-utc-before-any-of-its-claims-was-compared-with-what-happened) and marks came first, and each test was read once. **Don't swap.** `ten-ending-4` makes the most perfect tens, but the app asks its network only for chances. There it misses two of the marks, and it calls some lost boards a certain ten.

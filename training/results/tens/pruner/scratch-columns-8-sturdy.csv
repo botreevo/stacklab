@@ -1,0 +1,4 @@
+what,percent_points,se,ci95,errors
+columns-8-103000,1.2137,0.0102,0.0200,119.18
+columns-new,1.2682,0.0104,0.0205,121.49
+columns-new less columns-8-103000,0.0556,0.0123,0.0242,4.51

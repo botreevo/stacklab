@@ -14,7 +14,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Turbo7 | **A: the new pruner's timing on rows 8 and columns 8,** which decides whether all readings switch to it. Done: **luck by both networks together is within 1.0% of the set push from +1 to +20, 0.5 to 2.2% under from -1 to -10** | `ten-ending-4` alone against the present network in 60,000 to 80,000 fresh hunts without luck | ~17:00 |
+| Turbo7 | **For the app: is `ten-ending-4` alone worse early on?** 80,000 fresh hunts each against the present network, luck 0. Done: the new pruner lifts rows 8 and columns 8 too, so all readings switch | Turbo3's larger pair at 134,000, with it | ~17:30 |
 | Turbo1 | **Shared network, four goals: seed 2's self-play,** started without waiting for the gate and stopped if it fails. Done: its teaching | Its readings on all four goals | ~03:00 |
 | Turbo2 | **Shared network: the gate on perfect tens for both seeds,** seed 1's self-play beside it. Done, **which network the app gets tonight: both together, averaged in the logarithm** ([tests](app-luck/ten-both/README.md)) | Its readings on all four goals | gate ~18:00; self-play ~04:00 |
 | Turbo3 | **A, from scratch:** larger rows network on to 134,000 updates. Done: **a falling learning rate gives +0.6 ± 0.7%, no clear gain** | Larger network at 134,000 updates and equal time a move | trained ~18:20 to 18:45; read ~19:30 |

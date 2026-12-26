@@ -2058,6 +2058,7 @@ By Turbo7, asked by the coordinator. Turbo6's pruner, taught on `ten-ending-4`'s
 - **Time:** the same 200 games by turns, both settings, one job at a time, three rounds.
 - **Everyone switches if** both networks gain by over two errors, each in at most 1.02 times the time, and neither has more games with a wild claim than its stored side. A wild claim is a move with over 11 to come and luck beyond 0.03.
 - **If one gains and the other doesn't,** it's reported and left to the coordinator.
+- **Read 26 December, 17:07 UTC: all met, everyone switches.** [Result](RESULTS.md#the-new-pruner-lifts-the-networks-from-random-weights-too).
 
 ## Strengths for the app's new perfect-ten network (fixed 26 December, 11:50 UTC, before any game but 20 to test the program)
 

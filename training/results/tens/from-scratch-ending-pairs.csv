@@ -1,0 +1,6 @@
+what,points,se,errors
+rows 7: taught less untaught,0.02414,0.01079,2.237
+rows 8: taught less untaught,-0.004047,0.00981,-0.4125
+mean of the two,0.01032,0.007316,1.411
+rows 8 taught less rows 7 taught,-0.03503,0.0138,-2.539
+mean of the two taught less d1,0.05861,0.01121,5.227

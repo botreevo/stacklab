@@ -38,3 +38,8 @@ columns 5 core-hours less ten-18000-avg1000 on 400000 deals,28000,8,0.0001,0.017
 columns 5 core-hours less ten-ending-2 on 400000 deals,29000/28000,7 8,0.0183,0.0150
 columns 5 core-hours less ten-ending-2 on 400000 deals,29000,7,0.0312,0.0176
 columns 5 core-hours less ten-ending-2 on 400000 deals,28000,8,0.0054,0.0173
+rows only 10 core-hours less 5 on 400000 deals,133000/134000,7 8,0.0395,0.0125
+columns 10 core-hours less 5 on 400000 deals,66000,7 8,0.0797,0.0129
+columns less rows only at 10 core-hours on 400000 deals,66000,7 8,0.0556,0.0131
+rows only 10 core-hours less ten-18000-avg1000 on 400000 deals,133000/134000,7 8,0.0371,0.0152
+columns 10 core-hours less ten-18000-avg1000 on 400000 deals,66000,7 8,0.0927,0.0154

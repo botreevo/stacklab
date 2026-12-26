@@ -1431,6 +1431,11 @@ By Turbo7, asked by the coordinator.
 
 **Times (00:50 UTC, updates now take 0.42 s):** 22,000 updates at about 02:35 UTC, 44,000 at about 05:10. Turbo6 plays the two controls that hadn't played. A network's 20,000 games take about 1.8 core-hours, so the reading is at about 07:00.
 
+**Midway, from the training logs (02:05 UTC, no games played): the breakdowns have stopped so far.** Turbo4 suggested looking, as its runs never break. Live endings by blocks of 100 updates, updates 200 to 17,800, which all eight have reached ([data](results/tens/never-give-up-breaks.csv)). A block is low under three quarters of its run's median:
+- **Ordinary:** 11 low blocks of 704, in five spells: three in seed 301, one each in 302 and 303, none in 304. The worst has 55 live endings where about 1,040 are usual.
+- **Never giving up:** none of 704, and the worst has 941. Games lost stay even too.
+- **So giving boards up may feed itself:** a network that turns pessimistic drops more games and sees fewer endings that would correct it. That's Turbo4's guess, and this fits it. Five spells against none is still a small count, and a steadier run needn't play better. The games decide that. The count is taken again at 44,000.
+
 **The long run stopped short for this, at 23:56 UTC on 25 December.** 301 and 302 had 78,400 of 88,000 ordinary updates, and 24,400 and 25,200 of 28,000 with look-ahead targets. Neither kind was expected to show a gain with search after halfway. The states are in the shared store and can go on from there. Their networks haven't played, and the 400,000 deals from 48,000,000 stay unused.
 
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)

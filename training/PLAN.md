@@ -7095,6 +7095,14 @@ The app shows a player's chance of a perfect ten, deals luck by it and warns of 
 - **Choosing landings as simply as the app can** (largest claim, no search, exact from 8 to come): 100,000 deals from 66,000,000, both networks on the same pieces, by [`src/tenpick.c`](src/tenpick.c). And on every tenth file of the test's boards: how often the best landing differs, and how often a mistake mark does (a chance under three quarters of the best landing's).
 - **What's given over:** the 16-bit file, `ten-luck.js` with the curves, cap and both ways in it, and boards to check against. The luck strengths are Turbo7's.
 
+### Which way round to ask (fixed 14:10 UTC, before any playout below; the hunts at +12 and the fresh games' chances under the new rule had been seen)
+
+The app's side found that the larger of both claims picks blunders early in a hunt, from the way round the network doesn't know. In 450 hunts at +12 without search, 11 were lost within 45 pieces, against 2 with today's network. **The new rule:** the lower edge column says which way to ask, and both are asked if the edges are level. With it 3 were lost.
+
+- **Hunts, larger against rule:** 3,000 more at +12, without search, and 40,000 even games (68,000,000 on). The rule has to lose fewer hunts within 45 pieces than the larger, and no more in all than today's network by two errors.
+- **Blunders:** positions in the first 45 pieces of hunts at +12, a third each from plain games, games that change sides after 10 to 25 pieces, and careless ones (one landing in ten picked blindly). The best landing by today's network, the larger and the rule are each played on 60 times with even pieces, half by today's network and half by the new one. For each: the mean chance it keeps, and how often it keeps under a fifth of the best of the three. The rule should be no worse than today's network by two errors in either.
+- **Jumps:** how far the claim moves from one piece to the next in those games, for each of the three. Only described.
+
 ## The next shared network: four goals from the start, tens from the from-scratch line (a sketch, 26 December, 10:21 UTC, nothing trained and no machine asked for)
 
 Asked by the coordinator, Turbo2. [The last one](RESULTS.md#after-self-play-for-all-three-goals-one-shared-first-layer-still-costs-little-01-at-340-and-about-14-of-the-perfect-tens-it-doesnt-reach-the-records) showed that sharing costs little. Its tens came from the older line, though, so it would level off below `ten-ending-4` however long it trained. Marks and deals get fixed only when it has a machine.

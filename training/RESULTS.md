@@ -822,6 +822,22 @@ With the luck left in, +0.012 ± 0.020. ([Table](results/tens/larger-75000.csv).
 
 [The gate](results/tens/leaves/gate-playouts.txt) · [every fit](results/tens/leaves/fits-playouts.csv) · [games with search](results/tens/leaves/games-search.csv), [without](results/tens/leaves/games-no-search.csv) · [times](results/tens/leaves/turns.csv). In the shared store: the networks, `turbo3/ten-leaves-playouts-1.bin` and `-2.bin`, and their games, `turbo3/ten-leaves-playouts-search-50m.tgz`.
 
+## Perfect tens from random weights: never giving up isn't why they're better, and starting part-way makes them worse
+
+**Two changes to the [recipe](tools/tenscratch.sh), two seeds each, at 133,000 and 134,000 updates.** Today's full search on the same 20,000 deals, luck out, 26 December, 14:09 UTC.
+
+| Perfect tens | Seed 7 | Seed 8 | Mean less the recipe's |
+|---|---:|---:|---:|
+| The recipe as it is, rows only | 1.182% | 1.180% | |
+| Boards that look lost are given up, from update 3,000 | 1.175% | 1.188% | +0.002 ± 0.009 |
+| Half the training games start part-way | 1.117% | 1.174% | **-0.035 ± 0.009** |
+
+- **Giving up makes no difference once a run is off the ground.** At two errors it could cost 0.016 points, a third of the recipe's lead of 0.050 over `d1`, so the main reason is still unknown. It does matter at the very start: with giving up from the first update, seed 8 stopped making tens at all.
+- **Starting part-way cost 2.9 ± 0.8% of the tens,** nearly all of it with seed 7. Seed 8 lost 0.5 ± 1.0%. The boards came from the middle of a stronger player's games, those with 1/20 to 3/4 of the best boards' chance. The same idea made the [race network](#the-race-to-ten-tetrises-a-network-of-its-own) far better on messy boards. One thing that differs is what counts: tens are made in games that never go wrong. A smaller share of such starts wasn't tried.
+- **No run broke down.**
+
+[Plan and marks](PLAN.md#perfect-tens-from-random-weights-is-it-never-giving-up-and-do-starts-part-way-help-fixed-26-december-0208-utc-before-any-of-this-training) · [every figure](results/tens/giving-up-and-part-way.csv) · [breakdowns](results/tens/giving-up-and-part-way-breakdowns.csv). In the shared store: the networks, states and games, `turbo1/tens-giving-up-and-part-way-*`.
+
 ## Why do the networks from random weights make more perfect tens? Not from truer values among good landings
 
 **Turbo4's four networks at 10 core-hours make about 4% more tens than `d1` with search, but on 1,286 positions from games of the older player's line their values are no nearer the truth than `d1`'s.** So on this evidence the gain comes from somewhere else, most likely from the boards they steer to, which these positions don't show.

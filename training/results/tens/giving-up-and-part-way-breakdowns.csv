@@ -1,0 +1,7 @@
+log,blocks,median_live_endings,breakdowns,worst_share_of_median,at_updates
+control/rows-7/training.csv,128,1099,0,0.91,
+control/rows-8/training.csv,119,1105,0,0.90,
+quit/rows-7/training.csv,128,1229,0,0.92,
+quit/rows-8/training.csv,128,1233,0,0.89,
+part/rows-7/training.csv,128,1117.5,0,0.91,
+part/rows-8/training.csv,128,1147,0,0.87,

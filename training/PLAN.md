@@ -7246,4 +7246,18 @@ Turbo1, asked by the coordinator, from Turbo4's [recipe](tools/tenscratch.sh). I
 - **Two seeds** can't say how the next would do: seeds of one recipe have differed by 0.04 points. What wins here is a candidate for fresh deals.
 - **States kept** at 66,000 and 134,000 updates.
 
+**Read out 26 December, 14:09 UTC: never giving up isn't the main reason, and starts part-way hurt.** [Every figure](results/tens/giving-up-and-part-way.csv). The halfway reading wasn't played, for want of a free machine.
+
+| Perfect tens | Seed 7 | Seed 8 | Mean of two less the controls' |
+|---|---:|---:|---:|
+| Controls | 1.182% | 1.180% | |
+| 1. Giving up put back from update 3,000 | 1.175% | 1.188% | +0.002 ± 0.009 |
+| 2. Half the training starts part-way | 1.117% | 1.174% | **-0.035 ± 0.009** |
+
+- **Arm 1:** at the far end of two errors it's 0.016 behind, inside the 0.025. So at most a third of the lead of 0.050 over `d1` comes from never giving up after update 3,000.
+- **Arm 2:** behind by 3.7 errors with both seeds behind, so by the mark it hurts, 2.9 ± 0.8% fewer tens. But nearly all of it is seed 7, 0.064 behind. Seed 8 is 0.006 behind, half an error.
+- **Breakdowns:** none in any of the six runs. The worst block of 1,000 updates made 87% of its run's median. [Counts](results/tens/giving-up-and-part-way-breakdowns.csv).
+- All four have their well on the right, so none was mirrored.
+- The arms trained on a machine that restarted twice. Each time the runs went on from their saves, and the updates trained again matched the old log to the last digit.
+
 **What I expect:** giving up costs less than half of the lead, as Turbo6 finds that these networks gain in games that never look bad. Starts part-way give between -1% and +2% more tens. In the race they did best where play had gone wrong, and most tens here come from games that never do.

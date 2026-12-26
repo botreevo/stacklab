@@ -1,19 +1,40 @@
-what,points,error
-seed 9,1.1467,0.0101
-seed 10,1.1603,0.0104
-seed 11,1.1635,0.0100
-seed 12,1.1848,0.0104
-d1,1.1310,0.0081
-mean of the four,1.1644,0.0061
-mean of the four less d1,0.0316,0.0099
-seed 9 less d1,0.0150,0.0127
-seed 10 less d1,0.0278,0.0129
-seed 11 less d1,0.0295,0.0129
-seed 12 less d1,0.0527,0.0131
-spread between seeds (sd),0.0158,
-mean of the four: error by the spread of the seeds alone,0.0079,
-seeds 7 and 8,1.1807,0.0075
-the four less seeds 7 and 8,-0.0160,0.0080
-all six,1.1702,0.0053
-all six less d1,0.0369,0.0095
-all six: sd between seeds,0.0151,
+updates,core_hours_on_turbo5s_machine,what,points,error
+133000,6.2,seed 9,1.1467,0.0101
+133000,6.2,seed 10,1.1603,0.0104
+133000,6.2,seed 11,1.1635,0.0100
+133000,6.2,seed 12,1.1848,0.0104
+133000,6.2,d1,1.1310,0.0081
+133000,6.2,mean of the four,1.1644,0.0061
+133000,6.2,mean of the four less d1,0.0316,0.0099
+133000,6.2,seed 9 less d1,0.0150,0.0127
+133000,6.2,seed 10 less d1,0.0278,0.0129
+133000,6.2,seed 11 less d1,0.0295,0.0129
+133000,6.2,seed 12 less d1,0.0527,0.0131
+133000,6.2,spread between seeds (sd),0.0158,
+133000,6.2,mean of the four: error by the spread of the seeds alone,0.0079,
+133000,6.2,seeds 7 and 8,1.1807,0.0075
+133000,6.2,the four less seeds 7 and 8,-0.0160,0.0080
+133000,6.2,all six,1.1702,0.0053
+133000,6.2,all six less d1,0.0369,0.0095
+133000,6.2,all six: sd between seeds,0.0151,
+221000,10,seed 9,1.1771,0.0099
+221000,10,seed 10,1.1995,0.0101
+221000,10,seed 11,1.1923,0.0100
+221000,10,seed 12,1.1722,0.0103
+221000,10,d1,1.1310,0.0081
+221000,10,mean of the four,1.1861,0.0060
+221000,10,mean of the four less d1,0.0527,0.0098
+221000,10,seed 9 less d1,0.0454,0.0123
+221000,10,seed 10 less d1,0.0649,0.0129
+221000,10,seed 11 less d1,0.0585,0.0127
+221000,10,seed 12 less d1,0.0414,0.0131
+221000,10,spread between seeds (sd),0.0128,
+221000,10,mean of the four: error by the spread of the seeds alone,0.0064,
+221000,10,the four less seeds 7 and 8 at 133000,0.0055,0.0080
+221000,10,the four less seeds 7 and 8 at 281000,-0.0072,0.0080
+221000,10,seed 9 less itself at 133000,0.0305,0.0121
+221000,10,seed 10 less itself at 133000,0.0380,0.0126
+221000,10,seed 11 less itself at 133000,0.0295,0.0125
+221000,10,seed 12 less itself at 133000,-0.0122,0.0120
+221000,10,the four less themselves at 133000,0.0215,0.0062
+221000,10,the four less themselves at 133000: error by the spread of the seeds alone,0.0114,

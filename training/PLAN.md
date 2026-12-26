@@ -430,6 +430,22 @@ That's 2.5 joint standard errors, but only for the luck of the deals. With one s
 - **Against today's player** it isn't read here, as that has the ending taught and these don't.
 - [Figures](results/tens/from-scratch-fresh-seeds.csv). They go on to their own 10 core-hours for the second reading.
 
+**Second reading, 26 December, 13:40 UTC, by Turbo5: at 221,000 updates the fresh seeds make 1.186%, 0.053 points more than `d1`.** That's 10 core-hours on this machine, about 15 on Turbo4's. Same deals and search, no ending taught, no floor. ± is one standard error for the luck of the deals, as above:
+
+| Seed | At 133,000 | At 221,000 | Gain | Less `d1` |
+|---|---:|---:|---:|---:|
+| 9, mirrored | 1.147 | 1.177 ± 0.010 | +0.030 ± 0.012 | +0.045 ± 0.012 |
+| 10 | 1.160 | 1.199 ± 0.010 | +0.038 ± 0.013 | +0.065 ± 0.013 |
+| 11, mirrored | 1.163 | 1.192 ± 0.010 | +0.030 ± 0.013 | +0.058 ± 0.013 |
+| 12 | 1.185 | 1.172 ± 0.010 | −0.012 ± 0.012 | +0.041 ± 0.013 |
+| **Mean, seeds and deals** | **1.164 ± 0.010** | **1.186 ± 0.009** | **+0.022 ± 0.013** | **+0.053 ± 0.012** |
+
+- **The recipe is ahead of `d1` by 4.5 errors,** seeds and deals both counted, and each seed is ahead by over three of its own.
+- **More training probably helps, but it isn't shown:** the gain from 133,000 is 1.7 errors with the seeds' spread in it. By the deals alone it's 3.5, which speaks for these four networks and not for the recipe.
+- **It's level with seeds 7 and 8 at 281,000,** −0.007 ± 0.008 by the deals alone. So the gap between the two groups at 133,000 was probably mostly luck, as thought.
+- **A seed's place doesn't last:** seed 12 went from first to last. So a lead among networks this close says little about which seed to train further.
+- The networks at 5 core-hours, 106,000 updates, are read next. [Figures](results/tens/from-scratch-fresh-seeds.csv).
+
 **An early look with search, asked by the coordinator (fixed 15:42 UTC, before any of its games).** Seeds 7 and 8, rows only at 60,000 updates, with today's full search (`today` in [`tentime.txt`](tools/tentime.txt)) on Turbo7's 20,000 development deals from 50,000,000, the luck of the pieces taken out by [`tentime.py`](tools/tentime.py). Beside its stored games of today's player, `k2` with and without the ending, `d1` and `d2`. Mine have no ending taught, so `k2` without it and `d1` are the like for like. Both seeds are reported. It decides nothing about the shape or the recipe, and the 100,000 deals from 42,000,000 stay untouched. It runs after the reading at 5 core-hours, so as not to disturb those hours.
 
 **Read 19:06 UTC: the level holds with search, and the two seeds' mean is ahead of today's player on these deals.** Perfect tens in %, 20,000 deals from 50,000,000, luck out, ± is 95% for the luck of the deals. [Every setting](results/tens/from-scratch-search.csv) (that file has standard errors), [differences](results/tens/from-scratch-search-pairs.csv), made by [`tenseeds.py`](tools/tenseeds.py).
@@ -1771,6 +1787,10 @@ Asked for by the coordinator. `ten-ending-4` with `BELIEVE=1.5` throughout, and 
 - **Development:** 56,000,000 to 56,039,999, against Turbo4's stored games of `fourth40` with the old pruner, which had no wild claims, and against `taught90` on the same deals. The mark: over two errors ahead of `fourth40`.
 - **If it passes, a confirmation** of the same three on 64,000,000 to 64,039,999, read once, with the same mark. The lead over `taught90` is reported with it: that's what eight times the time buys.
 - **My guess:** 0.03 over `fourth40`, and 0.03 over `taught90`.
+
+**Picked (13:17 UTC): `deep90`, `fourth40`'s own shape with .90 of the new pruner's odds kept.** On paper it gains most of those within `fourth40`'s time ([all of them](results/tens/pruner/settings-deep.csv), it's `c9` there). By turns on 60 games, twice: 17.1 ms a move against 21.7, and `taught90` 2.6 ([times](results/tens/pruner/times-deep.csv)). Over `taught90` it promises only 2.3 ± 0.3% more, and the widest one, at 1.8 times its time, no more than that. So with a good pruner, looking deeper may have little left to give.
+
+**When to confirm it (the coordinator's rule, written 13:18 UTC, before any of these games was read):** fresh deals are opened only if `deep90` leads `taught90` on the 40,000 by over two errors and by at least 2% of the tens. Then it's `deep90` against `taught90` alone on 64,000,000 to 64,039,999, without `fourth40`. Otherwise the answer is "no clear gain from 6.5 times the time", and it stops there: the network is the limit then, not the search. This replaces the marks against `fourth40` above. That lead is still reported.
 
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
@@ -7024,6 +7044,18 @@ Turbo8, asked by the coordinator, from Turbo4's states. With today's search, Tur
 - **By the plan nothing starts,** and what the cores do next is the coordinator's choice.
 - **The coordinator's choice (12:03 UTC):** the shape isn't worth 18 hours to settle. Columns 7 and 8 go on to 214,000 updates, 30 core-hours, as the best networks there are. The other two cores teach columns 7 its ending first (below), then train fresh seeds 9 and 10 to 140,000. Those two readings stay as fixed above.
 
+**Look-ahead at 20 core-hours (13:35 UTC, all games in, read once): it doesn't help.** The mean is behind the controls', and so are both seeds. First block only, as planned, `today`, ± one standard error. The largest luck is 0.029 ([numbers](results/tens/longer/ahead-20h.csv)).
+
+| | Look-ahead | More of the same | Difference |
+|---|---:|---:|---:|
+| Seed 7 | 1.189 ± 0.009% | 1.194 ± 0.010% | -0.005 ± 0.013 |
+| Seed 8 | 1.178 ± 0.009% | 1.191 ± 0.010% | -0.013 ± 0.013 |
+| **Mean** | 1.184 ± 0.007% | 1.192 ± 0.008% | **-0.007 ± 0.009** |
+
+It was behind by 0.008 at 15 core-hours too. A gain of over about 0.011 points, 1% more tens, is unlikely. Level or a little behind, it isn't worth its more complicated recipe.
+
+**`ten-ending-4` made again (13:22 UTC):** the same command on columns 7 at 66,000 updates gave the same file to the last byte. At 140,000 the ending is taught with a held-out fit of 0.0297, under the 0.0309 asked, so it plays. A first 250 of `ten-ending-4`'s stored games also came out the same here in all but the clock.
+
 **Columns 7 at 20 core-hours with the ending taught, against `ten-ending-4` (fixed 26 December, 12:06 UTC, before it's taught or has played with it).** `ten-ending-4` is the same network at 10 core-hours, taught the ending.
 
 - **The network:** columns 7 at 140,000 updates, taught by [`tenending.sh`](tools/tenending.sh) with the same settings, seeds and late boards. Its fit on the late boards held out has to be at most 0.0309, as before. If it isn't, that's looked into before it plays. The same command on the network at 66,000 should give `ten-ending-4` to the last byte, which checks my set-up. Its well is on the left, so the late boards are turned left for right first, as Turbo4 did: `python3 tools/latemirror.py build/late build/late-left`, then `LATE=build/late-left FLAGS="-DCLOCK=100 -DEXPECT=1 -DSURVIVAL=0" tools/tenending.sh NET OUT`. Without those flags the script stops on networks from random weights.
@@ -7031,6 +7063,8 @@ Turbo8, asked by the coordinator, from Turbo4's states. With today's search, Tur
 - **The deals:** 61,000,000 to 61,039,999, 40,000 whole games, against `ten-ending-4`'s stored ones. Neither network was chosen there. `ten-ending-4` was confirmed on them, so any flattery works against the new one. Luck counted by [`tensturdy.py`](tools/tensturdy.py). Read once, when all are in.
 - **The mark:** over two errors ahead, at no more than 1.05 times its time a move on the same 200 games from 59,500,000, by turns, twice. Then it's a candidate, and the coordinator is asked for 60,000 fresh deals, where a new best needs over three errors. Otherwise `ten-ending-4` stays, and the network at 30 core-hours is the next to try.
 - **What I expect: probably not enough.** Untaught, 20 core-hours less 10 for this seed was +0.012 ± 0.009 points on the two development blocks together. The error here should be about 0.009, so a gain of that size would pass about one time in four.
+- **If it passes, the confirmation (fixed 13:35 UTC, the games on 61,000,000 still being played and none read):** 60,000 whole games each on 65,000,000 to 65,059,999, both sides with Turbo6's new pruner: `taught90`, `PRUNE=8,.90`, `BELIEVE=1.5`, `FLOOR=1e-6`. Read once with `tensturdy.py`. The coordinator sets the mark at over two errors ahead, at no more than 1.05 times the time, in place of the three written above.
+- **The pruner may favour `ten-ending-4` a little,** as it was taught on that network's own games. So what it loses on the candidate's boards is worked out on paper first and given beside the result. That changes nothing about whether the games are played.
 
 ## One shared first layer: self-play for all three goals on top (fixed 26 December, 01:55 UTC, before any of this training)
 
@@ -7120,6 +7154,8 @@ Turbo3, asked by the coordinator, from Turbo4's [recipe](tools/tenscratch.sh) an
 - **Larger seed 8 is played mirrored** (added 26 December, 09:55 UTC, before any of its games were read). It keeps its well on the left in 100 of 100 games, and the search's pruner was taught on right wells, as Turbo7 found before playing it. Seed 7 keeps its on the right (83%, 6% left) and is played as it is. Each later network's side is checked the same way before its games.
 - **Read at 60,000 updates, 26 December, 10:35 UTC: [the larger pair is 4.4 ± 0.8% ahead, both seeds](RESULTS.md#perfect-tens-a-network-half-as-large-again-makes-44-more-after-equal-training).** So it isn't stopped. I expected it about level. Next is equal core-hours at 75,000, then 134,000 and equal time a move.
 - **Where the next games are played** (26 December, 11:50 UTC, before any of them): the larger pair at 75,000 and then the falling-rate pair at 281,000 on two cores of the training machine, beside the larger pair's training, not after it as first planned. Turbo7's machine is needed elsewhere, and the falling-rate runs have ended. How many games are played doesn't depend on speed, and 250 games each of the two larger networks at 60,000 come out the same here as on Turbo7's. Only larger seed 8 has a left well and is mirrored (Turbo7's check of all four).
+- **75,000 updates is a little more than equal core-hours, found at about 13:14 UTC with its games played and none read.** It came from a few minutes' timing (1.8 times the small one's time an update) and left out the Tetrises before the tens. Over two hours side by side the larger one takes 1.86 times (0.395 s against 0.212), and 2.1 times for the Tetrises. With both parts counted, equal core-hours is about 67,000 updates, so at 75,000 the larger pair has had about 11% more. So: if it isn't ahead of 1.181% by over two errors with both seeds ahead at 75,000, it isn't at equal core-hours either, and that's the answer. If it is, the pair at 66,000 is played the same way and decides.
+- **Read at 75,000, 13:15 UTC: [+1.4 ± 0.8%, 1.8 errors](RESULTS.md#at-about-equal-training-time-the-larger-network-isnt-shown-to-be-ahead).** Under two errors with 11% more time, so it isn't shown to learn better for its cost at 10 core-hours. 66,000 isn't played. 134,000 follows as planned.
 
 **Judged only by full search:** `today`, no ending taught, the 20,000 deals from 50,000,000, luck out, paired by deal. The error of a difference between two pairs should be about 0.008 points, so two errors is about 1.4% more tens. Without search is only for spotting a broken run. The reading games are played after the training or on another machine, not beside it.
 
@@ -7141,6 +7177,7 @@ Turbo4, asked by the coordinator. Turbo3's larger rows-only network is [4.4 ± 0
    - **It goes on** if it's ahead of ordinary columns, or not behind by over two errors. If it's behind by more, it stops.
    - **Size helps columns** if it leads ordinary columns by over two errors, both seeds ahead. **The columns help at this size** if it leads larger rows by the same mark.
 2. **Equal core-hours:** its last network before the hours ordinary columns took to 66,000 updates, against those (1.184%), and against larger rows at the same hours. Hours are counted by the ratio of the two's times side by side on this machine.
+   - *Made exact 13:16 UTC, with the four in their first hour of training and nothing read, after Turbo3 found its own equal point was 67,000 and not 75,000:* the ratio is timed over 1,000 updates or more of each, side by side, once for Tetrises and once for tens, and both parts count. The equal point is written here before its games.
 3. **The full length,** 140,000 updates, against ordinary columns there (Turbo8) and Turbo3's at 134,000.
 - **It has to win at equal time a move in the end.** It looks at fewer boards then, so after reading 3 the search is narrowed until a move takes at most 1.05 times the ordinary one's, on the same games by turns, before any game that counts. A rough time is measured at the start.
 - **If Turbo8's columns fail their own reading** at 20 core-hours, I ask the coordinator before going past 60,000.

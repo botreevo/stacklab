@@ -131,6 +131,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 64,000,000 | Turbo6: kept for the confirmation of a player at 22 ms a move with the pruner taught by chance, 40,000 whole games each, to 64,039,999 |
 | 64,900,000 | Turbo6: timing, 200 games |
 | 64,910,000 | Turbo6: boards for picking that player's search, 10,000 |
+| 65,000,000 | Turbo8: kept for the confirmation of columns 7 at 20 core-hours with the ending against `ten-ending-4`, both with the pruner taught by chance, 60,000 whole games each, to 65,059,999, read once. Only played if the candidate passes on 61,000,000 |
 | 66,000,000 | Turbo2: the app's network against the new one, choosing landings without a search, 100,000 deals, to 66,099,999. Read once |
 
 **The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.

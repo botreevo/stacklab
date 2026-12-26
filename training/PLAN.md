@@ -1426,7 +1426,7 @@ By Turbo7, asked by the coordinator.
   - **Never giving up helps** if its four's mean is ahead of the ordinary four's by over two errors, both by the luck of the deals (about 0.008 points) and by the spread of the four differences between runs of the same seed.
   - **It helps little if at all** if the mean is within two errors of level, and the upper end is reported.
   - Each kind's mean less `d1` is reported too.
-- **An early look at 22,000 updates,** half the training, against the ordinary runs' full 44,000. It can only pass: over three errors ahead, and the answer is yes already. Anything less says nothing, and the runs go on.
+- **An early look at 22,000 updates,** half the training, against the ordinary runs' full 44,000. It can only pass: over three errors ahead, and the answer is yes already. Anything less says nothing, and the runs go on. **Skipped (02:05 UTC): no machine is free, and playing it here would hold the training back.**
 - **If it helps,** the runs go on to 88,000, where the rate has fallen. If it doesn't, they stop.
 
 **Times (00:50 UTC, updates now take 0.42 s):** 22,000 updates at about 02:35 UTC, 44,000 at about 05:10. Turbo6 plays the two controls that hadn't played. A network's 20,000 games take about 1.8 core-hours, so the reading is at about 07:00.

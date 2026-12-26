@@ -6573,3 +6573,28 @@ Turbo3, asked by the coordinator, from Turbo4's [recipe](tools/tenscratch.sh) an
 **Two seeds** can't say how the next would do: seeds of one recipe have differed by 0.04 points. What wins here is a candidate for fresh deals.
 
 **What I expect:** the falling rate is worth 0 to 2%, as the model is already an average over 1,000 updates. The larger one is behind at equal hours at 10 and about level at equal updates.
+
+## Perfect tens from random weights: is it never giving up, and do starts part-way help? (fixed 26 December, 02:15 UTC, before any of this training)
+
+Turbo1, asked by the coordinator, from Turbo4's [recipe](tools/tenscratch.sh). Its rows-only networks from random weights make 1.181% at 10 core-hours with today's search, where `d1` makes 1.131%, and every way of mending `d1` has given about 1% or nothing. Which part of the recipe does it isn't known.
+
+**One change in each arm, one core a run, seeds 7 and 8.** Both begin at Turbo4's own networks after 9,600 updates of Tetrises. This machine repeats the first 100 updates of its seed 7 to the last digit, so its two runs are the controls, at equal updates.
+
+1. **Giving up put back:** `TENQUIT=2e-6`, as in the ordinary training. Nine in ten of the boards that look over 150 times worse than an empty one at the start are dropped.
+   - **It may not leave the ground.** With 4,800 updates of Tetrises none of four did so with giving up, and with 9,600 it wasn't tried. A run is alive by Turbo4's mark: 20 live endings or more in updates 1,401 to 1,500. If either seed is dead, both start again with giving up from update 3,000 of the plain recipe, where a run has about a third of its rate without search. If one dies there too, that's the answer: this recipe can't be trained with giving up, and no games are played.
+2. **Half the training starts part-way.** Of the 64 games played at once, 32 always start on a board from the middle of a real game. The other 32 start as before: half whole games, half on an empty board with 20 to 90 to come.
+   - **The boards:** 280,000 from the 200,000 stored games of the third-piece player, deals from 42,000,000 and 45,000,000, one board in five. 40,000 for each ten pieces to come from 20 to 89. Taken if the player's own chance there is between 1/20 and 3/4 of what the best tenth of boards with as many to come have. That's about 45% of them. [`tools/tenstarts.py`](tools/tenstarts.py), `TENFROM=1` in [`src/zen.c`](src/zen.c).
+   - **Why half:** it's the share that made the race network 27 pieces better on messy boards, and it cost 0.7 from an empty one. With two seeds a small dose couldn't be told from luck. The price is half as much practice from the start of a game.
+   - **It hasn't been tried for tens.** The nearest is practice on kind deals, which gave no clear gain. That brings more boards near their best, and this brings the middling ones.
+   - The network still learns from random weights. Only boards come from another player, not values or moves.
+
+**The reading:** seed 7 at 133,000 updates and seed 8 at 134,000, as the controls were read. Today's full search (`today`), no ending taught, the 20,000 deals from 50,000,000, luck out, paired by deal. Each arm's mean of two less the controls' mean. Its error by the luck of the deals should be about 0.008 points. A network with its well on the left is played mirrored.
+
+- **Never giving up is a reason for the gain** if arm 1 is behind by over two errors and both seeds are behind. It's the main one if arm 1 is also behind by at least 0.025, half the lead over `d1`. It isn't the main one if arm 1 is behind by less than 0.025 at the far end of two errors. Otherwise it's open.
+- **Starts part-way help** if arm 2 is ahead by over two errors and both seeds are ahead. **They hurt** the same way round. Otherwise the range is given.
+- **Halfway, at 60,000,** where the controls have been played too (1.119 and 1.162%), all four are read the same way if a machine is free for the 7 core-hours. It decides nothing by itself.
+- **Breakdowns,** from the training logs, counted as Turbo7 does: blocks of 100 updates under three quarters of the run's median of live endings. The controls and both arms, reported beside the rest.
+- **Two seeds** can't say how the next would do: seeds of one recipe have differed by 0.04 points. What wins here is a candidate for fresh deals.
+- **States kept** at 66,000 and 134,000 updates.
+
+**What I expect:** giving up costs less than half of the lead, as Turbo6 finds that these networks gain in games that never look bad. Starts part-way give between -1% and +2% more tens. In the race they did best where play had gone wrong, and most tens here come from games that never do.

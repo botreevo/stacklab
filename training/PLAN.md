@@ -1554,6 +1554,27 @@ By Turbo7, asked by the coordinator after [Turbo3's reading](RESULTS.md#why-do-t
 
 [By depth and roof](results/tens/own-boards-gaps.csv). The positions, playouts and the script of the later look are in the shared store as `turbo7/tens-own-boards.tgz`.
 
+
+## Perfect tens: is the slide under a roof why starting over works? (fixed 26 December, 07:45 UTC, before any count or game)
+
+By Turbo7, asked by the coordinator after [the lead above](#are-the-networks-from-random-weights-nearer-the-truth-on-boards-from-their-own-games-fixed-26-december-0325-utc-before-any-board-of-theirs-was-judged).
+
+**The shape is fixed in code** ([`src/tenroofs.c`](src/tenroofs.c)): two rows or more are full but for the edge column and the one beside it, and the column beside is filled somewhere above them all. Either edge.
+
+**1. How much of the tens goes through such a board?** Stored games with today's search are replayed without searching: of a move's landings, the one played has the next value in the trace.
+
+- **Games:** `d1` against rows 7, rows 8, columns 7 and columns 8 on deals 50,002,000 to 50,019,999, and `ten-ending-3` against `ten-ending-4` on 61,000,000 to 61,039,999. The positions that showed the shape came from deals before 50,002,000.
+- **The number:** the summed exact chance of the games that met the shape, over the summed chance of all, for each network, less `d1`'s or `ten-ending-3`'s. Errors by resampling deals.
+- **The mark:** the four networks lead by about 4%. **Most of the reason is possible** if their mean share is over `d1`'s by two errors and by at least 2 points. **It isn't the main reason** if it's under 2 points by two errors.
+- **It's near enough an upper bound.** A game that met the shape might have made its ten another way.
+
+**2. Can `d1` play them out with search?** `d1`, rows 8 and columns 7 play on with today's search from the same boards with the same pieces, 200 deals each from 58,900,000.
+
+- **64 roofed boards,** the first in a game of rows 7 or rows 8 on deals from 50,002,000 with over 11 pieces to come, drawn in proportion to the network's chance there. **64 ordinary ones** from the same games, without any gap, each with the same pieces to come as a roofed one and the nearest chance.
+- **The number:** rows 8's chance over `d1`'s on roofed boards, over the same on ordinary ones, luck out, each board counted alike. Errors by resampling boards.
+- **The mark:** `d1` can't play them if it's over 1 by two errors. If it's under 1.1 by two errors, search finds the slide for `d1` and the gap in the playouts doesn't matter.
+- **Columns 7 in place of rows 8** is reported beside it: it isn't the network that judged the lead, nor one whose games gave the boards.
+
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
 By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and about 30% of today's time turns out to be free.** Nothing here has been played for score.

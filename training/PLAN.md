@@ -1441,6 +1441,20 @@ By Turbo7, asked by the coordinator.
 
 **The long run stopped short for this, at 23:56 UTC on 25 December.** 301 and 302 had 78,400 of 88,000 ordinary updates, and 24,400 and 25,200 of 28,000 with look-ahead targets. Neither kind was expected to show a gain with search after halfway. The states are in the shared store and can go on from there. Their networks haven't played, and the 400,000 deals from 48,000,000 stay unused.
 
+## Are the networks from random weights nearer the truth on boards from their own games? (fixed 26 December, 03:25 UTC, before any board of theirs was judged)
+
+By Turbo7, asked by the coordinator after [Turbo3's reading](RESULTS.md#why-do-the-networks-from-random-weights-make-more-perfect-tens-not-from-truer-values-among-good-landings). Turbo4's networks make about 4% more tens than `d1`, but their values are no nearer the truth on boards from the older line's games. Are they on the boards that they steer to?
+
+- **Two lists, made the same way:** boards met by `d1` in 2,000 games with today's search, and by rows 7 and rows 8 in 1,400 each, from deal 50,000,000 on. Only the boards are used, no result of a game. Boards are kept with a chance in proportion to what's at stake, about 1,300 positions with two or more good landings in each list. Turbo3's list isn't reused, so the two differ in whose games they come from and in nothing else.
+- **Good landings favour neither line:** each line's ten best go in, and those stay that keep 90% of the best by the mean of `d1`'s and rows 7's values two pieces on.
+- **The truth is both judges' mean:** 160 playouts of each landing down to 10 to come, by `d1` and by rows 8. Each judge favours its own line, so only the change between the lists counts.
+- **The mark:** the squared error of rows 7's value two pieces on, less `d1`'s, on the new boards less the same on the old. **Yes** if it falls by over two errors. **No difference seen** within two errors, and the range is given. The error should be about 0.9 squared %, where Turbo3 found rows 7 1.3 behind on the older line's boards.
+- **Reported beside it:** both columns networks, rows 8 (which is also a judge, so flattered), each judge alone, and the values with less and more looking ahead.
+- **If training without giving up gains with search,** boards from those networks' games are judged too. That asks the same of a network from the older line.
+- **What it can't say:** whether truer values there are what makes the extra tens. It also doesn't measure how good the boards are that each line steers to.
+
+[`tools/tenownboards.sh`](tools/tenownboards.sh) runs it all. The judges, rebuilt here, repeat Turbo3's stored playouts on the first landings, and `d1`'s 250 games are the stored ones. A trial on 39 positions with 20 playouts only checked that the steps fit together. From about 07:00 UTC, for about an hour and a half.
+
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
 By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and about 30% of today's time turns out to be free.** Nothing here has been played for score.

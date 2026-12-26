@@ -1614,6 +1614,18 @@ By Turbo7, asked by the coordinator after [the lead above](#are-the-networks-fro
 
 [Figures](results/tens/roof-pruner.csv), [`src/tenpruned.c`](src/tenpruned.c).
 
+
+## Perfect tens: always keep the landing that makes the roof (fixed 26 December, 08:05 UTC, before any of its games is read)
+
+By Turbo7, asked by the coordinator. Turbo6 teaches a new pruner on `ten-ending-4`'s landings meanwhile, on the same deals.
+
+**The rule, `ROOFS=1`: a reply that covers a gap two or more rows deep beside the well is always searched, whatever the pruner says.** `candidates` in [`src/goalsearch.h`](src/goalsearch.h). On `ten-ending-4`'s own boards just before a roof (deals from 61,020,000) it cuts the chance lost to pruning from 2.78% to 0.53%, one reply on, and the roof is kept 99% of the time instead of 29% (11,483 replies). Without `ROOFS` the games are the same as before, 200 of 200.
+
+- **The games:** `ten-ending-4` with `today025` and `FLOOR=1e-6`, on deals 61,000,000 to 61,019,999, against its stored games there. They were read once for another question, so for this one they're development deals. Luck out, paired.
+- **Twice:** with everything else equal, and at equal time. For that the pruner's share comes down from .95 until 200 games, timed by turns with the plain player on a quiet machine, take no more than 1.02 times as long.
+- **Reported:** how many more landings are searched, and the time a move.
+- **The mark:** it passes if the player at equal time makes more tens by over two errors. Then fresh deals decide. If only the first passes, it isn't worth its time at this speed, and may be with `fourth40`. The error should be about 0.6% of the tens, so a gain under about 1.2% won't show.
+
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
 By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and about 30% of today's time turns out to be free.** Nothing here has been played for score.

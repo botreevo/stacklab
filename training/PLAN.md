@@ -6492,3 +6492,16 @@ Turbo8, asked by the coordinator, from Turbo4's states. With today's search, Tur
 - **Two seeds** can't say how the next would do: seeds of one recipe have differed by 0.04. The spread is given beside the error. A winner here is a candidate for fresh deals, not a claim.
 - **What I expect:** little. From `d1` look-ahead made better players without search per update but not per hour, and with search showed no clear gain. These networks are less far along, which is the reason to try.
 - **Time:** 15 core-hours at about 05:50 UTC, 20 at about 11:15. A network's 20,000 games take about 1.8 core-hours.
+
+## One shared first layer: self-play for all three goals on top (fixed 26 December, 01:55 UTC, before any of this training)
+
+**Question:** the shared networks were only ever taught. If all three goals go on by playing their own games, does the shared layer hold them back, and do they reach today's best with search?
+
+**How a step is shared:** three programs, one a goal, each with its own games and its own top. At every step they meet, and the shared part (46,584 weights) moves by the mean of the three gradients, each divided by its own running size, so each goal has an equal say. [`src/together.h`](src/together.h), [`tools/together.sh`](tools/together.sh). In a trial of 400 updates all 46,584 stayed the same to the last bit.
+
+- **Four arms:** from Turbo1's shared networks of seeds 1 and 2, each either **shared**, or **alone**: the same start, games, rate and updates, but each goal keeps its whole network to itself from there. So the only difference is having to share.
+- **Training:** 12,000 updates an arm, ordinary self-play. 340 for Tetrises only, tens on ordinary deals, endless for its risk of dying at a discount of .99. Rate .0005 for all, falling to 3% over the last 3,000, and the first 200 at next to none. The last network, an average over about 1,000 updates, is what's judged.
+- **Judged as in part 1, with search:** 340 on blocks 348 to 363 with the best player's search, tens on the 20,000 deals from 50,000,000 with today's, endless by `tools/raredeaths.py` with best 3 above -10, replay seeds 1 and 2. These are development games, and today's best and part 1's networks are there already.
+- **Sharing costs nothing much** if the shared pair is within 1% of the pair alone at 340 and tens, and within 10% at endless, or not told apart within two errors where that's wider. The gain over part 1's shared pair and the gap to today's best are given beside it.
+- **If the shared pair is still rising** (its last 4,000 updates gave tens or 340 without search over two errors), going on is worth it, and I'll say what it costs. A look without search at 4,000 and 8,000 changes nothing.
+- **What I expect:** endless gains most, several times its life, as a network of this shape trained only by its own games for 12,000 updates played a billion pieces without dying. 340 gains about 0.05, tens a few per cent. The shared pair ends about 1% behind the pair alone at 340 and doesn't reach `d1` at tens, which had far more training for that one goal.

@@ -7213,7 +7213,7 @@ Turbo7, asked by the coordinator. [Alone it loses more hunts early](RESULTS.md#t
 - Read once, when all are in. [`tools/tenquarrel.sh`](tools/tenquarrel.sh), [`tools/tenquarrel.py`](tools/tenquarrel.py).
 - **Read 26 December, 19:39 UTC: unsettled by the marks, +0.71 ± 0.43%, but no blunders.** [Result](RESULTS.md#ten-ending-4s-early-landings-arent-blunders-they-make-at-least-as-many-tens-as-the-present-networks).
 
-## The careless network in the app's pair, on data nobody has read (fixed 26 December, 19:48 UTC, before any of it was played)
+## The careless network in the app's pair, on data nobody has read (fixed 26 December, 19:41 UTC, before any of it was played)
 
 Turbo7, asked by the coordinator. [`ten-careless-1`](RESULTS.md#training-with-careless-games-in-it-cures-most-of-the-hopeless-boards-called-likely-at-no-cost-in-perfect-tens) in `ten-ending-4`'s place in the app's average looked better on careless wrecks (+1.42 ± 0.57) and lost fewer games early (184 ± 62 of 20,000), but it was the best of four read on the same data. New pair: it and `ten-ending-2`. Present pair: `ten-ending-4` and `ten-ending-2`. Each network by the lower edge and under its cap, averaged in the logarithm.
 

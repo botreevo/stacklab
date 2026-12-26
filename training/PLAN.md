@@ -1815,6 +1815,8 @@ Asked for by the coordinator. `ten-ending-4` with `BELIEVE=1.5` throughout, and 
 - Turbo3 played the last 7,500 deals. 250 games of each player, played on both machines, came out the same.
 - Data: [both](results/tens/pruner/deep-56m.csv), [the sturdy way](results/tens/pruner/deep-56m-sturdy.csv), which the figures above use. Next: `deep90` against `taught90` on 64,000,000 to 64,039,999, read once when all are in, for over two errors.
 
+**Confirmed (20:59 UTC): [+0.051 ± 0.009 points, 5.8 errors](RESULTS.md#the-strongest-perfect-ten-player-1338-at-17-ms-a-move), 4.0% more tens.**
+
 ## Perfect tens: most of the deep search's gain at 5 ms a move? (written 26 December, 20:00 UTC, before `deep90`'s confirmation was read)
 
 Asked for by the coordinator. `deep90` takes 17 ms a move where `taught90` takes 2.6. Which of its decisions carry the gain, and can they be had alone? Same network and pruner throughout, `BELIEVE=1.5`; only the search differs.
@@ -1826,7 +1828,7 @@ Asked for by the coordinator. `deep90` takes 17 ms a move where `taught90` takes
 3. **Confirmation:** that one against `taught90` on 65,000,000 to 65,059,999, 60,000 whole games each, read once. The mark: over two errors ahead.
 4. **Does the pruner throw away what `deep90` would pick?** The setting `kept98` is `deep90` with .98 of the odds kept, not .90. If it gains over 1% more on paper by over two errors, a pruner taught by the stronger player is worth a plan. If not, that's closed.
 
-**Added at 20:28 UTC, before any of these boards was scored:** `near067`, Turbo2's setting, `taught90` with near ties within 6.7% and not 2.5%. On 20,000 other deals it leads `taught90` by 0.020 ± 0.004 points at 1.4 times the time. It plays the development games whatever the boards say of it: that's the one to beat.
+**Added at 20:27 UTC, before any of these boards was scored:** `near067`, Turbo2's setting, `taught90` with near ties within 6.7% and not 2.5%. On 20,000 other deals it leads `taught90` by 0.020 ± 0.004 points at 1.4 times the time. It plays the development games whatever the boards say of it: that's the one to beat.
 
 **If `deep90` doesn't confirm,** steps 2 and 3 are dropped, and 1 and 4 say whether search or the network is the limit.
 

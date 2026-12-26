@@ -1,0 +1,4 @@
+what,percent_points,se,ci95,errors
+taught90,1.2875,0.0075,0.0148,170.91
+deep90,1.3381,0.0076,0.0149,175.71
+deep90 less taught90,0.0510,0.0087,0.0171,5.84

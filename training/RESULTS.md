@@ -631,6 +631,26 @@ From networks of about 10 core-hours, three ways to go on, two seeds each, judge
 
 [Columns and rows](results/tens/longer/columns-20h.csv), [look-ahead](results/tens/longer/ahead-20h.csv), [at 15 core-hours](results/tens/longer/ahead-columns-15h.csv), [the plan](PLAN.md#perfect-tens-from-random-weights-values-one-piece-on-and-columns-for-longer-fixed-26-december-0107-utc-before-any-network-of-these-had-played).
 
+### The strongest perfect-ten player: 1.338%, at 17 ms a move
+
+26 December, 20:59 UTC, Turbo6 with Turbo3 and Turbo5. **With the pruner that knows tens, looking deeper pays: 4.0 ± 1.3% more perfect tens for 6.5 times the time.** [The plan and marks](PLAN.md#perfect-tens-what-does-the-pruner-that-knows-tens-buy-at-22-ms-a-move-fixed-26-december-1236-utc-before-any-setting-was-scored) came first, and the 40,000 fresh deals from 64,000,000 were read once. ± is 95%.
+
+| Same network and pruner | Perfect tens, luck out | Luck left in | Average move | Median move | Pieces for each, with restarts |
+|---|---:|---:|---:|---:|---:|
+| `taught90`, the best quick player | 1.287 ± 0.015% | 1.296 ± 0.033% | 2.6 ms | 1.5 ms | 5,069 ± 54 |
+| **`deep90`** | **1.338 ± 0.015%** | 1.351 ± 0.033% | 17.1 ms | 4.4 ms | **4,921 ± 51** |
+| Difference, same deals | **+0.051 ± 0.017 (5.8 errors)** | | | | -148 |
+
+- **Both halves of the deals agree:** +0.063 ± 0.024 and +0.039 ± 0.024.
+- **On the 40,000 deals before these,** where it was first tried, the lead was 0.057 ± 0.017. There it also led [the strongest player until now](#the-strongest-perfect-ten-player-1272-at-22-ms-a-move), `fourth40` with the old pruner, by 0.061 ± 0.018 in 0.79 of its time. And `taught90` was level with that one, +0.004 ± 0.019, in an eighth of it.
+- **What it does more:** it follows the best 8 landings, not 5, three pieces ahead where they're within 12% and four where they're within 8%. `taught90` stops at three, within 2.5%.
+- **The boards promised half as much,** 2.3%. They're good for picking a setting, and poor at saying what it will gain.
+- **No wild claims** in these 80,000 games, with `BELIEVE=1.5`. The largest luck of a single piece with over 11 to come was a plain 0.009.
+- **The machines agree:** Turbo5 played 15,000 of the deals. 250 stored games of each player came out the same on its machine first.
+- **Next:** [most of this gain at 5 ms](PLAN.md#perfect-tens-most-of-the-deep-searchs-gain-at-5-ms-a-move-written-26-december-2000-utc-before-deep90s-confirmation-was-read).
+
+To play it: `deep90` in place of `taught90` in the commands of the next section. Data: [these deals](results/tens/pruner/deep-64m.csv), [the sturdy way](results/tens/pruner/deep-64m-sturdy.csv), which gives the luck-out figures, [the first 40,000](results/tens/pruner/deep-56m-sturdy.csv), [times](results/tens/pruner/times-deep.csv).
+
 ### A pruner that knows tens: 4.4% more perfect tens in the same time, or a little more in half
 
 26 December, 12:34 UTC, Turbo6 with Turbo2 and Turbo7. [The plan](PLAN.md#perfect-tens-a-pruner-taught-on-the-new-lines-landings-fixed-26-december-0802-utc-before-any-training-or-game) and the marks came first, and the 60,000 deals from 63,000,000 were read once.
@@ -729,6 +749,8 @@ Times are over the same 200 games, by turns, twice. Turbo2 with Turbo6, who taug
 - **Spent on more search instead,** the time saved is 1.4 times as much, worth about 1% more tens at 2% for each doubling. The boards say the same. On 8,376 stored boards, by a much bigger search, the best of 13 wider settings that fits in 4.4 ms (`n28`, 4.33 ms) promises 0.95 ± 0.44% more tens. A fourth piece on the nearest ties (`f8d`) promises 1.3 ± 0.4% at 4.7 ms, and the best at any time here 1.7 ± 0.4% at 5.7. A promise is the share of the chance gained at a move times 89 moves. The best of several is flattered. [Scores](results/tens/time/pick-3.txt), [settings](results/tens/time/pick-3-settings.txt).
 
 ### The strongest perfect-ten player: 1.272%, at 22 ms a move
+
+**Passed on 26 December, 20:59 UTC, by [the same network with a better pruner](#the-strongest-perfect-ten-player-1338-at-17-ms-a-move).**
 
 26 December, 12:02 UTC, Turbo4 with Turbo7. **The network from random weights with the wider search makes 1.272% perfect tens, against 1.184% for `ten-ending-3` with the same search, on the same 40,000 deals: +0.089 ± 0.018 points, 9.5 errors.** That's 7.5 ± 1.6% more tens. [The rule](PLAN.md#the-best-perfect-ten-network-from-random-weights), fixed first, asked for three errors, and the games were read once. ± is 95% for the luck of the deals.
 

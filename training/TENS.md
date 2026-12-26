@@ -143,8 +143,8 @@ Play the same deals and take the difference of `chance`, game by game.
 | 75,000,000 | Turbo7: is `ten-ending-4` alone worse early on? Hunts at luck 0 without search, to 75,079,999 |
 | 76,000,000 | Turbo7: early landings where `ten-ending-4` and the present network differ, hunts to 76,029,999. A pilot from 76,900,000 to 76,901,999 |
 | 77,000,000 | Turbo7: the careless network in the app's pair against the present pair, 60,000 whole games each, to 77,059,999. Also hunts from 75,100,000 to 75,179,999 and, in Turbo2's row, wrecks from 69,050,000 to 69,093,999 |
+| 78,000,000 | Kept for Turbo1: a network from self-play that searches, 60,000 to 78,059,999. Unread |
 
 **The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.
 
 **In the shared store:** `turbo13/tens-parked.tgz` has the judged positions, the playouts on them, the scripts and all games' results. `turbo13/tens-games.tgz` has the boards.
-| 78,000,000 | Kept for Turbo1: a network from self-play that searches, 60,000 to 78,059,999. Unread |

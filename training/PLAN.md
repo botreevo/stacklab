@@ -312,6 +312,16 @@ That's 2.5 joint standard errors, but only for the luck of the deals. With one s
 - **It's the new best if** it leads by more than three standard errors, at no more than 1.05 times the rival's time a move on average, on the same 200 games, one job at a time, by turns, twice. Two to three is probably, and today's stays. Read once, when all the games are in.
 - **Expected:** 2 to 5% more tens. The pick is the best of four, so it'll shrink a little.
 
+**The pick's version and its search (fixed 26 December, 03:27 UTC, before any of its games on 57,000,000).**
+
+- **Taught the ending.** On the 20,000 deals from 50,000,000 it makes 1.208 ± 0.020% taught and 1.198 ± 0.020% untaught, +0.011 ± 0.019 (95%). That doesn't show that teaching helps, but the rule was the one with more tens. Its fit is inside the limit, 0.0283.
+- **It was too slow, and why.** With the same search it took 1.34 times the rival's time a move. The extra time went on games already lost. Below a chance of about 1 in 100,000 the network rates every landing about alike, so all of them are near ties and all get searched: 15 ms a move there, against the rival's 2.4. On all the other boards together it's about 1.1 times.
+- **A floor:** with over 10 pieces to come and the best landing given a chance of 1 in a million or less, it isn't searched ([times](results/tens/from-scratch-pick-time.csv); `FLOOR=1e-6` in [`tentime.c`](src/tentime.c)). In the untaught network's 20,000 games, 0.04% of its tens came from games that ever fell that low, for 26% of its time.
+- **A slightly narrower second look:** `TWO=.025` where the rival has .03. With the floor alone it's at 1.01 times the rival's time. But the floor also makes the rival 6% faster, and against that it would be 1.08. The setting was chosen on time alone, with no tens looked at.
+- **Time a move,** same 200 games from 59,500,000, one job at a time, by turns, twice: the pick 2.58 and 2.55 ms on average, the rival 2.78 and 2.74 as it stands, 2.61 and 2.56 with the floor. So it's inside 1.05 both ways.
+- **The rival's stored games stay as they are.** It'd make the same tens with the floor, give or take a few hundredths of a per cent of them.
+- **What this changes about the claim:** the player tested is the network with these two settings, not the network alone. Neither can add tens to speak of, so a lead would be the network's.
+
 **Fresh seeds and why it works (same time).** Turbo5 trains rows-only seeds 9 to 12 from random weights to 10 core-hours by [`tenscratch.sh`](tools/tenscratch.sh), the whole recipe in one command. Checked: it repeats seed 7's first networks exactly, in both parts. They're the test of the recipe, where 7 and 8 made the choices. Seeds 7 and 8 go on to 20 core-hours here. Turbo7 tests the first suspect for why it gains more with search: that it never gives up boards that look lost (`TENQUIT=0`), where ordinary training drops nine in ten of those.
 
 **Read 26 December, 01:57 UTC: twice the hours buys more tens in both shapes, and the shapes are still level.** Perfect tens in % with search, 20,000 deals from 50,000,000, luck out, 95% for the luck of the deals. [Every network](results/tens/from-scratch-search.csv) (that file has standard errors), [differences](results/tens/from-scratch-search-pairs.csv).
@@ -329,7 +339,7 @@ That's 2.5 joint standard errors, but only for the luck of the deals. With one s
 - **20 core-hours:** the gain from 5 to 10 passes the mark, so rows only seeds 7 and 8 are training on.
 - **The pick for the test is columns seed 7,** by the rule, as it has the most tens of the four. Its lead on the others is within the luck. It's being taught the ending now. Its well is on the left, so it's taught on the same late boards mirrored, and it plays mirrored.
 - **Without search** (400,000 deals from 46,000,000, for the curve only): rows only 0.577 and 0.571, columns 0.658 and 0.601. Columns leads by 0.056 ± 0.013 there and by nothing with search, so the cheap score would have picked a shape for no gain.
-- **What the ending is worth,** on rows seed 7: 1.207 against 1.182 untaught, +0.024 ± 0.021, though its fit missed the limit. So the taught rows seed 7 has the highest figure so far, and it still isn't the pick: the rule compares the four untaught.
+- **What the ending is worth,** on rows seed 7: 1.207 against 1.182 untaught, +0.024 ± 0.021, though its fit missed the limit. So the taught rows seed 7 has the highest figure so far, and it still isn't the pick: the rule compares the four untaught. On rows seed 8 it's −0.004 ± 0.019 and on columns seed 7 +0.011 ± 0.019, so over the three it's not shown to help.
 
 **How the fresh seeds are read (fixed 01:58 UTC, before any of them is scored).** Turbo5's machine takes 0.157 s an update where this one takes 0.245 to 0.27, so equal core-hours aren't equal training. Core-hours in this section are this machine's.
 

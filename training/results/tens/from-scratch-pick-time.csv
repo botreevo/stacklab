@@ -1,0 +1,7 @@
+round,player,floor,two,moves,average_ms,median_ms
+1,ten-ending-3,none,.03,13496,2.782,1.384
+1,ten-ending-3,1e-6,.03,13210,2.606,1.367
+1,columns-7-taught,1e-6,.025,13498,2.582,1.414
+2,ten-ending-3,none,.03,13496,2.736,1.364
+2,ten-ending-3,1e-6,.03,13210,2.563,1.348
+2,columns-7-taught,1e-6,.025,13498,2.547,1.397

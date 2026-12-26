@@ -6937,6 +6937,48 @@ Turbo8, asked by the coordinator, from Turbo4's states. With today's search, Tur
 
 **Read 26 December, 09:05 UTC, once.** Sharing costs nothing much by the marks: 340 -0.034 ± 0.014 Tetrises (-0.1%), tens -1.4 ± 0.8%, endless not told apart, with 8 deaths against 1. Against today's best the shared pair is 0.8% behind at 340 and 5.3% at tens. It's still rising by the mark ([results](RESULTS.md#after-self-play-for-all-three-goals-one-shared-first-layer-still-costs-little-01-at-340-and-about-14-of-the-perfect-tens-it-doesnt-reach-the-records)).
 
+## The next shared network: four goals from the start, tens from the from-scratch line (a sketch, 26 December, 10:25 UTC, nothing trained and no machine asked for)
+
+Asked by the coordinator, Turbo2. [The last one](RESULTS.md#after-self-play-for-all-three-goals-one-shared-first-layer-still-costs-little-01-at-340-and-about-14-of-the-perfect-tens-it-doesnt-reach-the-records) showed that sharing costs little. Its tens came from the older line, though, so it would level off below `ten-ending-4` however long it trained. Marks and deals get fixed only when it has a machine.
+
+**Goals:** 340 pieces, perfect tens, endless, and 10,000 pieces, each with its own top on one shared part. The race to ten Tetrises could be a fifth. It's left out because it's close to 340 and needs its own way of counting time.
+
+| | Weights | Bytes, 16 bits |
+|---|---:|---:|
+| Four separate files, as today | 207,592 | about 415,000 |
+| **One shared part and four tops** | **about 67,700** | **about 135,000** |
+| Each later goal, if the shared part suits it untouched | about 5,300 | about 10,500 |
+
+The last row is a hope: a part trained for some goals [served another only in part](RESULTS.md#one-shared-reading-of-the-board-one-goals-first-layers-serve-another-only-in-part), which is why 10,000 pieces goes in from the start.
+
+**Steps, each with a gate:**
+
+1. **Teach all four** from finished players, as Turbo1 did: `ten-ending-4`, the best at 340, the best survivor, and the 10,000-piece network the app has, at its one fixed price. About 3 hours on four cores for two seeds. *Gate:* tens with search beats `ten-ending-3`. If it doesn't, the new line's technique, the slide under a roof, doesn't come across by teaching, and tens has to start from random weights inside the shared run.
+2. **Self-play for all four together,** never giving a tens game up, 60,000 updates, about 6 hours a seed. That's from 0.3 s an update for three goals on four cores, and assumes a fourth fits on the core that was spare. *Gate at 20,000:* tens and 340 with search are ahead of step 1.
+3. **Judge with search** beside today's separate files, on the same games. About 3 hours.
+
+**In all about 18 hours on one four-core machine for two seeds,** or 9 to 10 if step 1's gate or step 2's stops it. If tens has to start from random weights, that alone took 10 core-hours, so add about 10 hours a seed. No training of each goal alone beside it: what sharing costs is known, and the question now is whether one file can stand in for four.
+
+**It succeeds** if one file, both seeds averaged, all with today's search, gives:
+
+| Goal | At least | Today's separate file |
+|---|---:|---:|
+| 340 pieces | 24.32 Tetrises (0.5% less) | 24.441 |
+| Perfect tens | 97% of `ten-ending-4`'s, on the same deals | 1.216% on its test deals |
+| Endless | a billion pieces a life | billions |
+| 10,000 pieces | 99% of the Tetrises of the app's own file, same search | to be played beside it |
+
+The tens mark is worth 1.18%, still over `ten-ending-3`'s 1.140%. Missing one goal only means that goal keeps its own file, for 104,000 bytes more, and the other three can still share.
+
+**To settle first:**
+
+- **Columns or rows only.** Turbo8's reading is due about 12:15. Today's shared part has columns, and all of today's networks for the other goals do. At 15 core-hours columns led for tens, 1.211 to 1.184%. Unless that turns round, columns stay.
+- **Which side the well is on.** `ten-ending-4` has it on the left and the others on the right. A shared part can't well serve both, so the teacher is mirrored. [`tenconvert.py`](tools/tenconvert.py) does that already.
+- **The 10,000-piece goal needs code:** its training has other inputs, a price that varies, and [`together.h`](src/together.h) needs all goals to have one shape. At one fixed price those inputs are constant. About half a day's work with its checks, and the least certain part of this.
+- **Its use of the chances:** the live % would stay with the present network, as [`ten-ending-4`'s chances aren't for showing](RESULTS.md#should-the-app-show-the-newest-perfect-ten-networks-chances-no-no-truer-early-on-worse-on-untidy-boards-and-wildly-wrong-on-rare-ones). So an app that shows it needs that file too, and the saving is smaller than the table's.
+
+**What I'd expect:** 340, endless and 10,000 pass, and tens is the one in doubt.
+
 ## Perfect tens from random weights: a falling rate, and a larger network (fixed 26 December, 02:04 UTC, before any of it was trained)
 
 Turbo3, asked by the coordinator, from Turbo4's [recipe](tools/tenscratch.sh) and states. One core a run, seeds 7 and 8 of each.

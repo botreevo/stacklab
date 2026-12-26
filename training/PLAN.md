@@ -1575,6 +1575,27 @@ By Turbo7, asked by the coordinator after [the lead above](#are-the-networks-fro
 - **The mark:** `d1` can't play them if it's over 1 by two errors. If it's under 1.1 by two errors, search finds the slide for `d1` and the gap in the playouts doesn't matter.
 - **Columns 7 in place of rows 8** is reported beside it: it isn't the network that judged the lead, nor one whose games gave the boards.
 
+**1 read at 07:45 UTC: about 30% of the new networks' tens pass through such a board, and none of the older line's.** So it's possible that this is most of the reason, by the mark, and the second part has to say.
+
+![The slide under a roof, and how much of the tens passes through it](results/tens/roof.avif)
+
+| Network | Games that meet it | Share of its tens |
+|---|---|---|
+| `d1` | 0.02% | 0.00% |
+| rows 7 | 31% | 35.4 ± 1.1% |
+| rows 8 | 27% | 28.0 ± 1.0% |
+| columns 7 | 28% | 30.8 ± 1.0% |
+| columns 8 | 26% | 27.2 ± 0.9% |
+| `ten-ending-3`, 61,000,000 | 0.01% | 0.00% |
+| `ten-ending-4`, 61,000,000 | 28% | 30.0 ± 0.6% |
+
+- **Mean of the four less `d1`:** 30.3 ± 0.6 points.
+- **30% isn't the gain.** Most of these games would have had some chance of ten another way, and `d1` finds one. The four are 4% better on the whole, not 30%.
+- **It's a way of playing, not an accident.** In the drawn game a tall gap beside the well is closed over on purpose. The next I takes the Tetris above it, and a later one drops down the well and slides under. Then the stack is whole again. The player gets out of a column that needs an I without leaving the stack uneven.
+- **The replay is sound:** it followed 99% or more of the games with a chance to the end, and I watched one of them board by board.
+
+[50,002,000](results/tens/roof-share.csv), [61,000,000](results/tens/roof-share-61m.csv).
+
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
 By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and about 30% of today's time turns out to be free.** Nothing here has been played for score.

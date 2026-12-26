@@ -1,0 +1,7 @@
+network,games,games_with_roof_percent,share_of_tens_percent,se,less_first,se,chance_percent_in_roof_games,chance_percent_in_others
+d1,18000,0.02,0.00,0.00,0.00,0.00,0.0000,1.1158
+rows7,18000,31.28,35.36,1.05,35.36,1.05,0.4223,0.7720
+rows8,18000,26.77,27.95,0.95,27.95,0.95,0.3187,0.8217
+cols7,18000,28.06,30.75,1.01,30.75,1.01,0.3625,0.8162
+cols8,18000,25.50,27.22,0.93,27.22,0.93,0.3252,0.8692
+mean of rows7 rows8 cols7 cols8,18000,27.90,30.32,0.55,30.32,0.55,0.3572,0.8198

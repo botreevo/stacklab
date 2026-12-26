@@ -339,7 +339,11 @@ That's 2.5 joint standard errors, but only for the luck of the deals. With one s
 **The luck counted sturdily, and a second test (fixed at the same time, before any of its games).**
 
 - **The rule:** a game's luck stops being counted before the first move with over 12 to come whose board the network gives a chance under 1 in 100,000 or over 0.02. When to stop is known before the piece is dealt, so the luck still averages nothing and the lead stays right on average. It was chosen on the development deals by the size of the errors alone: 0.0131 against 0.0129 for all of the luck. [`tensturdy.py`](tools/tensturdy.py).
-- **Fresh deals:** 40,000 that nobody has played, for both players, from a block the coordinator names. Same two players, networks, search and settings as in the test above.
+- **Fresh deals** (named 04:18 UTC, before any of its games): 61,000,000 to 61,039,999, 40,000 that nobody has played, for both players. I play the first 14,000, Turbo6 the other 26,000.
+- **The settings, unchanged from the test above:**
+  - The pick: columns seed 7 at 66,000 updates, ending taught (sha1 `e06d553f`), mirrored, `SCRATCH=columns`, `FLOOR=1e-6`, `today025` in [`tentime.txt`](tools/tentime.txt).
+  - The rival: `ten-ending-3.bin`, no floor, `today`.
+- **The two tests aren't pooled for the verdict.** The figure over all 100,000 is given afterwards, for size only.
 - **It's the new best if** it leads by more than three standard errors by that rule, on those 40,000 alone. The time a move is measured already. Read once, when all are in. The lead without any luck taken out is given beside it.
 
 **Fresh seeds and why it works (same time).** Turbo5 trains rows-only seeds 9 to 12 from random weights to 10 core-hours by [`tenscratch.sh`](tools/tenscratch.sh), the whole recipe in one command. Checked: it repeats seed 7's first networks exactly, in both parts. They're the test of the recipe, where 7 and 8 made the choices. Seeds 7 and 8 go on to 20 core-hours here. Turbo7 tests the first suspect for why it gains more with search: that it never gives up boards that look lost (`TENQUIT=0`), where ordinary training drops nine in ten of those.

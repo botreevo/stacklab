@@ -6199,6 +6199,21 @@ The race network is also to advise people, whose boards are often messy, and sel
 
 **The number shown:** the network's own output holds 150 more for every top-out. A second output on the same last layer, [`tools/racetrue.py`](tools/racetrue.py), is fitted to the pieces that really came, restarts counted and nothing extra. It's checked on held-out games, by Tetrises to go and by what it says. It counts as true if it's within 3 pieces or three standard errors for each number to go.
 
+**Read out 26 December, 00:09 UTC: neither messy-trained network meets the rule, and the rule would send the wrong one.**
+
+| Pieces to a finish, restarts counted | From an empty board | Topped out | From careless boards | Topped out | Tries with a top-out by choice |
+|---|---:|---:|---:|---:|---:|
+| Told 10 x to go + 40 | 147.5 ± 0.2 | 2.0% | 138.4 ± 0.5 | 25.3% | 4,290 |
+| Priced, seed 2 | 146.0 ± 0.2 | 0.8% | 151.4 ± 0.8 | 12.4% | 854 |
+| Trained on messy boards too, seed 1 | 146.6 ± 0.2 | 0.8% | **123.8 ± 0.4** | 6.7% | 872 |
+| Trained on messy boards too, seed 2 | 146.5 ± 0.2 | 0.9% | 124.2 ± 0.4 | 6.8% | 883 |
+
+On careless boards they save 27.6 and 27.2 ± 0.7 pieces against the priced one, which is 13.1 ± 0.7 slower there than today's network told the rule. From an empty board they save 0.9 and 1.0 ± 0.2 against the rule's player, where 1.5 was asked, and lose 0.7 and 0.5 ± 0.2 to the priced one. The rule didn't foresee a priced network that's worse than today's on people's boards. Which goes to the app in the meantime is put to the coordinator. [Empty](results/race-to-ten/third-test-empty.csv), [careless](results/race-to-ten/third-test-careless.csv).
+
+**Longer (fixed 00:15 UTC, before its training):** both go on for 18,000 more updates, at the same rate falling over the last quarter. Then 20,000 fresh deals from 5,000,000 and 20,000 fresh careless boards, seed 80, against the rule's player and the shorter one. One passes if from an empty board it saves at least 1.5 pieces against the rule's player by over three errors, without topping out more by over two, and it isn't slower on careless boards than the shorter one by over two errors.
+
+**Landings that top out are ruled out while another doesn't** (`SAFE=1`), and **each board is valued both ways round** (`BOTH=1`), as the network has a favourite side: the mirror image of a board from its own play is judged 18 pieces worse. Both are tested in play before the file is sent.
+
 ## The most perfect tens from the same push (fixed 25 December, 07:15 UTC, after 500 games a level to try the program, before any that count)
 
 Point 18's target B, for hunts. [Today's approved rule](RESULTS.md#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it) makes the odds softmax(strength x ln chance). At the same push, how many more tens can another rule make?

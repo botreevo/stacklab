@@ -9,7 +9,7 @@ _Static_assert(PLAY_H>=1 && PLAY_H<=CAP, "choose a playing horizon within the mo
 static Net nets[64];static Table tab[64];static int count;static int reflect[64];
 /* SYM=1 averages each network's value of a board and its mirror image, SYM=2 takes the larger.
    SYM=3 averages all networks for each orientation, then takes the larger average.
-   A model path prefixed m: sees the mirror image (no effect with SYM=1 or 2).
+   A model path prefixed m: sees the mirror image (no effect with SYM=1 or 2). One prefixed b: sees both and takes the larger, for that network alone (SYM=0).
    CALIBRATED=1 first puts each network's value on the scale of real points (tools/cohort.py fits the file named by
    CALIBRATION: a line a network, its slope and then what to add at each knot of pieces left). MOST=1 takes the largest
    of the networks' values instead of their mean. */
@@ -151,7 +151,8 @@ static float value(Board b,int h){
 #endif
   if(!MOST)total+=v;else if(!j||v>total)total=v;
 #else
-  total+=1000.f*network(reflect[j]?&m:&b,j,&c);
+  if(reflect[j]==2){float v1=network(&b,j,&c),v2=network(&m,j,&c);total+=1000.f*(v1>v2?v1:v2);}
+  else total+=1000.f*network(reflect[j]?&m:&b,j,&c);
 #if LATER
   if(laterWorth)total+=laterWorth*probability(nets+j,&c);
 #endif
@@ -197,7 +198,11 @@ static void setup(int argc,char **argv){
 #endif
  assert(count>0 && count<=64);
  for(int i=0;i<count;i++){
-  const char *path=argv[i+2];if(!strncmp(path,"m:",2)){reflect[i]=1;path+=2;}
+  const char *path=argv[i+2];
+#ifdef TWOCLOCKS
+  if(!strncmp(path,"x:",2)){otherClock[i]=1;path+=2;for(int n=0;n<=CAP;n++)clockAt(n,TWOCLOCKS,otherBasis[n]);}
+#endif
+  if(!strncmp(path,"m:",2)){reflect[i]=1;path+=2;}if(!strncmp(path,"b:",2)){reflect[i]=2;path+=2;}
   FILE*f=fopen(path,"rb");assert(f&&fread(nets+i,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);
   build(nets+i,tab+i);
  }

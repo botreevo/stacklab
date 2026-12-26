@@ -52,6 +52,12 @@ static Table online,slow;
 #define CLOCK CAP
 #endif
 static float basis[CLOCKS+1+DIAL+CLOCKED][INPUTS];
+#ifdef TWOCLOCKS // one program with networks of two clocks: those named with x: before the path (src/eval.c) have CLOCK=TWOCLOCKS. DELTA=2 only
+static float otherBasis[CLOCKS+1][INPUTS];static int otherClock[64];
+#define CLOCKROW(b) (otherClock[cacheAt]?otherBasis:basis)[(b)->horizon]
+#else
+#define CLOCKROW(b) basis[(b)->horizon]
+#endif
 static float logit(const Net *net,const Cache *c){
  float z=net->win[D];
 #if SWIFT>1
@@ -384,11 +390,11 @@ static float cached(const Board *b,const Net *net,Cache *c){
 #endif
 #if KEEPCLOCK
  float *clock=clockShare[cacheAt][b->horizon];
- if(!clockKnown[cacheAt][b->horizon]){clockKnown[cacheAt][b->horizon]=1;memset(clock,0,sizeof clockShare[0][0]);mul(INPUTS,D,1,basis[b->horizon],(const float*)(net->dense+Spatial),clock);}
+ if(!clockKnown[cacheAt][b->horizon]){clockKnown[cacheAt][b->horizon]=1;memset(clock,0,sizeof clockShare[0][0]);mul(INPUTS,D,1,CLOCKROW(b),(const float*)(net->dense+Spatial),clock);}
 #else
  static PERTHREAD struct {int fill,at;float x[INPUTS],sum[D];} last; // the last one is often the next one's
- if(last.fill!=tabled||last.at!=cacheAt||memcmp(last.x,basis[b->horizon],sizeof last.x)){
-  last.fill=tabled;last.at=cacheAt;memcpy(last.x,basis[b->horizon],sizeof last.x);memset(last.sum,0,sizeof last.sum);
+ if(last.fill!=tabled||last.at!=cacheAt||memcmp(last.x,CLOCKROW(b),sizeof last.x)){
+  last.fill=tabled;last.at=cacheAt;memcpy(last.x,CLOCKROW(b),sizeof last.x);memset(last.sum,0,sizeof last.sum);
   mul(INPUTS,D,1,last.x,(const float*)(net->dense+Spatial),last.sum);
  }
  const float *clock=last.sum;
@@ -408,7 +414,7 @@ static float cached(const Board *b,const Net *net,Cache *c){
 #else
 static float cached(const Board *b,const Net *net,Cache *c){
  if(b->finished)return 0;
- float h[D]={0};mul(INPUTS,D,1,basis[b->horizon],(const float*)(net->dense+Spatial),h);
+ float h[D]={0};mul(INPUTS,D,1,CLOCKROW(b),(const float*)(net->dense+Spatial),h);
 #if BUDGETS
  if(b->budget)mul(Lean,D,1,leaning[b->budget],(const float*)(net->dense+Spatial+INPUTS),h);
 #elif TOLD

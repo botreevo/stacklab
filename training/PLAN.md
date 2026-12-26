@@ -2007,6 +2007,17 @@ By Turbo6, asked by the coordinator. Everything for perfect tens with search is 
 - **Seeds differ about as much as shapes.** Columns 7 leads the other three by 2.3 errors on the fresh block, so training several seeds and picking by today's search is worth something: about 0.02 points here.
 - [Figures](results/tens/second-block.csv), by [`tensecond.py`](tools/tensecond.py). The games are in the shared store as `turbo6/tens-second-block-50020000.tgz`, for close calls on the first block. It's now been read once, for these five.
 
+## Strengths for the app's new perfect-ten network (fixed 26 December, 11:50 UTC, before any game but 20 to test the program)
+
+By Turbo7, for Turbo2's hand-over, asked by the coordinator. The app's rule for luck in hunts stays as it is: x = strength x ln(chance), a floor of a thousandth of the best, and a push of 0.0425 a level. Only the network behind the chances changes, so the strengths and the first piece's odds have to be found again.
+
+- **The dealer:** `ten-ending-4`, each board valued both ways round with the larger taken, its bare word with no limit on it. Exact from 7 to come after the piece, with one Tetris to make, as in the app.
+- **The player:** `ten-ending-4` with 1.5 ms of search, never told the level. The same one in front of the old dealer and the new.
+- **Strengths:** 16 above 0 and 13 below, 4,000 hunts each from deal 750,000, the same draws. The same curve as before, a polynomial of degree 6 ([`tools/luckstrength.py`](tools/luckstrength.py)). The table must rise steadily.
+- **Old beside new, on fresh deals from 760,000:** push and perfect tens at levels from -10 to +20, each dealer at its own strengths, paired by hunt.
+- **It passes** if the new dealer's push is within 3% of what's wanted at every level, or two errors if that's more. Tens are reported and tune nothing. A level where the new dealer makes clearly fewer (over two errors) is named.
+- **Wild claims:** how often the best chance is over what can be true, how that deal is changed by it, and what a limit would do to the push.
+
 ## Can the new perfect-ten network deal the luck too? (fixed 25 December, 19:54 UTC, before any hunt that counts)
 
 **Not run (dropped by the coordinator, 25 December, 20:18 UTC):** Turbo3 found no reason to swap networks in the app. No hunt of it was played but 60 to test the program. `DEALMODEL` and `TWIN` work, if it's wanted later.

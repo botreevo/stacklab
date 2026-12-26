@@ -7143,6 +7143,7 @@ Turbo4, asked by the coordinator. Turbo3's larger rows-only network is [4.4 ± 0
    - **It goes on** if it's ahead of ordinary columns, or not behind by over two errors. If it's behind by more, it stops.
    - **Size helps columns** if it leads ordinary columns by over two errors, both seeds ahead. **The columns help at this size** if it leads larger rows by the same mark.
 2. **Equal core-hours:** its last network before the hours ordinary columns took to 66,000 updates, against those (1.184%), and against larger rows at the same hours. Hours are counted by the ratio of the two's times side by side on this machine.
+   - *Made exact 13:16 UTC, with the four in their first hour of training and nothing read, after Turbo3 found its own equal point was 67,000 and not 75,000:* the ratio is timed over 1,000 updates or more of each, side by side, once for Tetrises and once for tens, and both parts count. The equal point is written here before its games.
 3. **The full length,** 140,000 updates, against ordinary columns there (Turbo8) and Turbo3's at 134,000.
 - **It has to win at equal time a move in the end.** It looks at fewer boards then, so after reading 3 the search is narrowed until a move takes at most 1.05 times the ordinary one's, on the same games by turns, before any game that counts. A rough time is measured at the start.
 - **If Turbo8's columns fail their own reading** at 20 core-hours, I ask the coordinator before going past 60,000.

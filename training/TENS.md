@@ -98,6 +98,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 52,000,000 | Turbo3: tens against time a move, 20,000. 56,000,000 is kept for its confirmation, 40,000 |
 | 54,000,000 | Turbo5: the average d1+d2+L2+R8 against d1 without search, 400,000 fresh deals, read once. Played |
 | 57,000,000 | Turbo2: today's best against the next one, 60,000 whole games each, luck out, to 57,059,999 |
+| 57,000,000 | Turbo4: a network from random weights against `ten-ending-3`'s stored games there, 60,000, read once. Not played yet |
 | 58,000,000 | Turbo5: a network taught by the average of four against `ten-ending-3`, with search, 60,000. Not played yet |
 | 59,000,000 | Turbo2: 2,000 for development |
 | 59,100,000 | Turbo3: networks taught the boards where the search ends, and `d1`, with search, 40,000 to 59,139,999, development, only if the first 20,000 leave it open |

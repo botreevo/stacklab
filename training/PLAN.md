@@ -1614,6 +1614,20 @@ By Turbo7, asked by the coordinator after [the lead above](#are-the-networks-fro
 
 [Figures](results/tens/roof-pruner.csv), [`src/tenpruned.c`](src/tenpruned.c).
 
+**2 read once at 08:38 UTC: `d1` can't play them, even with search.** Rows 8 makes 1.47 ± 0.04 times as much of a roofed board as `d1` does, after dividing by the same on ordinary boards.
+
+| Over `d1`, today's search | 64 roofed boards | 64 ordinary boards | Roofed over ordinary |
+|---|---|---|---|
+| rows 8 | 1.52 ± 0.04 | 1.03 ± 0.02 | 1.47 ± 0.04 |
+| columns 7 | 1.55 ± 0.04 | 1.06 ± 0.02 | 1.45 ± 0.05 |
+
+- **It isn't a few boards:** rows 8 is ahead on 63 of the 64 roofed ones, and on 35 of the 64 ordinary ones.
+- **Columns 7 says the same,** and it neither judged the lead nor gave the boards.
+- **Search helps `d1` with it, but not enough.** Without search it was 2.3 to 2.9 times on such boards.
+- **So the older line lacks a way of playing** that carries 30% of the new line's tens. That's very likely a large part of why starting over works. These numbers can't say how much of the 4%: `d1` never goes to these boards, and what it does instead has some worth.
+- **On ordinary boards the new networks are a little ahead too,** 3 to 6%, on boards from the new line's games.
+
+[Figures](results/tens/roof-play.csv), [each board](results/tens/roof-play-boards.csv).
 
 ## Perfect tens: always keep the landing that makes the roof (fixed 26 December, 08:05 UTC, before any of its games is read)
 

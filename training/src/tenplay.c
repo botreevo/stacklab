@@ -25,6 +25,7 @@
    QUICK=8,.645,1 with DEEP and CURVE: the near ties are also played on 8 times for STEPS (6) pieces by the network alone, the same pieces for each and their luck taken out. The one with the highest
    .645 x its mean over the mean of all of them + 1 x ln(its value three ahead) is played. CURVE: the chance with 10 to come, as src/tenmore.c has it.
    WIDER=3,1 with DEEP: that third piece ahead with 3 replies within 1 of the best, and next to no pruning.
+   SLIPS=10,60,.3,.1: an untidy start. The first 10 to 60 pieces, any number alike, are placed by the network alone without a search, and .3 of them go to a landing picked blindly from all with at least .1 of the best one's chance. CLAIMS begin after them.
    LUCK=1 adds a column, luck: summed over the moves until chance is known, how much better the dealt piece's best landing is than the mean of all seven's, by the network. Its mean is 0 for any player,
    so chance - luck has the mean of chance, with far less noise. Not with DEALS.
    TIMES=file adds two float32 a move: the pieces to come with it, and its seconds.
@@ -101,6 +102,7 @@ int main(int argc,char **argv){
  FILE*times=getenv("TIMES")?fopen(getenv("TIMES"),"wb"):0;float deep=getenv("DEEP")?atof(getenv("DEEP")):0;
  if(getenv("WIDER"))assert(sscanf(getenv("WIDER"),"%d,%f",&wider,&widerSlack)==2&&deep>0);if(getenv("STEPS"))quickSteps=atoi(getenv("STEPS"));
  if(getenv("QUICK")){assert(sscanf(getenv("QUICK"),"%d,%f,%f",&quicks,&quickWeight,&aheadWeight)==3&&deep>0);FILE*c=fopen(getenv("CURVE"),"r");assert(c&&fscanf(c,"%d",&curves)==1);for(int i=0;i<curves;i++)assert(fscanf(c,"%f",curveLn+i)==1);for(int i=0;i<curves;i++)assert(fscanf(c,"%f",curveW+i)==1);fclose(c);}
+ int slipLow=0,slipHigh=0;double slipShare=0,slipLeast=0;if(getenv("SLIPS"))assert(sscanf(getenv("SLIPS"),"%d,%d,%lf,%lf",&slipLow,&slipHigh,&slipShare,&slipLeast)==4&&slipHigh<90&&slipHigh>=slipLow);
  FILE*again=getenv("AGAIN")?fopen(getenv("AGAIN"),"r"):0;assert(!getenv("AGAIN")||(count&&again&&fscanf(again,"%*[^\n]")==0));
  FILE*trio[2]={0};if(getenv("TRIO"))for(int i=0;i<2;i++){char name[300];snprintf(name,300,"%s-%d.csv",getenv("TRIO"),i?10:3);trio[i]=fopen(name,"w");assert(trio[i]);fputs("game,left,made,chance,ten\n",trio[i]);}
  for(int g=first;g<first+games;g++){
@@ -109,11 +111,12 @@ int main(int argc,char **argv){
   float trail[10]={0};unsigned char dealt[97];if(deals)assert(fread(dealt,97,1,deals)==1);
   Pieces r={mix64(g+0x7e4ull)};Board b={0};int at=-1,made=0;float chance=0;double luck=0;float said[20][3];uint16_t seen[20][20];int asked=0,sure=0;tenDepth=fullDepth;
   struct{Pieces r;Board b;int asked;}kept;int from=RACE_H,turn=*trio?0:2;
+  uint64_t slip=mix64(g+0x51195ull);int careless=slipHigh?slipLow+(int)(slip%(slipHigh-slipLow+1)):0; // so many pieces
   again:if(*trio)tenDepth=fullDepth=turn==0?3:turn==1?10:8;
   for(int h=from;h>0&&!b.finished;h--){
    if(h==11&&!turn&&from>11){kept.r=r;kept.b=b;kept.asked=asked;from=11;}
    if(whole)every[RACE_H-h]=value(b,h)/TENPAY;
-   if(claims&&(h+g)%5==0){
+   if(claims&&(h+g)%5==0&&h<=RACE_H-careless){
     int d=tenDepth;tenDepth=shows;float v=says(&b,h)/TENPAY;tenDepth=d;
     said[asked][0]=h+((lateNet&&h>3&&h<10&&b.tetrises==RACE_H/10-1)||(shows>4&&h>4&&tenSolved(&b,h,shows))?.5f:0);said[asked][1]=v;said[asked][2]=at<0?-1:!chance?0:sure?(countAfresh(),tally(&b,h)):exact(&b,h);assert(!sure||!over);for(int y=0;y<20;y++)seen[asked][y]=b.rows[y];asked++;
    }
@@ -131,7 +134,8 @@ int main(int argc,char **argv){
    Board a[MAXC];float u[MAXC];int m=choices(&b,p,a),best=0;if(!m){b.finished=1;break;}
    for(int j=0;j<m;j++){u[j]=says(a+j,h-1);if(h==1)u[j]=a[j].tetrises==RACE_H/10;if(u[j]>u[best])best=j;}
    double all=-1;if(count&&h>1&&(sure||at<0)){all=counted(a,m,h-1,u);assert(!sure||all>=0);if(all>0){sure=1;for(int j=best=0;j<m;j++)if(u[j]>u[best])best=j;}}
-   quickSeed=mix64(mix64(g+0x51c4ull)+h);if(deep&&at<0&&all<0&&h>10)best=closest(a,u,m,h-1,deep);
+   quickSeed=mix64(mix64(g+0x51c4ull)+h);if(h>RACE_H-careless){slip=mix64(slip+h);if((slip>>32)*0x1p-32<slipShare){int alive=0;for(int j=0;j<m;j++)alive+=u[j]>0&&u[j]>=slipLeast*u[best];if(alive){float least=slipLeast*u[best];int k=(slip&0xffffffff)%alive;for(int j=0;j<m;j++)if(u[j]>0&&u[j]>=least&&!k--){best=j;break;}}}}
+   else if(deep&&at<0&&all<0&&h>10)best=closest(a,u,m,h-1,deep);
    else if(look&&at<0&&all<0){
     float top=-1,least=u[best]*expf(-margin);int pick=best,close=0;for(int j=0;j<m;j++)close+=u[j]>=least;
     if(margin==INFINITY||(close>1&&u[best]>0))

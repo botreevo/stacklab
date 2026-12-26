@@ -1,0 +1,45 @@
+present own word 86 100 0 9 300000 1.0996 1.1003 1.0007 0.0093 
+present own word 66 85 0 9 394436 1.1192 1.1158 0.9969 0.0090 
+present own word 66 85 0 0.0003 13890 0.0036926 0.0014213 0.3849 0.1586 <-- off
+present own word 46 65 0 9 318806 1.3863 1.3805 0.9959 0.0083 
+present own word 46 65 0.001 0.003 15878 0.19999 0.16426 0.8213 0.0543 <-- off
+present own word 31 45 0 9 172862 1.9196 1.9096 0.9948 0.0076 
+present own word 21 30 0 9 88563 2.5146 2.4848 0.9882 0.0072 
+present average 17 20 0 9 29605 2.9503 2.9384 0.9960 0.0076 
+present average 12 16 0 9 33704 3.2567 3.2035 0.9837 0.0061 
+present average 9 11 0 9 18826 3.2919 3.3303 1.0117 0.0058 
+present average 9 11 0 0.0003 4914 0.0011581 0.048869 42.1988 4.7936 <-- off
+old own word 86 100 0 9 300000 1.0996 1.1003 1.0007 0.0093 
+old own word 66 85 0 9 394436 1.1192 1.1158 0.9969 0.0090 
+old own word 66 85 0 0.0003 13890 0.0036926 0.0014213 0.3849 0.1586 <-- off
+old own word 46 65 0 9 318806 1.3863 1.3805 0.9959 0.0083 
+old own word 46 65 0.001 0.003 15878 0.19999 0.16426 0.8213 0.0543 <-- off
+old own word 31 45 0 9 172862 1.9196 1.9096 0.9948 0.0076 
+old own word 21 30 0 9 88563 2.5146 2.4848 0.9882 0.0072 
+old average 17 20 0 9 29605 2.9483 2.9384 0.9967 0.0076 
+old average 12 16 0 9 33704 3.2547 3.2035 0.9843 0.0061 
+old average 9 11 0 9 18826 3.3379 3.3303 0.9977 0.0058 
+old average 9 11 0 0.0003 3584 0.0069388 0.0026138 0.3767 0.1456 <-- off
+four own word 86 100 0 9 300000 1.0994 1.1003 1.0008 0.0093 
+four own word 66 85 0 9 394436 1.1197 1.1158 0.9965 0.0090 
+four own word 66 85 0 0.0003 14693 0.0030554 0.0012554 0.4109 0.1707 <-- off
+four own word 46 65 0 9 318806 1.386 1.3805 0.9961 0.0083 
+four own word 46 65 0 0.0003 38708 0.0014406 0.0004136 0.2871 0.2020 <-- off
+four own word 31 45 0 9 172862 1.9218 1.9096 0.9936 0.0076 
+four own word 21 30 0 9 88563 2.512 2.4848 0.9892 0.0072 
+four average 17 20 0 9 29605 2.9515 2.9384 0.9956 0.0075 
+four average 12 16 0 9 33704 3.2505 3.2035 0.9856 0.0060 
+four average 9 11 0 9 18826 3.3363 3.3303 0.9982 0.0055 
+four average 9 11 0.003 0.01 1828 0.62053 0.56384 0.9086 0.0298 <-- off
+score own word four less old -0.035 +- 0.018
+score own word old less present 0.000 +- 0.000
+score own word four less present -0.035 +- 0.018
+score average four less old 0.439 +- 0.034
+score average old less present 0.393 +- 0.051
+score average four less present 0.832 +- 0.071
+score one to make four less old 0.367 +- 0.305
+score one to make old less present 0.000 +- 0.000
+score one to make four less present 0.367 +- 0.305
+present bands off by over three errors 3 of 45
+old bands off by over three errors 3 of 45
+four bands off by over three errors 3 of 45

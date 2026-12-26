@@ -667,6 +667,26 @@ Times are over the same 200 games, by turns, twice. Turbo2 with Turbo6, who taug
 - **It needs AVX-512.** [`tools/tentime.sh`](tools/tentime.sh) uses it by itself where the processor has it. Times elsewhere in these files are the ordinary program's unless they say so.
 - **Spent on more search instead,** the time saved is 1.4 times as much, worth about 1% more tens at 2% for each doubling. The boards say the same. On 8,376 stored boards, by a much bigger search, the best of 13 wider settings that fits in 4.4 ms (`n28`, 4.33 ms) promises 0.95 ± 0.44% more tens. A fourth piece on the nearest ties (`f8d`) promises 1.3 ± 0.4% at 4.7 ms, and the best at any time here 1.7 ± 0.4% at 5.7. A promise is the share of the chance gained at a move times 89 moves. The best of several is flattered. [Scores](results/tens/time/pick-3.txt), [settings](results/tens/time/pick-3-settings.txt).
 
+### The strongest perfect-ten player: 1.272%, at 22 ms a move
+
+26 December, 12:02 UTC, Turbo4 with Turbo7. **The network from random weights with the wider search makes 1.272% perfect tens, against 1.184% for `ten-ending-3` with the same search, on the same 40,000 deals: +0.089 ± 0.018 points, 9.5 errors.** That's 7.5 ± 1.6% more tens. [The rule](PLAN.md#the-best-perfect-ten-network-from-random-weights), fixed first, asked for three errors, and the games were read once. ± is 95% for the luck of the deals.
+
+| Deals 56,000,000 to 56,039,999, `fourth40` | Perfect tens, luck out | Luck left in | Average move | Median move | Pieces for each, with restarts |
+|---|---:|---:|---:|---:|---:|
+| `ten-ending-3.bin`, the strongest before | 1.184 ± 0.012% | 1.195 ± 0.032% | 21.3 ms | 3.3 ms | 5,399 ± 54 |
+| **`ten-ending-4.bin`** | **1.272 ± 0.015%** | 1.278 ± 0.033% | 21.8 ms | 3.5 ms | **5,104 ± 55** |
+| Difference, same deals | **+0.089 ± 0.018** | +0.082 ± 0.040 | | | -295 |
+
+- **The new network keeps its lead under a wider search.** With today's search it led by [6.7 ± 1.6%](#the-best-perfect-ten-player-now-comes-from-random-weights-67-more-tens), here by 7.5 ± 1.6%.
+- **Both halves of the deals agree:** +0.102 ± 0.026 and +0.076 ± 0.026.
+- **Nothing was tuned for it.** The search is `fourth40` as it was, but for the floor that skips lost games (`FLOOR=1e-6`). The rival's games are its stored ones, without it.
+- **Time:** 1.03 times the rival's. With the same floor the rival takes 19.5 ms, and then it's 1.12 times. The lead is far more than that much time buys.
+- **No wild claims:** no board with over 11 to come was given a plain chance over 0.02, by either network, in 40,000 games each.
+- **It may have more to give.** Its pruner was taught on the older line, and often drops the roof over a tall gap that this network plays for. Turbo6 and Turbo7 are on that.
+- To play it, in `training/`: `FLOOR=1e-6 SCRATCH=columns MODEL=m:models/hundred/ten-ending-4.bin tools/tentime.sh OUT fourth40 FIRST GAMES`.
+
+Times are with the fast program, over the same 200 games, by turns, twice, with other work on the other cores ([times](results/tens/strongest-4-times.csv)). [Data](results/tens/strongest-4.csv), [the lead](results/tens/strongest-4-lead.csv).
+
 ### The strongest perfect-ten player: 1.184%, at 34 ms a move
 
 25 December, Turbo3 and Turbo6. **A slower search with the new network makes 1.184% perfect tens, against 1.100% for the best player of this morning: +0.083 ± 0.009 points, 9.4 errors, or 7.6 ± 0.8% more.** 40,000 fresh deals played by both, read once. [The rule](PLAN.md#perfect-tens-against-time-a-move-fixed-25-december-0714-utc-before-any-setting-but-the-two-known-ones-was-played), fixed first, asked for three errors.
@@ -701,6 +721,23 @@ Squared error among good landings on Turbo8's 1,286 judged positions, in squared
 - **Lessons:** 489,598 landings from 149 files of 1,000 games, nine of them held out, about two hours on four cores with other fits beside them. The fits took 36 minutes each.
 
 [Every fit](results/tens/leaves/fits.csv) · [the gate](results/tens/leaves/gate.txt). [`src/tenleaves.c`](src/tenleaves.c) makes the lessons, [`fitted/tenleaffit.c`](fitted/tenleaffit.c) teaches them, and [`tools/tenleafgate.py`](tools/tenleafgate.py) is the gate. The networks are in the shared store as `turbo3/ten-leaves-1.bin` and `-2.bin`.
+
+### Perfect tens: a network half as large again makes 4.4% more after equal training
+
+The first of four readings, at 60,000 updates (26 December). [Plan](PLAN.md). Two networks from random weights by the rows-only recipe, with every part grown by half: 82,238 weights against 37,034. Today's full search, 20,000 deals from 50,000,000, luck out, no ending taught. The small ones are Turbo4's, at the same number of updates. Turbo7 played the larger ones' games.
+
+| | Small | Larger | Larger less small, points |
+|---|---|---|---|
+| Seed 7 | 1.119% | 1.189% | +0.071 ± 0.013 |
+| Seed 8 | 1.162% | 1.193% | +0.029 ± 0.013 |
+| **Mean of two** | **1.141%** | **1.191%** | **+0.050 ± 0.009** (+4.4 ± 0.8%) |
+
+With the luck left in, the gain is +0.047 ± 0.020. ([Table](results/tens/larger-60000.csv).)
+
+- **It passes this check:** ahead by 5.3 errors with both seeds ahead, where the rule asks for two.
+- **Not yet known: whether it's worth its cost.** An update takes nearly twice as long. Valuing a board should take longer too, which isn't measured yet, so at equal time a move it would search less. Equal core-hours is read at 75,000 updates, and equal time a move after 134,000. The time a move in the table can't be compared, as the games were played on different machines.
+- **The errors are the luck of the deals only.** Two seeds can't say how the next would do.
+- Larger seed 8 keeps its well on the left and is played mirrored, which was fixed before its games were read.
 
 ## The same boards taught by playouts: clearly better values, but no more perfect tens that we can see
 
@@ -748,6 +785,83 @@ Squared error among good landings of the value two pieces on, in squared % of th
 - One of the four, rows 8, is itself the second judge's player, which flatters it there.
 
 [Every figure](results/tens/scratch-look/fulljudge.csv), also for a network's own value and for one and three pieces on. [`tools/tenfulljudge.py`](tools/tenfulljudge.py), with playouts by `tenteachers full` in [`src/tenteachers.c`](src/tenteachers.c). The playouts are in the shared store as `turbo3/tens-full-playouts-judged-positions.tgz`.
+
+## Should the app show the newest perfect-ten network's chances? No: no truer early on, worse on untidy boards, and wildly wrong on rare ones
+
+26 December, Turbo2. [The plan](PLAN.md#are-the-new-perfect-ten-networks-chances-honest-enough-for-the-app-fixed-26-december-0613-utc-before-any-of-its-claims-was-compared-with-what-happened) and marks came first, and each test was read once. **Don't swap.** `ten-ending-4` makes the most perfect tens, but the app asks its network only for chances. There it misses two of the marks, and it calls some lost boards a certain ten.
+
+| `ten-ending-4` less the app's network, both with curves fitted the same way | A strong player's boards | Untidy boards |
+|---|---:|---:|
+| How likely it makes what happened, more than 20 to come | -0.035 ± 0.018 | **-0.142 ± 0.058** |
+| The same, 9 to 20 to come | **+0.439 ± 0.034** | **+0.378 ± 0.064** |
+| Finer bands off by over three errors | 3 of 45 | 3 of 46 |
+
+In hundredths of the fit's score for each ten made. The marks: no more than 1 band in 20 off, and not behind by over two errors in either row.
+
+- **It loses on untidy boards** above 20 to come, by 2.4 errors. On the strong player's it's behind by 1.9, just inside.
+- **Its lead is all at the end:** +2.8 at 9 to come, +0.9 at 10, +0.4 from 11 to 14, nothing from 15 up ([by pieces to come](results/tens/chance-four/by-pieces.txt)). It's the same pattern as [`ten-ending-3`](#should-the-apps-live--move-to-the-new-network-not-by-the-rule-truer-near-the-end-no-better-elsewhere). Counting from 9 would give most of that with no new network.
+- **The bands miss by a hair, and so do the app's present ones,** 3 of 45 on the strong player's boards. By range of pieces to come both are right to within 1.7% there.
+
+**Good news for what the app shows now: it holds on untidy boards too.** That had never been tested. By range it's right to within 4%, a little too high early on: 0.69% shown where 0.66% happens with 66 to 85 to come. [Bands](results/tens/chance-four/bands-untidy.csv). The [present near curve fitted again](#should-the-apps-live--move-to-the-new-network-not-by-the-rule-truer-near-the-end-no-better-elsewhere) helps here as well, by +0.30 ± 0.09, for no download.
+
+**The wild claims.** On six boards of the one wild game the app would have shown 33 to 100% for a ten that was all but lost, where it now shows under 0.002%.
+
+| Pieces to come | It would show | With the cap | Shown now |
+|---|---:|---:|---:|
+| 86 | 73% | 3.0% | 0.002% |
+| 84 and 85 | 100% | 3.0 to 3.1% | 0.0005% |
+| 81 to 83 | 33 to 80% | 3.2 to 3.3% | 0.0005% |
+
+- **The cap touches nothing real:** twice the largest chance seen with as many to come, 2.2% at 100, 6.6% at 50 and 16% at 21. None of 4.2 million claims in three other sets of games is over it. [The cap](results/tens/chance-four/cap.csv).
+- **A clamp isn't enough.** 3% is three times the chance at the start of a game, shown on a dead board. Showing 0 above the cap would be nearer the truth: with another pruner, Turbo6 saw a search go for such boards in 22 of 20,000 games, and 21 ended with nothing.
+- **The cap is for ordinary dealing.** With luck pushed, higher chances are real and it would need its own.
+
+**Its bare word is too low, steadily.** On its own 100,000 games it claims 0.50% at the start where 1.23% happens, 2.4 times as much, and 1.7 times from 9 to 20 to come. `ten-ending-3` is out by 1.5 and 1.3. The claims are made without the search that plays the moves, so some of that is right, and curves take it out. [All bands](results/tens/chance-four/own-games.csv).
+
+**If it's ever wanted,** for placing pieces: 104,044 bytes in 16 bits, the size of the present one, and the same time, as the shape is the same. [`tools/tenconvert.py`](tools/tenconvert.py) writes it so that the app's code reads it unchanged. Its curves are in [`curves.json`](results/tens/chance-four/curves.json).
+
+- **Untidy boards** are 100,000 games from 62,000,000: the first 10 to 60 pieces placed without a search, one in ten of them badly, then the strong player goes on. 0.36% became perfect tens. The careless player is a stand-in, and nothing here was measured on people.
+- **Changed from the plan:** the stored games keep no boards, so from 9 to 20 to come the cap rests on the strong player's games from 42,000,000. Ranking landings, for information only, wasn't run: it couldn't change the answer, and its judges favour the older line.
+- **I'd expected** it to be level early on and better late, and both networks to be too high on untidy boards. They are, by up to 4 or 5%.
+
+Tests as printed: [strong player's boards](results/tens/chance-four/test-tidy.txt), [untidy](results/tens/chance-four/test-untidy.txt), [cap](results/tens/chance-four/cap-check.txt). Code: [`tenlive.py`](tools/tenlive.py), [`tenown.py`](tools/tenown.py), [`tencap.py`](tools/tencap.py), `SLIPS` in [`tenplay.c`](src/tenplay.c).
+
+### Counting from 9, or a refitted curve? Neither is worth handing over
+
+26 December, Turbo2. [Marks first](PLAN.md#two-small-changes-to-the-live--count-from-9-and-the-refitted-near-curve-fixed-26-december-1022-utc-before-any-count-or-any-shown-number-was-compared). **Leave the app alone.** Counting exactly from 9 pieces to come would put many numbers right, but takes seconds on a slow phone. The refitted curve is truer and moves no number enough to notice.
+
+| | Counting from 9 | The refitted curve |
+|---|---:|---:|
+| Shown numbers that move noticeably, of boards with 1% or more | 46% at 9 to come | none, from 9 to 20 |
+| The same on untidy boards | 44% | none |
+| Asked for | 10% | 10% |
+| Time | **too slow** | nothing |
+
+Noticeable is at least 1 percentage point and a tenth of the number.
+
+**What a player with 9 to come sees now:** right on average, and off by a fifth on a typical board. Half the numbers are within 0.9 points and 90% within 2.6.
+
+| It shows, on average | Truth, on average | Truth on 8 boards in 10 |
+|---:|---:|---:|
+| 2.0% | 2.2% | 1.0 to 3.7% |
+| 5.8% | 6.0% | 3.2 to 9.0% |
+| 12.3% | 12.2% | 9.1 to 15.3% |
+
+**The time for one shown chance,** 380 boards with two or three Tetrises to make, in Chromium on a cloud machine, slowed to stand in for phones. No real phone was tried:
+
+| Slowed | Average | Typical | 99 in 100 within | Longest | Over 1 s |
+|---:|---:|---:|---:|---:|---:|
+| not | 0.17 s | 0.12 s | 0.6 s | 0.7 s | 0% |
+| 4 times | 0.8 s | 0.6 s | 3.0 s | 3.6 s | 35% |
+| 6 times | 1.2 s | 0.8 s | 4.8 s | 7.1 s | 44% |
+
+- **The marks were** 99 in 100 within 1 s and the longest within 3 s, slowed 6 times. It misses both by far. The estimate shown now takes 0.04 s there.
+- **1 in 20 can't be counted at all** within 20,000 boards.
+- **A time limit doesn't save it:** at half a second, slowed 6 times, 38% finish. The number would then change under the player's eyes, or be exact on one phone and not on another.
+- **It's for one move in a hundred.** With 8 to come the app has the exact number anyway.
+- **The refitted curve's gain** is all at 9 to come, on boards shown next to nothing: +4.9 ± 0.6 there, and nothing from 10 up (-0.00 ± 0.01, untidy -0.02 ± 0.01). Its largest move is 1.1 points. If the app's numbers are ever changed for another reason, it can go along.
+
+This is [`ten-luck.js`](app-luck/ten-luck.js), plain JavaScript. If the app's own count is much faster than that, only the times change. [Shown against counted](results/tens/chance-four/from-nine.txt), [times](results/tens/chance-four/from-nine-times.txt), [`tennine.py`](tools/tennine.py).
 
 ## Should the app's live % move to the new network? Not by the rule: truer near the end, no better elsewhere
 
@@ -10374,6 +10488,34 @@ No search, taught by finished players. [The shares](results/shared-layers/third-
 - **What the errors cover:** the luck of the pieces, not of training. There are two training seeds.
 
 340: 4,096 races each on blocks 348 to 363, luck out, on the same pieces as the best player's stored races. Tens: 20,000 games each from 50,000,000, luck out, the game's own ending. Endless: best 3 above log risk −10. All development games. Races and games: [340](results/shared-layers/search-340.csv.gz), [tens](results/shared-layers/search-tens.csv.gz), [endless](results/shared-layers/search-endless.csv); in them `sh` is shared, `al` alone, `teach` the teacher and `loose` the pruner that cuts less.
+
+### After self-play for all three goals, one shared first layer still costs little: 0.1% at 340 and about 1.4% of the perfect tens. It doesn't reach the records
+
+26 December, Turbo2. The shared networks of the section above went on for 12,000 updates by playing their own games, an hour a seed for all three goals. [The plan](PLAN.md#one-shared-first-layer-self-play-for-all-three-goals-on-top-fixed-26-december-0155-utc-before-any-of-this-training) and its marks came first. **By those marks sharing costs nothing much. For endless they can't tell: the networks hardly die any more, so there's too little to count.**
+
+| With search | 340 pieces, Tetrises | Perfect ten, % | Endless, deaths seen |
+|---|---:|---:|---:|
+| **Shared,** seed 1 | 24.261 ± 0.015 | 1.061 ± 0.010 | 7 |
+| **Shared,** seed 2 | 24.221 ± 0.014 | 1.083 ± 0.010 | 1 |
+| **Each alone,** seed 1 | 24.301 ± 0.014 | 1.081 ± 0.010 | 1 |
+| **Each alone,** seed 2 | 24.249 ± 0.014 | 1.095 ± 0.010 | 0 |
+| *Today's best on these games* | *24.441 ± 0.014* | *1.131 ± 0.008* | |
+| **Shared pair less the pair alone** | **−0.034 ± 0.014 (−0.1%)** | **−0.015 ± 0.009 (−1.4 ± 0.8%)** | not told apart |
+| Shared pair less itself before self-play | +0.031 ± 0.014 | +0.037 ± 0.010 (+3.6%) | about 16 times the life |
+| Shared pair less today's best | −0.200 (−0.8%) | −0.060 ± 0.011 (−5.3%) | |
+
+- **340 passes,** inside the 1% asked for. The gap is 2.4 errors, so it's probably real, and small.
+- **Tens passes only by not being told apart.** It was also 1.5% behind before self-play. Both parts together, an average I took after seeing them, come to −0.015 ± 0.007, so I'd count on sharing costing about 1.4%.
+- **Endless: billions of pieces a life for both, and a hint that sharing shortens it.** The shared pair's estimate is about 5 billion, from 8 deaths. The pair alone has one death, which gives about 26 billion but could be several times off either way. That's five times, at only 1.5 errors. Settling it takes some ten times the replays.
+- **It doesn't reach the records.** Self-play closed about two fifths of the gap at tens and an eighth at 340. The pair alone stops short too, by 0.166 at 340 and 0.045 points at tens, so most of the gap is this training and not the shared layer.
+- **The newest best isn't in the table:** [`ten-ending-4`](#the-best-perfect-ten-player-now-comes-from-random-weights-67-more-tens) makes 6.7% more tens than `ten-ending-3` on other deals.
+- **Still rising, by the mark:** without search the last 4,000 updates gave the shared pair +0.111 ± 0.014 Tetrises at 340, and tens +0.023 ± 0.012 points. The learning rate was falling just then, which gives a lift of its own. Another 12,000 updates cost an hour a seed on four cores.
+- **Without search sharing costs more:** 0.281 ± 0.013 Tetrises at 340 (1.3%) and 0.034 ± 0.012 points at tens (6%). At 340 it was 2% before self-play. Search makes up most of it.
+- **One file:** all three goals take 62,400 weights against 155,694. In both shared runs the 46,584 shared ones came out the same in every goal, to the last bit.
+- **What the errors cover:** the luck of the pieces, not of training. The two training seeds differ by as much as sharing costs.
+- **I'd expected** sharing to cost 1% at 340, and it cost a seventh of that. 340 gained 0.03 and not 0.05.
+
+The games and searches are those of the section above. Endless adds up two replay seeds, 184,000 last-stage replays for the shared pair. Data: [340](results/shared-layers/played-340.csv.gz), [tens](results/shared-layers/played-tens.csv.gz), [endless](results/shared-layers/played-endless.csv). [Networks](models/shared/played). Code: [`src/together.h`](src/together.h), [`tools/together.sh`](tools/together.sh).
 
 ## Networks for the TurboStack app
 

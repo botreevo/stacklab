@@ -1,0 +1,7 @@
+player,turn,moves,average_ms,median_ms
+fourth40 ten-ending-3,1,13551,21.192,3.234
+fourth40 ten-ending-3,2,13551,21.325,3.279
+fourth40 ten-ending-3 with FLOOR=1e-6,1,13313,19.733,2.813
+fourth40 ten-ending-3 with FLOOR=1e-6,2,13313,19.236,2.751
+fourth40 ten-ending-4 with FLOOR=1e-6,1,13300,22.365,3.651
+fourth40 ten-ending-4 with FLOOR=1e-6,2,13300,21.312,3.283

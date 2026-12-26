@@ -1,0 +1,7 @@
+network,boards,number,chance_over_firsts,se
+rows8,roofed,64,1.516,0.038
+rows8,ordinary,64,1.029,0.015
+rows8,roofed over ordinary,,1.473,0.043
+cols7,roofed,64,1.547,0.041
+cols7,ordinary,64,1.064,0.016
+cols7,roofed over ordinary,,1.454,0.045

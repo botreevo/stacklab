@@ -20,6 +20,13 @@
    TRACE=file: four float32 a move: pieces to come with it, the network's chance before it's dealt, its luck, seconds. A move with 0 to come ends a game. */
 #define TENPLAY_MAIN
 #include "tenplay.c"
+/* BELIEVE=x: with over 11 to come, a board that the network gives more than x times the most any board had with as many to come, in 20,000 games of ten-ending-3 (plain chances, below), counts as no chance at all.
+   Networks call a few strange boards a certain ten with 88 to come, and a search that sees more landings finds them (PLAN.md, "a pruner taught on the new line's landings"). */
+static float believed[RACE_H+1];
+static void believeSetup(float x){static const float at[]={12,16,20,25,30,40,50,60,70,80,88,100},most[]={.0096,.0061,.0050,.0040,.0038,.0028,.0022,.0017,.0013,.00103,.00082,.00063};
+ for(int h=0;h<=RACE_H;h++){believed[h]=INFINITY;if(h<12)continue;int i=0;while(i<10&&h>at[i+1])i++;believed[h]=x*TENPAY*exp(log(most[i])+(log(most[i+1])-log(most[i]))*fmin(1,(h-at[i])/(at[i+1]-at[i])));}}
+static float sane(Board b,int h){float v=value(b,h);return believed[0]&&v>believed[h]?0:v;}
+#define value sane
 enum{Deep=4,HeldBits=18};typedef struct{float mass[Deep],within[Deep];int replies[Deep];uint64_t id;}Shape;
 static Shape shape[3];static struct{uint64_t key;float v;}*held;
 static float lookOn(const Board*b,int n,int more,const Shape*s){ // the mean over the next piece of its best reply, `more` further pieces ahead for the best of them
@@ -69,7 +76,7 @@ static int scores(const char*bank,const char*settings){
   printf("%d,%.4g",t.h,t.v/t.take);if(more){float next=0;for(int j=0;j<m;j++)if(j!=best&&u[j]>next)next=u[j];printf(",%.4g,%.4g,%.4f,%.4f",t.v,t.take,next>0?logf(u[best]/next):99,gaps[1]);}for(int i=0;i<sets;i++)printf(",%.5f,%.3f",w[pick[i]]/top,ms[i]);puts("");fflush(stdout);}
  return 0;}
 int main(int argc,char**argv){
- int scoring=argc==5&&!strcmp(argv[1],"scores"),judging=argc==5&&!strcmp(argv[1],"judge");assert(argc==4||scoring||judging);char*mine[66]={0};int models=0;for(char*s=strtok(strdup(argv[argc-1]),",");s;s=strtok(0,","))assert(models<64),mine[2+models++]=s;setup(2+models,mine);tenSetup();searchSetup();tenDepth=8;countUpTo(16,20000);held=calloc(1<<HeldBits,sizeof*held);if(scoring)return scores(argv[2],argv[3]);if(judging)return judge(argv[2],argv[3]);int first=atoi(argv[1]),games=atoi(argv[2]),most=0,legacy=getenv("LEGACY")!=0;float within=0,near[2]={-1,-1},usual=massReplies;
+ int scoring=argc==5&&!strcmp(argv[1],"scores"),judging=argc==5&&!strcmp(argv[1],"judge");assert(argc==4||scoring||judging);char*mine[66]={0};int models=0;for(char*s=strtok(strdup(argv[argc-1]),",");s;s=strtok(0,","))assert(models<64),mine[2+models++]=s;setup(2+models,mine);tenSetup();searchSetup();tenDepth=8;countUpTo(16,20000);if(getenv("BELIEVE"))believeSetup(atof(getenv("BELIEVE")));held=calloc(1<<HeldBits,sizeof*held);if(scoring)return scores(argv[2],argv[3]);if(judging)return judge(argv[2],argv[3]);int first=atoi(argv[1]),games=atoi(argv[2]),most=0,legacy=getenv("LEGACY")!=0;float within=0,near[2]={-1,-1},usual=massReplies;
  if(getenv("ONE"))assert(sscanf(getenv("ONE"),"%d %f",&most,&within)==2);if(getenv("TWO"))near[0]=atof(getenv("TWO"));if(getenv("THREE"))near[1]=atof(getenv("THREE"));if(getenv("KEEP"))pruneReplies=atoi(getenv("KEEP"));
  float deep=getenv("DEEP")?atof(getenv("DEEP")):0;
  for(int i=0;i<3;i++){char name[8];sprintf(name,"SHAPE%d",i+1);char*s=getenv(name);if(!s){assert(i?near[i-1]<0:!most);continue;}shapeOf(shape+i,s,i+1);shape[i].id=i+1;}

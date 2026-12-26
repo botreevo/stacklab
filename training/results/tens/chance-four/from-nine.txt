@@ -1,0 +1,24 @@
+strong 9 to come: counted 0.9506766339047703 of those with 2 or 3 to make; 3169 boards with 1%+, noticeable moves by weight 0.457, unweighted 0.456
+   share of all boards at 9 that are 1%+: 0.506
+   shows  2.0% on average: truth 2.2%, 10 to 90% of boards 1.0 to 3.7%; refit shows 2.2% (761)
+   shows  5.8% on average: truth 6.0%, 10 to 90% of boards 3.2 to 9.0%; refit shows 5.9% (1840)
+   shows 12.3% on average: truth 12.2%, 10 to 90% of boards 9.1 to 15.3%; refit shows 12.1% (387)
+   typical factor off, truth 1%+: shown now 3.38, refit 1.71
+   1%+ shown where the truth is 0: 0.0007 of the 1%+ shown
+   refit, 9 to 9: likelier by +4.916 ± 0.642; noticeable 0.0000 of the 1%+; typical move 0.045 of itself, largest 1.1 points
+   refit, 10 to 10: likelier by +0.095 ± 0.086; noticeable 0.0000 of the 1%+; typical move 0.022 of itself, largest 0.6 points
+   refit, 10 to 20: likelier by -0.000 ± 0.010; noticeable 0.0000 of the 1%+; typical move 0.010 of itself, largest 0.6 points
+   refit, 11 to 20: likelier by -0.009 ± 0.007; noticeable 0.0000 of the 1%+; typical move 0.010 of itself, largest 0.3 points
+   refit, 9 to 20: likelier by +0.393 ± 0.051; noticeable 0.0000 of the 1%+; typical move 0.013 of itself, largest 1.1 points
+untidy 9 to come: counted 0.9481522338665196 of those with 2 or 3 to make; 1087 boards with 1%+, noticeable moves by weight 0.438, unweighted 0.438
+   share of all boards at 9 that are 1%+: 0.515
+   shows  2.0% on average: truth 2.2%, 10 to 90% of boards 0.9 to 3.9%; refit shows 2.2% (281)
+   shows  5.8% on average: truth 6.0%, 10 to 90% of boards 3.1 to 8.9%; refit shows 6.0% (601)
+   shows 12.3% on average: truth 12.1%, 10 to 90% of boards 9.1 to 15.3%; refit shows 12.1% (136)
+   typical factor off, truth 1%+: shown now 2.81, refit 1.65
+   1%+ shown where the truth is 0: 0.0000 of the 1%+ shown
+   refit, 9 to 9: likelier by +3.821 ± 1.063; noticeable 0.0000 of the 1%+; typical move 0.046 of itself, largest 1.1 points
+   refit, 10 to 10: likelier by +0.016 ± 0.081; noticeable 0.0000 of the 1%+; typical move 0.023 of itself, largest 0.6 points
+   refit, 10 to 20: likelier by -0.022 ± 0.013; noticeable 0.0000 of the 1%+; typical move 0.011 of itself, largest 0.6 points
+   refit, 11 to 20: likelier by -0.026 ± 0.011; noticeable 0.0000 of the 1%+; typical move 0.010 of itself, largest 0.3 points
+   refit, 9 to 20: likelier by +0.299 ± 0.091; noticeable 0.0000 of the 1%+; typical move 0.013 of itself, largest 1.1 points

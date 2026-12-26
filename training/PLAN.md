@@ -1545,6 +1545,20 @@ By Turbo6, asked by the coordinator. Without search, plain 301 leads rows-only s
 - **Columns 7 plain makes 0.351 ± 0.005%, mirrored 1.135 ± 0.010%.** A pruner taught on right wells costs a left-well network 69% of its tens. Check the well's side before any searching game.
 - [Table](results/tens/predict/table.csv), by [`tenpredict.py`](tools/tenpredict.py); [today's search](results/tens/predict/full.csv), [quick](results/tens/predict/quick.csv), [choices](results/tens/predict/judged.csv), [mirrored](results/tens/predict/columns-7-mirrored.csv).
 
+**Predictions for Turbo4's four networks at 10 core-hours, before I've seen any searching game of theirs** (26 December, 00:47 UTC). Turbo4 has played the rows pair and is playing the columns pair, and is holding its figures until this is up. Today's search, 20,000 deals from 50,000,000, luck out, %:
+
+| Network | Without search | Quick search | By the first | By the second | **Prediction** | At 5 core-hours, played |
+|---|---|---|---|---|---|---|
+| Rows only 7, 133,000 updates | .577 | 1.024 | 1.131 | 1.150 | **1.141 ± 0.018** | 1.119 |
+| Rows only 8, 134,000 | .571 | 1.031 | 1.130 | 1.154 | **1.142 ± 0.018** | 1.162 |
+| Columns 7, 66,000, mirrored | — | 1.066 | — | 1.177 | **1.177 ± 0.018** | 1.135 |
+| Columns 8, 66,000 | — | 1.015 | — | 1.144 | **1.144 ± 0.018** | 1.139 |
+
+- **How:** a line through the 12 networks above for each score, and the mean of the two predictions where there are two. The columns pair hasn't been scored without search yet. ± is the root mean square error of doing the same for each of the 12 from the other 11, and holds the games' own noise.
+- **Not used:** the judged choices, as they predicted nothing.
+- **What would count:** the average miss beside that of guessing the 12's mean, 1.132, for all four. With four networks from two seeds, only a large difference says anything.
+- **Columns 7 is beyond the 12.** Its quick search, 1.066, is above all of theirs (1.015 at most), so its line runs past where it was fitted.
+
 **Where does rows only 8 gain with search? In games that never look bad, and not in saving bad ones** (26 December, 00:05 UTC). The coordinator asked, as Turbo4 suspects that its networks know bad boards better: they never drop games that look lost in training. No plan was fixed for this, and rows only 8 was picked for being the top of 12, so its lead is probably flattered. It's from the stored games on the 20,000 deals from 50,000,000. The family is the mean of `d1`, `d2` and Turbo7's four, ± is one standard error, and luck isn't taken out of the tens here.
 
 | | Family | Rows only 8 | Rows only 7 | All four from scratch | Earlier player |

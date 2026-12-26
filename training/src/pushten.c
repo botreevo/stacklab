@@ -73,7 +73,7 @@ int main(int argc,char**argv){
      dealOdds(&dealer,u,force,xs,ps);for(int q=0;q<7;q++)w[q]=xs[q];}
     clock_gettime(CLOCK_MONOTONIC,&t1);secs+=t1.tv_sec-t0.tv_sec+1e-9*(t1.tv_nsec-t0.tv_nsec);deals++;}
    if(table){double c[7];for(int q=0;q<7;q++)c[q]=fmin(1,12.25*best[q]);byTable(c,h,w);}
-   if(withPrice){PCurve c[7];float xs[7],luck;for(int q=0;q<7;q++)if(!(best[q]>0))pDead(c+q);else if(h==4)pLast(lround(4*exp(d.lnq[q])),c+q);else pCurve(&dealP,d.lnq[q],h-1,price,budSign,c+q,0);
+   if(withPrice){PCurve c[7];float xs[7],luck;for(int q=0;q<7;q++)if(!(best[q]>0))pDead(c+q);else if(h==4)pLast(lround(4*exp(d.lnq[q])),c+q);else pCurve(&dealP,d.lnq[q],h-1,10-a[q][lead[q]].tetrises,price,budSign,c+q,0);
     purse=fmax(0,purse-pDeal(c,purse,price,budSign,xs,ps7,6,&luck));for(int q=0;q<7;q++)w[q]=xs[q];}
    else if(small){struct timespec b0,b1;clock_gettime(CLOCK_MONOTONIC,&b0);VCurve c[7];float xs[7];for(int q=0;q<7;q++)if(!(best[q]>0))vDead(c+q);else if(h==4)vLast(lround(4*exp(d.lnq[q])),budSign,dealV.cost,c+q);else vCurve(&dealV,d.lnq[q],h-1,budSign,c+q,0);
     purse=fmax(0,purse-vDeal(c,purse,budSign,dealV.cost,xs,ps7,50));for(int q=0;q<7;q++)w[q]=xs[q];clock_gettime(CLOCK_MONOTONIC,&b1);budUsed+=b1.tv_sec-b0.tv_sec+1e-9*(b1.tv_nsec-b0.tv_nsec);budN++;}
@@ -82,7 +82,7 @@ int main(int argc,char**argv){
    else if(budget){double c[7];for(int q=0;q<7;q++)c[q]=fmin(1,12.25*best[q]);struct timespec b0,b1;clock_gettime(CLOCK_MONOTONIC,&b0);purse=fmax(0,purse-budgetDeal(c,h,purse,w));clock_gettime(CLOCK_MONOTONIC,&b1);budUsed+=b1.tv_sec-b0.tv_sec+1e-9*(b1.tv_nsec-b0.tv_nsec);budN++;}
    double var=pushOdds(w,net||budget?1:tilt||bend?raise:s,x,p),c=uniform(&r);int k=0;for(;k<6&&(c-=p[k])>=0;k++);
    for(int q=0;q<7;q++)peak=fmax(peak,p[q]);
-   if(keep){tenDepth=solved-1;d.piece=k;d.odds=p[k];d.lnq[7]=log(fmin(1,12.25*fmax(1e-12,value(b,h)/TENPAY)));tenDepth=solved;features(b,h,d.f[7]);fwrite(&d,sizeof d,1,keep);}
+   if(keep){tenDepth=solved-1;d.piece=k;d.odds=p[k];d.lnq[7]=log(fmin(1,12.25*fmax(1e-12,value(b,h)/TENPAY)));tenDepth=solved;features(b,h,d.f[7]);if(withPrice){for(int q=0;q<7;q++)d.f[q][0]=10-a[q][lead[q]].tetrises;d.f[7][0]=10-b.tetrises;}fwrite(&d,sizeof d,1,keep);}
    if(feel){int head[3]={g,h,k};float f[7];for(int q=0;q<7;q++)f[q]=p[q];fwrite(head,4,3,feel);fwrite(f,4,7,feel);}
    if(dump){int head[3]={g,h,k};float f[7];for(int q=0;q<7;q++)f[q]=fmin(1,12.25*best[q]);fwrite(head,4,3,dump);fwrite(f,4,7,dump);if(boards)for(int y=0;y<20;y++){uint16_t row=b.rows[y];fwrite(&row,2,1,boards);}}
    if(twin){double bq[7]={0},hi=0,wq[7],xq[7],pq[7];oneOf=oneMore=0;tenDepth=solved-1;for(int q=0;q<7;q++){for(int j=0;j<m[q];j++)bq[q]=fmax(bq[q],value(a[q][j],h-1)/TENPAY);hi=fmax(hi,bq[q]);}tenDepth=solved;for(int q=0;q<7;q++)wq[q]=log(fmax(hi*under,bq[q]));if(hi>0){pushOdds(wq,s,xq,pq);

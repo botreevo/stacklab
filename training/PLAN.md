@@ -7517,7 +7517,7 @@ Turbo1, asked by the coordinator, from Turbo4's [recipe](tools/tenscratch.sh). I
 
 **What I expect:** giving up costs less than half of the lead, as Turbo6 finds that these networks gain in games that never look bad. Starts part-way give between -1% and +2% more tens. In the race they did best where play had gone wrong, and most tens here come from games that never do.
 
-## A trained dealer with a price on unlikely luck (fixed 26 December, 20:15 UTC, before any hunt by it)
+## A trained dealer with a price on unlikely luck (fixed 26 December, 20:05 UTC, before any hunt by it)
 
 By Turbo5, asked by the coordinator. Research for [target B](#what-counts-decided-by-andrew-23-december-sydney), nothing for the app.
 
@@ -7538,5 +7538,11 @@ By Turbo5, asked by the coordinator. Research for [target B](#what-counts-decide
 - its typical 1 in N is no higher than the approved design's at any level. Within one error of the median counts as level.
 
 If it passes at some levels only, I list which. If no price passes, the curve of tens against 1 in N at each level is the result.
+
+**Changed 26 December, 21:10 UTC, after the first look at 1,000 development hunts a level and before any test hunt.** Prices of 0.05 and 0.1 were far ahead of the approved design at +5 and +10, but 4 points behind at +20. Most of those hunts died with four pieces to come. With two Tetrises left to make the network's chance is far too hopeful, and the dealer couldn't tell that from one left, where the chance is exact.
+
+- **Two more numbers go in:** whether only one Tetris is left to make, and how full the board is. That makes 1,117 weights.
+- **The old practice hunts don't have them,** so it trains on 24,000 new ones dealt by the round-two dealer at random levels and prices (3,070,000 on), then again with 8,000 of its own (3,100,000 on).
+- The marks stay as they are.
 
 **What I expect:** a pass at +5 and +10 with 35 to 40% and 82 to 86%. At +1 and +2 the push is what binds, so there the price should hardly matter.

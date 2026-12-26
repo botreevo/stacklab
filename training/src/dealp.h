@@ -3,18 +3,18 @@
    W(board, b, price) is the chance of a ten less price x the unlikeliness still to come, when the rest is dealt by this same dealer. A deal is the x that makes most of  sum of odds x W(what's left once x is paid for) - price x its own unlikeliness.
    Found by repeating x = p (W - its average + price x the average of x by p) / (2/7 x what a little more in the purse is worth + price x p). With no price that's dealv.h's rule. With no limit on push it's x = W / price.
    Below level 0 the dealer wants no ten: least of the chance + price/100 x unlikeliness, because about 1 fair hunt in 100 makes a ten, so there's a hundredth as much at stake.
-   At level 0 there's nothing to spend, so the deal is even at any price. The form of W is V's in dealv.h, and the price is one more number in. Trained by src/dealptrain.c */
+   At level 0 there's nothing to spend, so the deal is even at any price. The form of W is V's in dealv.h. In: its four numbers, the price, how full the board is, and whether only one Tetris is left to make, as the chance is exact then near the end and too hopeful when there are two. Trained by src/dealptrain.c */
 #pragma once
 #include "dealv.h"
-enum{PIn=5,PH=24};
-typedef struct{float a[PIn+1][PH],b[PH+1][PH],o[PH+1][VOut];}DealP; // the last row of each is the bias
-typedef struct{float x[PIn],h1[PH],h2[PH],o[VOut];}PCache;
+enum{PIn=7,PHide=24};
+typedef struct{float a[PIn+1][PHide],b[PHide+1][PHide],o[PHide+1][VOut];}DealP; // the last row of each is the bias
+typedef struct{float x[PIn],h1[PHide],h2[PHide],o[VOut];}PCache;
 typedef struct{float z,c[VC];int last;}PCurve; // last: three to come, how many of the four types work, plus 1; 0 before that
 static inline float pPrice(float price,int sign){return sign<0?price/100:price;}
 static inline void pLayer(int n,int m,const float*restrict x,const float*restrict w,float*restrict z){memcpy(z,w+n*m,m*sizeof*z);for(int i=0;i<n;i++)for(int j=0;j<m;j++)z[j]+=x[i]*w[i*m+j];}
-// lnq: ln of the chance, 12.25 x the network's and at most 1. n: pieces to come after the board, over 3. Not for a dead board
-static void pCurve(const DealP*d,float lnq,int n,float price,int sign,PCurve*v,PCache*k){PCache own;if(!k)k=&own;k->x[0]=lnq/4+1;k->x[1]=n/50.f-1;k->x[2]=8.f/n;k->x[3]=logf(n)-3;k->x[4]=logf(price)/2+1;
- pLayer(PIn,PH,k->x,d->a[0],k->h1);for(int j=0;j<PH;j++)k->h1[j]/=1+fabsf(k->h1[j]);pLayer(PH,PH,k->h1,d->b[0],k->h2);for(int j=0;j<PH;j++)k->h2[j]/=1+fabsf(k->h2[j]);pLayer(PH,VOut,k->h2,d->o[0],k->o);
+// make: Tetrises still to make. lnq: ln of the chance, 12.25 x the network's and at most 1. n: pieces to come after the board, over 3. Not for a dead board
+static void pCurve(const DealP*d,float lnq,int n,int make,float price,int sign,PCurve*v,PCache*k){PCache own;if(!k)k=&own;k->x[0]=lnq/4+1;k->x[1]=n/50.f-1;k->x[2]=8.f/n;k->x[3]=logf(n)-3;k->x[4]=logf(price)/2+1;k->x[5]=make==1;k->x[6]=make-n/10.f-1;
+ pLayer(PIn,PHide,k->x,d->a[0],k->h1);for(int j=0;j<PHide;j++)k->h1[j]/=1+fabsf(k->h1[j]);pLayer(PHide,PHide,k->h1,d->b[0],k->h2);for(int j=0;j<PHide;j++)k->h2[j]/=1+fabsf(k->h2[j]);pLayer(PHide,VOut,k->h2,d->o[0],k->o);
  float q=fminf(expf(lnq),.9999f);v->z=lnq-logf(1-q)+k->o[0];const float*o=k->o+1+(sign<0?VC:0);v->last=0;for(int j=0;j<VC;j++)v->c[j]=sign*vSoft(o[j]);}
 static inline void pDead(PCurve*v){memset(v,0,sizeof*v);v->z=-99;}
 static inline void pLast(int w,PCurve*v){memset(v,0,sizeof*v);v->last=w+1;}

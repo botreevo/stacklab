@@ -15,6 +15,7 @@
    WORTH=net: the trained dealer (dealernet.h), DEALER=file, S the level. S below 0: each game has a level of its own, from .5 to 22, for practice. S below 0 with WORTH=tilt: each game has a K of its own, from 2 to 5,000
    WORTH=purse: the same budget for every hunt by the trained dealer (pursenet.h), DEALER=file. S=0: each game has a budget of its own, for a level from .5 to 22
    WORTH=dealv: the small trained dealer, one rule above and below level 0 (dealv.h), DEALER=file. S the budget, below 0 for a level below 0. S=0: a budget of its own for each game, on either side
+   BOARDS=file, with DUMP: the board before each of its deals, twenty uint16 from the top
    FEEL=file: every deal's odds, for tools/feelluck.py: game, pieces to come, the piece, seven odds
    KEEP=file: every deal but the third from last, for src/dealertrain.c (Deal in dealernet.h)
    DEALMODEL=file: the dealer asks this network and the player MODEL. With the plain worths only. TWIN=file, with it and the logarithm: for every deal the player's own network's odds as well, had it dealt that board: game, pieces to come, the piece, the seven odds dealt by, the seven others
@@ -42,12 +43,12 @@ static void byTable(const double*q,int h,double*w){double v[7],x[2][7],j[2];int 
  for(int s=0;s<2;s++){for(int i=0;i<7;i++)x[s][i]=s*2.5*((i==top)-1/7.);j[s]=climb(v,x[s]);}memcpy(w,x[j[1]>j[0]],7*sizeof*w);}
 int main(int argc,char**argv){
  assert(argc==6);double s=atof(argv[1]);int first=atoi(argv[2]),games=atoi(argv[3]),look=atoi(argv[4]);char*both[]={argv[3],argv[4],argv[5],getenv("DEALMODEL")};int own=both[3]!=0;setup(own?4:3,both);tenSetup();searchSetup();pushSetup();double under=getenv("UNDER")?atof(getenv("UNDER")):.001,slip=getenv("SLIP")?atof(getenv("SLIP")):0;
- int solved=tenDepth;assert(solved==8);char*worth=getenv("WORTH");int tilt=worth&&!strcmp(worth,"tilt"),table=worth&&!strcmp(worth,"table"),bend=worth&&!strcmp(worth,"bend"),net=worth&&!strcmp(worth,"net"),budget=worth&&!strcmp(worth,"budget"),small=worth&&!strcmp(worth,"dealv"),trained=small||(worth&&!strcmp(worth,"purse")),byChance=worth&&!tilt&&!table&&!bend&&!net&&!budget&&!trained,third=getenv("THIRD")!=0;double raise=getenv("RAISE")?atof(getenv("RAISE")):1;FILE*feel=getenv("FEEL")?fopen(getenv("FEEL"),"wb"):0;FILE*dump=getenv("DUMP")?fopen(getenv("DUMP"),"wb"):0;static double left[101][4],step[9][4];double spent=0;long long moves=0;
+ int solved=tenDepth;assert(solved==8);char*worth=getenv("WORTH");int tilt=worth&&!strcmp(worth,"tilt"),table=worth&&!strcmp(worth,"table"),bend=worth&&!strcmp(worth,"bend"),net=worth&&!strcmp(worth,"net"),budget=worth&&!strcmp(worth,"budget"),small=worth&&!strcmp(worth,"dealv"),trained=small||(worth&&!strcmp(worth,"purse")),byChance=worth&&!tilt&&!table&&!bend&&!net&&!budget&&!trained,third=getenv("THIRD")!=0;double raise=getenv("RAISE")?atof(getenv("RAISE")):1;FILE*feel=getenv("FEEL")?fopen(getenv("FEEL"),"wb"):0;FILE*dump=getenv("DUMP")?fopen(getenv("DUMP"),"wb"):0;FILE*boards=dump&&getenv("BOARDS")?fopen(getenv("BOARDS"),"wb"):0;static double left[101][4],step[9][4];double spent=0;long long moves=0;
  if(trained){assert(small?vRead(&dealV,getenv("DEALER")):purseRead(&purseNet,getenv("DEALER")));budget=1;budSign=small&&s<0?-1:1;}else if(budget){budgetSetup(getenv("TABLE"),getenv("PACE"));budSign=s<0?-1:1;}double purse=0;float ps7[7];FILE*twin=getenv("TWIN")?fopen(getenv("TWIN"),"wb"):0;assert(!own||(!net&&!trained&&!getenv("KEEP")));assert(!twin||(own&&!worth));
  if(table){FILE*f=fopen(getenv("TABLE"),"r");assert(f&&fscanf(f,"%lf%lf%lf%lf",&priced,lastY+1,lastY+2,lastY+3)==4);for(int h=4;h<=100;h++)for(int k=0;k<=240;k++)assert(fscanf(f,"%lf",leaves[h]+k)==1);fclose(f);}
  FILE*keep=getenv("KEEP")?fopen(getenv("KEEP"),"wb"):0;if(net)assert(dealRead(&dealer,getenv("DEALER")));double every=s,secs=0;long deals=0;
  for(int g=first;g<first+games;g++){double peak=0;purse=fabs(s);if(trained&&s==0){double level=.5*pow(44,(mix64(g+0x1e7e1ull)>>11)*0x1p-53);purse=.180625*level*level;if(small){budSign=mix64(g+0x51617ull)&1?1:-1;if(dealV.cost){double b=3.8*((mix64(g+0x1e7e1ull)>>11)*0x1p-53);purse=b*b;}}}
-  if(every<0&&!budget){double u=(mix64(g+0x1e7e1ull)>>11)*0x1p-53;s=tilt?2*pow(2500,u):.5*pow(44,u);}float force=net?dealStrength(&dealer,s):0;
+  if(every<0&&(net||tilt)){double u=(mix64(g+0x1e7e1ull)>>11)*0x1p-53;s=tilt?2*pow(2500,u):.5*pow(44,u);}float force=net?dealStrength(&dealer,s):0;
   Pieces r={mix64(g+0x9c57ull)},blunder={mix64(g+0x51199ull)};Board b={0};Push t={0};int works=0,floored=0,dealt=0,there=0;double ms3=0,ten3=0,due3=0;
   for(int h=100;h>=3;h--){
    static Board a[7][MAXC];int m[7],lead[7],low[7]={0};double best[7],w[7],x[7],p[7],top=0;
@@ -59,7 +60,7 @@ int main(int argc,char**argv){
    if(h==3){for(int q=0;q<7;q++)works+=best[q]>0;assert(works<=4);
     if(third){assert(!pushEach);for(int q=0;q<7;q++)assert(!(best[q]>0)||fabs(best[q]-top)<1e-6*top); // whichever works, the ten is then sure, so all that work are worth the same
      float gap,spent3;dealLast(&dealer,works,force,&gap,&spent3);double y=net?gap:budget?small&&dealV.cost?(budMode=5,budLast(works,purse/2)):budLast(works,purse):table?s*lastY[works&3]:tilt?raise*log1p(s):bend?raise/(1+s):byChance?s:-s*log(under),in=y*(1-works/4.),out=-y*works/4.,a=works*exp(in-fmax(in,out)),z=(4-works)*exp(out-fmax(in,out)); // apart by y: worths ln 1 and ln UNDER, or 1 and 0, or ln(1+S) and 0
-     if(dump){int head[3]={g,3,-1};float f[7];for(int q=0;q<7;q++)f[q]=best[q]>0;fwrite(head,4,3,dump);fwrite(f,4,7,dump);}
+     if(dump){int head[3]={g,3,-1};float f[7];for(int q=0;q<7;q++)f[q]=best[q]>0;fwrite(head,4,3,dump);fwrite(f,4,7,dump);if(boards)for(int y=0;y<20;y++){uint16_t row=b.rows[y];fwrite(&row,2,1,boards);}}
      there=1;ms3=(works*in*in+(4-works)*out*out)/4;ten3=a/(a+z);due3=(works?ten3*log(4*ten3/works):0)+(works<4&&ten3<1?(1-ten3)*log(4*(1-ten3)/(4-works)):0);left[3][0]++;left[3][1]+=ms3;}
     break;}
    int any=0;for(int q=0;q<7;q++){low[q]=best[q]<=top*under;any|=low[q];w[q]=tilt?log1p(s*fmin(1,12.25*best[q])):bend?1/(1+s/fmin(1,fmax(1e-300,12.25*best[q]))):byChance?fmin(1,12.25*best[q]):log(low[q]?top*under:best[q]);}floored+=any;
@@ -78,7 +79,7 @@ int main(int argc,char**argv){
    for(int q=0;q<7;q++)peak=fmax(peak,p[q]);
    if(keep){tenDepth=solved-1;d.piece=k;d.odds=p[k];d.lnq[7]=log(fmin(1,12.25*fmax(1e-12,value(b,h)/TENPAY)));tenDepth=solved;features(b,h,d.f[7]);fwrite(&d,sizeof d,1,keep);}
    if(feel){int head[3]={g,h,k};float f[7];for(int q=0;q<7;q++)f[q]=p[q];fwrite(head,4,3,feel);fwrite(f,4,7,feel);}
-   if(dump){int head[3]={g,h,k};float f[7];for(int q=0;q<7;q++)f[q]=fmin(1,12.25*best[q]);fwrite(head,4,3,dump);fwrite(f,4,7,dump);}
+   if(dump){int head[3]={g,h,k};float f[7];for(int q=0;q<7;q++)f[q]=fmin(1,12.25*best[q]);fwrite(head,4,3,dump);fwrite(f,4,7,dump);if(boards)for(int y=0;y<20;y++){uint16_t row=b.rows[y];fwrite(&row,2,1,boards);}}
    if(twin){double bq[7]={0},hi=0,wq[7],xq[7],pq[7];oneOf=0;tenDepth=solved-1;for(int q=0;q<7;q++){for(int j=0;j<m[q];j++)bq[q]=fmax(bq[q],value(a[q][j],h-1)/TENPAY);hi=fmax(hi,bq[q]);}tenDepth=solved;for(int q=0;q<7;q++)wq[q]=log(fmax(hi*under,bq[q]));if(hi>0){pushOdds(wq,s,xq,pq);
      int head[3]={g,h,k};float f[14];for(int q=0;q<7;q++)f[q]=p[q],f[q+7]=pq[q];fwrite(head,4,3,twin);fwrite(f,4,14,twin);}}
    pushCount(&t,x,p,var,k,low);left[h][0]++;left[h][2]+=var;for(int q=0;q<7;q++)left[h][1]+=x[q]*x[q]/7,left[h][3]+=w[q]/7;dealt++;if(!m[k])break;
@@ -92,7 +93,7 @@ int main(int argc,char**argv){
    if(slip>0&&uniform(&blunder)<slip)at=uniform(&blunder)*m[k];
    b=a[k][at];if(b.finished)break;}
   printf("%d,%d,%d,%d,%.6f,%.6f,%.6f,%.6f,%.6f,%d",g,dealt,works,t.n,t.ms,t.got,t.due,t.var,t.low,floored);if(third)printf(",%d,%.8f,%.8f,%.6f",there,ms3,ten3,due3);if(pushDeals)printf(",%.5f",peak);puts("");}
- if(twin)fclose(twin);if(dump)fclose(dump);if(feel)fclose(feel);if(keep)fclose(keep);if(deals)fprintf(stderr,"%ld deals, %.2f us each on top of the chances\n",deals,1e6*secs/deals);
+ if(twin)fclose(twin);if(dump)fclose(dump);if(boards)fclose(boards);if(feel)fclose(feel);if(keep)fclose(keep);if(deals)fprintf(stderr,"%ld deals, %.2f us each on top of the chances\n",deals,1e6*secs/deals);
  if(getenv("LEFT")){FILE*f=fopen(getenv("LEFT"),"w");for(int h=third?3:4;h<=100;h++)fprintf(f,"%d,%.0f,%.8g,%.8g,%.8g\n",h,left[h][0],left[h][1],left[h][2],left[h][3]);for(int n=4;n<=8;n++)fprintf(f,"step,%d,%.0f,%.8g,%.8g,%.8g\n",n,step[n][0],step[n][1],step[n][2],step[n][3]);fclose(f);}
  if(budN)fprintf(stderr,"%.1f us a deal to choose the luck\n",1e6*budUsed/budN);if(budCheck)fprintf(stderr,"the short step loses %.3g of V a deal, at most %.3g\n",budLost/budN,budWorst);
  fprintf(stderr,"%lld moves, %.1f us each\n",moves,1e6*spent/moves);

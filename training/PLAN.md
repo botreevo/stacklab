@@ -326,6 +326,7 @@ That's 2.5 joint standard errors, but only for the luck of the deals. With one s
 - **The shape:** columns less rows is −0.004 ± 0.018 at 5 core-hours and +0.005 ± 0.018 at 10. By the rule the recipe is rows only, the simpler one. Turbo8 takes the columns runs on to 20 core-hours, so it's looked at again there.
 - **20 core-hours:** the gain from 5 to 10 passes the mark, so rows only seeds 7 and 8 are training on.
 - **The pick for the test is columns seed 7,** by the rule, as it has the most tens of the four. Its lead on the others is within the luck. It's being taught the ending now. Its well is on the left, so it's taught on the same late boards mirrored, and it plays mirrored.
+- **Without search** (400,000 deals from 46,000,000, for the curve only): rows only 0.577 and 0.571, columns 0.658 and 0.601. Columns leads by 0.056 ± 0.013 there and by nothing with search, so the cheap score would have picked a shape for no gain.
 - **What the ending is worth,** on rows seed 7: 1.207 against 1.182 untaught, +0.024 ± 0.021, though its fit missed the limit. So the taught rows seed 7 has the highest figure so far, and it still isn't the pick: the rule compares the four untaught.
 
 **How the fresh seeds are read (fixed 01:58 UTC, before any of them is scored).** Turbo5's machine takes 0.157 s an update where this one takes 0.245 to 0.27, so equal core-hours aren't equal training. Core-hours in this section are this machine's.

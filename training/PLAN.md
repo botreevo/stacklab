@@ -7243,6 +7243,7 @@ Turbo7, asked by the coordinator. [`ten-careless-1`](RESULTS.md#training-with-ca
 - **Led wrecks,** 69,090,000 to 69,093,999, about 3,000, mixed the same way. **Mark:** not behind by two errors.
 - **Early losses,** 80,000 hunts by each from 75,100,000 at luck 0 without search, lost by 45 and 80. Reported, deciding nothing.
 - **It passes if all three marks are met.** Then its luck strengths are found as for the present pair. Played boards aren't read again: the two pairs were level there (0.00 ± 0.01). Andrew decides what the app gets.
+- **Done, 21:32 UTC: [it passes all three](RESULTS.md#the-careless-network-can-take-ten-ending-4s-place-in-the-apps-pair-truer-on-careless-wrecks-level-in-perfect-tens).** Its luck strengths are being found: the same 29 strengths and 3,000 hunts each from 750,000, then fresh hunts from 760,000, with the same mark, within 3% of the set push or two errors at every level.
 
 ## A perfect-ten network that also knows bad boards (fixed 26 December, 14:28 UTC, before any of its training)
 

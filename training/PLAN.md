@@ -6451,3 +6451,28 @@ Turbo8, asked by the coordinator. [Splitting the search time by pieces to come](
 - **Read once.** Errors by drawing whole games again. If the best split promises 1.5% or more and its gain is over two errors, it's played: 120,000 games, the 60,000 stored from 57,000,000 for today's search and 60,000 fresh for both, read once, with the plan for them fixed first. If not, this is closed. The best of three is flattered a little.
 
 **Read once 26 December, 00:47 UTC: closed, by a hair.** The best, `late25`, promises 1.44 ± 0.41%, under the 1.5 asked, though its gain is 2.8 errors from nothing. No games. The others promise 0.2 and 0.4%. [Results](RESULTS.md#perfect-tens-the-free-time-spent-late-in-the-game-promises-14-just-under-the-mark)
+
+## Perfect tens from random weights: values one piece on, and columns for longer (fixed 26 December, 01:07 UTC, before any network of these had played)
+
+Turbo8, asked by the coordinator, from Turbo4's states. With today's search, Turbo4's rows-only networks went from 1.141% at 5 core-hours to 1.181% at 10. **From there, does learning from values one piece further on take them further than more of the same?** And do columns, the shape not chosen, gain by going on?
+
+- **Look-ahead, two cores:** rows seeds 7 and 8, `TENAHEAD=1` with its usual settings, and nothing else changed. Never giving up (`TENQUIT=0`), the rate and the average stay. **Controls:** Turbo4's same two runs going on plainly.
+- **On even deals.** `TENAHEAD` was written for kind deals only, and without them it did nothing and said nothing. Now `EVENDEALS=1` goes with it, and it won't compile without. Checked with look-ahead off: the even form repeats the plain recipe's first 24 updates from the same start, then differs by rounding.
+- **Seed 7 branches at 136,000 updates and seed 8 at 124,000,** the last states kept (10.2 and 9.3 core-hours). The controls share all the training before that, so equal hours still compare fairly. Seed 8 just has the new targets for an hour longer.
+- **Equal core-hours by updates, not clocks,** as the machines differ. Timed side by side here from both states, 400 updates each: 0.774 and 0.782 s against 0.230 and 0.229, so one look-ahead update costs 3.39 plain ones.
+
+| Core-hours | Controls | Look-ahead, seed 7 | Look-ahead, seed 8 | Columns |
+|---|---:|---:|---:|---:|
+| 15 | 207,000 | 157,000 | 148,000 | 103,000 |
+| 20 | 281,000 | 179,000 | 170,000 | 140,000 |
+
+- **Columns, two cores:** seeds 7 and 8 by the plain recipe from 66,000 updates, just under 10 core-hours, to 140,000. Seed 7 keeps its well on the left and is played mirrored.
+- **Judged only by full search:** `today`, no ending taught, the 20,000 deals from 50,000,000, luck out, paired. Look at points a million without search for a broken run and nothing else.
+- **The reading that decides is at 20.** The one at 15 can stop an arm that is clearly worse and is reported either way.
+  - **Look-ahead helps** if its two seeds' mean is ahead of the controls' by over two errors by the luck of the deals, and both seeds are ahead. Its error should be about 0.008 points, so that needs about 0.016, or 1.4% more tens.
+  - **It doesn't** if the mean is level or behind. Between the two it's open, and the range is given.
+  - **At 15 it stops** if it's behind by over two errors.
+  - **Columns are back in the running** if their mean at 20 is ahead of the rows controls' by over two errors. Whether they still gain is their mean at 20 less at 10.
+- **Two seeds** can't say how the next would do: seeds of one recipe have differed by 0.04. The spread is given beside the error. A winner here is a candidate for fresh deals, not a claim.
+- **What I expect:** little. From `d1` look-ahead made better players without search per update but not per hour, and with search showed no clear gain. These networks are less far along, which is the reason to try.
+- **Time:** 15 core-hours at about 05:50 UTC, 20 at about 11:15. A network's 20,000 games take about 1.8 core-hours.

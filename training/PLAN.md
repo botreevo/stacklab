@@ -359,6 +359,8 @@ That's 2.5 joint standard errors, but only for the luck of the deals. With one s
 - **Who plays:** blocks of 2,000, me from 56,020,000 on first. Turbo6 may join from about 09:30.
 - **Expected:** a lead of 0.05 to 0.08 points. The error should be near 0.009.
 
+**Read 26 December, 12:02 UTC: it's the strongest player.** 1.272 ± 0.015% against 1.184 ± 0.012% (95%): +0.089 ± 0.018, 9.5 errors where the rule asked for more than three. With no luck taken out, +0.082 ± 0.040. No wild claims in either's games. Turbo7 played 56,000,000 to 56,001,999, I played the rest. The pace is 1.03 times the rival's, 1.12 if the rival has the floor too. [Results](RESULTS.md#the-strongest-perfect-ten-player-1272-at-22-ms-a-move).
+
 **Does a network claim far too much on boards it had given up? Hardly ever, and mostly it claims too little** (asked by the coordinator, 04:19 UTC, from games already read). All chances here are plain ones, so 12.25 times as much in the game's own terms: 0.0012 is 1.5%. A game counts once its claim has been under 1 in 10,000 with over 12 to come. Then, the first time it's back over a mark: what the network claims, and what those games came to. [All twelve networks](results/tens/revived-boards.csv), by [`tenrevived.py`](tools/tenrevived.py).
 
 | | Games | Back over 1 in 1,000 | Claimed there | Came to | Largest claim, over 12 to come |
@@ -1758,6 +1760,17 @@ Asked for by the coordinator, from Turbo7's finding that [the pruner cuts the la
 - **Expected:** an error of about 0.007. A lead picked for passing flatters, so 0.02 to 0.03 for `taught90`.
 
 [Games](results/tens/pruner/games-61m-sturdy.csv), [times](results/tens/pruner/times.csv).
+
+**Confirmed (read 12:34 UTC, once): `taught90` leads by 0.054 ± 0.007, 7.5 errors, and `taught50` by 0.021 ± 0.008.** Both marks are passed: the 95% interval of `taught50`'s lead is +0.006 to +0.036, where -0.025 was allowed. The largest luck figure of a game was 0.032, and no game had a wild claim. Turbo2 played 10,000 of the deals, and 250 of those repeat exactly here. [Results](RESULTS.md#a-pruner-that-knows-tens-44-more-perfect-tens-in-the-same-time-or-a-little-more-in-half).
+
+## Perfect tens: what does the pruner that knows tens buy at 22 ms a move? (fixed 26 December, 12:36 UTC, before any setting was scored)
+
+Asked for by the coordinator. `ten-ending-4` with `BELIEVE=1.5` throughout, and the pruner of [the confirmation above](RESULTS.md#a-pruner-that-knows-tens-44-more-perfect-tens-in-the-same-time-or-a-little-more-in-half).
+
+- **The setting is picked without games:** 14 wide ones on about 23,000 boards from 64,910,000 to 64,919,999. Each one's landing is judged by a search four pieces ahead that ends in another network, columns 8. The one that gains most in no more time than `fourth40` with the old pruner is played. If its time by turns on 60 games is over 1.02 times `fourth40`'s, the next one down is.
+- **Development:** 56,000,000 to 56,039,999, against Turbo4's stored games of `fourth40` with the old pruner, which had no wild claims, and against `taught90` on the same deals. The mark: over two errors ahead of `fourth40`.
+- **If it passes, a confirmation** of the same three on 64,000,000 to 64,039,999, read once, with the same mark. The lead over `taught90` is reported with it: that's what eight times the time buys.
+- **My guess:** 0.03 over `fourth40`, and 0.03 over `taught90`.
 
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
@@ -6981,6 +6994,33 @@ Turbo8, asked by the coordinator, from Turbo4's states. With today's search, Tur
 - **If columns don't hold,** none of that starts, and the cores wait for the coordinator.
 - **Luck:** the largest single figure of each set is looked at first. If any is over 0.05, all sets are read by [`tensturdy.py`](tools/tensturdy.py), as on the second block before.
 
+**Columns against rows at 20 core-hours (12:02 UTC, all games in, read once): open.** Columns lead on both blocks, by over two errors on the second only. Perfect tens in %, luck out, ± one standard error. The largest luck of any game is 0.038 ([numbers](results/tens/longer/columns-20h.csv)).
+
+| | 50,000,000 | 50,020,000 | Both |
+|---|---:|---:|---:|
+| Columns 7, mirrored | 1.203 ± 0.009 | 1.231 ± 0.010 | 1.218 ± 0.007 |
+| Columns 8 | 1.200 ± 0.009 | 1.218 ± 0.010 | 1.209 ± 0.007 |
+| Rows only 7 | 1.194 ± 0.010 | 1.219 ± 0.010 | 1.206 ± 0.007 |
+| Rows only 8 | 1.191 ± 0.010 | 1.189 ± 0.010 | 1.190 ± 0.007 |
+| **Columns less rows** | +0.010 ± 0.009 | +0.021 ± 0.009 | **+0.016 ± 0.006** |
+| **Columns, 20 less 10 core-hours** | +0.018 ± 0.009 | +0.030 ± 0.009 | **+0.024 ± 0.006** |
+| Rows, 20 less 10 | +0.013 ± 0.009 | +0.014 ± 0.009 | +0.013 ± 0.006 |
+| Columns less `d1` | +0.071 ± 0.011 | +0.092 ± 0.011 | +0.082 ± 0.008 |
+
+- **The lead shrank on the first block,** from 0.027 at 15 core-hours to 0.010 at 20. Columns there went from 1.211 to 1.201 while rows went from 1.184 to 1.192, all within the noise of one reading. So the reading at 15 flattered columns.
+- **If the lead is real it's small,** about 1.3% more tens, and rests on two seeds a shape. Seeds of one shape differ by as much.
+- **Columns do still gain:** 3.8 errors on both blocks, over two on each. Rows gain about half as much, 2.1 errors on both.
+- **By the plan nothing starts,** and what the cores do next is the coordinator's choice.
+- **The coordinator's choice (12:03 UTC):** the shape isn't worth 18 hours to settle. Columns 7 and 8 go on to 214,000 updates, 30 core-hours, as the best networks there are. The other two cores teach columns 7 its ending first (below), then train fresh seeds 9 and 10 to 140,000. Those two readings stay as fixed above.
+
+**Columns 7 at 20 core-hours with the ending taught, against `ten-ending-4` (fixed 26 December, 12:06 UTC, before it's taught or has played with it).** `ten-ending-4` is the same network at 10 core-hours, taught the ending.
+
+- **The network:** columns 7 at 140,000 updates, taught by [`tenending.sh`](tools/tenending.sh) with the same settings, seeds and late boards. Its fit on the late boards held out has to be at most 0.0309, as before. If it isn't, that's looked into before it plays. The same command on the network at 66,000 should give `ten-ending-4` to the last byte, which checks my set-up. Its well is on the left, so the late boards are turned left for right first, as Turbo4 did: `python3 tools/latemirror.py build/late build/late-left`, then `LATE=build/late-left FLAGS="-DCLOCK=100 -DEXPECT=1 -DSURVIVAL=0" tools/tenending.sh NET OUT`. Without those flags the script stops on networks from random weights.
+- **The search is `ten-ending-4`'s:** `today025`, `FLOOR=1e-6`, today's pruner, mirrored. Nothing is tuned.
+- **The deals:** 61,000,000 to 61,039,999, 40,000 whole games, against `ten-ending-4`'s stored ones. Neither network was chosen there. `ten-ending-4` was confirmed on them, so any flattery works against the new one. Luck counted by [`tensturdy.py`](tools/tensturdy.py). Read once, when all are in.
+- **The mark:** over two errors ahead, at no more than 1.05 times its time a move on the same 200 games from 59,500,000, by turns, twice. Then it's a candidate, and the coordinator is asked for 60,000 fresh deals, where a new best needs over three errors. Otherwise `ten-ending-4` stays, and the network at 30 core-hours is the next to try.
+- **What I expect: probably not enough.** Untaught, 20 core-hours less 10 for this seed was +0.012 ± 0.009 points on the two development blocks together. The error here should be about 0.009, so a gain of that size would pass about one time in four.
+
 ## One shared first layer: self-play for all three goals on top (fixed 26 December, 01:55 UTC, before any of this training)
 
 **Question:** the shared networks were only ever taught. If all three goals go on by playing their own games, does the shared layer hold them back, and do they reach today's best with search?
@@ -6995,6 +7035,19 @@ Turbo8, asked by the coordinator, from Turbo4's states. With today's search, Tur
 - **What I expect:** endless gains most, several times its life, as a network of this shape trained only by its own games for 12,000 updates played a billion pieces without dying. 340 gains about 0.05, tens a few per cent. The shared pair ends about 1% behind the pair alone at 340 and doesn't reach `d1` at tens, which had far more training for that one goal.
 
 **Read 26 December, 09:05 UTC, once.** Sharing costs nothing much by the marks: 340 -0.034 ± 0.014 Tetrises (-0.1%), tens -1.4 ± 0.8%, endless not told apart, with 8 deaths against 1. Against today's best the shared pair is 0.8% behind at 340 and 5.3% at tens. It's still rising by the mark ([results](RESULTS.md#after-self-play-for-all-three-goals-one-shared-first-layer-still-costs-little-01-at-340-and-about-14-of-the-perfect-tens-it-doesnt-reach-the-records)).
+
+## A new perfect-ten network for the app, asked both ways round (fixed 26 December, 12:29 UTC, before any game of its test was read)
+
+The app shows a player's chance of a perfect ten, deals luck by it and warns of mistakes by it, all from `ten-ending-2`. This prepares [`ten-ending-4`](models/hundred/ten-ending-4.bin) for the same work. It isn't a test of whether to swap: it gives the numbers to decide by, wins and losses alike.
+
+- **Both ways round:** the network is asked about the board and its mirror image, and the larger claim counts, everywhere. Its well is always on one side, and so is `ten-ending-2`'s, which claims 10 to 100 times too little for a mirrored board.
+- **A cap on each way, before the larger is taken.** With 12 or more pieces to come, a claim above the cap counts as the least the network can say. [A game was found](results/tens/freak-game.md) where it called a hopeless board a sure thing. The cap is 1.5 times the highest claims on 3 million boards of real games, games dealt at luck +20 included, where three networks agree on the highest to within 10%. In chances x 12.25, on straight lines of the logarithm: .15 with 12 to come, .09 at 17, .055 at 25, .035 at 38, .0235 at 55, .0155 at 75 and .0085 at 100. It stops only wild claims above it: false ones of 1 to 3% with fewer than about 40 to come get through.
+- **Two curves,** as now, fitted to the 42, 45 and 62 million games and lucky games from 55,300,000 to 55,322,999. Strong, untidy and lucky games count a third each. One curve is for the network's own word, one for the average a piece ahead, from 9 to 20 to come. The exact count from 8 to come stays.
+- **The test, read once:** games nobody has read, by [`tools/tenhonest.sh`](tools/tenhonest.sh): 100,000 strong from 55,000,000, up to 100,000 untidy from 55,100,000, and 4,000 each that began at luck +20, +10 and +5 from 55,350,000. Every board counts twice, as it is and mirrored.
+- **What's compared:** the app's shown chance now (one way round, its own curves) against the new one, on the same boards, with 9 or more to come. For each range of pieces to come: shown by each, and what happened. The score is the likelihood of what happened, in hundredths of a point per ten made, with errors over files of a thousand games. More than two errors is called a difference.
+- **What isn't independent:** a perfect ten here is one made by `ten-ending-2` with search. That's what the app's % means, and it favours the old network if anything.
+- **Choosing landings as simply as the app can** (largest claim, no search, exact from 8 to come): 100,000 deals from 66,000,000, both networks on the same pieces, by [`src/tenpick.c`](src/tenpick.c). And on every tenth file of the test's boards: how often the best landing differs, and how often a mistake mark does (a chance under three quarters of the best landing's).
+- **What's given over:** the 16-bit file, `ten-luck.js` with the curves, cap and both ways in it, and boards to check against. The luck strengths are Turbo7's.
 
 ## The next shared network: four goals from the start, tens from the from-scratch line (a sketch, 26 December, 10:21 UTC, nothing trained and no machine asked for)
 

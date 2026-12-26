@@ -1,0 +1,5 @@
+what,percent_points,se,ci95,errors
+fourth40 ten-ending-3,1.1840,0.0060,0.0118,197.27
+fourth40 ten-ending-4,1.2720,0.0075,0.0147,169.97
+fourth40 ten-ending-4 less fourth40 ten-ending-3,0.0889,0.0094,0.0184,9.46
+fourth40 ten-ending-4 less fourth40 ten-ending-3 with no luck taken out,0.0822,0.0204,0.0401,4.02

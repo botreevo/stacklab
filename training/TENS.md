@@ -2,7 +2,9 @@
 
 Notes to pick the work up from, 25 December, 07:00 UTC. A perfect ten is ten Tetrises in 100 pieces, the last one a perfect clear. Everything here is with even odds and the game's own ending.
 
-**The best player is new, 26 December, 05:10 UTC: 1.216 ± 0.014% (95%) at 2.6 ms a move, [6.7 ± 1.6% more tens](RESULTS.md#the-best-perfect-ten-player-now-comes-from-random-weights-67-more-tens) than `ten-ending-3` with the same kind of search.** The network is [`ten-ending-4.bin`](models/hundred/ten-ending-4.bin), trained from random weights. It needs its own build and a mirrored board, as its results section says. It hasn't been played with the wider search, `fourth40`, below. The two paragraphs that follow are about the network before it.
+**The best player is new again, 26 December, 12:34 UTC: 1.272 ± 0.012% (95%) at 2.65 ms a move, [4.4 ± 1.2% more tens](RESULTS.md#a-pruner-that-knows-tens-44-more-perfect-tens-in-the-same-time-or-a-little-more-in-half) than the one below on the same deals.** It's the same network with a pruner taught on its own chances, `taught90` in [`tentime.txt`](tools/tentime.txt). **`taught50` takes half the time** and is at least as good as the one below. Both need `BELIEVE=1.5`.
+
+**The one before it, 26 December, 05:10 UTC: 1.216 ± 0.014% (95%) at 2.6 ms a move, [6.7 ± 1.6% more tens](RESULTS.md#the-best-perfect-ten-player-now-comes-from-random-weights-67-more-tens) than `ten-ending-3` with the same kind of search.** The network is [`ten-ending-4.bin`](models/hundred/ten-ending-4.bin), trained from random weights. It needs its own build and a mirrored board, as its results section says. **With the wider search, `fourth40`, it's also the strongest: [1.272 ± 0.015%](RESULTS.md#the-strongest-perfect-ten-player-1272-at-22-ms-a-move) at 22 ms a move** (12:05 UTC). The two paragraphs that follow are about the network before it.
 
 **The strongest player makes [1.184 ± 0.006%](RESULTS.md#the-strongest-perfect-ten-player-1184-at-34-ms-a-move)** (25 December, 19:25 UTC), at 22 ms a move with [the fast program](RESULTS.md#the-same-perfect-ten-players-in-about-07-of-the-time), 34 with the ordinary one: `fourth40` in [`tentime.txt`](tools/tentime.txt) with the network below.
 
@@ -123,10 +125,13 @@ Play the same deals and take the difference of `chance`, game by game.
 | 59,200,000 | Turbo8: 12,000 games of `ten-ending-3` with today's search, only for the boards they pass through (sharing the search time), to 59,211,999. No result of theirs is read |
 | 59,300,000 | Turbo8: 24,000 games of `ten-ending-3` with today's search, only for the boards they pass through (search time by pieces to come), to 59,323,999. No result of theirs is read |
 | 61,000,000 | Turbo4: the same network against `ten-ending-3`, 40,000 whole games each, to 61,039,999, read once. Played |
+| 61,000,000 | Turbo8: columns 7 at 20 core-hours with the ending, against `ten-ending-4`'s stored games there, to 61,039,999. Development |
 | 62,000,000 | Turbo2: untidy boards for the live % of `ten-ending-4`, 100,000 games to 62,099,999, the first 10 to 60 pieces placed carelessly |
-| 63,000,000 | Turbo6: kept for the confirmation of a player with the pruner taught by chance, 60,000 whole games each, to 63,059,999 |
+| 63,000,000 | Turbo6: the player with the pruner taught by chance against the old one, 60,000 whole games each, to 63,059,999, read once. Played |
+| 64,000,000 | Turbo6: kept for the confirmation of a player at 22 ms a move with the pruner taught by chance, 40,000 whole games each, to 64,039,999 |
 | 64,900,000 | Turbo6: timing, 200 games |
 | 64,910,000 | Turbo6: boards for picking that player's search, 10,000 |
+| 66,000,000 | Turbo2: the app's network against the new one, choosing landings without a search, 100,000 deals, to 66,099,999. Read once |
 
 **The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.
 

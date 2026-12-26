@@ -614,6 +614,34 @@ Data: [summary](results/tens/kind-deals.csv), [by 25,000 deals](results/tens/kin
 
 Data: [with search](results/tens/better-network-search.csv), [the look-ahead networks with search](results/tens/look-ahead-targets-search.csv), [without, by 25,000 deals](results/tens/look-ahead-targets-blocks.csv).
 
+### A pruner that knows tens: 4.4% more perfect tens in the same time, or a little more in half
+
+26 December, 12:34 UTC, Turbo6 with Turbo2 and Turbo7. [The plan](PLAN.md#perfect-tens-a-pruner-taught-on-the-new-lines-landings-fixed-26-december-0802-utc-before-any-training-or-game) and the marks came first, and the 60,000 deals from 63,000,000 were read once.
+
+**The search only looks at the replies that a small network, the pruner, thinks are good. Ours had learned that from a player going for points over 340 pieces. Taught on `ten-ending-4`'s own boards instead, it finds 4.4 ± 1.2% more perfect tens at the same speed.** All three players below are `ten-ending-4`. ± is 95%.
+
+| Pruner | Perfect tens | Less the first | Average move |
+|---|---:|---:|---:|
+| The old one, `today025` | 1.217 ± 0.012% | | 2.70 ms |
+| **New, `taught90`** | **1.272 ± 0.012%** | **+0.054 ± 0.014 (7.5 errors)** | **2.65 ms** |
+| New, `taught50` | 1.238 ± 0.012% | +0.021 ± 0.015 (2.7 errors) | 1.26 ms, against 2.76 for the old one beside it |
+
+- **`taught90` is the new best player at this speed.** The mark was a lead of two errors.
+- **`taught50` is at least as good as the old best in 0.46 of the time.** The mark was not to be 2% worse. It came out 1.7 ± 1.2% better.
+- **What the new pruner does better:** with as many replies kept, it loses 0.04% of the chance on each, where the old one lost 1.5%. It loses less with 1.15 replies kept than the old one with 2.8. It also keeps the landing that [roofs a gap over](PLAN.md#perfect-tens-is-the-slide-under-a-roof-why-starting-over-works-fixed-26-december-0745-utc-before-any-count-or-game) 93% of the time where that's best, against 29%, without having been told.
+- **It suits other ten networks on paper too:** 1.5% lost becomes 0.02 to 0.05% for four more from random weights and for `ten-ending-3`. No games yet.
+- **It needs `BELIEVE=1.5`.** On a few strange boards the network claims a chance far beyond anything real, [873% in one case](results/tens/freak-game.md). The old pruner hid nearly all of them by not knowing what the network thinks. With the new one at .90, 22 of 20,000 games ran after such a claim, and all 22 ended with nothing. `BELIEVE` gives no chance to a board that claims over 1.5 times the most seen with as many pieces to come in ordinary games. No game of these 180,000 had such a claim. Don't use it as it stands where luck is pushed.
+- **Cost:** about 25 core-minutes for the labelled boards, 2.6 million of them for teaching, half a core-hour of short fits to pick settings, and 1.6 core-hours for the long one.
+- **Not done:** the app's own player and pruner are other files, and haven't been changed.
+
+To play it, in `training/`:
+
+```sh
+BELIEVE=1.5 PRUNER_NET=$PWD/models/pruner/ten-ending-4-by-chance-1.net PRUNE=8,.90 FLOOR=1e-6 SCRATCH=columns MODEL=m:models/hundred/ten-ending-4.bin tools/tentime.sh OUT taught90 FIRST GAMES
+```
+
+For the fast one, `PRUNE=8,.50` and `taught50`. [Games](results/tens/pruner/confirm-63m-sturdy.csv), times [at equal speed](results/tens/pruner/times.csv) and [the fast one](results/tens/pruner/times-fast.csv). [`src/tenprunedata.c`](src/tenprunedata.c) makes the labels and [`src/prunetrain.c`](src/prunetrain.c) teaches.
+
 ### The best perfect-ten player now comes from random weights: 6.7% more tens
 
 26 December, 05:10 UTC, Turbo4 with Turbo6. **A network trained from random weights in 10 core-hours, then taught the ending in one more, makes 1.216% perfect tens against 1.140% for `ten-ending-3`, on 40,000 fresh deals played by both: +0.076 ± 0.018 points, 8.4 errors.** That's 6.7 ± 1.6% more tens, in no more time a move. Here ± is 95% for the luck of the deals, where the section below gives one error.
@@ -626,7 +654,7 @@ Data: [with search](results/tens/better-network-search.csv), [the look-ahead net
 
 - **It's the second test.** The first, on 60,000 other deals, came out at 2.99 errors where the rule asked for more than three, so it didn't count. One freak game had made that error large. The way luck is counted was then made proof against such a game, by the size of its errors on development deals, and [the rules were fixed again](PLAN.md#the-best-perfect-ten-network-from-random-weights) before these games.
 - **For size only, over all 100,000 deals:** +0.074 ± 0.011, with luck counted that way in both.
-- **The recipe:** Tetrises first, at 100 pieces, for 9,600 updates. Then perfect tens for 66,000, on even deals, at one constant rate, never giving up a board that looks lost. One core, 9.9 hours. No earlier network teaches it, and there are no kind deals, judged positions or averages: [`tenscratch.sh`](tools/tenscratch.sh), `columns`, seed 7. The ending is then taught by [`tenending.sh`](tools/tenending.sh), on boards an older player reached, and the search uses the same pruner as before.
+- **The recipe:** Tetrises first, at 100 pieces, for 9,600 updates. Then perfect tens for 66,000, on even deals, at one constant rate, never giving up a board that looks lost. One core, 9.9 hours. No earlier network teaches it, and there are no kind deals, judged positions or averages: [`tenscratch.sh`](tools/tenscratch.sh), `columns`, seed 7. The ending is then taught by [`tenending.sh`](tools/tenending.sh), on boards an older player reached, turned left for right as this network's well is on the left ([`latemirror.py`](tools/latemirror.py)): `LATE=build/late-left FLAGS="-DCLOCK=100 -DEXPECT=1 -DSURVIVAL=0" tools/tenending.sh NET OUT`. The search uses the same pruner as before.
 - **What this can't say is that the recipe does this every time.** It's one network, picked as the best of four. On development deals the four made 1.169 to 1.198%, before any ending was taught. Fresh seeds of the simpler shape are training for that question.
 - **The search has two small changes.** Where the best landing's chance is 1 in 80,000 or less, it doesn't search (`FLOOR=1e-6`, which is the plain chance, 12.25 times smaller than the game's). Its deeper look at near ties covers 2.5%, where the old player's covers 3%. Neither can add tens to speak of. They keep its time down: without them it takes 1.34 times the old player's. The old player with the same floor takes 2.58 ms, so it's level then too.
 - **It's a different build, and its well is on the left,** so the board is mirrored for the network alone. To play it, in `training/`: `FLOOR=1e-6 SCRATCH=columns MODEL=m:models/hundred/ten-ending-4.bin tools/tentime.sh OUT today025 FIRST GAMES`. This gave the first 250 games of the test again.
@@ -666,6 +694,26 @@ Times are over the same 200 games, by turns, twice. Turbo2 with Turbo6, who taug
 - **Times** are averages on a quiet machine, one job at a time, by turns, the count of the ending included: 200 games in three rounds for today's search and 60 in two for `fourth40`. A first ordinary round, 4.90 ms, had other work beside it and is left out. [Every round](results/tens/time/fast-build-times.csv).
 - **It needs AVX-512.** [`tools/tentime.sh`](tools/tentime.sh) uses it by itself where the processor has it. Times elsewhere in these files are the ordinary program's unless they say so.
 - **Spent on more search instead,** the time saved is 1.4 times as much, worth about 1% more tens at 2% for each doubling. The boards say the same. On 8,376 stored boards, by a much bigger search, the best of 13 wider settings that fits in 4.4 ms (`n28`, 4.33 ms) promises 0.95 ± 0.44% more tens. A fourth piece on the nearest ties (`f8d`) promises 1.3 ± 0.4% at 4.7 ms, and the best at any time here 1.7 ± 0.4% at 5.7. A promise is the share of the chance gained at a move times 89 moves. The best of several is flattered. [Scores](results/tens/time/pick-3.txt), [settings](results/tens/time/pick-3-settings.txt).
+
+### The strongest perfect-ten player: 1.272%, at 22 ms a move
+
+26 December, 12:02 UTC, Turbo4 with Turbo7. **The network from random weights with the wider search makes 1.272% perfect tens, against 1.184% for `ten-ending-3` with the same search, on the same 40,000 deals: +0.089 ± 0.018 points, 9.5 errors.** That's 7.5 ± 1.6% more tens. [The rule](PLAN.md#the-best-perfect-ten-network-from-random-weights), fixed first, asked for three errors, and the games were read once. ± is 95% for the luck of the deals.
+
+| Deals 56,000,000 to 56,039,999, `fourth40` | Perfect tens, luck out | Luck left in | Average move | Median move | Pieces for each, with restarts |
+|---|---:|---:|---:|---:|---:|
+| `ten-ending-3.bin`, the strongest before | 1.184 ± 0.012% | 1.195 ± 0.032% | 21.3 ms | 3.3 ms | 5,399 ± 54 |
+| **`ten-ending-4.bin`** | **1.272 ± 0.015%** | 1.278 ± 0.033% | 21.8 ms | 3.5 ms | **5,104 ± 55** |
+| Difference, same deals | **+0.089 ± 0.018** | +0.082 ± 0.040 | | | -295 |
+
+- **The new network keeps its lead under a wider search.** With today's search it led by [6.7 ± 1.6%](#the-best-perfect-ten-player-now-comes-from-random-weights-67-more-tens), here by 7.5 ± 1.6%.
+- **Both halves of the deals agree:** +0.102 ± 0.026 and +0.076 ± 0.026.
+- **Nothing was tuned for it.** The search is `fourth40` as it was, but for the floor that skips lost games (`FLOOR=1e-6`). The rival's games are its stored ones, without it.
+- **Time:** 1.03 times the rival's. With the same floor the rival takes 19.5 ms, and then it's 1.12 times. The lead is far more than that much time buys.
+- **No wild claims:** no board with over 11 to come was given a plain chance over 0.02, by either network, in 40,000 games each.
+- **It may have more to give.** Its pruner was taught on the older line, and often drops the roof over a tall gap that this network plays for. Turbo6 and Turbo7 are on that.
+- To play it, in `training/`: `FLOOR=1e-6 SCRATCH=columns MODEL=m:models/hundred/ten-ending-4.bin tools/tentime.sh OUT fourth40 FIRST GAMES`.
+
+Times are with the fast program, over the same 200 games, by turns, twice, with other work on the other cores ([times](results/tens/strongest-4-times.csv)). [Data](results/tens/strongest-4.csv), [the lead](results/tens/strongest-4-lead.csv).
 
 ### The strongest perfect-ten player: 1.184%, at 34 ms a move
 

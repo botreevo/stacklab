@@ -26,6 +26,8 @@
    .645 x its mean over the mean of all of them + 1 x ln(its value three ahead) is played. CURVE: the chance with 10 to come, as src/tenmore.c has it.
    WIDER=3,1 with DEEP: that third piece ahead with 3 replies within 1 of the best, and next to no pruning.
    SLIPS=10,60,.3,.1: an untidy start. The first 10 to 60 pieces, any number alike, are placed by the network alone without a search, and .3 of them go to a landing picked blindly from all with at least .1 of the best one's chance. CLAIMS begin after them.
+   LUCKY=10,80,1.4691: a lucky start. The first 10 to 80 pieces, any number alike, are dealt by luck as the app deals them: the odds go as the chance after a piece's best landing, none less than a thousandth of the best one's,
+   to that power (1.4691 is level +20, .5608 +10, .27657 +5). Even pieces from there. CLAIMS begin after them.
    LUCK=1 adds a column, luck: summed over the moves until chance is known, how much better the dealt piece's best landing is than the mean of all seven's, by the network. Its mean is 0 for any player,
    so chance - luck has the mean of chance, with far less noise. Not with DEALS.
    TIMES=file adds two float32 a move: the pieces to come with it, and its seconds.
@@ -103,6 +105,7 @@ int main(int argc,char **argv){
  if(getenv("WIDER"))assert(sscanf(getenv("WIDER"),"%d,%f",&wider,&widerSlack)==2&&deep>0);if(getenv("STEPS"))quickSteps=atoi(getenv("STEPS"));
  if(getenv("QUICK")){assert(sscanf(getenv("QUICK"),"%d,%f,%f",&quicks,&quickWeight,&aheadWeight)==3&&deep>0);FILE*c=fopen(getenv("CURVE"),"r");assert(c&&fscanf(c,"%d",&curves)==1);for(int i=0;i<curves;i++)assert(fscanf(c,"%f",curveLn+i)==1);for(int i=0;i<curves;i++)assert(fscanf(c,"%f",curveW+i)==1);fclose(c);}
  int slipLow=0,slipHigh=0;double slipShare=0,slipLeast=0;if(getenv("SLIPS"))assert(sscanf(getenv("SLIPS"),"%d,%d,%lf,%lf",&slipLow,&slipHigh,&slipShare,&slipLeast)==4&&slipHigh<90&&slipHigh>=slipLow);
+ int charmLow=0,charmHigh=0;double charm=0;if(getenv("LUCKY"))assert(sscanf(getenv("LUCKY"),"%d,%d,%lf",&charmLow,&charmHigh,&charm)==3&&charmHigh<97&&charmHigh>=charmLow);
  FILE*again=getenv("AGAIN")?fopen(getenv("AGAIN"),"r"):0;assert(!getenv("AGAIN")||(count&&again&&fscanf(again,"%*[^\n]")==0));
  FILE*trio[2]={0};if(getenv("TRIO"))for(int i=0;i<2;i++){char name[300];snprintf(name,300,"%s-%d.csv",getenv("TRIO"),i?10:3);trio[i]=fopen(name,"w");assert(trio[i]);fputs("game,left,made,chance,ten\n",trio[i]);}
  for(int g=first;g<first+games;g++){
@@ -112,17 +115,20 @@ int main(int argc,char **argv){
   Pieces r={mix64(g+0x7e4ull)};Board b={0};int at=-1,made=0;float chance=0;double luck=0;float said[20][3];uint16_t seen[20][20];int asked=0,sure=0;tenDepth=fullDepth;
   struct{Pieces r;Board b;int asked;}kept;int from=RACE_H,turn=*trio?0:2;
   uint64_t slip=mix64(g+0x51195ull);int careless=slipHigh?slipLow+(int)(slip%(slipHigh-slipLow+1)):0; // so many pieces
+  int charmed=charmHigh?charmLow+(int)(mix64(g+0x1c4eull)%(charmHigh-charmLow+1)):0;Pieces charms={mix64(g+0x2c4eull)};
   again:if(*trio)tenDepth=fullDepth=turn==0?3:turn==1?10:8;
   for(int h=from;h>0&&!b.finished;h--){
    if(h==11&&!turn&&from>11){kept.r=r;kept.b=b;kept.asked=asked;from=11;}
    if(whole)every[RACE_H-h]=value(b,h)/TENPAY;
-   if(claims&&(h+g)%5==0&&h<=RACE_H-careless){
+   if(claims&&(h+g)%5==0&&h<=RACE_H-careless&&h<=RACE_H-charmed){
     int d=tenDepth;tenDepth=shows;float v=says(&b,h)/TENPAY;tenDepth=d;
     said[asked][0]=h+((lateNet&&h>3&&h<10&&b.tetrises==RACE_H/10-1)||(shows>4&&h>4&&tenSolved(&b,h,shows))?.5f:0);said[asked][1]=v;said[asked][2]=at<0?-1:!chance?0:sure?(countAfresh(),tally(&b,h)):exact(&b,h);assert(!sure||!over);for(int y=0;y<20;y++)seen[asked][y]=b.rows[y];asked++;
    }
    if(late&&h>4&&h<=10&&b.tetrises==RACE_H/10-1)for(int q=0;q<7;q++){Board a[MAXC];int m=choices(&b,q,a);for(int j=0;j<m;j++)if(!a[j].finished&&maxHeight(a+j)<=4){
     uint64_t k=(uint64_t)(h-1)<<40;for(int y=0;y<4;y++)k|=(uint64_t)a[j].rows[19-y]<<(10*y);float v;assert(tenKnown(a+j,h-1,&v));fwrite(&k,8,1,late);fwrite(&v,4,1,late);}}
    int p=nextPiece(&r);if(h==1)p=0;
+   if(h>RACE_H-charmed){double w[7],top=0,sum=0;for(int q=0;q<7;q++){Board a[MAXC];int m=choices(&b,q,a);w[q]=0;for(int j=0;j<m;j++)w[q]=fmax(w[q],value(a[j],h-1));top=fmax(top,w[q]);}
+    for(int q=0;q<7;q++)sum+=w[q]=top>0?pow(fmax(w[q]/top,.001),charm):1;double u=uniform(&charms)*sum;for(p=0;p<6&&(u-=w[p])>=0;p++);}
    if(kind&&(h==3||h==2)){
     int works[7],n=0,k=0;for(int q=0;q<7;q++){Board a[MAXC];int m=choices(&b,q,a),ok=0;for(int j=0;j<m&&!ok;j++)ok=exact(a+j,h-1)>0;works[q]=ok;n+=ok;}
     uint64_t z=mix64(g*4ull+h+0x3ad1ull);assert(n<=(h==3?4:1));

@@ -749,6 +749,46 @@ Squared error among good landings of the value two pieces on, in squared % of th
 
 [Every figure](results/tens/scratch-look/fulljudge.csv), also for a network's own value and for one and three pieces on. [`tools/tenfulljudge.py`](tools/tenfulljudge.py), with playouts by `tenteachers full` in [`src/tenteachers.c`](src/tenteachers.c). The playouts are in the shared store as `turbo3/tens-full-playouts-judged-positions.tgz`.
 
+## Should the app show the newest perfect-ten network's chances? No: no truer early on, worse on untidy boards, and wildly wrong on rare ones
+
+26 December, Turbo2. [The plan](PLAN.md#are-the-new-perfect-ten-networks-chances-honest-enough-for-the-app-fixed-26-december-0613-utc-before-any-of-its-claims-was-compared-with-what-happened) and marks came first, and each test was read once. **Don't swap.** `ten-ending-4` makes the most perfect tens, but the app asks its network only for chances. There it misses two of the marks, and it calls some lost boards a certain ten.
+
+| `ten-ending-4` less the app's network, both with curves fitted the same way | A strong player's boards | Untidy boards |
+|---|---:|---:|
+| How likely it makes what happened, more than 20 to come | -0.035 ± 0.018 | **-0.142 ± 0.058** |
+| The same, 9 to 20 to come | **+0.439 ± 0.034** | **+0.378 ± 0.064** |
+| Finer bands off by over three errors | 3 of 45 | 3 of 46 |
+
+In hundredths of the fit's score for each ten made. The marks: no more than 1 band in 20 off, and not behind by over two errors in either row.
+
+- **It loses on untidy boards** above 20 to come, by 2.4 errors. On the strong player's it's behind by 1.9, just inside.
+- **Its lead is all at the end:** +2.8 at 9 to come, +0.9 at 10, +0.4 from 11 to 14, nothing from 15 up ([by pieces to come](results/tens/chance-four/by-pieces.txt)). It's the same pattern as [`ten-ending-3`](#should-the-apps-live--move-to-the-new-network-not-by-the-rule-truer-near-the-end-no-better-elsewhere). Counting from 9 would give most of that with no new network.
+- **The bands miss by a hair, and so do the app's present ones,** 3 of 45 on the strong player's boards. By range of pieces to come both are right to within 1.7% there.
+
+**Good news for what the app shows now: it holds on untidy boards too.** That had never been tested. By range it's right to within 4%, a little too high early on: 0.69% shown where 0.66% happens with 66 to 85 to come. [Bands](results/tens/chance-four/bands-untidy.csv). The [present near curve fitted again](#should-the-apps-live--move-to-the-new-network-not-by-the-rule-truer-near-the-end-no-better-elsewhere) helps here as well, by +0.30 ± 0.09, for no download.
+
+**The wild claims.** On six boards of the one wild game the app would have shown 33 to 100% for a ten that was all but lost, where it now shows under 0.002%.
+
+| Pieces to come | It would show | With the cap | Shown now |
+|---|---:|---:|---:|
+| 86 | 73% | 3.0% | 0.002% |
+| 84 and 85 | 100% | 3.0 to 3.1% | 0.0005% |
+| 81 to 83 | 33 to 80% | 3.2 to 3.3% | 0.0005% |
+
+- **The cap touches nothing real:** twice the largest chance seen with as many to come, 2.2% at 100, 6.6% at 50 and 16% at 21. None of 4.2 million claims in three other sets of games is over it. [The cap](results/tens/chance-four/cap.csv).
+- **A clamp isn't enough.** 3% is three times the chance at the start of a game, shown on a dead board. Showing 0 above the cap would be nearer the truth: with another pruner, Turbo6 saw a search go for such boards in 22 of 20,000 games, and 21 ended with nothing.
+- **The cap is for ordinary dealing.** With luck pushed, higher chances are real and it would need its own.
+
+**Its bare word is too low, steadily.** On its own 100,000 games it claims 0.50% at the start where 1.23% happens, 2.4 times as much, and 1.7 times from 9 to 20 to come. `ten-ending-3` is out by 1.5 and 1.3. The claims are made without the search that plays the moves, so some of that is right, and curves take it out. [All bands](results/tens/chance-four/own-games.csv).
+
+**If it's ever wanted,** for placing pieces: 104,044 bytes in 16 bits, the size of the present one, and the same time, as the shape is the same. [`tools/tenconvert.py`](tools/tenconvert.py) writes it so that the app's code reads it unchanged. Its curves are in [`curves.json`](results/tens/chance-four/curves.json).
+
+- **Untidy boards** are 100,000 games from 62,000,000: the first 10 to 60 pieces placed without a search, one in ten of them badly, then the strong player goes on. 0.36% became perfect tens. The careless player is a stand-in, and nothing here was measured on people.
+- **Changed from the plan:** the stored games keep no boards, so from 9 to 20 to come the cap rests on the strong player's games from 42,000,000. Ranking landings, for information only, wasn't run: it couldn't change the answer, and its judges favour the older line.
+- **I'd expected** it to be level early on and better late, and both networks to be too high on untidy boards. They are, by up to 4 or 5%.
+
+Tests as printed: [strong player's boards](results/tens/chance-four/test-tidy.txt), [untidy](results/tens/chance-four/test-untidy.txt), [cap](results/tens/chance-four/cap-check.txt). Code: [`tenlive.py`](tools/tenlive.py), [`tenown.py`](tools/tenown.py), [`tencap.py`](tools/tencap.py), `SLIPS` in [`tenplay.c`](src/tenplay.c).
+
 ## Should the app's live % move to the new network? Not by the rule: truer near the end, no better elsewhere
 
 25 December, Turbo3. The app asks its perfect-ten network for chances only: the live %, warnings about a landing, and luck's odds. Nothing in it places pieces by the network, so [3.6% more tens in play](#the-best-perfect-ten-player-confirmed-36-more-tens) says nothing about whether `ten-ending-3` is better there. [The rule](PLAN.md#the-apps-perfect-ten-network-swapped-for-the-new-best-fixed-25-december-1950-utc-before-any-of-these-games-was-compared-with-a-curve), fixed first, asked for a truer % in one part of the game without losing in the other. **It's truer from 9 to 20 pieces to come and a hair worse above 20, so by the rule there's no reason to swap.**

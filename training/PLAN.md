@@ -6776,6 +6776,8 @@ Known beforehand, from others: in one game of 100,000 it claimed a plain chance 
 
 **Expected:** better from 9 to 20 to come, about level above, too high on untidy boards for both, and a cap needed. Times for the app don't change, as the shape is the same.
 
+**Read 26 December, 10:15 UTC, once: don't swap.** On the strong player's boards it's behind by 0.035 ± 0.018 above 20 to come and ahead by 0.439 ± 0.034 from 9 to 20, with 3 of 45 bands off where 2 were allowed. On untidy boards it's behind by 0.142 ± 0.058 above 20. The cap touches no real claim, but still shows 3% on the wild game's lost boards ([results](RESULTS.md#should-the-app-show-the-newest-perfect-ten-networks-chances-no-no-truer-early-on-worse-on-untidy-boards-and-wildly-wrong-on-rare-ones)). Point 5 wasn't run.
+
 ## The app's perfect-ten network, swapped for the new best (fixed 25 December, 19:50 UTC, before any of these games was compared with a curve)
 
 Asked by the coordinator, for the app that has a perfect-ten hunt. `ten-ending-3.bin` has the same shape as `ten-ending-2.bin`, so its file can take the old one's place. The live % is fitted to a player, though, so the old curves may be wrong for the new one. Turbo3.

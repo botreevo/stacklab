@@ -394,6 +394,18 @@ That's 2.5 joint standard errors, but only for the luck of the deals. With one s
 - **Without search** (400,000 deals from 46,000,000, for the curve only): rows only 0.577 and 0.571, columns 0.658 and 0.601. Columns leads by 0.056 ± 0.013 there and by nothing with search, so the cheap score would have picked a shape for no gain.
 - **What the ending is worth,** on rows seed 7: 1.207 against 1.182 untaught, +0.024 ± 0.021, though its fit missed the limit. So the taught rows seed 7 has the highest figure so far, and it still isn't the pick: the rule compares the four untaught. On rows seed 8 it's −0.004 ± 0.019 and on columns seed 7 +0.011 ± 0.019, so over the three it's not shown to help.
 
+**Read 26 December, 11:12 UTC: from 10 to about 20 core-hours, rows only gains too little to show.** 281,000 updates of tens against 133,000 and 134,000, with today's search on the 20,000 deals from 50,000,000, luck out, 95% for the luck of the deals. No ending taught, no floor. [Every network](results/tens/from-scratch-search.csv), [differences](results/tens/from-scratch-search-pairs.csv).
+
+| Rows only | 5 core-hours | 10 | 19 | 19 less 10 | 19 less `d1` |
+|---|---|---|---|---|---|
+| Seed 7 | 1.119 | 1.182 | 1.194 | +0.011 ± 0.025 | +0.064 ± 0.025 |
+| Seed 8 | 1.162 | 1.180 | 1.191 | +0.013 ± 0.024 | +0.057 ± 0.026 |
+| **Mean** | 1.141 | 1.181 | **1.192 ± 0.015** | **+0.013 ± 0.017** | +0.061 ± 0.021 |
+
+- **The curve flattens.** The first doubling gave +0.039 ± 0.018, the second +0.013 ± 0.017. So the recipe for rows only stays at 10 core-hours, and I don't train them further at this rate. Turbo3 has the same two seeds with a falling rate, which may still find more.
+- **The hours:** 63,700 and 64,700 s of tens, about 18 core-hours, and one more for the Tetrises before. My machine ran faster in the second half, so it's 19 and not 20.
+- **Columns** are read at 20 core-hours by Turbo8, against these games. At 10 they're already level with rows only at 19: -0.008 ± 0.019.
+
 **How the fresh seeds are read (fixed 01:58 UTC, before any of them is scored).** Turbo5's machine takes 0.157 s an update where this one takes 0.245 to 0.27, so equal core-hours aren't equal training. Core-hours in this section are this machine's.
 
 - **Main reading:** seeds 9 to 12 at 133,000 updates of tens, where seed 7 was read, with today's search on the 20,000 deals from 50,000,000, luck out, paired. All four count, whatever they make. Left wells play mirrored. The recipe's figure is the mean of these four, and its spread is theirs, as seeds 7 and 8 made the choices.

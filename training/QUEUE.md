@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 26 Dec, 08:58. **New main targets (Andrew, 25 December): A, more perfect tens; B, the most from the same push.** Then C, a first part shared by all the networks. Everything else is second ([PLAN.md, point 18](PLAN.md)). **Turbo9 to Turbo15 have all stopped** (Andrew, 25 December) and get no new work until Andrew says so. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 26 Dec, 09:36. **New main targets (Andrew, 25 December): A, more perfect tens; B, the most from the same push.** Then C, a first part shared by all the networks. Everything else is second ([PLAN.md, point 18](PLAN.md)). **Turbo9 to Turbo15 have all stopped** (Andrew, 25 December) and get no new work until Andrew says so. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -14,7 +14,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Turbo7 | Found why starting over works, or much of it: all eight from-scratch networks slide an I under a roof beside the well, 31% of their tens, and `d1` never does. Always searching the roof gains nothing at equal time. **A:** reading games for Turbo3, as the networks arrive | Free after those | ~09:50 on |
+| Turbo7 | Between jobs until Turbo3's reading games. The roof rule didn't pass: 1.231% against 1.230% at equal time, so it stays off. | Turbo3's reading games (09:50, 10:55, 11:40), with a share of Turbo6's pruner games in the gaps | 09:50 |
 | Turbo1 | **A, from scratch:** what makes Turbo4's recipe work? Giving up lost games put back after 3,000 updates (from the first update, one seed of two dies at once), and half the games started part-way. Done: **a longer-trained race network passes both marks, 146.2 pieces from empty against 148.1, 120.7 from careless boards against 138.4,** and replaces the first | Read with full search at 133,000 updates | read ~14:00 to 14:45 |
 | Turbo2 | **Shared layer:** self-play for three goals in one network against each goal alone, two seeds. Done: **with search, one shared first layer costs 0.3% at 340 pieces and nothing that can be told apart on tens or endless** | Are the new best player's chances honest enough for the app? | read ~08:50; then ~3 h |
 | Turbo3 | **A, from scratch:** a learning rate that falls, and a network with 82,238 weights in place of 37,034. Done: **the from-scratch networks value landings no closer than d1 does, on positions from the older line's games** | Larger network at 75,000 and 134,000 updates | ~09:50 larger at 60,000 updates, ~11:30 at 75,000; ~13:00 falling rate |

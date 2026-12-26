@@ -1,0 +1,5 @@
+player,tries,topped_out_pct,pieces_when_finished,pieces_to_a_finish,error,less_the_first,error,lines_otherwise,cells_left
+rule,20000,2.01,145.45,148.13,0.23,,,14.0,41.4
+messy-1,20000,0.78,146.30,147.21,0.19,-0.92,0.24,15.1,34.0
+longer-1,20000,0.71,145.57,146.41,0.19,-1.72,0.24,15.0,32.3
+longer-2,20000,0.79,145.34,146.20,0.19,-1.93,0.24,14.8,33.1

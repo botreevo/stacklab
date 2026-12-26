@@ -6390,6 +6390,17 @@ On careless boards they save 27.6 and 27.2 ± 0.7 pieces against the priced one,
 
 **Read out 26 December, 01:22 UTC, for seed 1:** with both on, no top-out by choice in 20,000 careless games, 0.7 ± 0.2 pieces fewer there and 0.6 ± 0.2 more from an empty board. The honest number is within 1.2 pieces for every number to go, on held-out games. It's also the best for what a move costs: 8.5 pieces said where 8.1 came, against 16.7 by the output that chooses the moves. Sent to the app, with [all of it here](app/README.md#the-race-to-ten-tetrises).
 
+**The longer ones, read out 26 December, 02:57 UTC: both pass both marks,** and seed 2, the lower on both, takes the shorter one's place in the app. Both switches on for all four, 20,000 fresh games each way.
+
+| Pieces to a finish | From an empty board | Less the rule | Topped out | From careless boards | Less the shorter one | Topped out |
+|---|---:|---:|---:|---:|---:|---:|
+| Told 10 x to go + 40 | 148.1 ± 0.2 | | 2.0% | 138.4 ± 0.5 | +15.7 ± 0.4 | 23.1% |
+| Messy boards, seed 1, 6,000 updates | 147.2 ± 0.2 | -0.9 ± 0.2 | 0.8% | 122.7 ± 0.4 | | 5.9% |
+| 18,000 more, seed 1 | 146.4 ± 0.2 | -1.7 ± 0.2 | 0.7% | 120.9 ± 0.4 | -1.9 ± 0.3 | 5.6% |
+| **18,000 more, seed 2** | **146.2 ± 0.2** | **-1.9 ± 0.2** | 0.8% | **120.7 ± 0.4** | **-2.0 ± 0.3** | 5.4% |
+
+The two seeds can't be told apart. No one topped out by choice. No third round. [Empty](results/race-to-ten/fourth-test-empty.csv), [careless](results/race-to-ten/fourth-test-careless.csv).
+
 ## The most perfect tens from the same push (fixed 25 December, 07:15 UTC, after 500 games a level to try the program, before any that count)
 
 Point 18's target B, for hunts. [Today's approved rule](RESULTS.md#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it) makes the odds softmax(strength x ln chance). At the same push, how many more tens can another rule make?
@@ -6585,6 +6596,7 @@ Turbo1, asked by the coordinator, from Turbo4's [recipe](tools/tenscratch.sh). I
 1. **Giving up put back:** `TENQUIT=2e-6`, as in the ordinary training. Nine in ten of the boards that look over 150 times worse than an empty one at the start are dropped.
    - **It may not leave the ground.** With 4,800 updates of Tetrises none of four did so with giving up, and with 9,600 it wasn't tried. A run is alive by Turbo4's mark: 20 live endings or more in updates 1,401 to 1,500. If either seed is dead, both start again with giving up from update 3,000 of the plain recipe, where a run has about a third of its rate without search. If one dies there too, that's the answer: this recipe can't be trained with giving up, and no games are played.
    - **Read 02:14 UTC: seed 8 is dead and seed 7 alive,** so both start again from 3,000. Seed 8 has no live ending after update 100, where the control has 53 to 115 in every hundred. Seed 7 had 108 in updates 1,501 to 1,600, about the control's. So never giving up is needed to leave the ground safely. Whether it matters after that is what the new start tests. "Alive" there is 20 live endings or more in updates 4,401 to 4,500.
+   - **Read 02:31 UTC: both live,** with 104 and 113 live endings there against the controls' 105 and 125, so both go to full length.
 2. **Half the training starts part-way.** Of the 64 games played at once, 32 always start on a board from the middle of a real game. The other 32 start as before: half whole games, half on an empty board with 20 to 90 to come.
    - **The boards:** 280,000 from the 200,000 stored games of the third-piece player, deals from 42,000,000 and 45,000,000, one board in five. 40,000 for each ten pieces to come from 20 to 89. Taken if the player's own chance there is between 1/20 and 3/4 of what the best tenth of boards with as many to come have. That's about 45% of them. [`tools/tenstarts.py`](tools/tenstarts.py), `TENFROM=1` in [`src/zen.c`](src/zen.c).
    - **Why half:** it's the share that made the race network 27 pieces better on messy boards, and it cost 0.7 from an empty one. With two seeds a small dose couldn't be told from luck. The price is half as much practice from the start of a game.

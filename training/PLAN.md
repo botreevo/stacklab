@@ -7474,7 +7474,7 @@ Set by the coordinator for every reading from now on, so that everyone's games p
 - **By** [`tools/tentime.sh`](tools/tentime.sh), with `SCRATCH=rows` or `columns` and `SHAPE` for the network, left wells played mirrored (`m:`). Luck out by [`tools/tensturdy.py`](tools/tensturdy.py).
 - **What doesn't pair with it:** games with `today` and the old pruner, and Turbo7's 1.260% and 1.268%, which were played with `taught90near3` and, by the coordinator's account, the floor.
 
-## Does the larger rows-only network keep getting better with twice the training? (fixed 26 December, 22:05 UTC, before any of this training)
+## Does the larger rows-only network keep getting better with twice the training? (fixed 26 December, 21:57 UTC, before any of this training)
 
 Turbo7, asked by the coordinator. Turbo3's larger rows-only pair (82,238 weights, seeds 7 and 8) at 134,000 updates is [2.2 ± 0.7% ahead of the small pair at about equal training time](RESULTS.md#the-new-pruner-agrees-22-more-tens-at-about-equal-training-time), and was still rising. Nobody has trained it further.
 

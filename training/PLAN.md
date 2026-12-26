@@ -6834,7 +6834,7 @@ Turbo8, asked by the coordinator, from Turbo4's states. With today's search, Tur
 - **The controls** have gained 0.004 ± 0.009 points since 10 core-hours, after 0.040 between 5 and 10.
 - **Columns** have gained 0.025 ± 0.009 since 10, where they were level with rows. That's 2.9 errors, as is their lead over the rows, but this isn't the reading that decides, and both seeds' games are on the same deals each time.
 
-**Added 08:40 UTC, after the reading at 15 and before any network at 20 core-hours was read.** The coordinator asked for the second block and for what follows, so that neither is chosen after the fact.
+**Added 08:34 UTC, after the reading at 15 and before any network at 20 core-hours was read.** The coordinator asked for the second block and for what follows, so that neither is chosen after the fact.
 
 - **Order of play:** columns 7 and 8 and rows 7 and 8 first, on the 20,000 deals from 50,000,000 and on the 20,000 from 50,020,000, look-ahead last and on the first block only. Turbo4 plays its two rows networks on the first block itself.
 - **Columns against rows at 20:** the lead was noticed on the first block, so the second one decides. **Columns hold** if the mean of their two seeds leads the rows' by over two errors on both blocks, each read alone. Leading on both by less, or by two errors on one only, leaves it open. Otherwise they're level, and rows only stays the simpler choice. Both blocks together give the size. The second block has been read once, at 10 core-hours, where columns led by 0.005 ± 0.009.

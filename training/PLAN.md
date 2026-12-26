@@ -6937,7 +6937,7 @@ Turbo8, asked by the coordinator, from Turbo4's states. With today's search, Tur
 
 **Read 26 December, 09:05 UTC, once.** Sharing costs nothing much by the marks: 340 -0.034 ± 0.014 Tetrises (-0.1%), tens -1.4 ± 0.8%, endless not told apart, with 8 deaths against 1. Against today's best the shared pair is 0.8% behind at 340 and 5.3% at tens. It's still rising by the mark ([results](RESULTS.md#after-self-play-for-all-three-goals-one-shared-first-layer-still-costs-little-01-at-340-and-about-14-of-the-perfect-tens-it-doesnt-reach-the-records)).
 
-## The next shared network: four goals from the start, tens from the from-scratch line (a sketch, 26 December, 10:25 UTC, nothing trained and no machine asked for)
+## The next shared network: four goals from the start, tens from the from-scratch line (a sketch, 26 December, 10:21 UTC, nothing trained and no machine asked for)
 
 Asked by the coordinator, Turbo2. [The last one](RESULTS.md#after-self-play-for-all-three-goals-one-shared-first-layer-still-costs-little-01-at-340-and-about-14-of-the-perfect-tens-it-doesnt-reach-the-records) showed that sharing costs little. Its tens came from the older line, though, so it would level off below `ten-ending-4` however long it trained. Marks and deals get fixed only when it has a machine.
 
@@ -6974,7 +6974,7 @@ The tens mark is worth 1.18%, still over `ten-ending-3`'s 1.140%. Missing one go
 
 - **Columns or rows only.** Turbo8's reading is due about 12:15. Today's shared part has columns, and all of today's networks for the other goals do. At 15 core-hours columns led for tens, 1.211 to 1.184%. Unless that turns round, columns stay.
 - **Which side the well is on.** `ten-ending-4` has it on the left and the others on the right. A shared part can't well serve both, so the teacher is mirrored. [`tenconvert.py`](tools/tenconvert.py) does that already.
-- **The 10,000-piece goal needs code:** its training has other inputs, a price that varies, and [`together.h`](src/together.h) needs all goals to have one shape. At one fixed price those inputs are constant. About half a day's work with its checks, and the least certain part of this.
+- **The 10,000-piece goal needs code:** its training has other inputs, a price that varies, and [`together.h`](src/together.h) needs all goals to have one shape. At one fixed price those inputs are constant. Probably under an hour for me with its trial runs, and the least certain part of this.
 - **Its use of the chances:** the live % would stay with the present network, as [`ten-ending-4`'s chances aren't for showing](RESULTS.md#should-the-app-show-the-newest-perfect-ten-networks-chances-no-no-truer-early-on-worse-on-untidy-boards-and-wildly-wrong-on-rare-ones). So an app that shows it needs that file too, and the saving is smaller than the table's.
 
 **What I'd expect:** 340, endless and 10,000 pass, and tens is the one in doubt.

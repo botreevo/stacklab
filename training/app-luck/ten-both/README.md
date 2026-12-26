@@ -61,7 +61,8 @@ The two networks are seldom wrong about the same board, so the average brings th
 
 - **A second network,** 104 KB, and twice the network time. With level edges both networks are asked both ways, four times the time.
 - **Boards worth little can still show too much.** Its curves are fitted on boards that came up in play. A network trained on careless games is on its way.
-- **Luck needs its own strengths:** those in [`../ten-ending-4`](../ten-ending-4/strengths.csv) are for A. C's will be in `strengths.csv` here.
+- **Luck has its own strengths,** in [`strengths.csv`](strengths.csv), with the first piece's odds at each level. (Those in [`../ten-ending-4`](../ten-ending-4/strengths.csv) are for A.) On fresh hunts, 1,000 or more a level, the push is within 1.0% of what's set at every level from +1 to +20 and 0.5 to 2.2% under from -1 to -10. Today's app, with the same strong player, is 14% over at +1, 8% at +3, 3% at +5 and 1 to 2% from +7.
+- **Perfect tens made, C beside today's app,** the same 4,000 hunts each: 27.2 and 28.8% at +5 (-1.6 ± 0.6), 51.7 and 53.0% at +7 (-1.4 ± 0.7), 93.6 and 93.2% at +12 (+0.4 ± 0.5). Today's app pushes 3.7% and 2.1% harder at +5 and +7, which by the slope between levels is worth about 2 points at each: C isn't behind for the same push. [Every level](../../results/luck/strengths/ten-both/levels.csv).
 
 ## What changes in the code
 

@@ -8910,6 +8910,25 @@ With Zen #38: [every level](results/luck/app-levels.csv), [every game](results/l
 
 [Levels -4 to 6, and 10](results/luck/dealt-100-pieces.csv). [`tools/luckdealt.sh`](tools/luckdealt.sh), [`src/dealtbest.c`](src/dealtbest.c) for whole games, not run.
 
+#### Luck in hunts by both of the app's networks together: within 1% of the set push
+
+**With its own strengths the pair the app gets (C1 in [`app-luck/ten-both`](app-luck/ten-both/README.md)) deals within 1.0% of the set push at every level from +1 to +20, and 0.5 to 2.2% under below 0.** 26 December, Turbo7. The mark was 3%. The rule for luck is the approved one, unchanged.
+
+| Level | Push, the pair, % off | Push, today's app, % off | Tens, the pair, % | Tens, today's app, % | Difference |
+|---:|---:|---:|---:|---:|---:|
+| +5 | -0.5 | +3.3 | 27.2 | 28.8 | -1.6 ± 0.6 |
+| +7 | -0.3 | +1.8 | 51.7 | 53.0 | -1.4 ± 0.7 |
+| +12 | +0.6 | +1.0 | 93.6 | 93.2 | +0.4 ± 0.5 |
+
+4,000 hunts a level for each here, the same draws from deal 760,000, played by `ten-ending-4` with 1.5 ms of search. The other levels had 1,000. Tens are reported and decide nothing: the push is what's set. By the slope between levels, the harder push explains about 2 points at both +5 and +7, so for the same push the pair isn't behind.
+
+- **Strengths:** 3,000 hunts at each of 29 strengths from deal 750,000, the same curve as before, errors 0.3 to 0.6%. From +2 to +20 they lie between the two networks' own.
+- **The cap never acts in luck here:** 0 of 3.0 million deals with 12 or more to come, highest claim 0.63 of it.
+- **The dealer is Turbo2's rule:** on 390 wrecked boards its claims are those of [`src/tenrival.c`](src/tenrival.c) to 0.05%.
+- **The present network asked by the lower edge** (the small fix before it): the rule alone doesn't move the push, by 0.1% or less at +1 to +15 on the same 1,000 hunts. With today's strengths it stays 14.6% over at +1, 10.8% at +2, 8.4% at +3, 5.4% at +4 and 2.7% at +5, so it has [its own](results/luck/strengths/ten-ending-2-lower-edge/strengths.csv), 12% lower at +1, 3% at +5 and under 1% from +9.
+
+[Strengths and first piece](app-luck/ten-both/strengths.csv), [how they were fitted](results/luck/strengths/ten-both/hunts.csv), [every level](results/luck/strengths/ten-both/levels.csv), [claims beside the cap](results/luck/strengths/ten-both/under-the-cap.csv).
+
 #### Luck in hunts by the app's new network: it deals what the levels mean, to within 1%
 
 **With its own strengths `ten-ending-4` deals within 1% of the set push at every level from +1 to +20, and within 2.3% below 0. Today's network deals 14% too much at +1, 7% at +3 and 1 to 3% from +5 up, with the same strong player.** 26 December, Turbo7. The rule is the approved one, unchanged; only the network behind the chances is new.

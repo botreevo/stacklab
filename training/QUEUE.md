@@ -14,7 +14,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Turbo7 | **For the app: the luck of both networks together.** Its own strengths are found; fresh hunts now check the push at every level. Then the same for the present network by the lower edge | The new pruner's timing on rows 8 and columns 8 | push ~16:30; ~17:00; timing after |
+| Turbo7 | **For the app: a last check of the luck of the present network by the lower edge,** with its own strengths, on fresh hunts. Both networks together are done: the push is right at every level | The new pruner's timing on rows 8 and columns 8, then its verdict | ~16:40; ~17:00 |
 | Turbo1 | **Shared network, four goals: seed 2's teaching.** Done, **A, from scratch: never giving up isn't why these networks lead (+0.002 ± 0.009 with it put back), and starting half the games part-way costs 2.9 ± 0.8% of the tens** | Its self-play, if the tens pass the gate | taught ~16:10; gate ~18:00; then ~10 h |
 | Turbo2 | **Shared network, four goals: seed 1's teaching.** Done, **which network the app gets tonight: both together, averaged in the logarithm** ([tests](app-luck/ten-both/README.md)); `ten-ending-4` alone missed one mark by 2.2 errors | The gate for both seeds, then self-play. After that `ten-ending-4` alone again on hunts without luck, more deals, their number fixed first | taught ~16:50; gate ~18:00 |
 | Turbo3 | **A, from scratch:** larger rows network on to 134,000 updates; two free cores play Turbo6's lots. Done: **a falling learning rate gives +0.6 ± 0.7%, no clear gain** | Larger network at 134,000 updates and equal time a move | ~18:10; ~18:45 |

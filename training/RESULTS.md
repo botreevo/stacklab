@@ -8925,7 +8925,7 @@ With Zen #38: [every level](results/luck/app-levels.csv), [every game](results/l
 - **Strengths:** 3,000 hunts at each of 29 strengths from deal 750,000, the same curve as before, errors 0.3 to 0.6%. From +2 to +20 they lie between the two networks' own.
 - **The cap never acts in luck here:** 0 of 3.0 million deals with 12 or more to come, highest claim 0.63 of it.
 - **The dealer is Turbo2's rule:** on 390 wrecked boards its claims are those of [`src/tenrival.c`](src/tenrival.c) to 0.05%.
-- **The present network asked by the lower edge** (the small fix before it): the rule alone doesn't move the push, by 0.1% or less at +1 to +15 on the same 1,000 hunts. With today's strengths it stays 14.6% over at +1, 10.8% at +2, 8.4% at +3, 5.4% at +4 and 2.7% at +5, so it has [its own](results/luck/strengths/ten-ending-2-lower-edge/strengths.csv), 12% lower at +1, 3% at +5 and under 1% from +9.
+- **The present network asked by the lower edge** (the small fix before it): the rule alone doesn't move the push, by 0.1% or less at +1 to +15 on the same 1,000 hunts. With today's strengths it stays 14.6% over at +1, 10.8% at +2, 8.4% at +3, 5.4% at +4 and 2.7% at +5, so it has [its own](results/luck/strengths/ten-ending-2-lower-edge/strengths.csv), 12% lower at +1, 3% at +5 and under 1% from +9. With those it's within 1.8% above 0 and 2.7% below on fresh hunts, [every level](results/luck/strengths/ten-ending-2-lower-edge/levels.csv).
 
 [Strengths and first piece](app-luck/ten-both/strengths.csv), [how they were fitted](results/luck/strengths/ten-both/hunts.csv), [every level](results/luck/strengths/ten-both/levels.csv), [claims beside the cap](results/luck/strengths/ten-both/under-the-cap.csv).
 

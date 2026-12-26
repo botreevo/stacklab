@@ -7148,6 +7148,16 @@ The app's side found another blind spot: a one-wide tower on the open side, five
 
 **What came of it (15:10 UTC):** C1 passes every mark and goes in. A misses one: at luck 0 it lost 5,769 of 20,000 games within 45 pieces against B's 5,615 on the same deals, 2.2 errors. C2 misses one: 2.4 errors behind B on all wrecks. [The table](app-luck/ten-both/README.md). The marks didn't say how to count the errors of hunts on the same deals; taken as separate deals it would be 1.7 for A, but the same deals make the smaller error the right one.
 
+## Is `ten-ending-4` alone really worse early on? (fixed 26 December, 17:02 UTC, before any of these hunts)
+
+Turbo7, asked by the coordinator. Alone it lost 154 more of the same 20,000 hunts at luck 0 by piece 45 than today's network (5,769 against 5,615, 2.2 errors), and that one mark is why the app gets both. This repeats that test on hunts nobody has read.
+
+- **The same test:** `tenrival hunts` ([`src/tenrival.c`](src/tenrival.c)), rival 2 (`ten-ending-4`) and rival 3 (`ten-ending-2`), each by the lower edge with the cap, led by its own favourite landings without search, luck 0, the same deals.
+- **80,000 hunts each, from 75,000,000.** A difference like the first would be about 616, with an error of 140: 4.4 errors.
+- **Main reading:** lost by piece 45, on the new hunts only, paired by deal, read once when all are in. Then pooled with the first 20,000.
+- **Mark:** if it isn't behind by two errors or more on the new hunts, it clears the early-loss mark. That alone doesn't put it in the app: there are unseen wrecked boards to pass, and Andrew decides.
+- **For information:** lost by piece 80, and perfect tens made.
+
 ## A perfect-ten network that also knows bad boards (fixed 26 December, 14:28 UTC, before any of its training)
 
 Turbo5, asked by the coordinator. `ten-ending-4` has learned only from its own tidy games, so early in a game it takes some blunders, and a one-wide tower on the open side, for good boards. This trains it on, at the same size and scale, so that the app can use it as it uses `ten-ending-4`.

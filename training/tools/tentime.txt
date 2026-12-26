@@ -21,3 +21,6 @@ fourth40 8 2 .95,3,.95,1 .12 .95,2,.95,1,4,.98,1.5 .08 .95,1,.95,1,2,.95,1,4,.98
 late60 0:fourth12,61:today
 late25 0:fourth40,26:today
 late20 0:fourth40,21:fourth12,46:today
+# For a pruner taught by chance (models/pruner/ten-ending-4-by-chance-1.net as PRUNER_NET, with PRUNE=8,.90 or 8,.50 to match): today025 with less of its odds kept
+taught90 5 1.5 .90,3,.90,1 .025 .90,3,.90,1,3,.90,1
+taught50 5 1.5 .50,3,.50,1 .025 .50,3,.50,1,3,.50,1

@@ -646,7 +646,7 @@ From networks of about 10 core-hours, three ways to go on, two seeds each, judge
 - **`taught90` is the new best player at this speed.** The mark was a lead of two errors.
 - **`taught50` is at least as good as the old best in 0.46 of the time.** The mark was not to be 2% worse. It came out 1.7 ± 1.2% better.
 - **What the new pruner does better:** with as many replies kept, it loses 0.04% of the chance on each, where the old one lost 1.5%. It loses less with 1.15 replies kept than the old one with 2.8. It also keeps the landing that [roofs a gap over](PLAN.md#perfect-tens-is-the-slide-under-a-roof-why-starting-over-works-fixed-26-december-0745-utc-before-any-count-or-game) 93% of the time where that's best, against 29%, without having been told.
-- **It suits other ten networks on paper too:** 1.5% lost becomes 0.02 to 0.05% for four more from random weights and for `ten-ending-3`. No games yet.
+- **It suits other ten networks on paper too:** 1.5% lost becomes 0.02 to 0.05% for four more from random weights and for `ten-ending-3`. In games [it lifts two from random weights](#the-new-pruner-lifts-the-networks-from-random-weights-too).
 - **It needs `BELIEVE=1.5`.** On a few strange boards the network claims a chance far beyond anything real, [873% in one case](results/tens/freak-game.md). The old pruner hid nearly all of them by not knowing what the network thinks. With the new one at .90, 22 of 20,000 games ran after such a claim, and all 22 ended with nothing. `BELIEVE` gives no chance to a board that claims over 1.5 times the most seen with as many pieces to come in ordinary games. No game of these 180,000 had such a claim. Don't use it as it stands where luck is pushed.
 - **Cost:** about 25 core-minutes for the labelled boards, 2.6 million of them for teaching, half a core-hour of short fits to pick settings, and 1.6 core-hours for the long one.
 - **Not done:** the app's own player and pruner are other files, and haven't been changed.
@@ -658,6 +658,22 @@ BELIEVE=1.5 PRUNER_NET=$PWD/models/pruner/ten-ending-4-by-chance-1.net PRUNE=8,.
 ```
 
 For the fast one, `PRUNE=8,.50` and `taught50`. [Games](results/tens/pruner/confirm-63m-sturdy.csv), times [at equal speed](results/tens/pruner/times.csv) and [the fast one](results/tens/pruner/times-fast.csv). [`src/tenprunedata.c`](src/tenprunedata.c) makes the labels and [`src/prunetrain.c`](src/prunetrain.c) teaches.
+
+#### The new pruner lifts the networks from random weights too
+
+**Rows 8 and columns 8 make 1.260 and 1.268% with it, against 1.184 and 1.214% with the old one, in 0.76 and 0.68 of the time a move. Every reading of a network switches to it.** 26 December, Turbo7. It was taught on `ten-ending-4`'s boards only.
+
+| Network, 15 core-hours | Old pruner | New | Gain | Average move, old and new |
+|---|---:|---:|---:|---:|
+| Rows 8, 207,000 updates | 1.184% | **1.260%** | **+0.078 ± 0.013** (6.2 errors) | 3.10 and **2.37 ms** |
+| Columns 8, 103,000 updates | 1.214% | **1.268%** | **+0.056 ± 0.012** (4.5 errors) | 4.11 and **2.80 ms** |
+
+± is one standard error here. The same 20,000 deals from 50,000,000 for all, luck taken out by [`tools/tensturdy.py`](tools/tensturdy.py). The settings are `today` with the old pruner and `taught90near3` with `BELIEVE=1.5`. Times are over the same 200 games, three rounds by turns with nothing else running.
+
+- **All [marks set beforehand](PLAN.md#does-the-new-pruner-lift-other-networks-from-random-weights-as-much-fixed-26-december-1256-utc-before-any-of-its-games) are met:** both gain by over two errors, both take no more time, and no game on any side has a wild claim.
+- **Don't compare readings across the two pruners.** The gain is as big as many of the steps between networks that we judge. For a pair, the older side is played again.
+
+[Rows](results/tens/pruner/scratch-rows-8-sturdy.csv), [columns](results/tens/pruner/scratch-columns-8-sturdy.csv), [times](results/tens/pruner/scratch-times.csv). The games are in the shared store as `turbo7/ten-new-pruner-rows8-columns8-50m.tgz`.
 
 ### The best perfect-ten player now comes from random weights: 6.7% more tens
 
@@ -878,6 +894,24 @@ Squared error among good landings of the value two pieces on, in squared % of th
 - One of the four, rows 8, is itself the second judge's player, which flatters it there.
 
 [Every figure](results/tens/scratch-look/fulljudge.csv), also for a network's own value and for one and three pieces on. [`tools/tenfulljudge.py`](tools/tenfulljudge.py), with playouts by `tenteachers full` in [`src/tenteachers.c`](src/tenteachers.c). The playouts are in the shared store as `turbo3/tens-full-playouts-judged-positions.tgz`.
+
+## The shared network for four goals stops at its first gate: too few perfect tens
+
+**One shared first layer for 340 pieces, perfect tens, endless and 10,000 pieces, taught for 180,000 steps, makes 1.132% perfect tens. The mark was `ten-ending-3`'s 1.175% on the same deals.** [The plan](PLAN.md#fixed-at-1341-utc-26-december-before-any-of-its-teaching) said to stop if it missed, and it has.
+
+| 20,000 games each from 61,000,000, luck out | Perfect tens, ± one error | Less `ten-ending-3` |
+|---|---:|---:|
+| `ten-ending-4`, its teacher | 1.263 ± 0.010% | +0.088 ± 0.013 |
+| `ten-ending-3`, the mark | 1.175 ± 0.008% | |
+| Shared, seed 1 | 1.127 ± 0.011% | −0.049 ± 0.013 |
+| Shared, seed 2 | 1.136 ± 0.011% | −0.036 ± 0.013 |
+| **Shared, mean** | **1.132 ± 0.008%** | **−0.043 ± 0.011** |
+
+- **It loses 10% of its teacher's tens.** The final mark is 97% of them, so self-play would have to win back about 70% of the gap. In [the last shared network](#after-self-play-for-all-three-goals-one-shared-first-layer-still-costs-little-01-at-340-and-about-14-of-the-perfect-tens-it-doesnt-reach-the-records) it won back about 40%.
+- **Not known:** how much of the loss is the sharing and how much the copying. No network was taught `ten-ending-4`'s tens alone in the same way. The pruner was made for `ten-ending-4`, which may favour it.
+- **The other goals weren't played.** Tens can keep a file of its own while the other three share.
+
+All with the pruner that knows tens, `PRUNE=8,.90` and `BELIEVE=1.5`.
 
 ## The app's perfect-ten chance: two networks averaged are fooled least by wrecked boards
 
@@ -8927,7 +8961,7 @@ With Zen #38: [every level](results/luck/app-levels.csv), [every game](results/l
 - **The dealer is Turbo2's rule:** on 390 wrecked boards its claims are those of [`src/tenrival.c`](src/tenrival.c) to 0.05%.
 - **The present network asked by the lower edge** (the small fix before it): the rule alone doesn't move the push, by 0.1% or less at +1 to +15 on the same 1,000 hunts. With today's strengths it stays 14.6% over at +1, 10.8% at +2, 8.4% at +3, 5.4% at +4 and 2.7% at +5, so it has [its own](results/luck/strengths/ten-ending-2-lower-edge/strengths.csv), 12% lower at +1, 3% at +5 and under 1% from +9. With those it's within 1.8% above 0 and 2.7% below on fresh hunts, [every level](results/luck/strengths/ten-ending-2-lower-edge/levels.csv).
 
-[Strengths and first piece](app-luck/ten-both/strengths.csv), [how they were fitted](results/luck/strengths/ten-both/hunts.csv), [every level](results/luck/strengths/ten-both/levels.csv), [claims beside the cap](results/luck/strengths/ten-both/under-the-cap.csv).
+[Strengths and first piece](app-luck/ten-both/strengths.csv), [how they were fitted](results/luck/strengths/ten-both/hunts.csv), [every level](results/luck/strengths/ten-both/levels.csv), [claims beside the cap](results/luck/strengths/ten-both/under-the-cap.csv). The hunts are in the shared store as `turbo7/luck-hunts-ten-both.tgz`.
 
 #### Luck in hunts by the app's new network: it deals what the levels mean, to within 1%
 

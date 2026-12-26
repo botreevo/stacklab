@@ -2058,6 +2058,7 @@ By Turbo7, asked by the coordinator. Turbo6's pruner, taught on `ten-ending-4`'s
 - **Time:** the same 200 games by turns, both settings, one job at a time, three rounds.
 - **Everyone switches if** both networks gain by over two errors, each in at most 1.02 times the time, and neither has more games with a wild claim than its stored side. A wild claim is a move with over 11 to come and luck beyond 0.03.
 - **If one gains and the other doesn't,** it's reported and left to the coordinator.
+- **Read 26 December, 17:07 UTC: all met, everyone switches.** [Result](RESULTS.md#the-new-pruner-lifts-the-networks-from-random-weights-too).
 
 ## Strengths for the app's new perfect-ten network (fixed 26 December, 11:50 UTC, before any game but 20 to test the program)
 
@@ -7092,6 +7093,7 @@ It was behind by 0.008 at 15 core-hours too. A gain of over about 0.011 points, 
 - **The 60,000 deals from 65,000,000 weren't played** and are free again.
 - **Next:** seeds 9 and 10 started from random weights at 14:53 UTC, and columns 7 and 8 go on to 30 core-hours, as fixed above.
 - **Added 14:54 UTC, at the coordinator's word:** those readings keep `today` and the old pruner, against the stored games. Each final network (columns 7 and 8 at 214,000, 9 and 10 at 140,000) also plays the 20,000 deals from 50,000,000 once with the new pruner, `taught90` with `PRUNE=8,.90` and `BELIEVE=1.5`. Those are numbers to build on. They decide none of the readings above.
+- **Changed 17:08 UTC, before any game by seeds 9 and 10, which were barely past their first stage:** readings have moved to the new pruner. So seeds 9 and 10 are read with it only, `taught90` as above, on both blocks, and rows 7 and 8 at 281,000 updates play both blocks again with it. The mark is the same: the mean of 9 and 10 leads theirs by over two errors on both blocks together. Columns 7 and 8 at 214,000 keep the old pruner for their reading, plus the one extra. A number with one pruner is never set against one with the other.
 
 ## One shared first layer: self-play for all three goals on top (fixed 26 December, 01:55 UTC, before any of this training)
 
@@ -7253,6 +7255,23 @@ The tens mark is worth 1.18%, still over `ten-ending-3`'s 1.140%. Missing one go
 - **Gate: tens.** 20,000 whole games each on 61,000,000 to 61,019,999, beside `ten-ending-3` and `ten-ending-4` on the same deals, all with the search and pruner of step 3. It passes if the mean of the two seeds is above `ten-ending-3`. If it isn't, everything stops and the coordinator hears before ten more hours a seed go on tens from random weights.
 - **The other goals** are only looked at, without search.
 
+**The gate failed (17:07 UTC), and everything stopped.** The mean of the two seeds is 0.043 ± 0.011 points under `ten-ending-3`, 3.9 errors. [The numbers](RESULTS.md#the-shared-network-for-four-goals-stops-at-its-first-gate-too-few-perfect-tens). The self-play begun beside the gate's games was stopped, and none of it counts.
+
+#### Would the other three goals do with one shared layer? (fixed 17:12 UTC, before any of these games)
+
+The coordinator's question. Tonight's two taught networks play 340 pieces, endless and 10,000 pieces **without search**, beside their teachers on the same pieces. Tens keep a file of their own.
+
+| Goal | Games | Mark, for the mean of the two seeds |
+|---|---|---|
+| 340 pieces | blocks 0 to 31, 8,192 races, luck out | 97% of its teacher's Tetrises |
+| Endless | [`raredeaths.py`](tools/raredeaths.py), replay seeds 1 and 2 | half its teacher's life, averaged in the logarithm |
+| 10,000 pieces | the same tool, at the price 772,496, replay seeds 1 and 2 | 97% of its teacher's Tetrises in a race of 10,000 pieces, from the Tetrises a piece and the life |
+
+- **Where the marks come from:** the last shared network, taught as long, had 97% at 340 and 84% of its teacher's endless life, and after self-play it ended 0.1% under separate networks at 340. A taught network under these would have further to come back than that one did.
+- **If all three pass,** a network for three goals is worth teaching, and I'll say so. If one misses, that goal stays apart too, and two goals sharing save too little to be worth it: I'd say stop.
+- **It's a cautious test:** these layers also had tens to serve, so three goals alone should do better.
+- **Tetris rates** (the share of lines cleared by Tetrises) are given for each goal, and decide nothing.
+
 **Step 2, self-play:** `GOALS_="t340 ten live long" tools/together.sh WORK joint SEED 60000 …`, a tens game never given up. **Gate at 20,000 updates:** tens and 340 with search, on the same deals and blocks as after step 1, both ahead of step 1 in the mean of the two seeds. If one isn't, I stop and say so.
 
 **Step 3, with search, once, at 60,000 updates.** The marks are the table's above, each for the mean of two seeds:
@@ -7351,6 +7370,9 @@ Turbo4, asked by the coordinator. Turbo3's larger rows-only network is [4.4 ± 0
 - **If Turbo8's columns fail their own reading** at 20 core-hours, I ask the coordinator before going past 60,000.
 - **Leaves the ground?** If a seed makes no tens by 1,500 updates I say so, and it counts as zero.
 - **Going past 60,000** (26 December, 15:25 UTC, at 6,000 updates, nothing read): Turbo8's ordinary columns neither passed nor failed at 20 core-hours (0.016 ± 0.006 points ahead of rows), and the coordinator says to train straight on. So the four runs don't wait for reading 1. Its marks stand: if it says stop, they stop then.
+- **Every reading here switches to the pruner that knows tens** (26 December, 17:10 UTC, at 15,600 updates, no game played for any reading), at the coordinator's word after Turbo7's timing passed. In place of `today` and the old pruner: `taught90near3`, `PRUNE=8,.90`, `PRUNER_NET=models/pruner/ten-ending-4-by-chance-1.net`, `BELIEVE=1.5`, `FLOOR=1e-6`. Deals, marks and the rest stay.
+  - **Both sides of every comparison are played with it.** The stored games of ordinary columns at 66,000 (1.184%) and larger rows at 60,000 (1.191%) were searched with the old pruner, so they aren't set against these. Those networks play again first.
+  - If a rival hasn't been played with it yet, that comparison waits.
 - **First checks** (26 December, 15:20 UTC, at 5,000 updates, no reading yet): all four seeds have left the ground, with points an update like ordinary columns' at 1,500, 3,000 and 5,000. The wells of seeds 7 and 10 are on the right, 8 and 9 on the left. The fast build plays the ordinary one's games (100 of 100). A rough time a move, with training on every core: about 1.13 times ordinary columns' (4.7 ms against 4.1, 40 games, three turns each, seeds 7 and 8; medians 1.17). These are early networks that play different games, so the ratio is only a guide.
 
 **Two seeds** can't say how the next would do, and these deals have been used for every reading. What wins is a candidate for fresh deals.

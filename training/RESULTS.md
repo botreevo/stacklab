@@ -374,7 +374,7 @@ All 400 cells have to go in ten four-line clears. The board is empty at the end,
 
 These games were used for nothing else. The players had the same deals, starting from the same first game. Each game counts with its exact chance of a ten once that's known, which has far less noise than counting tens. Search gives the best four landings a look one piece further, for about 26 times the time a game.
 
-- **The kinder ending is a proposal, not part of any game yet.** It removes six piece types that don't work from the last and second-last pieces, and three from the third-last. The known last I already does the first of those. The other two multiply every live board's chance by the same 7 × 7/4 = 12.25, so the ending never changes the best move, and one player serves both games. The last column is that sum, not games played with the ending.
+- **The kinder ending** is the 100-piece game's own (it was a proposal when these games were played). The last piece is always an I. The second-last always keeps the ten possible if any piece can: only one type ever does. **The third-last can still end it.** It's an even draw from four types, the ones that keep the ten possible and others to make four, so with one that works the chance is 1 in 4. Against three plain random pieces that makes a ten 7 × 7 × 7/4 = 85.75 times as likely, and 12.25 times against a known last I. Every live board's chance is multiplied by the same number, so the ending never changes the best move, and one player serves both games. The last column is that sum, not games played with the ending.
 - **What has to hold for it, checked exactly:** on all 603 live boards with 2 pieces left one type works, and with 3 left at most four do. That's with up to three Tetrises still to make.
 - **The game:** clearing one, two or three lines loses at once, since every one of the 400 cells is needed. A board's value is its chance of ten. With one Tetris to make, at most ten pieces from the end, that chance comes from [an exact table](tools/finishall.cpp) and no network is asked. From an empty board with ten pieces left, the last a known I, it's 2.09%.
 - **Training:** from the [known-I networks](models/hundred), with half the games starting at 100 pieces and the rest from an empty board with 20 to 90. The first 6,000 updates were at .001, and 12,000 more fell to .00005. A shorter trace, .5 for .875, was a little better: +0.004 ± 0.001 points over two runs each.
@@ -9235,7 +9235,7 @@ Same deals for both, 75,000,000 on, each led by its own favourite landings witho
 | +20 | 99.44 ± 0.07 | 99.99 ± 0.01 | -0.55 ± 0.08 | 0.852 | 1.715 |
 
 - **Below 0:** at -5 and -10 fewer than 1 hunt in 2,000 gets as far as the third from last, with 95% confidence.
-- **Today's rule never lets the third from last end the hope above level 0,** which alone about doubles its tens at low levels. The design has no such jump.
+- **The app's rule at the time never let the third from last end the hope above level 0,** which alone about doubles its tens at low levels. The design has no such jump.
 - **At high levels the push sits at the end.** The third from last holds 1% of the mean square at +1, 6% at +5, 15% at +10 and 25% at +20. With the three deals before it that's 15, 32, 54 and 80%. Below 0 most of it comes with over 40 pieces still to come.
 
 **The strengths,** with errors from drawing the games again. At 0 it's 0.

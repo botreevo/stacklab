@@ -1,6 +1,6 @@
 # More perfect tens: where it stands and what to try
 
-Notes to pick the work up from, 25 December, 07:00 UTC. A perfect ten is ten Tetrises in 100 pieces, the last one a perfect clear. Everything here is with even odds and the game's own ending.
+Notes to pick the work up from, 25 December, 07:00 UTC. A perfect ten is ten Tetrises in 100 pieces, the last one a perfect clear. Everything here is with even odds and the game's own ending: the last piece is an I, the second-last keeps the ten possible, and the third-last is an even draw from four types, the ones that keep it possible and others to make four, so it can still end it ([more](RESULTS.md#playing-for-a-perfect-ten)). With plain random pieces to the end, tens are 85.75 times rarer: 1.338% is about 0.0156%, 1 in 6,400.
 
 **The strongest player, 26 December, 20:59 UTC: 1.338 ± 0.015% (95%) at 17 ms a move, [4.0 ± 1.3% more tens](RESULTS.md#the-strongest-perfect-ten-player-1338-at-17-ms-a-move) than the quick one below.** It's `deep90` in [`tentime.txt`](tools/tentime.txt), the same network and pruner with a deeper search.
 

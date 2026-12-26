@@ -913,6 +913,26 @@ Squared error among good landings of the value two pieces on, in squared % of th
 
 All with the pruner that knows tens, `PRUNE=8,.90` and `BELIEVE=1.5`.
 
+### Three goals without perfect tens don't fit this shared layer either
+
+The same two taught networks at their other goals, **without search**, beside their teachers on the same pieces. [The marks](PLAN.md#would-the-other-three-goals-do-with-one-shared-layer-fixed-1712-utc-before-any-of-these-games) came first. **Two of three miss.**
+
+| | Teacher | Shared, seed 1 | Seed 2 | Share of the teacher's | Mark | |
+|---|---:|---:|---:|---:|---:|---|
+| 340 pieces, Tetrises | 22.47 | 21.53 | 21.57 | 95.9 ± 0.1% | 97% | misses |
+| Tetris rate | 71.5% | 68.9% | 68.9% | | | |
+| Endless, pieces a life | 1.3 billion | 0.2 billion | 0.5 billion | 0.23 (0.16 to 0.32) | 0.5 | misses |
+| Tetris rate | 0% | 0% | 0% | | | |
+| 10,000 pieces, Tetrises a race | 595.5 | 585.2 | 588.4 | 98.5 ± 0.4% | 97% | passes |
+| Tetris rate | 61.3% | 60.7% | 61.1% | | | |
+| Dies within a race | 5.5% | 7.1% | 7.2% | | | |
+
+- **The better the teacher, the more the copy loses.** The [last shared network](#closing-tens-gap-three-times-the-training-does-it-on-two-seeds) copied weaker players and kept 97% at 340 and 84% of an endless life. This one lives some 50 times as long as that one did, but its teacher lives nearly 200 times as long as the last teacher.
+- **Not known:** whether three goals alone would do better, for these layers also had tens to serve; whether a wider layer would; and how much of the loss is copying rather than sharing. Self-play wins some back.
+- **The endless player never aims at Tetrises:** 3 or 4 in 1.2 million lines.
+
+8,192 races at 340, luck out. Endless by replays, two seeds each. 10,000 pieces from 16 million pieces of play each, with 91, 118 and 120 deaths. [Every number](results/shared-layers/four).
+
 ## The app's perfect-ten chance: two networks averaged are fooled least by wrecked boards
 
 Today's network and `ten-ending-4`, each asked the way its lower edge column says, then averaged in the logarithm. [The marks](PLAN.md) were fixed first; [the table and the files](app-luck/ten-both/README.md).

@@ -7284,6 +7284,9 @@ The coordinator's question. Tonight's two taught networks play 340 pieces, endle
 - **If all three pass,** a network for three goals is worth teaching, and I'll say so. If one misses, that goal stays apart too, and two goals sharing save too little to be worth it: I'd say stop.
 - **It's a cautious test:** these layers also had tens to serve, so three goals alone should do better.
 - **Tetris rates** (the share of lines cleared by Tetrises) are given for each goal, and decide nothing.
+- **One change on the way:** at the 10,000-piece price, without search, the players die too often for `raredeaths.py`, which says to play them directly. So their lives are from 16 million pieces of ordinary play each. Decided when the tool refused, before any of their lives was seen.
+
+**Two of the three miss (17:27 UTC), so by these marks it's not worth teaching.** 340 has 95.9%, endless 0.23 of the life, 10,000 pieces 98.5%. [The table](RESULTS.md#three-goals-without-perfect-tens-dont-fit-this-shared-layer-either).
 
 **Step 2, self-play:** `GOALS_="t340 ten live long" tools/together.sh WORK joint SEED 60000 …`, a tens game never given up. **Gate at 20,000 updates:** tens and 340 with search, on the same deals and blocks as after step 1, both ahead of step 1 in the mean of the two seeds. If one isn't, I stop and say so.
 

@@ -1710,6 +1710,8 @@ By Turbo6, asked by the coordinator. Everything for perfect tens with search is 
 
 - **Deals:** 20,000 from 50,020,000, never used. Today's search, without `FLOOR`, luck out, by [`tentime.py`](tools/tentime.py).
 - **Players:** `d1`, then rows only 7 and 8 and columns 7 (mirrored) and 8, all four at 10 core-hours, none with the ending taught. Read once, when all five are in, or at 06:00 UTC with those that are.
+- **Luck, added 04:20 UTC, before any of its games was read:** one freak game spoilt the error in [Turbo4's test](results/tens/from-scratch-claim.csv). So the largest single luck figure of each set is looked at first. If any is over 0.05, about twice the usual largest, all five are read by the sturdier rule in [`tensturdy.py`](tools/tensturdy.py) on both blocks. If none is, `tentime.py` stands. The first block's sets I hold have none over 0.033.
+- **Order, changed 04:20 UTC:** Turbo4's second test comes first, so this may be read after 06:00, when all five are in.
 - **1. How much the first block flattered them:** each one's lead over `d1` there less its lead here, and the mean of the four. Columns 7 was picked as the best of the four on the first block, so it's the one to watch.
 - **2. Rows against columns:** the mean of the two seeds of each, on this block alone. One shape is ahead if it leads by over two errors. If not, they're level as far as 20,000 games show, and rows only stays the simpler choice.
 - **3. From scratch against `d1`:** the mean of the four on this block alone, as the claim. Both blocks together are given as well, for size.

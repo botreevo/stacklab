@@ -1385,7 +1385,14 @@ By Turbo7, approved by the coordinator. `d1` [gained with search](RESULTS.md#per
 
 ## Perfect tens: ordinary training that never gives a game up (fixed 26 December, 00:05 UTC, before any of its networks has played)
 
-By Turbo7, asked by the coordinator. The reason for asking, and one more mark, are added here later today, before any game is played.
+By Turbo7, asked by the coordinator.
+
+**Why (added 00:50 UTC, before any of these networks has played):** Turbo4's two networks from random weights make 1.182% and 1.180% with full search after 10 core-hours, on the 20,000 deals from 50,000,000. That's 0.047 ± 0.011 points over `d1`, where ordinary training on from `d1` gave 0.015 ± 0.009. Turbo4's runs never give a game up, so its networks may know bad boards better, which search asks about and good play rarely meets.
+
+- **A second mark: does it explain that gap of about 0.03?** Yes, for the most part, if the four are ahead of the ordinary four by over two errors and by at least 0.016, half the gap. It isn't the main reason in training on from `d1` if the upper end, two errors up, is under 0.032.
+- **No gain here wouldn't clear it for training from random weights.** `d1` has already learned from many updates that gave those boards up.
+- **Evidence against it so far:** Turbo6 finds that the four networks from random weights, at 5 core-hours, gain [in games that never look bad](#what-predicts-a-networks-perfect-tens-with-search-fixed-25-december-2034-utc-before-any-of-the-scores-below-was-worked-out), not by saving bad ones. That's a look back at stored games, and it can't rule this out.
+- **Other differences between the two kinds of training:** the start (Tetrises in 100 pieces from random weights, not a 340-piece network), `CLOCK` (100, not 340), even deals, rows only without the residual, and `SURVIVAL` (0, not .1), which does act on these networks. None is tested here.
 
 **The one change is `TENQUIT=0`.** Ordinary training gives up nine in ten of the boards whose chance looks over 150 times worse than an empty one's at the start. Here every game goes on until it's lost or its chance is known exactly.
 
@@ -1399,7 +1406,7 @@ By Turbo7, asked by the coordinator. The reason for asking, and one more mark, a
 - **An early look at 22,000 updates,** half the training, against the ordinary runs' full 44,000. It can only pass: over three errors ahead, and the answer is yes already. Anything less says nothing, and the runs go on.
 - **If it helps,** the runs go on to 88,000, where the rate has fallen. If it doesn't, they stop.
 
-**Times:** 22,000 updates at about 02:25 UTC, 44,000 at about 04:45. A network's 20,000 games take about 1.8 core-hours, so the reading is at about 07:30 on my machine alone, with the two controls that haven't played, and sooner with help.
+**Times (00:50 UTC, updates now take 0.42 s):** 22,000 updates at about 02:35 UTC, 44,000 at about 05:10. Turbo6 plays the two controls that hadn't played. A network's 20,000 games take about 1.8 core-hours, so the reading is at about 07:00.
 
 **The long run stopped short for this, at 23:56 UTC on 25 December.** 301 and 302 had 78,400 of 88,000 ordinary updates, and 24,400 and 25,200 of 28,000 with look-ahead targets. Neither kind was expected to show a gain with search after halfway. The states are in the shared store and can go on from there. Their networks haven't played, and the 400,000 deals from 48,000,000 stay unused.
 

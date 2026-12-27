@@ -7942,6 +7942,14 @@ Turbo7, asked by the coordinator. In [the searching training games](#perfect-ten
 
 **Checked on the way,** as each lesson feeds the next. At 2,000, 5,000, 10,000 and 20,000 updates the networks' claims on 20,000 held-out boards from `deep90`'s games, against the start's claims and what those games made. **If the average claim passes what `deep90` really made, the run stops as drifting.** The claims should rise, since the lessons are nearer to what a searching player makes: the start gives these boards 0.89% on average, and `deep90` made 1.80 ± 0.02%. By [`tools/tenclaims.py`](tools/tenclaims.py).
 
+**Started over, 27 December, 05:10 UTC, with no game by either network played or read.** Turbo1 found that `BELIEVE=1.5` is too low for networks trained on searched games. With 12 or more pieces to come, the search counts a claim as worthless when it's over 1.5 times the most `ten-ending-3` ever saw, and these networks' claims outgrow that.
+
+- **It had reached these runs too.** The limit for the empty board is 1.16%. One seed gave it 1.44% at 13,000 updates and 1.33% at 18,000, the other 2.30% at 15,000, with 0.9 to 1.0% in between. Whenever it was over, the search and the lessons took an empty board for a lost one.
+- **Now both runs start again from the first update with `BELIEVE=10`,** which still catches the wild claims the rule is for. The old runs count for nothing.
+- **The games are read with `BELIEVE=10` too,** for all sides.
+- **The controls:** Turbo1's searching pair was hampered in the same way, so it isn't a fair control. Its ordinary pair is, as its training doesn't search. So the mark is against the ordinary pair, at equal core time. What the lessons do alone can only be said if Turbo1 trains a searching pair again with 10.
+- **My drift check was wrong as well.** It ran with the app's own limit on claims, so boards over that counted as nothing, and it looked level when it wasn't quite: at 18,000 updates the average claim was 1.31 and 1.29%, still rising. It never came near 1.80%. It's mended, and the empty board's claim is now looked at beside the average.
+
 **When it may stop early:** a network is kept every 1,000 updates. When Turbo1's pairs are read, about 04:00 UTC, and the searching pair is behind its ordinary pair by over two errors, I stop and rethink with the coordinator. If it's level or ahead, this goes on.
 
 **What it can't say:** two sets of deals from one network, so the ± covers the luck of the deals and not how such runs vary.

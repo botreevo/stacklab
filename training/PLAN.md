@@ -7253,7 +7253,7 @@ It was behind by 0.008 at 15 core-hours too. A gain of over about 0.011 points, 
 - **The mark was over two errors and it's 1.9.** Both seeds are up, seed 7 by 0.005 ± 0.008 and seed 8 by 0.017 ± 0.008.
 - **Each hour buys less:** 0.024 points for hours 10 to 20, about 0.011 for 20 to 30. That's 0.9% more tens for half as much training again.
 
-**Added 27 December, 02:33 UTC, before any of the games below were played.** All with [the one setting](#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc).
+**Added 27 December, 02:30 UTC, before any of the games below were played.** All with [the one setting](#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc).
 
 - **Seeds 9 and 10 keep their wells on the left,** so they're played mirrored, like 7. Found at 80,000 updates by what the new pruner loses on each network's own boards either way round: 0.05% a reply on one side, 5% on the other.
 - **How much seeds differ** (asked by the coordinator, for Turbo7): the four columns seeds, 7 to 10, all at 140,000 updates, on both blocks. Given as each seed, the largest gap, and the spread between seeds with the luck of the deals taken out of it. Seeds 7 and 8 play the second block for this too.

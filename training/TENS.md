@@ -6,7 +6,7 @@ Notes to pick the work up from, 25 December, 07:00 UTC. A perfect ten is ten Tet
 
 **The best quick player, 27 December, 01:47 UTC: 1.319 ± 0.012% (95%) at 4.4 ms a move, [3.0 ± 0.8% more tens](RESULTS.md#the-best-quick-player-1319-at-44-ms-a-move) than the one below on the same deals.** It's `late50`: `taught90` until 50 pieces are left, then a deeper search.
 
-**The best under 3 ms, 26 December, 12:34 UTC: 1.272 ± 0.012% (95%) at 2.65 ms a move, [4.4 ± 1.2% more tens](RESULTS.md#a-pruner-that-knows-tens-44-more-perfect-tens-in-the-same-time-or-a-little-more-in-half) than the one below on the same deals.** It's the same network with a pruner taught on its own chances, `taught90` in [`tentime.txt`](tools/tentime.txt). **`taught50` takes half the time** and is at least as good as the one below. Both need `BELIEVE=1.5`.
+**The best under 3 ms, 26 December, 12:34 UTC: 1.272 ± 0.012% (95%) at 2.65 ms a move, [4.4 ± 1.2% more tens](RESULTS.md#a-pruner-that-knows-tens-44-more-perfect-tens-in-the-same-time-or-a-little-more-in-half) than the one below on the same deals.** It's the same network with a pruner taught on its own chances, `taught90` in [`tentime.txt`](tools/tentime.txt). **`taught50` takes half the time** and is at least as good as the one below. Both need `BELIEVE=1.5`. **Not for every network:** that setting throws away the good boards of a network whose values run high. If it calls the empty board over 0.77%, [check first](PLAN.md#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc). One such network made 0.12% with it and 1.23% without.
 
 **The one before it, 26 December, 05:10 UTC: 1.216 ± 0.014% (95%) at 2.6 ms a move, [6.7 ± 1.6% more tens](RESULTS.md#the-best-perfect-ten-player-now-comes-from-random-weights-67-more-tens) than `ten-ending-3` with the same kind of search.** The network is [`ten-ending-4.bin`](models/hundred/ten-ending-4.bin), trained from random weights. It needs its own build and a mirrored board, as its results section says. **With the wider search, `fourth40`, it was the strongest until 20:59 UTC: [1.272 ± 0.015%](RESULTS.md#the-strongest-perfect-ten-player-1272-at-22-ms-a-move) at 22 ms a move** (12:05 UTC). The two paragraphs that follow are about the network before it.
 
@@ -148,10 +148,11 @@ Play the same deals and take the difference of `chance`, game by game.
 | 76,000,000 | Turbo7: early landings where `ten-ending-4` and the present network differ, hunts to 76,029,999. A pilot from 76,900,000 to 76,901,999 |
 | 77,000,000 | Turbo7: the careless network in the app's pair against the present pair, 60,000 whole games each, to 77,059,999. Also hunts from 75,100,000 to 75,179,999 and, in Turbo2's row, wrecks from 69,050,000 to 69,093,999 |
 | 78,000,000 | Kept for Turbo1: a network from self-play that searches, 60,000 to 78,059,999. Unread |
-| 79,000,000 | Free again to 79,059,999, unplayed: the larger network with its ending taught was level with `ten-ending-4` on development, so there was nothing to confirm (Turbo3, 27 December) |
+| 79,000,000 | Turbo6: `deep80-12` against `deep90`, 60,000 whole games each, to 79,059,999, to be read once. Being played (27 December) |
 | 83,000,000 | Turbo7: untidy, lucky and wrecked starts for the shown chance of `deep90`, to 83,319,999, and `ten-careless-1`'s games for it, 83,400,000 to 83,403,999 |
 | 84,000,000 | Turbo7: no-search games of the candidates for the app's networks, to 84,039,999 |
 | 84,210,000 | Turbo7: 139 landings the app's candidates call likely, 800 games each, to 84,210,138 |
+| 94,000,000 | Turbo6: games played on from boards made backwards, to 95,999,999 |
 
 **The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.
 

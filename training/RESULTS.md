@@ -628,6 +628,7 @@ From networks of about 10 core-hours, three ways to go on, two seeds each, judge
 - **Columns against rows only is open:** +0.016 ± 0.006 on both blocks, but over two errors on only one of them, and the mark asked for both. If real it's about 1.3% more tens, no more than two seeds of one shape can differ by.
 - **Columns still gain with training,** by 2% more tens for twice the hours, from 10 to 20.
 - **From 20 to 30 core-hours the gain isn't quite shown:** 1.224 ± 0.005% against 1.213 ± 0.005%, +0.011 ± 0.006, which is 1.9 errors where the mark was two. Both seeds are up. If real it's 0.9% more tens, so more of the same is nearly used up for a network of this size ([numbers](results/tens/longer/columns-30h.csv)).
+- **With the new pruner the pair at 30 core-hours makes 1.280 ± 0.007%** (seeds 1.281 and 1.279, 20,000 deals from 50,000,000, `taught90`). For the record only: these numbers don't compare with the old pruner's above, and nothing was decided on them ([numbers](results/tens/longer/new-pruner-first-block.csv), with rows at 20 core-hours on the same deals: 1.247 ± 0.008).
 - **With the ending taught, ten more hours don't show.** Columns 7 at 20 core-hours against [`ten-ending-4`](models/hundred/ten-ending-4.bin), the same network at 10, both with `today025`: 1.219 ± 0.007% against 1.216 ± 0.007%, +0.003 ± 0.009 on 40,000 deals ([games](results/tens/longer/ending-20h.csv)). `ten-ending-4` stays the best network.
 
 [Columns and rows](results/tens/longer/columns-20h.csv), [look-ahead](results/tens/longer/ahead-20h.csv), [at 15 core-hours](results/tens/longer/ahead-columns-15h.csv), [the plan](PLAN.md#perfect-tens-from-random-weights-values-one-piece-on-and-columns-for-longer-fixed-26-december-0107-utc-before-any-network-of-these-had-played).
@@ -669,6 +670,23 @@ To play it: `deep90` in place of `taught90` in the commands of the next section.
 - **No wild claims** in these 120,000 games, with `BELIEVE=1.5`. The largest luck of a single piece with over 11 to come was 0.008.
 
 To play it: `late50` in place of `taught90` in the commands of the section on the pruner, below. Data: [these deals](results/tens/pruner/late-65m.csv), [the sturdy way](results/tens/pruner/late-65m-sturdy.csv), which gives the luck-out figures, [the 20,000 deals it was picked on](results/tens/pruner/late-56m-sturdy.csv), [times by turns](results/tens/pruner/times-where.csv). The times in the first file aren't by turns, so don't use them.
+
+### Keeping .85 of the pruner's odds costs no tens that show, and saves roughly 15% of the time
+
+27 December, 04:32 UTC, Turbo3 with Turbo2. The search drops the replies the pruner thinks least likely to be best, once it has kept a share of the odds: .90 until now. **With .85, `ten-ending-4` makes as many perfect tens as before, as far as 20,000 deals can show, both as `taught90` and as `late50`.** [The plan and the mark](PLAN.md#does-ten-ending-4-lose-anything-by-keeping-85-of-the-pruners-odds-fixed-27-december-0030-utc-before-any-of-its-games-or-times), at most one error behind, came first. These are development deals, from 50,000,000, paired. ± is one standard error.
+
+| `ten-ending-4` as | .90 kept | .85 kept | .85 less .90, points | Average move, median of ten rounds | Fastest round |
+|---|---:|---:|---:|---:|---:|
+| `taught90`, `taught85` | 1.274% | 1.278% | **+0.004 ± 0.004** | 3.27 to 2.43 ms, 26% less | 2.58 to 2.12 ms, 18% less |
+| `late50`, `late50-85` | 1.307% | 1.310% | **+0.002 ± 0.005** | 5.38 to 4.82 ms, 10% less | 4.22 to 3.63 ms, 14% less |
+
+- **So a loss of over about 0.005 points for `taught85`, or 0.007 for `late50-85`, is unlikely** (two errors below the figures). `late50`'s own lead over `taught90` is 0.032 ± 0.009 on these deals, and `late50-85`'s is 0.035 ± 0.009.
+- **The times are rough.** One player on the same moves took up to 1.7 times as long in one round as in another, most likely from other work on the machine. .85 was faster in 9 of 10 rounds for `taught85` and in 8 of 10 for `late50-85`. The fastest rounds are the least disturbed, and they match the times already known for .90, 2.7 and 4.4 ms.
+- **These times are with `FLOOR=1e-6`,** which doesn't search lost games. The tens were played without it. Without it `late50` takes 14.7 ms, and .85 saves 11% of that. `taught85` saved 10% over six rounds.
+- **The larger rows-only pair said the same:** [−0.003 ± 0.003 points for 14% less time](#at-equal-time-a-move-too-the-larger-network-makes-19-more-tens).
+- **Not confirmed on fresh deals.**
+
+To play it, `PRUNE=8,.85` with `taught85` or `late50-85` in the commands of the next section. Data: [tens](results/tens/share85.csv), [every round of times, floor and none](results/tens/share85-times.csv). In the first, `taught90` is `ten-ending-4` as played before.
 
 ### A pruner that knows tens: 4.4% more perfect tens in the same time, or a little more in half
 
@@ -940,7 +958,8 @@ With the luck left in, −0.012 ± 0.029. ([Table](results/tens/larger-ending.cs
 - **It goes on.** The mark for that was not being behind ordinary columns by over two errors.
 - **Size isn't shown to help columns yet:** 1.1 ± 0.7% more tens, both seeds ahead, 1.5 errors where the mark was two. The 95% interval runs from 0.4% fewer to 2.5% more.
 - **Columns aren't shown to help at this size:** level with rows only, one seed ahead and one behind.
-- **It costs more.** It took about 1.3 times the training time here, on different days, and its moves take longer. Both are timed properly for the next readings, at equal core-hours and at 140,000 updates.
+- **Seeds 9 and 10, which decide nothing:** 1.272 ± 0.010% and 1.234 ± 0.010%, mean 1.253 ± 0.007%, the same as the pair. The four together are +0.013 ± 0.008 over the two ordinary ones and +0.004 ± 0.008 over the two larger rows. Their four scores run from 1.234 to 1.272%, wider than the luck of the deals alone would usually make it.
+- **It costs more.** Side by side, an update of tens takes [1.40 times as long](results/tens/larger-columns-time.csv) and one of Tetrises 1.63 times, and its moves take longer too. So this is a lead at equal updates, for 1.42 times the training time.
 - Only two seeds, on deals used for many readings. [Figures](results/tens/larger-columns-60000.csv), by [`tensturdypair.py`](tools/tensturdypair.py). Turbo3 played the larger rows, and the first 250 games of each came out the same here.
 
 ### Perfect tens: letting the learning rate fall gains nothing that shows

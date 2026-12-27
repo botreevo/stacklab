@@ -1942,7 +1942,60 @@ Asked for by the coordinator. `deep90` spends three quarters of its extra time o
 - **Confirmation, if it passes:** `deep80-12` and `deep90` on 79,000,000 to 79,059,999, read once, by the same mark. If it passes there too it's the player to use in `deep90`'s place. It's only called stronger if it leads by over two errors there.
 - **My guess:** +0.003 points, and it passes.
 
+**The development games, read 27 December, 05:12 UTC: it passes.** 40,000 deals, ± is 95%, no wild claims.
+
+| | Perfect tens, luck out | Less `deep90`, same deals |
+|---|---:|---:|
+| `taught90` | 1.276 ± 0.015% | |
+| `deep90` | 1.332 ± 0.015% | |
+| **`deep80-12`** | **1.340 ± 0.015%** | **+0.007 ± 0.011** |
+
+- **The mark** was a range that stays above -0.026. It starts at -0.003. Over `taught90` it's +0.064 ± 0.017.
+- **Whether it's stronger isn't shown:** 1.3 errors, all of it in the first 20,000 deals (+0.014 ± 0.015, then +0.001 ± 0.015).
+- Turbo2 played the last 12,500 of the deals and Turbo3 up to 5,000 before them. 250 of my games came out the same on both machines first. [Data](results/tens/pruner/half-56m.csv), [the sturdy way](results/tens/pruner/half-56m-sturdy.csv).
+- **The confirmation started at 05:13 UTC,** on 79,000,000 to 79,059,999 by the marks above, with Turbo2 and Turbo3.
+
 [Every setting and mix](results/tens/pruner/mixes-17ms.txt), [by pieces to come](results/tens/pruner/where-17ms.txt), [times](results/tens/pruner/times-17ms.csv).
+
+## Perfect tens: are there good boards our networks never see, and dislike? (fixed 27 December, 05:21 UTC, after 100 boards to try the program and before any that count)
+
+Turbo6, asked by the coordinator. Deeper search has 2 to 3% left with today's networks, so more has to come from playing another way. Two ideas, and this is the first. All training boards come from a network's own play, wandering games included, so a way of playing that it undervalues stays unvisited. **So make boards from the other end,** and see whether they're worth more than the network says.
+
+**The boards** ([`src/tenback.c`](src/tenback.c)): from the empty board after the last piece, backwards. A step takes a piece out, or puts in four rows full but for one column, and counts only if the game's own landings lead forward again. So every board has a finish. To 10 to come, steps are picked by the exact chance, and no network is asked. From there to 12 to 40 to come in three ways: blindly, or one of six ways back in proportion to `ten-ending-4`'s chance or its square root. Each has its lower edge column on the right, as the player keeps it.
+
+**What the trial showed, not counted:** of 100 such boards with 10 to come, 53 were the empty one, which the network has right. Of the other 47 it gives 41 under 0.0001%, next to nothing, and for 34 of those the exact plain chance is 0.15 to 0.35% (12.25 times that with the game's ending). Nearly all are of one kind: **four rows ready for a Tetris lying over a hollow.** The I comes to rest on something below, the four rows go, and the hollow is open again:
+
+```
+#########.
+#########.
+#########.
+#########.
+.........#
+..........
+.........#
+........##
+```
+
+At 10 to come it costs nothing, as the player counts such boards out. The question is what that blindness costs earlier.
+
+**1. Is the network wrong, against its own boards?** Claims are off everywhere, and boards picked for a low claim beat it by luck. So the comparison is with our own boards at the same pieces to come and the same claim: those of `deep80-12`'s 40,000 games from 56,000,000, whose ends are known.
+
+- *With 10 to come:* 3,000 reverse-made boards, the empty one left out, exact chance against claim, beside ours.
+- *With 12 to 40 to come:* 6,000 boards, a third each way, each played on twice by `deep80-12` without its floor (which gives up where the network sees nothing), luck out. What it makes is a floor on what the board is worth, as the player is as blind as its network.
+- **Kinds are found on one half and counted on the other:** a small tree on what can be seen (covered cells, overhangs, a ready Tetris over a hollow, where the well is, a second well, height, roughness), on made over claimed against ours. Overhangs, and ready Tetrises over a hollow, are kinds of their own whatever the tree says. A kind is **undervalued** if, on the half that didn't find it, with 300 boards or more, it makes over 1.25 times what our boards make at equal claims, by over three errors.
+
+**2. Can we get there?** On 40,000 boards of our own games with 11 or more to come, a random piece each: how often some landing makes an undervalued kind, what the network thinks that loses, and what's left of the loss once the claim is put right by the kind's measured factor. **It matters if** putting it right would change landings worth 1% of the tens or more, added up over a game as for the search settings.
+
+**3. If it can't be reached in one landing,** is the kind as good as our own boards with as many to come? One that makes at least what our middle board does is a way of playing to try to teach, though this can't say how much it would gain.
+
+- **If 2 or 3 says yes:** training with such boards among the starts, about 10 core-hours a network, two seeds and two controls, planned on its own. Starting half the games part-way made 2.9% fewer tens before, but those were boards of the networks' own kind.
+- **If neither does,** no big route of these kinds is being missed. Boards further back than 40 aren't covered, and a kind that only the blind steps could make is covered thinly.
+- **Seeds:** 94,000,000 to 95,999,999 for the games played on. Boards share their pieces three at a time, one of each way.
+- **Changed at 05:29 UTC, before any board that counts,** after 75 trial boards on the timing deals: without the floor a game takes over a second, four times what I had allowed. So 6,000 boards twice, not 12,000 four times. The blind ones go back only to 20 to come, as those from further back hardly ever make a ten.
+- **When:** after the fresh games of `deep80-12`, about 5 core-hours.
+- **My guess:** undervalued kinds, certainly. Under 1% by single landings, as our own boards rarely come near them. Whether 3 says yes I don't know.
+
+**The second idea waits for this one:** pay for a habit in the first part of training, drop it, and see what stays. An undervalued kind would be the habit to pay for, in place of guesses. A middle well forced that way at 340 pieces [stayed and played worse](RESULTS.md#a-middle-well-learned-and-then-released).
 
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
@@ -5465,6 +5518,22 @@ setsid nohup tools/lowratecause.sh /tmp/cause > /tmp/cause.log 2>&1 &
 
   It builds, trains all three, then writes every life to `/tmp/cause/lives.txt`, the start and the parent included. Rerunning it carries on with the training. I've checked that its three runs start out exactly as they did by hand, and that measuring works on the finished network.
 
+**Taken up by Turbo8 (27 December, 05:45 UTC, before any of the three runs and before any life at 60%; asked by the coordinator, and Andrew has said yes to it).** The runs, seeds and marks stay as above. Added to the reading:
+
+- **Pooled as before:** four seeds by inverse variance in logs, the ratio's 95% range from the replays alone.
+- **If `half` beats `now` at 40% but keeps under 0.9 of its life at 60%:** the mix is a cause, and the two ends also trade against each other. Then more low-rate games alone aren't the fix, and size is the next thing to test.
+- **If `half` and `only` both beat it,** the rule for `half` decides. `only` then says how much is left to win at 40%.
+- **How much of the gap it explains:** the parent has 1.6 times the finished network's life at 40% without search. So each run is also set beside the parent. A cause that wins 1.25 times leaves some of the gap unexplained, and I say so.
+- **Two cores, not four:** `CORES=2`, new in the script, trains the same networks. Forty updates of each run came out the same to the last byte.
+
+**The finished network at 60%, with search:** replay seeds 171 to 174 against the [stored lives of `high-dial-1`](results/two-networks/H60.csv), 0.78M pooled. The mark is the one above for 60%: at least 0.9, and the 95% range reaches 1.
+
+- **Search as in those rows:** best 3 on every board, 90% of the pruner's odds, the same pruner (`larger-high-dial-3-by-losses-1`), `TIMES=10,20,10,10`. Built as it was trained, looking 100 ahead. Replays start and stages end at -8.5, -7, -5.5 and -3.5, as for the short network.
+- **The price** is the one that gives 60% over 2M pieces. **Two ahead** starts where its time is 0.97 to 1.03 of `high-dial-1`'s by turns on one core. Both are set by rate and time only, before any life. If the rate over all four seeds is over half a point off 60%, the price is put right and they're played again.
+- **Settings fixed 05:56 UTC, before any life:** a life worth 39,750 Tetrises (47.7 million points), two ahead above a log risk of -8.3, whole search above -6.5. A price of 50 million points gave 59.87% over 2M pieces, so it's moved 5% down by the slope of two short trials. Time a move: 1.02 of `high-dial-1`'s (± 0.02), 22 rounds by turns on one busy core ([times](results/every-rate/long-times-60.csv)). The error is as wide as the window, so this is about level time, not exactly level.
+- **It informs the next step and rescues nothing:** the network has already missed at 40%.
+- About 5 core-hours.
+
 ## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)
 
 Andrew's decision: train the perfect-ten network all the way to the end, even where the game is solved, so that the app can use it alone. It was never taught boards with one Tetris to make and ten pieces or fewer to come, because a table of exact chances covered those. Playing without the table it makes 0.40% of its tens at luck 0, against 0.544% with it.
@@ -7610,6 +7679,8 @@ Set by the coordinator for every reading from now on, so that everyone's games p
 - **Search:** `taught90` in [`tools/tentime.txt`](tools/tentime.txt) (near ties 2.5%), with **no** `FLOOR`.
 - **Pruner:** `PRUNER_NET=$PWD/models/pruner/ten-ending-4-by-chance-1.net PRUNE=8,.90`.
 - **Wild claims:** `BELIEVE=1.5`.
+  - **Changed by the coordinator, 27 December, 05:02 UTC:** 1.5 can [throw away a network's good boards](#the-setting-was-at-fault-a-corrected-reading-27-december-0502-utc-after-1000-games-and-before-the-rest) if its values run high. So first read its value of the empty board. If that's over 0.77%, play a few hundred deals with 1.5 and with 10. The same games: keep 1.5. Different: play **both** players of the comparison with 10, and say so.
+  - **A limit fair to any network, suggested and not yet tried:** 1.5 times today's limits, times the network's value of the empty board over 0.77% where that's more than 1. Networks whose values don't run high keep today's games exactly. Before it's used, it has to be shown that it still stops overhang boards from being called certain.
 - **By** [`tools/tentime.sh`](tools/tentime.sh), with `SCRATCH=rows` or `columns` and `SHAPE` for the network, left wells played mirrored (`m:`). Luck out by [`tools/tensturdy.py`](tools/tensturdy.py).
 - **What doesn't pair with it:** games with `today` and the old pruner, and Turbo7's 1.260% and 1.268%, which were played with `taught90near3` and, by the coordinator's account, the floor.
 
@@ -7671,8 +7742,9 @@ Turbo3, asked by the coordinator. The larger rows pair lost 0.003 ± 0.003 point
 - **What's answered, for each player:** the share of time saved, and the tens lost. *It counts as costing nothing that shows* if .85 is at most one error behind. Over one error behind, the loss is given beside what the same time buys elsewhere, and Turbo6 judges it.
 - **What I expect:** 10 to 15% of the time saved, for 0.003 points or so. An error should be about 0.004, as the same network makes nearly the same moves.
 - **More rounds of time, and a helper** (27 December, 01:45 UTC, after the three rounds of times and all of `taught85`'s games were read, before any of `late50`'s or `late50-85`'s games were). In the third round `taught85` was slower than `taught90` (4.69 ms against 4.32), after being 12% and 10% faster in the first two on the same deals and moves, so something else on the machine probably slowed it. Three more rounds of `taught90` and `taught85` are timed once the games are done and cores 0 and 1 are free. All six rounds count, the odd one included, and the median of the six ratios goes beside the average. Turbo2 plays all of `late50-85`, and `late50` from 50,015,000, on three spare cores. Turbo3 plays the rest of `late50`.
-- **Times with the floor too** (27 December, 03:55 UTC, after all the games and times above were read, before any of these times). `late50` took 14.7 ms here against [4.4 ms](RESULTS.md#the-best-quick-player-1319-at-44-ms-a-move) in Turbo6's times. Those have `FLOOR=1e-6`, which doesn't search lost games, and these don't. So the time saved here may be mostly time spent on lost games. All four are timed again with `FLOOR=1e-6`, three rounds by turns on the same 200 deals. That's the time the player anyone uses would save, so it's the one to go by. The tens stay as they are, without the floor.
-  - **Ten rounds, not three** (04:05 UTC, after ten of the twelve times). The same player took anything from 2.1 to 3.6 ms in different rounds on the same moves, so three can't settle 10%. The figure is each player's median over the ten rounds of its average move, the first three included, and the fastest round of each goes beside it.
+- **Times with the floor too** (27 December, 03:51 UTC, after all the games and times above were read, before any of these times). `late50` took 14.7 ms here against [4.4 ms](RESULTS.md#the-best-quick-player-1319-at-44-ms-a-move) in Turbo6's times. Those have `FLOOR=1e-6`, which doesn't search lost games, and these don't. So the time saved here may be mostly time spent on lost games. All four are timed again with `FLOOR=1e-6`, three rounds by turns on the same 200 deals. That's the time the player anyone uses would save, so it's the one to go by. The tens stay as they are, without the floor.
+  - **Ten rounds, not three** (04:01 UTC, after ten of the twelve times). The same player took anything from 2.1 to 3.6 ms in different rounds on the same moves, so three can't settle 10%. The figure is each player's median over the ten rounds of its average move, the first three included, and the fastest round of each goes beside it.
+- **Answered (27 December, 04:32 UTC): it costs nothing that shows, for either player.** `taught85` less `taught90` is +0.004 ± 0.004 points, and `late50-85` less `late50` is +0.002 ± 0.005. It saves roughly 15% of the time, though the times are too noisy to say closer. [The result](RESULTS.md#keeping-85-of-the-pruners-odds-costs-no-tens-that-show-and-saves-roughly-15-of-the-time).
 
 ## Does the larger rows-only network keep getting better with twice the training? (fixed 26 December, 21:57 UTC, before any of this training)
 
@@ -7701,7 +7773,10 @@ Turbo4, asked by the coordinator. Turbo3's larger rows-only network is [4.4 ± 0
    - **Size helps columns** if it leads ordinary columns by over two errors, both seeds ahead. **The columns help at this size** if it leads larger rows by the same mark.
 2. **Equal core-hours:** its last network before the hours ordinary columns took to 66,000 updates, against those (1.184%), and against larger rows at the same hours. Hours are counted by the ratio of the two's times side by side on this machine.
    - *Made exact 13:16 UTC, with the four in their first hour of training and nothing read, after Turbo3 found its own equal point was 67,000 and not 75,000:* the ratio is timed over 1,000 updates or more of each, side by side, once for Tetrises and once for tens, and both parts count. The equal point is written here before its games.
+   - **The equal point is 44,000 updates** (27 December, 06:15 UTC, no game at 44,000 or 66,000 played by the setting used here). Two of each size, side by side: an update of tens takes the larger 0.554 s against 0.395 (1.40 times), and one of Tetrises 0.414 against 0.254 (1.63 times) ([times](results/tens/larger-columns-time.csv)). The ordinary one's 9,600 of Tetrises and 66,000 of tens cost 7.91 core-hours at those speeds. The larger one has done 44,265 of tens by then, so 44,000 is its last network saved before.
+   - **Played after training ends,** so as not to hold it up. The larger rows at the same hours aren't played: nobody has timed them beside these, and Turbo3 has read their size at equal hours.
 3. **The full length,** 140,000 updates, against ordinary columns there (Turbo8) and Turbo3's at 134,000.
+   - **Added with it: equal core-hours at the full length.** At those speeds 140,000 updates of the larger one cost 22.6 core-hours, the same as 200,300 of the ordinary one. So it's also played against ordinary columns 7 and 8 at 200,000, by the marks of reading 1: size helps at equal training time if it leads by over two errors with both seeds ahead. This says more than 44,000 against 66,000, as larger networks have only paid when trained long.
 - **It has to win at equal time a move in the end.** It looks at fewer boards then, so after reading 3 the search is narrowed until a move takes at most 1.05 times the ordinary one's, on the same games by turns, before any game that counts. A rough time is measured at the start.
 - **If Turbo8's columns fail their own reading** at 20 core-hours, I ask the coordinator before going past 60,000.
 - **Leaves the ground?** If a seed makes no tens by 1,500 updates I say so, and it counts as zero.
@@ -7709,7 +7784,8 @@ Turbo4, asked by the coordinator. Turbo3's larger rows-only network is [4.4 ± 0
 - **Every reading here switches to the pruner that knows tens** (26 December, 17:10 UTC, at 15,600 updates, no game played for any reading), at the coordinator's word after Turbo7's timing passed. In place of `today` and the old pruner: [the one setting](#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc). Deals, marks and the rest stay. (Until 18:30 UTC this said `taught90near3` with `FLOOR=1e-6`. Changed so that everyone's games pair, at 22,300 updates, still with no game played.)
   - **Both sides of every comparison are played with it.** The stored games of ordinary columns at 66,000 (1.184%) and larger rows at 60,000 (1.191%) were searched with the old pruner, so they aren't set against these. Those networks play again first.
   - If a rival hasn't been played with it yet, that comparison waits.
-- **Reading 1, 27 December, 03:05 UTC: [it goes on](RESULTS.md#larger-with-columns-at-60000-updates-ahead-of-both-by-too-little-to-call).** +0.013 ± 0.009 points over ordinary columns and +0.005 ± 0.009 over larger rows only, neither by two errors. Seeds 9 and 10 are being played and decide nothing.
+- **Reading 1, 27 December, 03:05 UTC: [it goes on](RESULTS.md#larger-with-columns-at-60000-updates-ahead-of-both-by-too-little-to-call).** +0.013 ± 0.009 points over ordinary columns and +0.005 ± 0.009 over larger rows only, neither by two errors. Seeds 9 and 10, which decide nothing, came out the same: 1.272% and 1.234%.
+- **Does `BELIEVE=1.5` throw away good boards here?** (27 December, 05:05 UTC, asked by the coordinator after Turbo1 found it does for networks whose values run high.) Not at 60,000 updates: the empty board is given 0.58 to 0.61% by the four larger networks, 0.48 to 0.51% by ordinary columns and 0.51 to 0.57% by larger rows, where the cap is 1.16% and the mark for a closer look 0.77%. **Before each later reading** the values are read again, and if one is over 0.77%, 1,000 of the deals are played with 1.5 and with 10 first.
 - **First checks** (26 December, 15:20 UTC, at 5,000 updates, no reading yet): all four seeds have left the ground, with points an update like ordinary columns' at 1,500, 3,000 and 5,000. The wells of seeds 7 and 10 are on the right, 8 and 9 on the left. The fast build plays the ordinary one's games (100 of 100). A rough time a move, with training on every core: about 1.13 times ordinary columns' (4.7 ms against 4.1, 40 games, three turns each, seeds 7 and 8; medians 1.17). These are early networks that play different games, so the ratio is only a guide.
 
 **Two seeds** can't say how the next would do, and these deals have been used for every reading. What wins is a candidate for fresh deals.
@@ -7922,6 +7998,40 @@ Turbo1, asked by the coordinator. The networks learn from games played without s
 
 **What I expect:** searching ahead by about 0.01 points, so most likely open.
 
+### The setting was at fault: a corrected reading (27 December, 05:02 UTC, after 1,000 games and before the rest)
+
+**`BELIEVE=1.5` isn't fair to these networks.** It counts a board with 12 or more to come as worthless if the network values it at over 1.5 times the most that ten-ending-3 gave any board. It was made for a few strange boards called a certain ten. But training on searched games raises every value:
+
+| The empty board, in the network's own word | 1,000 updates | 2,000 | 10,000 | The end |
+|---|---:|---:|---:|---:|
+| Searching, 901 and 902 | 0.95, 0.85% | 1.34, 1.26% | 1.62, 1.68% | 1.79, 1.90% |
+| Ordinary, 901 and 902 | 0.49, 0.51% | | 0.51, 0.50% | 0.53, 0.52% |
+
+The rule's limit there is 1.16%. So the search throws the searching networks' good boards away. On the first 1,000 deals, luck left in, seed 901 makes 0.12% with the rule and 1.23% without. The ordinary 901 makes 0.95% both ways, by the same games.
+
+- **By the mark above, seed 901 fails:** all 20,000 of its games with `BELIEVE=1.5` make 0.15% (luck left in), against 1.27% for the ordinary 901. The rest of those games were stopped, because they'd only measure the rule.
+- **The corrected reading:** `BELIEVE=10` for every player, everything else as fixed. It still catches a claim of a certain ten (100%), and leaves room for these values. Same deals, same marks. It was chosen after seeing the figures above, so a pass needs the confirmation all the more.
+- **It hampered the training too.** The training search had the same rule, and both searching networks passed the limit by about update 2,000 of 35,000. So this can't clear or condemn searched training done properly. That needs the searching pair again with 10.
+- **For any other reading at 1.5:** see [the rule for that](#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc).
+
+### The searching pair again, with the limit at 10 (fixed 27 December, 05:04 UTC, before its training)
+
+Asked by the coordinator. `KINDS=seek BELIEVE=10 tools/tenseek.sh`: the same start, deals 901 and 902, five hours, one core each. Nothing else changes, and the ordinary pair above stays its control. It starts when the first 10,000 deals of the corrected reading are in.
+
+**The reading and marks are those above,** with `BELIEVE=10` for every player: the same 20,000 deals, a pass at over two errors ahead of the ordinary pair with both seeds ahead, then 78,000,000 to 78,059,999. The first pair is reported beside it and decides nothing.
+
+- **An uneven thing:** the ordinary pair trained while four runs were going. This pair trains beside two cores of games, on what may be a slower machine. If an update takes over 5% longer than the first searching pair's, I also read the network at the first pair's number of updates, and say so.
+
+**The values are too high, whatever the limit.** The first pair calls the empty board 1.8 to 1.9%, and seed 901 makes about 1.23% with the full search. The ordinary networks call it 0.5% and make about 0.8% without search, so theirs are too low. Two explanations, which this pair can tell apart:
+
+1. **The limit itself.** Boards over the limit are thrown away, so the training games never play them and nothing corrects them. But the lessons still take them as the best reply. Then the values stay near what's made once the limit is 10.
+2. **Picking the best of noisy values.** The search picks boards that look better one piece on than the network said. The trace hands that surprise back to the board before, and part of it is luck in the network's errors. Then the values rise the same way with 10, and the lesson needs a correction.
+
+**What's watched:** the value of the empty board at every 1,000 updates. At 2,000, 5,000, 10,000 and 20,000 updates and the end, it's set beside what the network makes in 4,000 games from 47,100,000 with the training's own search, luck out.
+
+- **A seed stops** if from 10,000 updates on it claims over twice what it makes, or its claim rises by over 15% between 10,000 and 20,000.
+- **The first explanation holds** if at 10,000 updates both seeds claim within 15% of what they make. **The second** if both claim over 1.3 times as much. Otherwise it's some of each.
+
 ## Perfect tens: learning from what the search has worked out (fixed 27 December, 01:45 UTC, after 60 updates to time it and before any training that counts)
 
 Turbo7, asked by the coordinator. In [the searching training games](#perfect-tens-training-games-that-search-fixed-26-december-2133-utc-in-the-trainings-first-minutes-and-before-any-game-that-counts) only the moves come from the search. The lesson for a board is still the network's own word one landing on, though the search has just valued the same board a piece deeper. **Does a network that learns those deeper values make more tens with search?**
@@ -7949,6 +8059,18 @@ Turbo7, asked by the coordinator. In [the searching training games](#perfect-ten
 - **Which part helped:** this pair less the searching pair is the lessons alone.
 
 **Checked on the way,** as each lesson feeds the next. At 2,000, 5,000, 10,000 and 20,000 updates the networks' claims on 20,000 held-out boards from `deep90`'s games, against the start's claims and what those games made. **If the average claim passes what `deep90` really made, the run stops as drifting.** The claims should rise, since the lessons are nearer to what a searching player makes: the start gives these boards 0.89% on average, and `deep90` made 1.80 ± 0.02%. By [`tools/tenclaims.py`](tools/tenclaims.py).
+
+**Started over, 27 December, 05:10 UTC, with no game by either network played or read.** Turbo1 found that `BELIEVE=1.5` is too low for networks trained on searched games. With 12 or more pieces to come, the search counts a claim as worthless when it's over 1.5 times the most `ten-ending-3` ever saw, and these networks' claims outgrow that.
+
+- **It had reached these runs too.** The limit for the empty board is 1.16%. One seed gave it 1.44% at 13,000 updates and 1.33% at 18,000, the other 2.30% at 15,000, with 0.9 to 1.0% in between. Whenever it was over, the search and the lessons took an empty board for a lost one.
+- **Now both runs start again from the first update with `BELIEVE=10`,** which still catches the wild claims the rule is for. The old runs count for nothing.
+- **The games are read with `BELIEVE=10` too,** for all sides.
+- **The controls:** Turbo1's searching pair was hampered in the same way, so it isn't a fair control. Its ordinary pair is, as its training doesn't search. So the mark is against the ordinary pair, at equal core time. What the lessons do alone can only be said if Turbo1 trains a searching pair again with 10.
+- **My drift check was wrong as well.** It ran with the app's own limit on claims, so boards over that counted as nothing, and it looked level when it wasn't quite: at 18,000 updates the average claim was 1.31 and 1.29%, still rising. It never came near 1.80%. It's mended, and the empty board's claim is now looked at beside the average.
+
+**Which network is read (fixed 06:25 UTC, at 10,000 updates and before any game):** the one at 34,000 updates of each seed. Turbo1's searching pair made 35,000 in five hours and an update here takes 1.4% longer, so that's 34,500, and the last one saved before it. If its new searching pair ends at another number, that comparison is said to be off by as much.
+
+**With the limit at 10 there are no jumps:** at 4,000 to 10,000 updates both seeds give the empty board 0.85 to 0.93%, and the 20,000 boards 1.24 to 1.29% on average where `deep90` made 1.80%.
 
 **When it may stop early:** a network is kept every 1,000 updates. When Turbo1's pairs are read, about 04:00 UTC, and the searching pair is behind its ordinary pair by over two errors, I stop and rethink with the coordinator. If it's level or ahead, this goes on.
 

@@ -7839,7 +7839,7 @@ And both curves must be smooth, with tens rising from each level to the next. If
 
 **Done, 27 December, 03:53 UTC: it passes at seven of the eight levels.** At -5 the push is 96.99% of the level's, just outside the 3%. [Results](RESULTS.md#spending-the-levels-full-push-on-likelier-pieces-it-works-from--2-to-20-and-misses-its-mark-at--5-by-a-hair).
 
-## One network that deals at every level from -10 to +20 (fixed 27 December, 04:20 UTC, before any training)
+## One network that deals at every level from -10 to +20 (fixed 27 December, 04:10 UTC, before any training)
 
 By Turbo5, asked by the coordinator. Research for target B, nothing for the app. [The full-push dealer](#a-dealer-that-spends-the-levels-full-push-on-the-least-unlikely-pieces-fixed-27-december-0135-utc-before-any-hunt-by-it) needed two networks and failed at -10. **Can one trained network spend the full push at every level from -10 to +20, on pieces no less likely than the approved design's?**
 
@@ -7873,6 +7873,16 @@ A level that misses is named, however small the miss.
 **What I expect:** a pass on push and the typical hunt above 0. The tail at +2 is the likeliest miss above 0, and -10 is the hardest level.
 
 **When:** the network trained by 06:15 UTC, and the counted result by 09:15.
+
+**Trained at 06:38 UTC,** `results/luck/trained/one-1.bin`, 1,141 weights, in seven rounds instead of two or three. Only development and practice hunts were used.
+
+- **What the extra rounds were for:** the chance below 0 falls to a billionth, which the dealer's sums rounded away. Then practice below 0 spoiled +20, and a cap on large misses taught the dealer to save push it never spent.
+- **Practice hunts:** 8,000 more from 3,120,000 and 8,000 from 3,130,000.
+- **A share for the price above 0 was tried and dropped.** Letting the price partly follow the board's chance there, as below 0, brings the unlucky tail in at +2 and +3 and makes the typical hunt less likely than the approved design's.
+
+**The curves, 07:20 UTC, before the first check** ([`tools/onedealer_curve.py`](tools/onedealer_curve.py)). Above 0 the price is 0.2 / (1 + (level/19)^3) x level^2 / (level^2 + 4). Below 0 it's 0.1 / (1 + (level/3)^2), as a share of the board's chance. The purse's root is the level's own times 1.2 + 0.2 / (1 + (level/4)^2) + 0.08 x (level/20)^2 above 0, and 0.88 + 0.02 x level^2 below.
+
+**I now expect the tail to miss at +2 and +3.** On 1,000 development hunts no price kept both marks there. At +3 the tail was at least 28 wherever the typical hunt was near the approved design's 1.4, and the limit is about 19. I've kept the typical hunt.
 
 ## Perfect tens: training games that search (fixed 26 December, 21:33 UTC, in the training's first minutes and before any game that counts)
 

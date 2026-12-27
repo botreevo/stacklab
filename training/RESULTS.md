@@ -9270,6 +9270,29 @@ Same deals for both, 75,000,000 on, each led by its own favourite landings witho
 
 [Counts](results/tens/app-new/early.csv), [its hunts](results/tens/app-new/early-alone.csv.gz), [the present network's](results/tens/app-new/early-present.csv.gz), [`tools/earlyloss.py`](tools/earlyloss.py).
 
+#### Luck in hunts by the app's next pair: within 1.7% of the set push
+
+**With its own strengths the next pair, `ten-ending-4` and `ten-careless-1` ([`app-luck/ten-deep90`](app-luck/ten-deep90/README.md)), deals within 1.7% of the set push at every level from +1 to +20, and 0.7 to 2.5% under it from -1 to -10.** 27 December, Turbo7. The mark was 3% or two errors. The rule for luck is the approved one, unchanged.
+
+| Level | Push, the next pair, % off | Push, the present pair, % off | Tens, the next pair, % | Tens, the present pair, % | Difference |
+|---:|---:|---:|---:|---:|---:|
+| +1 | +0.6 | +1.0 | 3.3 | 3.3 | +0.1 ± 0.3 |
+| +3 | +0.4 | +0.3 | 10.5 | 8.4 | +2.1 ± 0.8 |
+| +5 | +0.1 | -0.5 | 27.1 | 27.2 | -0.1 ± 0.6 |
+| +7 | -0.1 | -0.3 | 48.7 | 51.7 | **-2.9 ± 0.8** |
+| +10 | +1.4 | +0.6 | 84.6 | 83.5 | +1.2 ± 1.3 |
+| +12 | +0.4 | +0.6 | 93.1 | 93.6 | -0.5 ± 0.5 |
+| +20 | -0.8 | +0.7 | 99.8 | 99.7 | +0.1 ± 0.2 |
+
+4,000 hunts a level at +5, +7 and +12, 1,000 at the others, the same deals for both from 760,000, played by `ten-ending-4` with 1.5 ms of search. ± is one standard error.
+
+- **Fewer tens at +7,** by 3.7 errors at the same push. +3 and +4 have about 2 points more, by 2.6 and 2.0 errors, and the levels beside +7 show nothing (+0.2 ± 1.5 at +6, -0.5 ± 1.6 at +8). I have no explanation for it. Tens are reported and decide nothing here.
+- **Strengths:** 3,000 hunts at each of 29 strengths from deal 750,000, the same curve as before, errors 0.3 to 0.5%. Above 0 they're 7% over the present pair's at +1, 2% at +5 and 1.1% or less from +9. Below 0 they're 11 to 19% stronger.
+- **-11 to -20 weren't checked on fresh hunts,** as with the pairs before. They come from the fit.
+- **The cap never acts in luck here:** 0 of 3.0 million deals with 12 or more to come, highest claim 0.73 of it.
+
+[Strengths and first piece](app-luck/ten-deep90/strengths.csv), [how they were fitted](results/luck/strengths/ten-deep90/hunts.csv), [every level](results/luck/strengths/ten-deep90/levels.csv), [claims beside the cap](results/luck/strengths/ten-deep90/under-the-cap.csv). The hunts are in the shared store as `turbo7/luck-hunts-ten-deep90.tgz`.
+
 #### Luck in hunts by both of the app's networks together: within 1% of the set push
 
 **With its own strengths the pair the app gets (C1 in [`app-luck/ten-both`](app-luck/ten-both/README.md)) deals within 1.0% of the set push at every level from +1 to +20, and 0.5 to 2.2% under below 0.** 26 December, Turbo7. The mark was 3%. The rule for luck is the approved one, unchanged.

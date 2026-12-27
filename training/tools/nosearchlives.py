@@ -21,6 +21,10 @@ for want, low, high, levels in ((40, 3e5, 3e7, '-13,-10,-7,-4'), (60, 100, 1e5, 
         prices = [low * (high / low) ** (i / 5) for i in range(6)]
         with ThreadPoolExecutor(4) as pool: rates = list(pool.map(lambda p: rate(p, pieces), prices))
         k = [i for i in range(5) if rates[i] >= want >= rates[i + 1]]
+        if not k and pieces > 250000: # the short look's bracket can just miss, so look as far again on each side
+            low, high = low / (high / low), high * (high / low); prices = [low * (high / low) ** (i / 5) for i in range(6)]
+            with ThreadPoolExecutor(4) as pool: rates = list(pool.map(lambda p: rate(p, pieces), prices))
+            k = [i for i in range(5) if rates[i] >= want >= rates[i + 1]]
         if not k: sys.exit(f'{tag}: {want}% not reached, {[round(r, 1) for r in rates]}')
         k = k[-1]; low, high = prices[k], prices[k + 1]; price = low * (high / low) ** ((rates[k] - want) / (rates[k] - rates[k + 1]))
     out = work / f'{tag}-{want}.csv'

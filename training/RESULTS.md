@@ -978,6 +978,22 @@ With the luck left in, −0.012 ± 0.029. ([Table](results/tens/larger-ending.cs
 - **Teaching the ending didn't help here, and may have hurt:** −0.018 ± 0.008 points, 2.3 errors, though its error on late boards held out was the best yet, 0.0280. No mark was set for this. Part of it could be that seed 8 was picked for a high reading on these very deals, which the taught one doesn't share in full. The small rows-only pair gained +0.024 and −0.004 from the same lesson, so for rows only it's worth little on average.
 - **It's level in 0.81 of the time.** That isn't a win at equal time: `ten-ending-4` could be narrowed too, and hasn't been.
 
+#### No better at 200,000 updates than at 134,000, so far
+
+27 December, 08:46 UTC. The larger rows-only pair is being [trained on to 268,000 updates](PLAN.md#does-the-larger-rows-only-network-keep-getting-better-with-twice-the-training-fixed-26-december-2157-utc-before-any-of-this-training). This is the one reading on the way, for the shape of the curve, and it passes nothing. Same 20,000 deals from 50,000,000, by [the one setting](PLAN.md#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc), luck out.
+
+| | 60,000 updates | 134,000 | 200,000 | 200,000 less 134,000, points |
+|---|---|---|---|---|
+| Seed 7 | 1.240% | 1.264% | 1.270% | +0.007 ± 0.011 |
+| Seed 8 | 1.258% | 1.286% | 1.272% | −0.015 ± 0.011 |
+| **Mean of two** | **1.248%** | **1.275%** | **1.271%** | **−0.004 ± 0.008** |
+
+With the luck left in, −0.001 ± 0.017. ([Table](results/tens/larger-new-pruner.csv).)
+
+- **Half as much training again gave nothing that shows.** Two errors either way leaves room for anything from 0.020 points worse to 0.012 better.
+- **Seed 8's lead at 134,000 was probably part luck.** It was the best of the readings on these deals, and it's now level with seed 7.
+- **The training goes on:** the reading that counts is at 268,000 updates.
+
 #### Larger with columns, at 60,000 updates: ahead of both, by too little to call
 
 27 December, 03:05 UTC. Turbo4. The larger network with columns (80,632 weights, seeds 7 and 8) against ordinary columns (51,898) and Turbo3's larger rows only (82,238), all from random weights at 60,000 updates. [Marks fixed before training](PLAN.md#perfect-tens-from-random-weights-the-larger-network-with-columns-fixed-26-december-1113-utc-before-any-of-it-was-trained). 20,000 deals from 50,000,000 by [the one setting](PLAN.md#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc), no ending taught, luck out, left wells mirrored. ± is one standard error, for the luck of the deals.
@@ -4317,9 +4333,9 @@ From SWIFT=2 (16 bits). [Every move](results/endless-danger-ceiling.csv), [every
 
 - **It's behind on all ten seeds,** and pairing them gives the same answer, 0.77 (0.67–0.88).
 - **More training helped, but not enough.** It began as `steady40-61-long` with a dial and lost much of its 40% play at once. With search it had 20.9M after 6,000 updates and 29.1M after 50,000 more. Without search, at 40%: 1.65M and 2.14M on one seed, the parent 3.38M.
-- **High rates came more easily.** After 6,000 updates it was about level with `high-dial-1` at 60%: 0.80M against 0.77M, 1.04 times (0.88–1.22). Without search the long run then nearly doubled its life there, 33,600 to 65,000. **With search the finished network hasn't been played at 60% or any other rate but 40%,** as the plan stopped at the first miss.
+- **High rates came more easily.** After 6,000 updates it was about level with `high-dial-1` at 60%: 0.80M against 0.77M, 1.04 times (0.88–1.22). Without search the long run then nearly doubled its life there, 33,600 to 65,000. **With search the finished network makes 0.93M at 60% (0.85–1.02M), 1.20 times `high-dial-1`'s 0.78M (1.05–1.37)** on seeds 171 to 174, at level time and rate ([lives](results/every-rate/long-lives-60.csv), 27 December). 64, 20 and 30% haven't been played, as the plan stopped at the miss at 40%.
 - **The long run was an exception.** The short network had 0.49 of the parent's life at 40% against a rule of 0.5, and the coordinator let it go on after seeing that. The final mark wasn't changed.
-- **Why it's short isn't known.** Too few low-rate games and too little room are the two candidates, and [a test that tells them apart](PLAN.md#one-endless-network-for-every-tetris-rate-from-15-to-64) is ready but not run.
+- **Why it's short: not settled, but it leans towards too few low-rate games** (27 December). Three short runs from the finished network, 5,000 updates each, lives without search. With half the games at low rates it lives 1.25 times as long at 40% as with the usual mix (1.09–1.43), a hair under the 1.25 asked for, and 0.96 times at 60% (0.88–1.05). With only low rates it's 1.34 times (1.17–1.54), but it can't reach 60% any more. Even that one is behind the parent, 0.87 times (0.76–1.00). [Lives](results/every-rate/cause-lives.csv), logs beside them, [reading and the long run it suggests](PLAN.md#one-endless-network-for-every-tetris-rate-from-15-to-64).
 - **One training seed.** The ranges are replay luck only.
 - Played on three machines, each of which first repeated the opening of seed 131 count for count. One of the helpers saw two of the lives before the end. Everything was already fixed, and nothing changed.
 
@@ -9234,6 +9250,23 @@ With Zen #38: [every level](results/luck/app-levels.csv), [every game](results/l
 
 [Levels -4 to 6, and 10](results/luck/dealt-100-pieces.csv). [`tools/luckdealt.sh`](tools/luckdealt.sh), [`src/dealtbest.c`](src/dealtbest.c) for whole games, not run.
 
+#### Learning from what the search works out: 2% more perfect tens, waiting for its confirmation
+
+Turbo7, 27 December. Training games choose their moves by a search, and the network then learns the deeper values that search has just worked out, not only its own word one landing on ([plan](PLAN.md#perfect-tens-learning-from-what-the-search-has-worked-out-fixed-27-december-0145-utc-after-60-updates-to-time-it-and-before-any-training-that-counts)). Read once at 11:29 UTC, on 20,000 deals from 50,000,000 with the one setting and `BELIEVE=10`, luck out, ± one standard error:
+
+| Five more core-hours each from the same network | Seed 901 | Seed 902 | Pair |
+|---|---:|---:|---:|
+| Learning from the search, 34,000 updates | 1.296 | 1.306 | **1.300 ± 0.007%** |
+| Ordinary training, 74,000 and 76,000 updates | 1.278 | 1.272 | 1.275 ± 0.008% |
+| Learning less the ordinary pair | +0.022 ± 0.011 | +0.031 ± 0.011 | **+0.026 ± 0.009** |
+
+- **It passes the mark:** 2.8 errors ahead where it had to be two, and both seeds are ahead of the ordinary pair's mean. That's 2.1 ± 0.7% more tens. With each network's luck taken out alone it's +0.025 ± 0.009, so that choice doesn't matter.
+- **It isn't confirmed yet.** The error counts the luck of the deals, not that of training, and there are only two seeds. Both networks and the ordinary pair now play 40,000 fresh deals.
+- **What the lessons do alone isn't known yet.** Turbo1's first searching pair, without them, made 1.223%, but its training was hampered by the limit on claims. Its new pair is the fair comparison.
+- **No drift.** At 34,000 updates the networks' claims on 20,000 held-out boards average 1.31 and 1.26%, where `deep90` made 1.80%, and they give the empty board 0.97 and 0.87%, less than they make from it with search.
+
+[The figures](results/tens/search-lessons/first-20000.csv). To train one: `KINDS=lesson BELIEVE=10` [`tools/tenseek.sh`](tools/tenseek.sh).
+
 #### By judges of its own line, our best player gives up only about 2% of its tens
 
 **Added up over a game, `deep90`'s choices give up 2.2 ± 0.9% of the chance, `taught90`'s 3.6 ± 1.1% and `taught50`'s 6.6 ± 1.5%. The same network with no search gives up about 44 ± 6%.** 27 December, Turbo7. So looking still deeper with today's networks has perhaps 2 to 3% left, and larger gains need networks that play differently.
@@ -9624,6 +9657,83 @@ Played, 1,000 hunts each on deals 630,000 on:
 - **A perfect ten need not be that unlikely.** About 1 hunt in 100 makes one with fair pieces, so in principle a dealer could make one nearly every time with luck of about 1 in 100. If the budget counted luck in that way instead of as push, the best rule would be another one.
 
 [Figures](results/luck/budget/table2.csv), [on paper](results/luck/budget/paper2.csv), [V, helping](results/luck/budget/solve.table.gz) and [hurting](results/luck/budget/hurt.table.gz), [`tools/safeluck.py`](tools/safeluck.py).
+
+#### One trained network at every level from -10 to +20: the push is right on average, but at -10 most hunts get less bad luck than at -3
+
+**One network now spends the level's push at all eleven counted levels, within 2.5%, but it misses the mark for the unlucky tail at three of them, and from -5 down it gives most hunts too little.** 27 December. By the [marks set beforehand](PLAN.md#one-network-that-deals-at-every-level-from--10-to-20-fixed-27-december-0410-utc-before-any-training) it doesn't pass.
+
+- **The unlucky tail misses at +1, +2 and +3.** The limit was 1.25 times the approved design's, and it's 1.35, 2.7 and 2.6 times.
+- **Below -5 the average hides a failure my marks didn't look for.** At -10 a tenth of the hunts take 83% of the push. The hunt in the middle gets a push of 0.107, where the level's is 0.425. That's less than the middle hunt gets at -5 (0.166) or even at -3 (0.127). So turning the level down from -5 to -10 makes most hunts kinder. I wouldn't use this network below about -3.
+- **Between the counted levels** the push is 3.6% under at -0.5 and 3.2% over at +0.5, where the mark was 3% or two errors. At +7 the typical hunt is 1 in 41 against 1 in 26.
+
+New hunts from 1,270,000, played once, the same for both dealers, the same player and search: 5,000 a level at +1, +2, +3, +5, +10 and +20, and 2,000 at the others. Push is as a share of 0.0425 x level. Misses are in bold.
+
+| Level | Push: approved | One network | Typical 1 in N: approved | One network | One hunt in 20 is past: approved | One network | Tens: approved | One network | One network less approved |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| -10 | 0.997 | 0.989 | 12.7 | 1.51 | 114 | 8.44 | 0.0% | 0.0% | +0.0 ± 0.0 |
+| -7 (between) | 0.997 | 0.982 | 5.96 | 1.79 | 39.7 | 4.86 | 0.0% | 0.0% | +0.0 ± 0.0 |
+| -5 | 1.001 | 1.018 | 3.07 | 1.84 | 14.9 | 7.58 | 0.0% | 0.0% | +0.0 ± 0.0 |
+| -3 | 1.002 | 1.001 | 1.67 | 1.53 | 4.97 | 3.00 | 0.1% | 0.1% | -0.0 ± 0.1 |
+| -2 | 0.997 | 1.001 | 1.33 | 1.32 | 2.83 | 2.35 | 0.1% | 0.1% | -0.0 ± 0.0 |
+| -1 | 0.995 | 0.998 | 1.12 | 1.11 | 1.65 | 1.58 | 0.4% | 0.3% | -0.0 ± 0.1 |
+| -0.5 (between) | 0.993 | **0.964** | 1.04 | 1.04 | 1.27 | 1.25 | 0.4% | 0.5% | +0.0 ± 0.1 |
+| +0.5 (between) | 0.996 | **1.032** | 0.98 | 0.96 | 1.43 | 1.55 | 1.3% | 2.1% | +0.7 ± 0.2 |
+| +1 | 1.000 | 0.980 | 1.01 | 0.92 | 2.12 | **2.87** | 2.5% | 4.0% | +1.5 ± 0.2 |
+| +2 | 0.997 | 1.024 | 1.15 | 0.88 | 5.73 | **15.5** | 4.8% | 11.5% | +6.6 ± 0.4 |
+| +3 | 0.996 | 1.019 | 1.49 | 0.90 | 18.0 | **47.1** | 9.2% | 22.6% | +13.4 ± 0.6 |
+| +5 | 0.992 | 0.982 | 4.36 | 1.47 | 183 | 97.8 | 24.2% | 42.3% | +18.0 ± 0.8 |
+| +7 (between) | 0.994 | 0.987 | 26.3 | **41.5** | 1,011 | 169 | 47.8% | 57.3% | +9.5 ± 1.3 |
+| +10 | 1.004 | 1.012 | 94.6 | 84.6 | 2,655 | 303 | 80.2% | 76.1% | -4.0 ± 0.8 |
+| +20 | 1.001 | 1.003 | 279 | 166 | 1,059 | 935 | 99.1% | 98.1% | -1.0 ± 0.2 |
+
+**How the push is shared out between hunts.** The middle hunt's own push, and how much of all the push the top tenth of hunts take:
+
+| Level | The level's push | Middle hunt: approved | One network | Top tenth's share: approved | One network |
+|---:|---:|---:|---:|---:|---:|
+| -10 | 0.4250 | 0.4370 | 0.1069 | 16% | 83% |
+| -7 | 0.2975 | 0.3029 | 0.1523 | 16% | 63% |
+| -5 | 0.2125 | 0.2172 | 0.1658 | 17% | 33% |
+| -3 | 0.1275 | 0.1283 | 0.1269 | 18% | 17% |
+| -2 | 0.0850 | 0.0848 | 0.0845 | 18% | 15% |
+| +5 | 0.2125 | 0.2020 | 0.1849 | 21% | 19% |
+| +10 | 0.4250 | 0.4087 | 0.4754 | 20% | 14% |
+| +20 | 0.8500 | 0.8521 | 0.8708 | 18% | 14% |
+
+- **At -10 the typical hunt is 1 in 1.5 for this reason,** not because the network is clever: most of these hunts get little bad luck at all. The hunts that take the push are the long ones, 95 deals against 55 for the rest. So the marks for the typical hunt and the tail at -7 and -10 are met, but they mean little. Hunts at -10 also last longer than the approved design's, 59 deals against 47.
+- **Jumps:** the level's curves are smooth, and through 0 no piece's odds move by more than 0.004 from one level to the next, 0.05 apart, on 557 real boards. Above 0 it's at most 0.007 (the approved design: 0.0062 anywhere). Below 0 single boards do flip between two ways of dealing that are worth nearly the same: one move of 0.07 between -5 and 0, and 32 of up to 0.62 between -10 and -5. No level is special, and the average move there is 0.0013.
+- **The tail against the typical hunt, on development hunts.** At +1 a lower price would probably have kept both marks: 0.015 to 0.03 gave 1 in 0.92 to 0.93 and a tail of 2.6, against a limit of 2.7. At +2 and +3 no price tried keeps both and spends the push. At +2 the nearest is a tail of 8.3 with a typical 1 in 1.10 (limits 7.2 and 1.15). At +3 the tail comes in to 15 only with a typical 1 in 2.3 (limits 22 and 1.49), or to 22 by leaving 19% of the push unspent. At +20 a price of 0.04 to 0.09 trades a tail of 4,100 with 98.8% tens for one of 790 with 98.6%.
+
+| Level | Price | Typical 1 in N | One in 20 is past | Tens |
+|---:|---:|---:|---:|---:|
+| +1 | 0.005 | 0.98 | 2.4 | 3.2% |
+| +1 | 0.03 | 0.92 | 2.6 | 3.6% |
+| +1 | 0.2 | 0.90 | 3.3 | 4.4% |
+| +2 | 0.0003 | 1.21 | 6.9 | 6.5% |
+| +2 | 0.01, half by the board's chance | 1.10 | 8.3 | 7.6% |
+| +2 | 0.034 | 0.98 | 11 | 9.2% |
+| +2 | 0.18 | 0.81 | 15 | 10.6% |
+| +20 | 0.04 (push 10% over) | 212 | 4,120 | 98.8% |
+| +20 | 0.06 (push 16% over) | 172 | 1,090 | 98.3% |
+| +20 | 0.09 | 163 | 785 | 98.6% |
+| +20 | 0.12 (push 21% under) | 152 | 971 | 94.6% |
+
+**With a weaker player and nothing refitted, less of the push is spent. From +1 up, and at -5 and -10, this network loses more of it than the approved design.** 1,000 hunts a level by a player who takes any landing at all on 5 moves in 100. The table gives the push spent, as a share of the level's. It says how much the purse depends on the player, and nothing about people.
+
+| Level | Approved | One network |
+|---:|---:|---:|
+| -10 | 0.92 | 0.37 |
+| -5 | 0.91 | 0.79 |
+| -3 | 0.90 | 0.96 |
+| -2 | 0.88 | 0.99 |
+| -1 | 0.86 | 0.93 |
+| +1 | 0.83 | 0.59 |
+| +2 | 0.82 | 0.56 |
+| +3 | 0.79 | 0.52 |
+| +5 | 0.75 | 0.47 |
+| +10 | 0.73 | 0.44 |
+| +20 | 0.79 | 0.45 |
+
+[Every figure](results/luck/trained/one-dealer-test.csv), [per hunt](results/luck/trained/one-dealer-per-hunt.csv), [jumps](results/luck/trained/one-dealer-jumps.csv), [every price tried](results/luck/trained/one-dealer-prices.csv), [weaker player](results/luck/trained/one-dealer-weaker-player.csv). The network is [`one-1.bin`](results/luck/trained/one-1.bin), 1,141 weights, and its curves are in [`tools/onedealer_curve.py`](tools/onedealer_curve.py). Played by [`tools/pushluck.sh`](tools/pushluck.sh), read by [`tools/onedealer_read.py`](tools/onedealer_read.py) and [`tools/onedealer_more.py`](tools/onedealer_more.py). Research only: the app's rule doesn't change.
 
 #### Spending the level's full push on likelier pieces: it works from -2 to +20, and misses its mark at -5 by a hair
 

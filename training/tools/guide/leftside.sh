@@ -1,0 +1,2 @@
+# leftside.sh WORK : builds ask-L there for leftside.py, for seed 93's shape (14 filters, rows 22, columns 16, 48 hidden). Run from training/
+gcc -std=gnu11 -O3 -march=native -mprefer-vector-width=512 -fopenmp-simd -w -Isrc -DCAP=1 -DSPATIAL=1 -DDELTA=2 -DWIDTH=14 -DROWF=22 -DCOLF=16 -DHID=48 -DSTART=-10 -DFAST=1 -DSWIFT=0 -DTETRIS_ONLY=1 -DLONG_CYCLE=1 -DROLL=0 -DSLIDING=0 src/guideask.c -lm -ldl -o "$1/ask-L"

@@ -8352,7 +8352,9 @@ Turbo7, asked by the coordinator. In [the searching training games](#perfect-ten
 
 **With the limit at 10 there are no jumps:** at 4,000 to 10,000 updates both seeds give the empty board 0.85 to 0.93%, and the 20,000 boards 1.24 to 1.29% on average where `deep90` made 1.80%.
 
-**Read 27 December, 11:29 UTC: [it passes](RESULTS.md#learning-from-what-the-search-works-out-2-more-perfect-tens-waiting-for-its-confirmation).** 1.300 ± 0.007% against 1.275 ± 0.008%, +0.026 ± 0.009, both seeds ahead. The confirmation started at 11:32.
+**Read 27 December, 11:29 UTC: [it passes](RESULTS.md#learning-from-what-the-search-works-out-2-more-perfect-tens-confirmed-on-fresh-deals).** 1.300 ± 0.007% against 1.275 ± 0.008%, +0.026 ± 0.009, both seeds ahead. The confirmation started at 11:32.
+
+**The confirmation, read once at 17:31 UTC: confirmed.** 1.297 ± 0.005% against 1.268 ± 0.006% on the 40,000 fresh deals, +0.029 ± 0.006, 4.5 errors, both seeds ahead. What could come next is [a proposal](#proposal-the-searchs-lessons-for-longer-and-on-the-larger-network-turbo7-27-december-nothing-here-is-started-andrew-decides), not started.
 
 **When it may stop early:** a network is kept every 1,000 updates. When Turbo1's pairs are read, about 04:00 UTC, and the searching pair is behind its ordinary pair by over two errors, I stop and rethink with the coordinator. If it's level or ahead, this goes on.
 
@@ -8372,6 +8374,38 @@ Turbo1, asked by the coordinator. [Turbo7's lessons](#perfect-tens-learning-from
 - **Against the start:** `ten-ending-4`'s own games there are stored. If the lessons pair is over two errors ahead of it, a player from it is a candidate for fresh deals. If both kinds are behind it, more self-play undoes part of what the taught ending gave, and the ending has to be taught again afterwards.
 - **What it can't say:** four networks from one start in all, and deals that have been used for many choices.
 - **What I expect:** the lessons ahead by 1 to 2%, and both kinds near the start.
+
+## Proposal: the search's lessons for longer, and on the larger network (Turbo7, 27 December. Nothing here is started; Andrew decides)
+
+[Learning from what the search works out](RESULTS.md#learning-from-what-the-search-works-out-2-more-perfect-tens-confirmed-on-fresh-deals) is worth 2.3 ± 0.5% more tens on fresh deals, two seeds, at five core-hours. Turbo1's own plan already asks whether that repeats on two new seeds and [on top of the taught ending](#perfect-tens-does-learning-from-the-search-help-our-best-network-too-fixed-27-december-1202-utc-in-the-trainings-first-minutes-and-before-any-of-its-games). **If that says no, do none of this.** If it repeats, three steps, in this order. Each can stop the ones after it. Core-hours are by this machine: 20,000 games by the one setting take about 2.
+
+| | Question | Training | Games | On four cores |
+|---|---|---:|---:|---:|
+| 1 | Is the gain still growing at 34,000 updates? | none | 8 core-hours | 2 hours |
+| 2 | Is it bigger after ten core-hours? | 20 | 8 | 7 hours |
+| 3 | Does the larger network gain as much? | 28 | 8 | 9 hours |
+
+Then a candidate for the best player, about 13 core-hours more. **All together about 85 core-hours, a day on four cores.**
+
+**1. The curve, from networks already saved.** Play the lesson networks of seeds 901 and 902 at 10,000 and 20,000 updates on the 20,000 deals from 50,000,000, beside the 34,000 ones already played. They're in the store as `turbo7/tens-search-lessons-10000-20000.tgz`. The training curves can't say it: play in training is level from the first 4,000 updates, within its noise.
+
+- *Still growing* if 34,000 is over two errors ahead of 10,000. Then step 2.
+- *Otherwise* the gain comes early, and step 2 is left out. Five core-hours are then enough for step 3.
+
+**2. Twice as long.** `KINDS=lesson BELIEVE=10 tools/tenseek.sh OUT START 10` goes on from the saved states at 36,000 updates to about 70,000, and `KINDS=plain` the same from Turbo1's at 75,000 or so, to about 145,000. Both kinds were tried from the stored states for a few hundred updates of seed 901 and go on. The states are in the store: `turbo7/tens-search-lessons.tgz` and `turbo1/tens-seek-trained.tgz`, unpacked under `runs/` and `run/`. Put each `last-state` in `OUT/KIND-SEED/`. START isn't read when a run goes on.
+
+- *Longer pays* if the lesson pair at ten core-hours is over two errors ahead of itself at five.
+- *The lessons still pay* if it's over two errors ahead of the ordinary pair at ten, both seeds ahead.
+- Stop a run if its average claim on the held-out boards passes 1.80%, what `deep90` made of them ([`tools/tenclaims.py`](tools/tenclaims.py)).
+
+**3. The larger network.** It makes [2% more than the usual one at about equal training time](RESULTS.md#the-new-pruner-agrees-22-more-tens-at-about-equal-training-time), so this would be the best start if the two gains add up. From two of Turbo4's larger columns networks, each once with `KINDS=lesson` and once with `plain`, five core-hours of the usual network's time, about seven here.
+
+- *Work first, about half an hour:* `tools/tenseek.sh` needs `$SHAPE` in its flags as in `tools/tenscratch.sh`. `tools/tenturn.py` only turns the usual shape, so take seeds whose well is on the right, or teach it the other one. Then `tests/tensearch.sh` with the same shape: training's search has to play `src/tentime.c`'s games move for move.
+- *Passes* if the lesson pair is over two errors ahead of the ordinary pair, both seeds ahead.
+
+**A candidate for the best player,** only from a step that passed: the better pair's mean decides the recipe, and the seed is picked on 50,000,000. Teach it the ending with [`tools/tenending.sh`](tools/tenending.sh), about an hour, then play the best player of the day and it on 60,000 fresh deals, a block free by then in [TENS.md](TENS.md), both with the same search. *New best* if it's over two errors ahead, luck out. The error there is about 0.0075 points, so it takes a lead of about 1.2%.
+
+**What I expect:** step 1 undecided or early, as most gains of this kind come early. Step 3 is the one I'd bet on. If only one thing is done, do that.
 
 ## Perfect tens: training games that wander (fixed 27 December, 02:10 UTC, while the first part, Tetrises, was training and before any training for tens)
 
@@ -8525,7 +8559,7 @@ For a session with none of my context. Paths are from `training/`; "the store" i
 |---|---|
 | How much our best player still gives up | [RESULTS](RESULTS.md#by-judges-of-its-own-line-our-best-player-gives-up-only-about-2-of-its-tens), [`tools/tenlost.py`](tools/tenlost.py) |
 | Do a network's claims drift? | [`tools/tenclaims.py`](tools/tenclaims.py), [`tools/tenover.py`](tools/tenover.py); `SAYS` is `src/tensays.c`, which `tools/luckfit.sh` builds |
-| Learning from what the search has worked out | [Plan](#perfect-tens-learning-from-what-the-search-has-worked-out-fixed-27-december-0145-utc-after-60-updates-to-time-it-and-before-any-training-that-counts), `KINDS=lesson BELIEVE=10 tools/tenseek.sh`. [Passes its first reading](RESULTS.md#learning-from-what-the-search-works-out-2-more-perfect-tens-waiting-for-its-confirmation); the confirmation is being played |
+| Learning from what the search has worked out | [Plan](#perfect-tens-learning-from-what-the-search-has-worked-out-fixed-27-december-0145-utc-after-60-updates-to-time-it-and-before-any-training-that-counts), `KINDS=lesson BELIEVE=10 tools/tenseek.sh`. [2.3 ± 0.5% more tens on fresh deals](RESULTS.md#learning-from-what-the-search-works-out-2-more-perfect-tens-confirmed-on-fresh-deals), confirmed, two seeds. Next: [a proposal](#proposal-the-searchs-lessons-for-longer-and-on-the-larger-network-turbo7-27-december-nothing-here-is-started-andrew-decides), not started. In the store: `turbo7/tens-search-lessons.tgz` (networks at 34,000 updates, states to go on from, first games), `tens-search-lessons-10000-20000.tgz` (networks on the way), `tens-lessons-78m.tgz` and `tens-plain-78m.tgz` (the fresh games) |
 | Training games that wander | [Plan](#perfect-tens-training-games-that-wander-fixed-27-december-0210-utc-while-the-first-part-tetrises-was-training-and-before-any-training-for-tens), [`tools/tenwander.sh`](tools/tenwander.sh). [Level with ordinary training](RESULTS.md#training-games-that-wander-no-more-tens-and-no-other-way-of-playing), closed. In the store: `turbo7/tens-wander-networks.tgz` and `tens-wander-games-50m.tgz`; the ordinary four's games are `turbo2/tens-wander-controls-50m.tgz` |
 
 ## How the two-network dealer shares its push (fixed 27 December, 11:41 UTC, before any of these hunts by it)

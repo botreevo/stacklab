@@ -9273,9 +9273,21 @@ With Zen #38: [every level](results/luck/app-levels.csv), [every game](results/l
 
 [Levels -4 to 6, and 10](results/luck/dealt-100-pieces.csv). [`tools/luckdealt.sh`](tools/luckdealt.sh), [`src/dealtbest.c`](src/dealtbest.c) for whole games, not run.
 
-#### Learning from what the search works out: 2% more perfect tens, waiting for its confirmation
+#### Learning from what the search works out: 2% more perfect tens, confirmed on fresh deals
 
-Turbo7, 27 December. Training games choose their moves by a search, and the network then learns the deeper values that search has just worked out, not only its own word one landing on ([plan](PLAN.md#perfect-tens-learning-from-what-the-search-has-worked-out-fixed-27-december-0145-utc-after-60-updates-to-time-it-and-before-any-training-that-counts)). Read once at 11:29 UTC, on 20,000 deals from 50,000,000 with the one setting and `BELIEVE=10`, luck out, ± one standard error:
+Turbo7, 27 December. Training games choose their moves by a search, and the network then learns the deeper values that search has just worked out, not only its own word one landing on ([plan](PLAN.md#perfect-tens-learning-from-what-the-search-has-worked-out-fixed-27-december-0145-utc-after-60-updates-to-time-it-and-before-any-training-that-counts)).
+
+**On 40,000 fresh deals it makes 1.297 ± 0.005% perfect tens, ordinary training 1.268 ± 0.006%: +0.029 ± 0.006 points, or 2.3 ± 0.5% more tens.** That's 4.5 errors where the mark was two. Two seeds, five more core-hours each from the same network. Read once at 17:31 UTC on 78,000,000 to 78,039,999, the one setting with `BELIEVE=10`, luck out, ± one standard error:
+
+| Fresh deals | Seed 901 | Seed 902 | Pair |
+|---|---:|---:|---:|
+| Learning from the search | 1.299 | 1.294 | **1.297 ± 0.005%** |
+| Ordinary training | 1.268 | 1.268 | 1.268 ± 0.006% |
+| Learning less the ordinary pair | +0.031 ± 0.007 | +0.027 ± 0.007 | **+0.029 ± 0.006** |
+
+**What the errors leave out:** the luck of training. They count only the luck of the deals, and there are two seeds from one start. Four ordinary networks trained from random weights to 140,000 updates [spread by 0.002 points](results/tens/longer/seed-spread.csv), with a 95% range of 0 to 0.024. At the low end that changes nothing. At the high end the gain would be about one error. [Two new seeds from `ten-ending-4`](PLAN.md#perfect-tens-does-learning-from-the-search-help-our-best-network-too-fixed-27-december-1202-utc-in-the-trainings-first-minutes-and-before-any-of-its-games) (Turbo1) say whether it repeats. Neither pair has its ending taught, so this isn't a new best player.
+
+The first reading, once at 11:29 UTC on 20,000 deals from 50,000,000 by the same setting:
 
 | Five more core-hours each from the same network | Seed 901 | Seed 902 | Pair |
 |---|---:|---:|---:|
@@ -9283,12 +9295,11 @@ Turbo7, 27 December. Training games choose their moves by a search, and the netw
 | Ordinary training, 74,000 and 76,000 updates | 1.278 | 1.272 | 1.275 ± 0.008% |
 | Learning less the ordinary pair | +0.022 ± 0.011 | +0.031 ± 0.011 | **+0.026 ± 0.009** |
 
-- **It passes the mark:** 2.8 errors ahead where it had to be two, and both seeds are ahead of the ordinary pair's mean. That's 2.1 ± 0.7% more tens. With each network's luck taken out alone it's +0.025 ± 0.009, so that choice doesn't matter.
-- **It isn't confirmed yet.** The error counts the luck of the deals, not that of training, and there are only two seeds. Both networks and the ordinary pair now play 40,000 fresh deals.
+- **It passed the mark there too:** 2.8 errors ahead where it had to be two, and both seeds are ahead of the ordinary pair's mean. That's 2.1 ± 0.7% more tens. With each network's luck taken out alone it's +0.025 ± 0.009, so that choice doesn't matter.
 - **Most of it comes from the lessons.** With searched moves alone and the same number of updates, [Turbo1's new pair](#training-games-that-search-no-clear-gain-by-themselves) makes 1.282 ± 0.007%. The learning pair is 0.018 ± 0.008 ahead of it, 2.3 errors, +0.014 and +0.022 by seed (± 0.011).
 - **No drift.** At 34,000 updates the networks' claims on 20,000 held-out boards average 1.31 and 1.26%, where `deep90` made 1.80%, and they give the empty board 0.97 and 0.87%, less than they make from it with search.
 
-[The figures](results/tens/search-lessons/first-20000.csv). To train one: `KINDS=lesson BELIEVE=10` [`tools/tenseek.sh`](tools/tenseek.sh).
+The figures: [fresh deals](results/tens/search-lessons/fresh-40000.csv), [first reading](results/tens/search-lessons/first-20000.csv). To train one: `KINDS=lesson BELIEVE=10` [`tools/tenseek.sh`](tools/tenseek.sh).
 
 #### Training games that search: no clear gain by themselves
 
@@ -9298,7 +9309,7 @@ Turbo7, 27 December. Training games choose their moves by a search, and the netw
 |---|---:|---:|---:|---:|---:|
 | Ordinary training | 74,000 and 76,000 | 1.278 | 1.272 | 1.275 ± 0.008% | |
 | Searched moves | 34,000 each | 1.282 | 1.283 | **1.282 ± 0.007%** | **+0.007 ± 0.010** |
-| Searched moves, and [learning the search's deeper values](#learning-from-what-the-search-works-out-2-more-perfect-tens-waiting-for-its-confirmation) (Turbo7) | 34,000 each | 1.296 | 1.306 | 1.301 ± 0.007% | +0.025 ± 0.009 |
+| Searched moves, and [learning the search's deeper values](#learning-from-what-the-search-works-out-2-more-perfect-tens-confirmed-on-fresh-deals) (Turbo7) | 34,000 each | 1.296 | 1.306 | 1.301 ± 0.007% | +0.025 ± 0.009 |
 | Searched moves, with a limit that threw good boards away | 35,000 each | 1.203 | 1.242 | 1.223 ± 0.007% | -0.053 ± 0.010 |
 
 - **The deeper values look like the part that helps.** Turbo7's pair is +0.018 ± 0.008 ahead of the searched moves alone, 1.4 ± 0.6% more tens, 2.3 errors, both seeds ahead. The errors count the luck of the deals, not that of training, and there are two seeds of each. Turbo7's trained on another machine, so equal by updates and not by the clock.

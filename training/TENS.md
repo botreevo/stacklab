@@ -152,7 +152,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 75,000,000 | Turbo7: is `ten-ending-4` alone worse early on? Hunts at luck 0 without search, to 75,079,999 |
 | 76,000,000 | Turbo7: early landings where `ten-ending-4` and the present network differ, hunts to 76,029,999. A pilot from 76,900,000 to 76,901,999 |
 | 77,000,000 | Turbo7: the careless network in the app's pair against the present pair, 60,000 whole games each, to 77,059,999. Also hunts from 75,100,000 to 75,179,999 and, in Turbo2's row, wrecks from 69,050,000 to 69,093,999 |
-| 78,000,000 | Turbo7: the confirmation of search lessons against ordinary training, 40,000 to 78,039,999, being played. 78,040,000 to 78,059,999 is unread and free: [Turbo1's searching pair](RESULTS.md#training-games-that-search-no-clear-gain-by-themselves) didn't pass and won't use it |
+| 78,000,000 | Turbo7: the confirmation of search lessons against ordinary training, 40,000 to 78,039,999, [read once 27 December, 17:31 UTC](RESULTS.md#learning-from-what-the-search-works-out-2-more-perfect-tens-confirmed-on-fresh-deals). 78,040,000 to 78,059,999 is unread and free |
 | 79,000,000 | Turbo6: `deep80-12` against `deep90`, 60,000 whole games each, to 79,059,999, read once. Played |
 | 83,000,000 | Turbo7: untidy, lucky and wrecked starts for the shown chance of `deep90`, to 83,319,999, and `ten-careless-1`'s games for it, 83,400,000 to 83,403,999 |
 | 84,000,000 | Turbo7: no-search games of the candidates for the app's networks, to 84,039,999 |

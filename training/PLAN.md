@@ -7239,6 +7239,20 @@ It was behind by 0.008 at 15 core-hours too. A gain of over about 0.011 points, 
 - **Added 14:54 UTC, at the coordinator's word:** those readings keep `today` and the old pruner, against the stored games. Each final network (columns 7 and 8 at 214,000, 9 and 10 at 140,000) also plays the 20,000 deals from 50,000,000 once with the new pruner, `taught90` with `PRUNE=8,.90` and `BELIEVE=1.5`. Those are numbers to build on. They decide none of the readings above.
 - **Changed 17:08 UTC, before any game by seeds 9 and 10, which were barely past their first stage:** readings have moved to the new pruner. So seeds 9 and 10 are read with it only, `taught90` as above, on both blocks, and rows 7 and 8 at 281,000 updates play both blocks again with it. The mark is the same: the mean of 9 and 10 leads theirs by over two errors on both blocks together. Columns 7 and 8 at 214,000 keep the old pruner for their reading, plus the one extra. A number with one pruner is never set against one with the other. No floor. Turbo3 plays rows 7 and 8 on the first block, for its larger rows networks as well, and I play the second (agreed 18:28 UTC).
 
+**Columns 7 and 8 at 30 core-hours (27 December, 02:26 UTC, all 80,000 games in, read once): not shown to gain still, by a hair.** `today`, the old pruner, luck out, ± one standard error. The largest luck is 0.028 ([numbers](results/tens/longer/columns-30h.csv)).
+
+| | 50,000,000 | 50,020,000 | Both |
+|---|---:|---:|---:|
+| Columns 7 at 30 | 1.205 ± 0.009 | 1.240 ± 0.009 | 1.223 ± 0.007 |
+| Columns 8 at 30 | 1.226 ± 0.010 | 1.226 ± 0.009 | 1.226 ± 0.007 |
+| Mean at 30 | 1.216 ± 0.007 | 1.233 ± 0.007 | 1.224 ± 0.005 |
+| Mean at 20 | 1.201 ± 0.007 | 1.224 ± 0.007 | 1.213 ± 0.005 |
+| **30 less 20 core-hours** | +0.014 ± 0.008 | +0.007 ± 0.008 | **+0.011 ± 0.006** |
+| 30 less 10 | +0.032 ± 0.009 | +0.037 ± 0.009 | +0.034 ± 0.006 |
+
+- **The mark was over two errors and it's 1.9.** Both seeds are up, seed 7 by 0.005 ± 0.008 and seed 8 by 0.017 ± 0.008.
+- **Each hour buys less:** 0.024 points for hours 10 to 20, about 0.011 for 20 to 30. That's 0.9% more tens for half as much training again.
+
 ## One shared first layer: self-play for all three goals on top (fixed 26 December, 01:55 UTC, before any of this training)
 
 **Question:** the shared networks were only ever taught. If all three goals go on by playing their own games, does the shared layer hold them back, and do they reach today's best with search?

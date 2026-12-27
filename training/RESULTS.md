@@ -958,7 +958,7 @@ With the luck left in, −0.012 ± 0.029. ([Table](results/tens/larger-ending.cs
 - **Size isn't shown to help columns yet:** 1.1 ± 0.7% more tens, both seeds ahead, 1.5 errors where the mark was two. The 95% interval runs from 0.4% fewer to 2.5% more.
 - **Columns aren't shown to help at this size:** level with rows only, one seed ahead and one behind.
 - **Seeds 9 and 10, which decide nothing:** 1.272 ± 0.010% and 1.234 ± 0.010%, mean 1.253 ± 0.007%, the same as the pair. The four together are +0.013 ± 0.008 over the two ordinary ones and +0.004 ± 0.008 over the two larger rows. Their four scores run from 1.234 to 1.272%, wider than the luck of the deals alone would usually make it.
-- **It costs more.** It took about 1.3 times the training time here, on different days, and its moves take longer. Both are timed properly for the next readings, at equal core-hours and at 140,000 updates.
+- **It costs more.** Side by side, an update of tens takes [1.40 times as long](results/tens/larger-columns-time.csv) and one of Tetrises 1.63 times, and its moves take longer too. So this is a lead at equal updates, for 1.42 times the training time.
 - Only two seeds, on deals used for many readings. [Figures](results/tens/larger-columns-60000.csv), by [`tensturdypair.py`](tools/tensturdypair.py). Turbo3 played the larger rows, and the first 250 games of each came out the same here.
 
 ### Perfect tens: letting the learning rate fall gains nothing that shows

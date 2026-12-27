@@ -1,7 +1,7 @@
 #!/bin/bash
 # The app's shown chance of a perfect ten, fitted again to another player, in one go (PLAN.md, "The chance the app shows, fitted again to the best player").   tools/tenrefit.sh WORK FITGAMES TESTGAMES NAME SETTING [OTHER] [CORES]
 # FITGAMES and TESTGAMES are folders of 40,000 games by tools/tentime.sh: NAME-FIRST.csv and .trace, with FLOOR=1e-6 or none. OTHER: a second player's games in FITGAMES, on the same deals, for the shape only. SETTING: the player's line in tools/tentime.txt, for its games from untidy, lucky and wrecked boards.
-# Environment, as the games were played: MODEL (m: and all), PRUNER_NET, PRUNE, BELIEVE, FLOOR, SCRATCH. NOW=curves.json is what's shown today (app-luck/ten-deep90/curves.json). The pair asked is the app's, ten-ending-2 and ten-ending-4: for others change `says`.
+# Environment, as the games were played: MODEL (m: and all), PRUNER_NET, PRUNE, BELIEVE, FLOOR, SCRATCH. NOW=curves.json is what's shown today (app-luck/ten-deep90/curves.json). FIRST and SECOND: the two networks averaged, by default ten-ending-4 and ten-careless-1, turned to have the well on the right and the clock of 340 by tools/tenturn.py. The same file twice asks one network alone. NOWFIRST and NOWSECOND: those NOW's curves are for, where they're others.
 # Makes WORK/curves.json and WORK/result/. About 6 core-hours, nearly all of it for the games from other boards. Finished files are kept: run it again to go on.
 set -e; mkdir -p $1/{r,g,u}; export W=$(cd $1 && pwd) A=$(realpath $2) Z=$(realpath $3) N=$4 K=$5 X=$6; C=${7:-4}; cd "$(dirname "$0")/.."; export T=$PWD TEN_TABLE=$PWD/build/table10.bin SEED=83000000000 MARGIN=1 REPLIES=3; [ -s $TEN_TABLE ] || make build/table10.bin
 : ${MODEL:=m:$T/models/hundred/ten-ending-4.bin} ${PRUNER_NET:=$T/models/pruner/ten-ending-4-by-chance-1.net} ${PRUNE:=8,.90} ${BELIEVE:=1.5} ${FLOOR:=1e-6} ${NOW:=app-luck/ten-deep90/curves.json}; export MODEL PRUNER_NET PRUNE BELIEVE FLOOR
@@ -9,7 +9,8 @@ H="-std=gnu11 -O3 -march=native -fopenmp-simd -Isrc -DDECAY=0 -DBANDROWS=5 -DWID
 for p in tenreplay tenspots tentime; do [ -x $W/$p ] || gcc $P src/$p.c -lm -o $W/$p; done
 [ -x $W/tenplay ] || gcc $H -DCLOCK=340 -DSPREAD=1 -DKNOWNI=1 -DEVENLY=1 -DCACHES=3 -DPRUNER=1 src/tenplay.c -lm -o $W/tenplay
 [ -x $W/tenrival ] || gcc $H -DCLOCK=340 -DSPREAD=1 -DFAST=1 -mprefer-vector-width=512 -DCACHES=2 -DSURVIVAL=0 -DRESTART=2 -DEXPECT=1 src/tenrival.c -lm -o $W/tenrival
-says(){ [ -s $1.pair ] || { $W/tenrival says models/hundred/ten-ending-2.bin models/shared/teachers/ten-ending-4-mirrored.bin 4 $1 $1.t && mv $1.t $1.pair; }; }; export -f says
+: ${FIRST:=models/shared/teachers/ten-ending-4-mirrored.bin} ${SECOND:=models/shared/teachers/ten-careless-1-mirrored.bin}; export FIRST SECOND NOWFIRST NOWSECOND; [ -z "$NOWFIRST" ] || export OLD=now
+says(){ [ -s $1.pair ] || { $W/tenrival says $FIRST $SECOND 4 $1 $1.t && mv $1.t $1.pair; }; [ -z "$NOWFIRST" ] || [ -s $1.now ] || { $W/tenrival says $NOWFIRST $NOWSECOND 4 $1 $1.t && mv $1.t $1.now; }; }; export -f says
 # boards to go on from: the first in each game after its untidy or lucky pieces
 start(){ o=$W/u/$1; [ -s $o.csv ] && return; env KIND=1 DEPTH=8 SAYS=8 PRUNE=8,.95 PRUNER_NET=$T/models/pruner/tetris-only-1-24000-avg3000-medium.net $4 CLAIMS=$o.claims BOARDS=$o.boards $W/tenplay $2 $3 0 models/hundred/ten-ending-2.bin > $o.t 2> /dev/null; mv $o.t $o.csv; }
 U=SLIPS=10,60,.1,.25 L=LUCKY=10,80,1.4691 M=LUCKY=10,80,.5608

@@ -8251,6 +8251,17 @@ Turbo7, agreed with the coordinator. By judges of its own line [our best player 
 2. **What it builds:** in its own searching games, the share of games with an overhang, and with a roofed hole beside the well, beside the controls'.
 3. **It plays differently** if both its seeds disagree with `ten-ending-4` more than columns 8 does, by over two errors, or if both make overhangs over 1.5 times or under two thirds as often as both controls.
 
+**Tightened 11:15 UTC, from the ordinary networks alone, before any wandering one was asked:** the mark above is too easy. Favourites that aren't `ten-ending-4`'s, in % of about 980 boards each ([`tools/tenother.py`](tools/tenother.py)):
+
+| | Strong play | Overhangs |
+|---|---|---|
+| Ordinary columns 7 (its parent) | 4.3 ± 0.6 | 3.0 ± 0.5 |
+| Ordinary columns 8 | 11.1 ± 1.0 | 18.3 ± 1.2 |
+| Ordinary columns 9 | 9.5 ± 0.9 | 13.4 ± 1.1 |
+| Ordinary columns 10 | 10.9 ± 1.0 | 27.6 ± 1.4 |
+
+Columns 10 is an ordinary network and would pass on overhangs. So with four seeds, **it plays differently** if at least three of seeds 8, 9, 10 and 7 disagree more than *every* ordinary seed, by over two errors, on either kind of board; or if at least three make overhangs, or roofed holes beside the well, over 1.5 times or under two thirds as often as *every* control. Shapes are counted by [`src/tenroofs.c`](src/tenroofs.c), `WIDE=1` for overhangs, from the games themselves.
+
 **What I expect:** tens level within the error, and a little more disagreement than between ordinary seeds, not a new way of playing. 0.7 and one game in two are guesses, tried nowhere.
 
 ## Principles a person can use at a 40% trick rate: the first three (fixed 26 December, 23:18 UTC, before any test board was looked at)

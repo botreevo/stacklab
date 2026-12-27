@@ -1868,7 +1868,7 @@ Asked for by the coordinator. `deep90` takes 17 ms a move where `taught90` takes
 - **These first 20,000 deals were kind to depth:** `deep90` led by 0.044 on the next 20,000 and by 0.051 on the 40,000 fresh ones. So expect about 0.035 to 0.04 from the confirmation.
 - [Data](results/tens/pruner/late-56m.csv), [the sturdy way](results/tens/pruner/late-56m-sturdy.csv). **Confirmed on 27 December, 01:47 UTC:** on 65,000,000 to 65,059,999 `late50` led `taught90` by 0.038 ± 0.005, 7.8 errors, as expected here. [The result](RESULTS.md#the-best-quick-player-1319-at-44-ms-a-move).
 
-## Perfect tens: `late50` without its slowest moves (fixed 27 December, 02:00 UTC, before any of it was scored)
+## Perfect tens: `late50` without its slowest moves (fixed 27 December, 01:54 UTC, before any of it was scored)
 
 By Turbo2, asked by the coordinator. `late50` takes over 46 ms for 1 move in 100, `taught90` 11 ms. Can a limit on boards keep its gain and shorten that? Limits count boards and not time, so games repeat exactly on every machine.
 
@@ -1881,6 +1881,13 @@ By Turbo2, asked by the coordinator. `late50` takes over 46 ms for 1 move in 100
 - **Picked on three lots, read on the other three.** The pick is the way that keeps most of `late50`'s gain among those with a 1-in-100 of at most half `late50`'s, in boards.
 - **Worth games** if it keeps at least 95% of `late50`'s gain over its three-ahead choice on the other three lots. Then 20,000 development games from 56,000,000, beside `late50`'s there, and its times by turns. If nothing keeps 95%, it's closed.
 - **My guess:** *best first* keeps 97% at half the tail, and stopping early saves average time more than tail.
+
+**Closed by its own mark (27 December, 02:08 UTC, the three picking lots, 16,304 boards).** No limit is worth having. One four-ahead look costs about 10,000 boards, so a limit at half the tail (16,000) keeps 1.5 ± 24% of that round's gain, and 32,000 keeps 56 ± 17%. The gain is in the slow moves. Of the three ways, only stopping when 1% ahead is any use: with no limit it keeps 93 ± 16% for 21% fewer boards, but its slowest 1 in 100 are only 28% shorter. The other three lots are unread.
+
+**A new idea from the same boards, `late25`, fixed here before those three lots are read.** Look four ahead only where few pieces are left: `g12-4` with 25 or fewer to come, `third12` (its first two rounds alone) from 26 to 50, `taught90` before. On the picking lots it keeps 83 ± 5% of `late50`'s gain over `taught90`, with 41% of its slowest 1 in 100 and 57% of its boards with 50 or fewer to come. It was the pick of seven places to change over, so that's flattered.
+
+- **Read once on the other three lots.** Worth games if it keeps at least 75% of the gain there with at most half the slowest 1 in 100. Otherwise it's closed too.
+- **Then games:** 20,000 development deals from 56,000,000, where `taught90` and `late50` have played, and times by turns. Worth telling as the choice for a phone if it leads `taught90` there by over two errors.
 
 ## Perfect tens: 17 ms a move spent where the gain is, on paper (fixed 26 December, 23:39 UTC, before any of it was scored)
 

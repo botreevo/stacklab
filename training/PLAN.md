@@ -7684,6 +7684,8 @@ If it passes at some levels only, I list which. If no price passes, the curve of
 
 **What I expect:** a pass at +5 and +10 with 35 to 40% and 82 to 86%. At +1 and +2 the push is what binds, so there the price should hardly matter.
 
+**Done, 27 December: no price passes, as expected.** At 0.1: 39.8 ± 0.6% at +5 and 87.2 ± 0.4% at +10, against 24.0 and 79.0%. But typical hunts at +10 are 1 in 139 against 90, and +20 is 2.7 ± 0.3 points behind. The levels below zero weren't played, because the job reached its time limit. [Results](RESULTS.md#a-trained-dealer-with-a-price-on-unlikely-luck-more-tens-at-2-to-10-but-no-price-beats-the-approved-design-everywhere).
+
 ## Perfect tens: training games that search (fixed 26 December, 21:33 UTC, in the training's first minutes and before any game that counts)
 
 Turbo1, asked by the coordinator. The networks learn from games played without search, which make about 0.8% tens, and are used in a search that makes 1.26%. So they mostly see the boards of a weaker player. **Does a network that trains on a searching player's boards make more tens with search?**

@@ -8491,6 +8491,20 @@ For a session with none of my context. Paths are from `training/`; "the store" i
 | Learning from what the search has worked out | [Plan](#perfect-tens-learning-from-what-the-search-has-worked-out-fixed-27-december-0145-utc-after-60-updates-to-time-it-and-before-any-training-that-counts), `KINDS=lesson BELIEVE=10 tools/tenseek.sh`. [Passes its first reading](RESULTS.md#learning-from-what-the-search-works-out-2-more-perfect-tens-waiting-for-its-confirmation); the confirmation is being played |
 | Training games that wander | [Plan](#perfect-tens-training-games-that-wander-fixed-27-december-0210-utc-while-the-first-part-tetrises-was-training-and-before-any-training-for-tens), [`tools/tenwander.sh`](tools/tenwander.sh). Unread at this writing |
 
+## How the two-network dealer shares its push (fixed 27 December, 11:50 UTC, before any of these hunts by it)
+
+By Turbo2, asked by the coordinator. Research for target B, nothing for the app. No training here.
+
+**The question:** the [full-push dealer](RESULTS.md#spending-the-levels-full-push-on-likelier-pieces-it-works-from--2-to-20-and-misses-its-mark-at--5-by-a-hair), made of two networks, passed at seven of eight levels, but its marks were about averages. Does each hunt get about the level's push, or do a few hunts take most of it, as they do with [the single network at -10](RESULTS.md#one-trained-network-at-every-level-from--10-to-20-the-push-is-right-on-average-but-at--10-most-hunts-get-less-bad-luck-than-at--3)? And how much of the push does a weaker player get?
+
+- **The hunts:** those the approved design and the single network have already played, so all three dealers can be compared deal for deal, and only this one has to play. 5,000 a level from 1,270,000 at +1, +2, +3, +5, +10 and +20, and 2,000 at -10, -5, -3, -2 and -1. The dealer was finished before those hunts existed, and nothing is chosen on them. Its eight counted levels are the ones that matter. -10, where it's known to fail, and -3 and +3 are there to compare.
+- **The weaker player:** 1,000 hunts a level from 1,275,000, taking any landing at all on 5 moves in 100, as before.
+- **Read, for each level and dealer:** the middle hunt's own push, against the level's; the share of all push that the top tenth of hunts take; and the push spent with the weaker player, against the level's.
+- **The check that it's the same dealer:** 2,000 of its old hunts at -5, from 1,260,000, have to give the published push of 0.2061 and typical 1 in 2.499. One batch each of the others' stored hunts has to come out the same, hunt for hunt.
+- **No pass or fail.** The marks for a new network come after this, and before any training.
+
+**What I expect:** below 0, an even share, as `small-1.bin` has no price to make it stop. Above 0, much like the single network: the middle hunt near the level's push, and a weaker player getting about half.
+
 ## Handover from Turbo5 (27 December)
 
 For a session with none of my context. Paths are from `training/`. Nothing of mine is running, and nothing here is for the app: the approved design stays until Andrew says which rule it is.

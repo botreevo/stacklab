@@ -11066,6 +11066,53 @@ No search, taught by finished players. [The shares](results/shared-layers/third-
 
 The games and searches are those of the section above. Endless adds up two replay seeds, 184,000 last-stage replays for the shared pair. Data: [340](results/shared-layers/played-340.csv.gz), [tens](results/shared-layers/played-tens.csv.gz), [endless](results/shared-layers/played-endless.csv). [Networks](models/shared/played). Code: [`src/together.h`](src/together.h), [`tools/together.sh`](tools/together.sh).
 
+## Principles a person can use at a 40% trick rate: the first three hold, and a tradeoff
+
+**Six networks, each trained on its own, agree on four simple rules on boards the rules weren't made from, and playing on from the rule's landing does better.** 27 December. Rules and marks were fixed first, in [PLAN.md](PLAN.md). A and B have 115,670 weights, C 318,862, D 37,238, E 37,034 (rows only), F 13,342. A trick is four lines at once.
+
+| Rule | Pairs on 36,000 boards | Each network agrees | All six | Tricks gained in 100 pieces, strong play | Topped out, rule v other, 30% careless moves |
+|---|---:|---:|---:|---:|---:|
+| Keep the column beside the open one low | 9,309 | 88–93% | 84% | +0.232 ± 0.015 | 0.62% v 1.32% |
+| Tidy: wait rather than burn | 1,861 | 78–93% | 71% | +0.226 ± 0.009 | 0.07% v 0.07% |
+| Covered gap: burn above it | 5,379 | 76–86% | 70% | +0.166 ± 0.013 | 0.83% v 1.26% |
+| No slot three deep | 10,015 | 87–88% | 83% | +0.380 ± 0.017 | 0.85% v 1.38% |
+
+- **All four pass both marks.** The gains are one landing's, over 400 pairs a rule, by A, E and F, 128 playouts a landing. Each of the three gains on every rule, careless or not.
+- **Tidy: wait gains tricks only.** No difference in topping out showed.
+- **The votes that need care change little.** A and B share a recipe: as one vote, all five agree on 85, 71, 70 and 83%. Without E too, whose open column was taught, all four agree on 86, 87, 75 and 85%.
+- **Not a habit of the right-hand side.** A network that chose the left by itself (seed 93, stopped at 4,000 updates) agrees on 79, 91, 83 and 93% of up to 2,000 pairs a rule, seen in a mirror.
+- **Where they fail:** a burn that raises the ninth column with rows ready, and a slot against the ninth column with two or more rows ready. Those were found after the test and checked on the first boards.
+
+**The tradeoff: on a high, tidy stack the same network burns when it plays safer and waits when it plays greedier.** On 1,246 new pairs, burning is preferred on 60–95% by network at a 30% trick rate, 43–74% at 40% and 25–52% at 50%. On 25% of pairs at least four of the five that reach 50% go from burning to waiting, and on none do four go back.
+
+| Careless moves | Aim | The burn costs, tricks | The burn saves, points of danger |
+|---|---:|---:|---:|
+| None | 30% | 0.052 ± 0.009 | 0.001 ± 0.001 |
+| None | 50% | 0.112 ± 0.009 | -0.001 ± 0.002 |
+| 30% | 30% | 0.118 ± 0.009 | 0.005 ± 0.008 |
+| 30% | 50% | 0.147 ± 0.009 | 0.029 ± 0.014 |
+| 60%, the 846 pairs not used before | 30% | 0.162 ± 0.007 | 0.164 ± 0.023 |
+| 60%, the 846 pairs not used before | 50% | 0.177 ± 0.007 | 0.209 ± 0.029 |
+
+- **The danger took three tries.** The first two missed the mark. The third was fixed before it ran and passes at both rates. For strong play the danger still rests on the networks' own estimates, and all six call waiting more dangerous on 91–99% of pairs.
+
+**The same six at other rates,** without search, tricks a life by replay on two seeds (5 to 10% error):
+
+| | Highest rate | 30% | 40% | 50% |
+|---|---:|---:|---:|---:|
+| A | 53% | 7.2M | 3.3M | 738,000 |
+| B | 53% | 5.7M | 2.9M | 824,000 |
+| C | 54% | 3.8M | 2.1M | 479,000 |
+| D | 53% | 233,000 | 143,000 | 26,000 |
+| E | 52% | 157,000 | 81,000 | 16,000 |
+| F | 49% | 183,000 | 98,000 | not reached |
+
+D's runs at 30% came out at 31.7% and A's at 30.6%.
+
+**Limits:** networks of one kind taught by one method, and playouts by the same kind. No person has tried the rules.
+
+[Agreement](results/guide/agreement.txt), [on real choices only](results/guide/strict.txt), [one vote](results/guide/one-vote.csv), [playouts](results/guide/playouts.csv), [reasons](results/guide/whys.txt), [exceptions](results/guide/exceptions.txt) and [on the first boards](results/guide/exceptions-first-boards.txt), tradeoff [by height](results/guide/tradeheight.txt) and playouts [strong](results/guide/tradeoff-playouts.csv), [30%](results/guide/tradeoff-playouts-30-careless.csv), [60%](results/guide/tradeoff-playouts-60-careless.csv), [lives by rate](results/guide/rates-lives.csv), [rate by price](results/guide/rates-by-price.csv). Code: [`src/guideask.c`](src/guideask.c), [`tools/guide/`](tools/guide), [`tools/ratelives.py`](tools/ratelives.py).
+
 ## Networks for the TurboStack app
 
 **The network taught by the two 5x networks for NES points, `five-pair-1`, beats the app's dist5 at the app's own game by 798 ± 75 points a game, at the same search.** 4,000 fresh games, 130 lines each, the app's piece sequences; 30,300 against 29,503 points, 23.76 against 23.02 Tetrises, and it tops out in 8.5% of games against 14.4%. The files, what the app needs to run them and every figure for the app are in [app/README.md](app/README.md). [Every game](results/app/games.csv.gz), [program](src/appgame.c), [plan](PLAN.md#which-networks-should-the-turbostack-app-use-fixed-23-december-2250-utc-before-any-of-its-scores).

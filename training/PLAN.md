@@ -7871,6 +7871,7 @@ Turbo7, agreed with the coordinator. By judges of its own line [our best player 
 **The reading,** once, by [the one setting](#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc), no ending taught, 20,000 deals from 50,000,000, luck out, paired by deal. The controls are played the same way where such games don't exist.
 
 - **More tens** if the pair's mean is over two errors ahead of the controls' mean and both seeds are ahead of their own control. The error should be about 0.008 points for the luck of the deals. **Seeds differ by about 0.013 points,** as much as the gain I'd hope for, so a pass gets two more seeds before it's a claim.
+- **Changed 02:30 UTC, before any training for tens by these runs:** Turbo2 trains seeds 9 and 10 the same way from about 04:45, against Turbo8's ordinary columns 9 and 10, and all four are read together, once. It's more tens if the mean of the four is over two errors ahead of the four controls' mean, and at least three are ahead of their own control. Each control is read at 66,000 updates too. The spread between ordinary seeds comes from Turbo8, and is said beside it.
 - **Fewer** if it's behind by as much. In between it's open, and I give the range.
 
 **Does it play another way?** Said either way, as two networks that are level but different could be combined. The controls give the measure, as two ordinary seeds differ too:

@@ -8400,6 +8400,7 @@ Then a candidate for the best player, about 13 core-hours more. **All together a
 
 **3. The larger network.** It makes [2% more than the usual one at about equal training time](RESULTS.md#the-new-pruner-agrees-22-more-tens-at-about-equal-training-time), so this would be the best start if the two gains add up. From two of Turbo4's larger columns networks, each once with `KINDS=lesson` and once with `plain`, five core-hours of the usual network's time, about seven here.
 
+- **The two are seeds 7 and 10** (Turbo4, 27 December, 17:45 UTC, at about 129,000 of their 140,000 updates and before any game of theirs past 60,000). Their wells are on the right, so nothing has to be turned, and fixing them now means neither is picked by its score. The wells are looked at again at 140,000. It starts when the coordinator says so, after [the reading of the larger columns at 140,000](#perfect-tens-from-random-weights-the-larger-network-with-columns-fixed-26-december-1113-utc-before-any-of-it-was-trained) with seeds 7 and 8.
 - *Work first, about half an hour:* `tools/tenseek.sh` needs `$SHAPE` in its flags as in `tools/tenscratch.sh`. `tools/tenturn.py` only turns the usual shape, so take seeds whose well is on the right, or teach it the other one. Then `tests/tensearch.sh` with the same shape: training's search has to play `src/tentime.c`'s games move for move.
 - *Passes* if the lesson pair is over two errors ahead of the ordinary pair, both seeds ahead.
 

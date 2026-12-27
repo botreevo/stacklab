@@ -1960,7 +1960,7 @@ With this network and pruner, more search has little left to give: 2 to 3% on pa
 - **Teaching the boards where the search ends:** [once only](RESULTS.md#teaching-the-perfect-ten-network-the-boards-where-the-search-ends-most-of-the-gain-is-gone-once-it-searches). `ten-ending-4` has had it.
 - **Good boards our networks never see:** [none found](RESULTS.md#boards-made-backwards-no-route-to-a-perfect-ten-that-our-networks-miss).
 
-**Open, and cheap:** `.85` of the pruner's odds in place of `.90` [costs no tens that show](RESULTS.md#keeping-85-of-the-pruners-odds-costs-no-tens-that-show-and-saves-roughly-15-of-the-time) in `taught90` and `late50`. Not tried in `deep80-12`'s last 25 pieces, which still keep .90.
+**Open, and cheap:** `.85` of the pruner's odds in place of `.90` [costs no tens that show](RESULTS.md#keeping-85-of-the-pruners-odds-costs-no-tens-that-show-and-saves-roughly-15-of-the-time) in `taught90` and `late50`. In `deep80-12`'s last 25 pieces [it costs none either](RESULTS.md#keeping-85-of-the-odds-in-the-last-25-pieces-too-no-tens-lost-and-the-slowest-moves-are-18-shorter), and shortens the slowest moves by 18%.
 
 **Not started, written up as proposals:** [a forced habit, and training from backwards boards](#if-anyone-takes-this-up-two-proposals-nothing-started-27-december).
 
@@ -8637,6 +8637,10 @@ By Turbo2: the question Turbo6's handover left open. `deep80-12` looks at the ne
 2. **Then tens,** on the first 20,000 of the development deals from 56,000,000 that `deep80-12` has played, luck out the sturdy way. **It keeps the tens** if the 95% range of the difference stays above -0.026 points, the mark `deep80-12` itself had to meet. No confirmation on fresh deals unless someone wants the player.
 
 **What I expect:** 5 to 10% off the average, as only a quarter of the moves change, and no loss that shows.
+
+**Timed 17:37 UTC:** 3.6% off the average, 18% off the slowest move in 100, so the games were played.
+
+**Done, 27 December, 18:53 UTC: it keeps the tens,** -0.0003 ± 0.0042 points against a mark of -0.026 ([result](RESULTS.md#keeping-85-of-the-odds-in-the-last-25-pieces-too-no-tens-lost-and-the-slowest-moves-are-18-shorter)). It takes no fresh deals of its own, and goes into the next player that's confirmed.
 
 ## Handover from Turbo5 (27 December)
 

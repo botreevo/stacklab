@@ -711,6 +711,22 @@ To play it: `late50` in place of `taught90` in the commands of the section on th
 
 Program: [`src/tenback.c`](src/tenback.c). Reading: [`tools/tenback/`](tools/tenback/). Output: [the made boards](results/tens/backwards/read.txt), [our own](results/tens/backwards/ours.txt). The boards and games are in the shared store as `turbo6/backwards-boards.tgz`.
 
+### Keeping .85 of the odds in the last 25 pieces too: no tens lost, and the slowest moves are 18% shorter
+
+**`deep80-12` keeps its perfect tens when it searches a little less in the last 25 pieces: -0.0003 ± 0.0042 points (95%) on 20,000 development deals.** 27 December, Turbo2. The average move is only 3.6% shorter, but the slowest move in 100 comes down from 67 to 55 ms. [Marks fixed beforehand](PLAN.md#perfect-tens-85-in-deep80-12s-last-25-pieces-fixed-27-december-1721-utc-before-any-timing-or-game).
+
+| Player | Tens, luck out, 95% | Average move | Median | Slowest in 100 |
+|---|---:|---:|---:|---:|
+| `deep80-12` | 1.362 ± 0.022% | 10.5 ms | 4.4 ms | 67 ms |
+| `deep80-12-85` | 1.362 ± 0.022% | 10.1 ms | 4.3 ms | 55 ms |
+
+- **What changes:** with 25 or fewer pieces to come it looks at next pieces' landings until .85 of the pruner's odds are covered, not .90. Before that it's the same player.
+- **19,714 of the 20,000 games came out the same,** so the difference is known far better than either rate.
+- **Times** are the mean of two turns each on 250 games, one at a time on a quiet machine. This machine is slower than the one that gave `deep80-12` 7.8 ms, so only the comparison counts.
+- **Not confirmed on fresh deals,** and it won't be for this alone. It can go into the next player that is.
+
+[Times](results/tens/pruner/last25-85-times.csv). Games: `turbo2/ten-deep80-12-85-56m.tgz` in the store.
+
 ### Keeping .85 of the pruner's odds costs no tens that show, and saves roughly 15% of the time
 
 27 December, 04:32 UTC, Turbo3 with Turbo2. The search drops the replies the pruner thinks least likely to be best, once it has kept a share of the odds: .90 until now. **With .85, `ten-ending-4` makes as many perfect tens as before, as far as 20,000 deals can show, both as `taught90` and as `late50`.** [The plan and the mark](PLAN.md#does-ten-ending-4-lose-anything-by-keeping-85-of-the-pruners-odds-fixed-27-december-0030-utc-before-any-of-its-games-or-times), at most one error behind, came first. These are development deals, from 50,000,000, paired. ± is one standard error.

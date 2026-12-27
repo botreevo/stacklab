@@ -1,4 +1,4 @@
-"""The tradeoff rule as a program. python3 tradeoff.py TAG pairs | read
+"""The tradeoff rule as a program. python3 tradeoff.py TAG first | pairs | read
 pairs: finds them in TAG/all.bin and writes TAG/t-pairs.npy and TAG/t-all.bin, the boards to ask about. read: how each network chooses at 30, 40 and 50%, from TAG/t-NAME-RATE.bin"""
 import sys
 from feats import *
@@ -20,8 +20,10 @@ def find(a,off,land):
     return np.array(P)
 if __name__=='__main__':
     tag,what=sys.argv[1:3]
-    if what=='pairs':
-        a,off,land=allof(tag,'all.bin','land.bin');P=find(a,off,land);print(len(P),'pairs on',len(a),'boards');P=P[np.random.default_rng(7).permutation(len(P))[:1500]];a[P[:,0]].tofile(f'{tag}/t-all.bin');np.save(f'{tag}/t-pairs.npy',np.stack([P[:,0],P[:,1]-off[P[:,0]],P[:,2]-off[P[:,0]]],1))
+    if what=='first': # keep only the boards that can count, to save listing the rest
+        a=np.fromfile(f'{tag}/all.bin',A);b=F(a['rows']);np.savetxt(f'{tag}/boards.txt',[len(a)],'%d');k=(b.gaps==0)&(b.run>=4)&(b.top>=10);print(k.sum(),'of',len(a),'boards');a[k].tofile(f'{tag}/some.bin')
+    elif what=='pairs':
+        a,off,land=allof(tag,'some.bin','land.bin');P=find(a,off,land);print(len(P),'pairs on',len(a),'boards');P=P[np.random.default_rng(7).permutation(len(P))[:1500]];a[P[:,0]].tofile(f'{tag}/t-all.bin');np.save(f'{tag}/t-pairs.npy',np.stack([P[:,0],P[:,1]-off[P[:,0]],P[:,2]-off[P[:,0]]],1))
     else:
         a,off,land=allof(tag,'t-all.bin','t-land.bin');P=np.load(f'{tag}/t-pairs.npy');x=off[:-1]+P[:,1];y=off[:-1]+P[:,2];head=np.zeros(off[-1]*3+len(a),bool);head[off[:-1]*3+np.arange(len(a))]=True;import os
         D={}

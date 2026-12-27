@@ -7986,6 +7986,10 @@ Turbo7, asked by the coordinator. In [the searching training games](#perfect-ten
 - **The controls:** Turbo1's searching pair was hampered in the same way, so it isn't a fair control. Its ordinary pair is, as its training doesn't search. So the mark is against the ordinary pair, at equal core time. What the lessons do alone can only be said if Turbo1 trains a searching pair again with 10.
 - **My drift check was wrong as well.** It ran with the app's own limit on claims, so boards over that counted as nothing, and it looked level when it wasn't quite: at 18,000 updates the average claim was 1.31 and 1.29%, still rising. It never came near 1.80%. It's mended, and the empty board's claim is now looked at beside the average.
 
+**Which network is read (fixed 06:25 UTC, at 10,000 updates and before any game):** the one at 34,000 updates of each seed. Turbo1's searching pair made 35,000 in five hours and an update here takes 1.4% longer, so that's 34,500, and the last one saved before it. If its new searching pair ends at another number, that comparison is said to be off by as much.
+
+**With the limit at 10 there are no jumps:** at 4,000 to 10,000 updates both seeds give the empty board 0.85 to 0.93%, and the 20,000 boards 1.24 to 1.29% on average where `deep90` made 1.80%.
+
 **When it may stop early:** a network is kept every 1,000 updates. When Turbo1's pairs are read, about 04:00 UTC, and the searching pair is behind its ordinary pair by over two errors, I stop and rethink with the coordinator. If it's level or ahead, this goes on.
 
 **What it can't say:** two sets of deals from one network, so the ± covers the luck of the deals and not how such runs vary.

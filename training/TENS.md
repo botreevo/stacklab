@@ -152,7 +152,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 83,000,000 | Turbo7: untidy, lucky and wrecked starts for the shown chance of `deep90`, to 83,319,999, and `ten-careless-1`'s games for it, 83,400,000 to 83,403,999 |
 | 84,000,000 | Turbo7: no-search games of the candidates for the app's networks, to 84,039,999 |
 | 84,210,000 | Turbo7: 139 landings the app's candidates call likely, 800 games each, to 84,210,138 |
-| 94,000,000 | Turbo6: games played on from boards made backwards, to 97,999,999 |
+| 94,000,000 | Turbo6: games played on from boards made backwards, to 95,999,999 |
 
 **The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.
 

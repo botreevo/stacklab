@@ -1981,7 +1981,7 @@ At 10 to come it costs nothing, as the player counts such boards out. The questi
 **1. Is the network wrong, against its own boards?** Claims are off everywhere, and boards picked for a low claim beat it by luck. So the comparison is with our own boards at the same pieces to come and the same claim: those of `deep80-12`'s 40,000 games from 56,000,000, whose ends are known.
 
 - *With 10 to come:* 3,000 reverse-made boards, the empty one left out, exact chance against claim, beside ours.
-- *With 12 to 40 to come:* 12,000 boards, a third each way, each played on four times by `deep80-12` without its floor (which gives up where the network sees nothing), luck out. What it makes is a floor on what the board is worth, as the player is as blind as its network.
+- *With 12 to 40 to come:* 6,000 boards, a third each way, each played on twice by `deep80-12` without its floor (which gives up where the network sees nothing), luck out. What it makes is a floor on what the board is worth, as the player is as blind as its network.
 - **Kinds are found on one half and counted on the other:** a small tree on what can be seen (covered cells, overhangs, a ready Tetris over a hollow, where the well is, a second well, height, roughness), on made over claimed against ours. Overhangs, and ready Tetrises over a hollow, are kinds of their own whatever the tree says. A kind is **undervalued** if, on the half that didn't find it, with 300 boards or more, it makes over 1.25 times what our boards make at equal claims, by over three errors.
 
 **2. Can we get there?** On 40,000 boards of our own games with 11 or more to come, a random piece each: how often some landing makes an undervalued kind, what the network thinks that loses, and what's left of the loss once the claim is put right by the kind's measured factor. **It matters if** putting it right would change landings worth 1% of the tens or more, added up over a game as for the search settings.
@@ -1990,7 +1990,8 @@ At 10 to come it costs nothing, as the player counts such boards out. The questi
 
 - **If 2 or 3 says yes:** training with such boards among the starts, about 10 core-hours a network, two seeds and two controls, planned on its own. Starting half the games part-way made 2.9% fewer tens before, but those were boards of the networks' own kind.
 - **If neither does,** no big route of these kinds is being missed. Boards further back than 40 aren't covered, and a kind that only the blind steps could make is covered thinly.
-- **Seeds:** 94,000,000 to 97,999,999 for the games played on. Boards share their pieces three or four at a time, across the kinds.
+- **Seeds:** 94,000,000 to 95,999,999 for the games played on. Boards share their pieces three at a time, one of each way.
+- **Changed at 05:29 UTC, before any board that counts,** after 75 trial boards on the timing deals: without the floor a game takes over a second, four times what I had allowed. So 6,000 boards twice, not 12,000 four times. The blind ones go back only to 20 to come, as those from further back hardly ever make a ten.
 - **When:** after the fresh games of `deep80-12`, about 5 core-hours.
 - **My guess:** undervalued kinds, certainly. Under 1% by single landings, as our own boards rarely come near them. Whether 3 says yes I don't know.
 

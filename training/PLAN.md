@@ -7726,6 +7726,12 @@ And both curves must be smooth, with tens rising from each level to the next. If
 
 **What I expect:** a pass, with more tens than the approved design up to +5 and about as many or a few points fewer at +10 and +20. A rule with no purse has already come close to this: [at the approved design's push](RESULTS.md#a-limit-on-how-unlikely-a-hunt-is-against-the-same-push) it made 30% at +5 and 69% at +10 with likelier pieces at every level.
 
+**After the first look, 02:25 UTC, before any new hunt.** Above 0, `priced-1.bin` could already spend the push with likelier pieces than the approved design's. Below 0 it couldn't: once a ten is out of reach nothing more is worth paying for, and at -5 it spent 0.042 to 0.056 of 0.2125 with purses up to twice the level's. So a new network trains on the same hunts with prices below 0 down to a millionth, and purses up to level 26's (`LEAST=1e-6 PURSE=11`, `results/luck/trained/full-1.bin`). On the development hunts it spends the push on both sides.
+
+- **Price above 0:** 0.19 / (1 + (level/15.7)^3).
+- **Purse above 0:** the level's own, 100 x (0.0425 x level)^2, times (1 + 1.186 / (1 + level/5.54)^2.3)^2.
+- **Below 0** the price is a constant near nothing, and the purse is still being set. At 0 the purse is empty from either side, so the deal goes smoothly to an even one.
+
 ## Perfect tens: training games that search (fixed 26 December, 21:33 UTC, in the training's first minutes and before any game that counts)
 
 Turbo1, asked by the coordinator. The networks learn from games played without search, which make about 0.8% tens, and are used in a search that makes 1.26%. So they mostly see the boards of a weaker player. **Does a network that trains on a searching player's boards make more tens with search?**

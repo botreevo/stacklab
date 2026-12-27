@@ -5534,6 +5534,59 @@ setsid nohup tools/lowratecause.sh /tmp/cause > /tmp/cause.log 2>&1 &
 - **It informs the next step and rescues nothing:** the network has already missed at 40%.
 - About 5 core-hours.
 
+**The three short runs are done (27 December, 09:20 UTC): not settled, leaning towards the mix of games.** Lives without search, seeds 175 to 178 ([every life](results/every-rate/cause-lives.csv)):
+
+| Run | At 40%, Tetrises a life | Against `now` | Against the parent | At 60% | Against `now` |
+|---|---:|---:|---:|---:|---:|
+| now | 2.08M | | 0.65 (0.56–0.74) | 51,700 | |
+| half | 2.59M | 1.247 (1.09–1.43) | 0.81 (0.71–0.92) | 49,700 | 0.96 (0.88–1.05) |
+| only | 2.79M | **1.34 (1.17–1.54)** | 0.87 (0.76–1.00) | can't play it: 47% at most | |
+| before the three | 2.47M | 1.19 (1.03–1.37) | 0.77 (0.67–0.88) | 71,200 | 1.38 (1.26–1.51) |
+| the parent | 3.21M | 1.54 (1.34–1.77) | | | |
+
+- **By the marks:** `only` beats `now`. `half` has 1.247 where 1.25 was asked, so it's unsettled, and I don't round it up. To the letter that's "only `only` beats it", which would point to size. But `half` misses by a hair, so it can't be read as "more low-rate games don't help" either.
+- **Why I lean towards the mix:** `only` gives the whole network to low rates and is just 1.08 times `half` (0.95–1.23). So most of what can be won here comes with half the games, at a cost at 60% that doesn't show.
+- **The rates aren't quite level.** `now` played at 39.79% and `half` at 40.12%, in `now`'s favour. Half a point is worth about 7%, so at equal rates `half` would be a little over the mark. Worked out after seeing the lives, so it doesn't count.
+- **Neither cause explains the whole gap.** Even `only` stays behind the parent.
+- **All three started by losing play,** as every restart here has: `now` is worse than what it started from, at 60% by more. 1,250 updates of falling rate are too few to win it back; the long run's 12,500 did.
+- One training seed each. The first price search for `only` just missed 40% and stopped. The tool now looks a little wider when that happens, which changes none of the other rows.
+
+### The long run proposed for 15 to 64% (written 27 December, 09:25 UTC; not approved, not started)
+
+**The fix: half of all training games at 1 to 10 million Tetrises a life, half as before.** The same network, size and trainer. It's proposed ahead of a larger network because `half` already shows most of the gain, 60% keeps level, and it costs about a tenth as much to try: a larger network needs a new start, a new parent and more time a move.
+
+- **What I expect:** the finished network has 0.77 of the parent's life at 40% with search. Times 1.25 that's about 0.96, with a wide range (0.8 to 1.1). The mark needs a measured ratio of about 0.98, so **my guess is a little under an even chance**.
+- **Training:** from `every-rate-long`, 50,000 updates, the rate falling over the last 12,500, `RAMP=200`, `NEAR=.5,1e6,1e7`, seed 4, a copy every 2,500. One run, no choosing between copies.
+- **Read in this order, stopping at the first miss:**
+
+| Step | Against | Passes if |
+|---|---|---|
+| 1. Without search, seeds 175–178 | the parent at 40%, the network it started from at 60% | at least 0.9 at each |
+| 2. 40% with search, seeds 131–140 | the [parent's stored lives](results/tetris-steady40-54-long-record-lives.csv), 37.7M | the 95% range is all above 0.87 |
+| 3. 60% and 64%, each, seeds 171–174 | `high-dial-1`'s stored lives, [60%](results/two-networks/H60.csv) and [64%](results/two-networks/H64.csv) | at least 0.9, and the range reaches 1 |
+| 4. 20% and 30% together, seeds 171–174 | the parent, [stored at 20%](results/two-networks/L20.csv), played beside it at 30% | at least 0.87, and the range reaches 1 |
+
+- **Steps 2 to 4 are the marks of the first long run,** unchanged. Step 1 is new and only saves computing: with and without search, the finished network had the same 0.77.
+- **Pooling:** inverse variance in logs over the seeds, the ratio's error from the replays of both. In step 4 the two rates' log ratios are pooled the same way.
+- **A miss ends it.** No longer run, no second seed, no other copy. Then size is the next question.
+- **Settings for each rate, fixed before any life there:** the price that gives the rate over 2M pieces, within a quarter of a point; then `DEEP` where the time a move is 0.97 to 1.03 of the reference's by turns, 20 rounds or more on an idle machine. If the rate over all seeds is over half a point off, the price is put right and that rate is played again.
+
+**Commands,** from `training/`, on four cores. `W` is a folder that outlives a restart, not `/tmp`:
+
+```bash
+setsid nohup tools/lowratelong.sh train $W >> $W.log 2>&1 &
+tools/lowratelong.sh gate $W
+tools/lowratelong.sh rate $W 40 5436000000 -11.7 7200001
+tools/lowratelong.sh turns $W 40 5436000000 -11.7 20
+tools/lowratelong.sh lives $W 40 5436000000 -11.7 131,132,133,134,135,136,137,138,139,140
+```
+
+- **Prices to try first,** the finished network's own: 40%: 5,436,000,000 with -11.7. 60%: 47,700,000 with -8.3. 64%: 8,200,000 with -7. 30%: 18,200,000,000 with -12.5. 20%: 46,000,000,000 with -12.8. Those three come from two tries each or fewer, 2M pieces a try, and no times: it played at 63.3% at 12,000,000, 64.3% at 7,000,000, 32.1% at 14,000,000,000, 34.9% at 10,000,000,000 and 21.4% at 40,000,000,000. A dearer life lowers the rate; use a new stream number for each try.
+- **At 30%** the parent plays too: `tools/lowratelong.sh parent30 $W 171,172,173,174`.
+- **Checked:** the training line stopped after 300 of 700 updates and given again made the same network to the last byte as one never stopped, on one core. `rate` and `turns` ran on the finished network (`NETWORK=file`). The long run itself hasn't been started.
+- **After a restart or a crash,** give the same line again. Training goes on from `W/long/resume-4.bin`, saved every two minutes, and `lives` keeps finished seeds and pieces of work. After a restart of the machine, first set `/sys/kernel/mm/transparent_hugepage/enabled` to `always`, or it runs slower. Keep a waiting background task on it, as a session that sleeps may lose its machine, and copy `resume-4.bin` and `log-4.csv` to the store every half hour.
+- **Cost in core-hours:** training 10 (2.5 hours), step 1 about 3, step 2 about 26 with its price and times, step 3 about 13, step 4 about 13. So 13 if it stops at step 1, 39 at step 2, **about 65 if everything passes**.
+
 ## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)
 
 Andrew's decision: train the perfect-ten network all the way to the end, even where the game is solved, so that the app can use it alone. It was never taught boards with one Tetris to make and ten pieces or fewer to come, because a table of exact chances covered those. Playing without the table it makes 0.40% of its tens at luck 0, against 0.544% with it.

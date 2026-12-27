@@ -151,6 +151,9 @@ int main(int argc,char**argv){
 #endif
 #if TENSEARCH
   if(r==end)printf("searched,%d,%.4f,%.4f\n",r,(double)seekLooked/seekMoves,(double)seekOther/seekMoves); // share of moves searched, and played otherwise than without
+#if TENLESSON
+  if(r==end){double m=lessonSum/lessons;printf("lesson,%d,%.4f,%.4f,%.4f\n",r,(double)lessons/((end-done)*(double)N),m,sqrt(lessonSquares/lessons-m*m));} // share of boards, what looking further adds to the logarithm, and its spread
+#endif
 #endif
 #if LOOK
   if(r==end)printf("look,%d,%.2f,%.2f\n",r,(double)lookedAt/((end-done)*(double)N*7),(double)replyValues/lookedAt/7); // landings a piece, replies a landing and piece

@@ -1,6 +1,6 @@
 # The app's chance of a perfect ten: ten-ending-4 and ten-careless-1, averaged
 
-**Not for merging until the strengths are in.** The networks and the curves are done. Luck's strengths for them are being fitted, and those of `../ten-both` don't fit these networks.
+**Complete: networks, curves and luck's strengths go in together.** The strengths of `../ten-both` don't fit these networks.
 
 ## Whose chance it is
 
@@ -58,7 +58,7 @@ Chance given up: 3,951 boards, a quarter each from strong play, overhangs, untid
 1. **The second network's file.** `makeTenLuck(ten-ending-4's bytes, pruner, ten-careless-1's bytes)`. The claims are averaged, so their order doesn't matter.
 2. **`far` and `near`** of `curves.json`, on the same grid as before. Only the rows from 9 to come are new. Those for 3 to 8, which nothing uses, are the old ones.
 3. **The cap stays.** On 3.6 million boards the averaged claim never came over 0.73 of it.
-4. **Luck's strengths,** still to come. Luck goes by the claims without the curves, so these curves don't change it.
+4. **Luck's strengths:** [`strengths.csv`](strengths.csv), with the first piece's odds at each level, in place of `../ten-both`'s. Luck goes by the claims without the curves, so these curves don't change it. On fresh hunts, 1,000 or more a level, the push is within 1.7% of what's set at every level from +1 to +20, and 0.7 to 2.5% under from -1 to -10. -11 to -20 are from the fit alone, as before. Above +7 they're within 1.5% of the present pair's; below 0 they're 11 to 19% stronger. [Every level](../../results/luck/strengths/ten-deep90/levels.csv).
 
 `node check.js` holds `ten-luck.js` to `boards.json`: 161 boards, 24 of them overhangs from held-out games. The fields are [`../ten-both`](../ten-both/README.md)'s, but `raw` is `ten-ending-4`'s own output, `raw2` `ten-careless-1`'s, and `shown_before` what `../ten-both` shows.
 

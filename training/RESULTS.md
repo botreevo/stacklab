@@ -647,9 +647,27 @@ From networks of about 10 core-hours, three ways to go on, two seeds each, judge
 - **The boards promised half as much,** 2.3%. They're good for picking a setting, and poor at saying what it will gain.
 - **No wild claims** in these 80,000 games, with `BELIEVE=1.5`. The largest luck of a single piece with over 11 to come was a plain 0.009.
 - **The machines agree:** Turbo5 played 15,000 of the deals. 250 stored games of each player came out the same on its machine first.
-- **Next:** [most of this gain at 5 ms](PLAN.md#perfect-tens-most-of-the-deep-searchs-gain-at-5-ms-a-move-written-26-december-2000-utc-before-deep90s-confirmation-was-read).
+- **Since then:** [about three quarters of this gain at 4.4 ms](#the-best-quick-player-1319-at-44-ms-a-move).
 
 To play it: `deep90` in place of `taught90` in the commands of the next section. Data: [these deals](results/tens/pruner/deep-64m.csv), [the sturdy way](results/tens/pruner/deep-64m-sturdy.csv), which gives the luck-out figures, [the first 40,000](results/tens/pruner/deep-56m-sturdy.csv), [times](results/tens/pruner/times-deep.csv).
+
+### The best quick player: 1.319%, at 4.4 ms a move
+
+27 December, 01:47 UTC, Turbo6 with Turbo2. **Searching deeper only for the last 50 pieces gives 3.0 ± 0.8% more perfect tens for 1.7 times the time.** That's about three quarters of what [the strongest player](#the-strongest-perfect-ten-player-1338-at-17-ms-a-move) gains, in a quarter of its time. [The plan](PLAN.md#perfect-tens-most-of-the-deep-searchs-gain-at-5-ms-a-move-written-26-december-2000-utc-before-deep90s-confirmation-was-read) and the mark, a lead of over two errors, came first, and the 60,000 fresh deals from 65,000,000 were read once. ± is 95%.
+
+| Same network and pruner | Perfect tens, luck out | Luck left in | Average move | Median move | 1 in 100 over | Pieces for each, with restarts |
+|---|---:|---:|---:|---:|---:|---:|
+| `taught90` | 1.278 ± 0.012% | 1.279 ± 0.027% | 2.7 ms | 1.5 ms | 11 ms | 5,090 ± 44 |
+| **`late50`** | **1.319 ± 0.012%** | 1.297 ± 0.027% | 4.4 ms | 1.6 ms | 46 ms | **4,936 ± 42** |
+| Difference, same deals | **+0.038 ± 0.010 (7.8 errors)** | | | | | -154 |
+
+- **Both halves of the deals agree:** +0.035 ± 0.014 and +0.042 ± 0.013. The difference is measured deal by deal, so it isn't exactly the gap between the two rows.
+- **What it does:** it plays as `taught90` until 50 pieces are left. Then it follows the best 8 landings, not 5: three pieces ahead where they're within 12%, and four where they're within 4%.
+- **Its slowest moves are slower,** 46 ms for 1 in 100 against 11, and practically all of them come with 50 pieces or fewer left.
+- **`deep90` is still the strongest.** It led `taught90` by 0.051 ± 0.017 on its own fresh deals. The two haven't met on fresh deals, so "three quarters" is rough.
+- **No wild claims** in these 120,000 games, with `BELIEVE=1.5`. The largest luck of a single piece with over 11 to come was 0.008.
+
+To play it: `late50` in place of `taught90` in the commands of the section on the pruner, below. Data: [these deals](results/tens/pruner/late-65m.csv), [the sturdy way](results/tens/pruner/late-65m-sturdy.csv), which gives the luck-out figures, [the 20,000 deals it was picked on](results/tens/pruner/late-56m-sturdy.csv), [times by turns](results/tens/pruner/times-where.csv). The times in the first file aren't by turns, so don't use them.
 
 ### A pruner that knows tens: 4.4% more perfect tens in the same time, or a little more in half
 
@@ -9147,6 +9165,27 @@ With Zen #38: [every level](results/luck/app-levels.csv), [every game](results/l
 
 [Levels -4 to 6, and 10](results/luck/dealt-100-pieces.csv). [`tools/luckdealt.sh`](tools/luckdealt.sh), [`src/dealtbest.c`](src/dealtbest.c) for whole games, not run.
 
+#### By judges of its own line, our best player gives up only about 2% of its tens
+
+**Added up over a game, `deep90`'s choices give up 2.2 ± 0.9% of the chance, `taught90`'s 3.6 ± 1.1% and `taught50`'s 6.6 ± 1.5%. The same network with no search gives up about 44 ± 6%.** 27 December, Turbo7. So looking still deeper with today's networks has perhaps 2 to 3% left, and larger gains need networks that play differently.
+
+**The judge shares their habits.** It's a search four pieces deep that ends in another network of the same line. It says what deeper search would change, not what's true. A mistake that all of these networks make doesn't show here. The networks from random weights made 5% more tens than the line before, and [judges of that line couldn't see why](#why-do-the-networks-from-random-weights-make-more-perfect-tens-not-from-truer-values-among-good-landings).
+
+| Pieces to come | Boards | No search | `taught50` | `taught90` | `deep90` |
+|---|---:|---:|---:|---:|---:|
+| 81 to 100 | 295 | 0.35% | 0.077% | 0.043% | 0.015% |
+| 61 to 80 | 313 | 0.46% | 0.062% | 0.037% | 0.015% |
+| 46 to 60 | 163 | 0.57% | 0.084% | 0.041% | 0.017% |
+| 31 to 45 | 121 | 0.44% | 0.057% | 0.012% | 0.022% |
+| 21 to 30 | 63 | 0.77% | 0.019% | 0.019% | 0.000% |
+| 12 to 20 | 41 | 0.52% | 0.169% | 0.112% | 0.112% |
+
+Chance given up a move, on 996 boards from strong play, with the app's next pair at the end of each search. Each stretch rests on few boards: [the errors](results/tens/app-new/lost-by-pieces.csv) are a third to all of the figure. Below 12 to come isn't counted. The landings compared are those that some network or player had among its best.
+
+- **Teaching the ending further back wouldn't show.** From 12 to 20 to come `taught90` gives up about 1.0 ± 0.9% in all, so that plan was dropped before any training.
+- With as many boards with overhangs beside them it's 3.2, 6.0, 7.9 and 57%.
+- The boards were judged for another question, and this reading of them wasn't planned beforehand. By [`tools/tenlost.py`](tools/tenlost.py); the judged landings are in the shared store as `turbo7/overhang-search-judged.tgz`.
+
 #### The app's chance goes by `ten-ending-4` and the careless network, and shows what our best player makes
 
 **The app's next pair, `ten-ending-4` and `ten-careless-1` averaged, tells landings apart better than any other choice and shows what happens to within 1%.** 27 December, Turbo7. Over 40,000 held-out games of `deep90` it shows 1.818% on average, and 1.818% happened. The pair the app has shows 1.550%. The files are in [`app-luck/ten-deep90`](app-luck/ten-deep90/README.md).
@@ -9269,6 +9308,29 @@ Same deals for both, 75,000,000 on, each led by its own favourite landings witho
 - **Without a search only.** The hunter searches, which should catch many of the blunders if that's what they are.
 
 [Counts](results/tens/app-new/early.csv), [its hunts](results/tens/app-new/early-alone.csv.gz), [the present network's](results/tens/app-new/early-present.csv.gz), [`tools/earlyloss.py`](tools/earlyloss.py).
+
+#### Luck in hunts by the app's next pair: within 1.7% of the set push
+
+**With its own strengths the next pair, `ten-ending-4` and `ten-careless-1` ([`app-luck/ten-deep90`](app-luck/ten-deep90/README.md)), deals within 1.7% of the set push at every level from +1 to +20, and 0.7 to 2.5% under it from -1 to -10.** 27 December, Turbo7. The mark was 3% or two errors. The rule for luck is the approved one, unchanged.
+
+| Level | Push, the next pair, % off | Push, the present pair, % off | Tens, the next pair, % | Tens, the present pair, % | Difference |
+|---:|---:|---:|---:|---:|---:|
+| +1 | +0.6 | +1.0 | 3.3 | 3.3 | +0.1 ± 0.3 |
+| +3 | +0.4 | +0.3 | 10.5 | 8.4 | +2.1 ± 0.8 |
+| +5 | +0.1 | -0.5 | 27.1 | 27.2 | -0.1 ± 0.6 |
+| +7 | -0.1 | -0.3 | 48.7 | 51.7 | **-2.9 ± 0.8** |
+| +10 | +1.4 | +0.6 | 84.6 | 83.5 | +1.2 ± 1.3 |
+| +12 | +0.4 | +0.6 | 93.1 | 93.6 | -0.5 ± 0.5 |
+| +20 | -0.8 | +0.7 | 99.8 | 99.7 | +0.1 ± 0.2 |
+
+4,000 hunts a level at +5, +7 and +12, 1,000 at the others, the same deals for both from 760,000, played by `ten-ending-4` with 1.5 ms of search. ± is one standard error.
+
+- **Fewer tens at +7,** by 3.7 errors at the same push. +3 and +4 have about 2 points more, by 2.6 and 2.0 errors, and the levels beside +7 show nothing (+0.2 ± 1.5 at +6, -0.5 ± 1.6 at +8). I have no explanation for it. Tens are reported and decide nothing here.
+- **Strengths:** 3,000 hunts at each of 29 strengths from deal 750,000, the same curve as before, errors 0.3 to 0.5%. Above 0 they're 7% over the present pair's at +1, 2% at +5 and 1.1% or less from +9. Below 0 they're 11 to 19% stronger.
+- **-11 to -20 weren't checked on fresh hunts,** as with the pairs before. They come from the fit.
+- **The cap never acts in luck here:** 0 of 3.0 million deals with 12 or more to come, highest claim 0.73 of it.
+
+[Strengths and first piece](app-luck/ten-deep90/strengths.csv), [how they were fitted](results/luck/strengths/ten-deep90/hunts.csv), [every level](results/luck/strengths/ten-deep90/levels.csv), [claims beside the cap](results/luck/strengths/ten-deep90/under-the-cap.csv). The hunts are in the shared store as `turbo7/luck-hunts-ten-deep90.tgz`.
 
 #### Luck in hunts by both of the app's networks together: within 1% of the set push
 

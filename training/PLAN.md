@@ -8700,6 +8700,17 @@ Tens are only information. So are, for each: the middle 90% of hunts, how unlike
 - **The purse with no limit is only there to compare with.** It can't be its family's pick. The purse with a K or C limit can.
 - The same push on each move still goes to the new hunts whatever it scores.
 
+**The marks changed 22:39 UTC, before any of the 500 development hunts were played.** Andrew's wording changed them: it's fine for a hunt that ends early to get less. What isn't fine is a hunt that gets more than its share. The stricter reading just above came from a misunderstanding and no longer holds. The new marks, at every level and for all three players:
+
+1. **No hunt spends more than its level's budget,** 98 deals' worth, with 10% to spare on the root. A hunt may spend faster than its level's rate and then end.
+2. **Hunts that reach the end spend close to the whole budget:** 95 to 105% together, and 19 in 20 at least 90%, as a root. The end is all 98 deals. It's judged where 20 or more hunts get there, so it says nothing below 0, where hardly any do.
+
+What a hunt that ends early gets is no longer a mark, but it's reported, apart from those that reach the end. Every rule is read against the first marks too.
+
+- **The purse with no limit can be picked again,** and goes to the new hunts whatever it scores, like the same push on each move.
+- **Added: the best solve,** the [budget table](RESULTS.md#the-budget-table-made-again-and-how-unlikely-its-luck-is) as it stands (`budget:price`), with 98 deals' worth. It plays the same development and new hunts. The table was made for a 100-deal hunt of our usual player, and the weaker ones get the same one.
+- **Seen before these marks were written:** the 125 trial hunts above, and 125 more of the best solve at -10, -2, +5 and +20, to time it. By the new marks the approved design fails both. The purse and the best solve pass 1 and miss 2 at +5 and +20: the best solve has 19 in 20 hunts that reach the end at 89% and 84% or more, where the mark is 90%.
+
 **Already seen,** on 125 development hunts: all the limits hold. The purse alone doesn't share fairly, 30 to 91% at +20 and 66 to 162% at -10. And **at +20 every even rule is very unlikely, about 1 in 10^12 for a typical hunt against 1 in 277, and makes fewer tens, 85 to 90% against 100%.** The approved design spends 89% of its push there in the last ten pieces. Spread over 98 deals, the same push leans on every piece dealt.
 
 **The other question, no pass or fail:** why does our weaker player get less than the level's push from the approved design (73 to 83%), when another weaker player, who picks landings with odds in proportion to (chance / best chance)^(1/0.3) and doesn't search, is said to get about 1.5 times it? 250 development hunts at +7, +10 and +20 for each: that player (`CARELESS=.3`), ours, ours without search, and no slips at all with and without search.

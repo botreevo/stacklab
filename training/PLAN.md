@@ -7571,6 +7571,16 @@ Turbo7, asked by the coordinator. Found while refitting: **`ten-ending-2` is bli
   9. **Hopeless boards called likely,** on boards not used for the choice: no more than the present pair by two errors.
 - **Then luck's strengths** for the new claims, on the same grid as before, and fresh hunts from 760,000: the push within 3% of what's set or two errors at every level.
 
+## Does `ten-ending-4` lose anything by keeping .85 of the pruner's odds? (fixed 27 December, 00:30 UTC, before any of its games or times)
+
+Turbo3, asked by the coordinator. The larger rows pair lost 0.003 ± 0.003 points and saved 14% of its time [with .85 in place of .90](RESULTS.md#at-equal-time-a-move-too-the-larger-network-makes-19-more-tens). Does the best network do the same?
+
+- **Two players, `ten-ending-4` in both:** `taught90`, and `late50` (`g12-4` with 50 or fewer to come, `taught90` before). Each against itself with every .90 turned to .85, `PRUNE` included: `taught85` and `late50-85` in [`tools/tentime.txt`](tools/tentime.txt). Nothing else changes, no floor.
+- **Games:** 20,000 deals from 50,000,000, luck by `tensturdy.py`, paired by deal. `taught90` is played already. Development deals, so nothing here is a confirmation.
+- **Time:** average ms a move on 200 deals from 59,500,000, three rounds by turns, one job at a time. The larger pair's training runs on two other cores, so the times are a little long, but alike for all four.
+- **What's answered, for each player:** the share of time saved, and the tens lost. *It counts as costing nothing that shows* if .85 is at most one error behind. Over one error behind, the loss is given beside what the same time buys elsewhere, and Turbo6 judges it.
+- **What I expect:** 10 to 15% of the time saved, for 0.003 points or so. An error should be about 0.004, as the same network makes nearly the same moves.
+
 ## Does the larger rows-only network keep getting better with twice the training? (fixed 26 December, 21:57 UTC, before any of this training)
 
 **Turbo3 does this, not Turbo7** (the coordinator, 27 December, 00:28 UTC, before any of the training). Same terms, from the full states kept, optimiser included, with the program built for the first 134,000. Started 00:28 UTC, and due at about 15:00 UTC. The games at 200,000 are played on two spare cores beside the training, by about 09:30 UTC.

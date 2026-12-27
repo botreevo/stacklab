@@ -8717,6 +8717,12 @@ What a hunt that ends early gets is no longer a mark, but it's reported, apart f
 - **The scale (mine):** the log odds of a ten, ln((tens + ½) / (hunts - tens + ½)), less the same push on each move's, turned round below 0, averaged over the eight levels and three players. The half keeps a count of 0 finite, as most will be at -5 and -10.
 - **If others are within their error of the best,** one standard error of the difference on the same hunts, the simplest of them goes on: no limit, then a share C, then K deals' worth. If two are as simple, the one with the higher score.
 
+**The strong player decides, 22:44 UTC, before any of the 500 development hunts were played.** Andrew wants luck to favor strong play, not to make up for weaker players' mistakes. So:
+
+- **Mark 1, no hunt over its budget, stays for all three players.**
+- **Mark 2 and the pick in a family go by the strong player alone.** The weaker players' figures are only information, and a rule that gives them less isn't at fault.
+- **The new hunts leave out the player who slips on 5 moves in 100,** which saves about half an hour. The careless one stays, as the harder test of mark 1.
+
 **Already seen,** on 125 development hunts: all the limits hold. The purse alone doesn't share fairly, 30 to 91% at +20 and 66 to 162% at -10. And **at +20 every even rule is very unlikely, about 1 in 10^12 for a typical hunt against 1 in 277, and makes fewer tens, 85 to 90% against 100%.** The approved design spends 89% of its push there in the last ten pieces. Spread over 98 deals, the same push leans on every piece dealt.
 
 **The other question, no pass or fail:** why does our weaker player get less than the level's push from the approved design (73 to 83%), when another weaker player, who picks landings with odds in proportion to (chance / best chance)^(1/0.3) and doesn't search, is said to get about 1.5 times it? 250 development hunts at +7, +10 and +20 for each: that player (`CARELESS=.3`), ours, ours without search, and no slips at all with and without search.

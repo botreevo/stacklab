@@ -5700,6 +5700,8 @@ At 40% it lives 1.44 times (1.25 to 1.65) as long as the network it started from
 
 **Settings for 40%, fixed 15:58 UTC before any life:** price 6,850,000,000 with `DEEP` -11.7. It plays at 40.01% over 2M pieces (streams from 7,200,031), and takes 0.992 ± 0.022 of the parent's time a move over 20 rounds by turns, 125.9 and 127.0 µs. Tried before it: 5,436,000,000 gave 41.31%, 6,370,000,000 40.55% and 7,150,000,000 39.67%.
 
+**Step 2 passed, 19:20 UTC.** 40% with search, seeds 131 to 140, read once: 43.6M Tetrises a life against the parent's 37.6M, **1.16 times (1.03 to 1.31)**, where the whole range had to be above 0.87. The rate over all seeds was 39.94%. [Every seed](results/every-rate-low-half-lives-40.csv). The guess beforehand was a little under an even chance of passing. Step 3, 60 and 64%, is next.
+
 **The fix: half of all training games at 1 to 10 million Tetrises a life, half as before.** The same network, size and trainer. It's proposed ahead of a larger network because `half` already shows most of the gain, 60% keeps level, and it costs about a tenth as much to try: a larger network needs a new start, a new parent and more time a move.
 
 - **What I expect:** the finished network has 0.77 of the parent's life at 40% with search. Times 1.25 that's about 0.96, with a wide range (0.8 to 1.1). The mark needs a measured ratio of about 0.98, so **my guess is a little under an even chance**.

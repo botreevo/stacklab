@@ -7610,6 +7610,8 @@ Set by the coordinator for every reading from now on, so that everyone's games p
 - **Search:** `taught90` in [`tools/tentime.txt`](tools/tentime.txt) (near ties 2.5%), with **no** `FLOOR`.
 - **Pruner:** `PRUNER_NET=$PWD/models/pruner/ten-ending-4-by-chance-1.net PRUNE=8,.90`.
 - **Wild claims:** `BELIEVE=1.5`.
+  - **Changed by the coordinator, 27 December, 05:02 UTC:** 1.5 can [throw away a network's good boards](#the-setting-was-at-fault-a-corrected-reading-27-december-0502-utc-after-1000-games-and-before-the-rest) if its values run high. So first read its value of the empty board. If that's over 0.77%, play a few hundred deals with 1.5 and with 10. The same games: keep 1.5. Different: play **both** players of the comparison with 10, and say so.
+  - **A limit fair to any network, suggested and not yet tried:** 1.5 times today's limits, times the network's value of the empty board over 0.77% where that's more than 1. Networks whose values don't run high keep today's games exactly. Before it's used, it has to be shown that it still stops overhang boards from being called certain.
 - **By** [`tools/tentime.sh`](tools/tentime.sh), with `SCRATCH=rows` or `columns` and `SHAPE` for the network, left wells played mirrored (`m:`). Luck out by [`tools/tensturdy.py`](tools/tensturdy.py).
 - **What doesn't pair with it:** games with `today` and the old pruner, and Turbo7's 1.260% and 1.268%, which were played with `taught90near3` and, by the coordinator's account, the floor.
 
@@ -7928,7 +7930,25 @@ The rule's limit there is 1.16%. So the search throws the searching networks' go
 - **By the mark above, seed 901 fails:** all 20,000 of its games with `BELIEVE=1.5` make 0.15% (luck left in), against 1.27% for the ordinary 901. The rest of those games were stopped, because they'd only measure the rule.
 - **The corrected reading:** `BELIEVE=10` for every player, everything else as fixed. It still catches a claim of a certain ten (100%), and leaves room for these values. Same deals, same marks. It was chosen after seeing the figures above, so a pass needs the confirmation all the more.
 - **It hampered the training too.** The training search had the same rule, and both searching networks passed the limit by about update 2,000 of 35,000. So this can't clear or condemn searched training done properly. That needs the searching pair again with 10.
-- **For any other reading at 1.5:** first compare the network's value of the empty board with 1.16%.
+- **For any other reading at 1.5:** see [the rule for that](#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc).
+
+### The searching pair again, with the limit at 10 (fixed 27 December, 05:15 UTC, before its training)
+
+Asked by the coordinator. `KINDS=seek BELIEVE=10 tools/tenseek.sh`: the same start, deals 901 and 902, five hours, one core each. Nothing else changes, and the ordinary pair above stays its control. It starts when the first 10,000 deals of the corrected reading are in.
+
+**The reading and marks are those above,** with `BELIEVE=10` for every player: the same 20,000 deals, a pass at over two errors ahead of the ordinary pair with both seeds ahead, then 78,000,000 to 78,059,999. The first pair is reported beside it and decides nothing.
+
+- **An uneven thing:** the ordinary pair trained while four runs were going. This pair trains beside two cores of games, on what may be a slower machine. If an update takes over 5% longer than the first searching pair's, I also read the network at the first pair's number of updates, and say so.
+
+**The values are too high, whatever the limit.** The first pair calls the empty board 1.8 to 1.9%, and seed 901 makes about 1.23% with the full search. The ordinary networks call it 0.5% and make about 0.8% without search, so theirs are too low. Two explanations, which this pair can tell apart:
+
+1. **The limit itself.** Boards over the limit are thrown away, so the training games never play them and nothing corrects them. But the lessons still take them as the best reply. Then the values stay near what's made once the limit is 10.
+2. **Picking the best of noisy values.** The search picks boards that look better one piece on than the network said. The trace hands that surprise back to the board before, and part of it is luck in the network's errors. Then the values rise the same way with 10, and the lesson needs a correction.
+
+**What's watched:** the value of the empty board at every 1,000 updates. At 2,000, 5,000, 10,000 and 20,000 updates and the end, it's set beside what the network makes in 4,000 games from 47,100,000 with the training's own search, luck out.
+
+- **A seed stops** if from 10,000 updates on it claims over twice what it makes, or its claim rises by over 15% between 10,000 and 20,000.
+- **The first explanation holds** if at 10,000 updates both seeds claim within 15% of what they make. **The second** if both claim over 1.3 times as much. Otherwise it's some of each.
 
 ## Perfect tens: learning from what the search has worked out (fixed 27 December, 01:45 UTC, after 60 updates to time it and before any training that counts)
 

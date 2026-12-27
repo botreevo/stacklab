@@ -1,0 +1,4 @@
+what,percent_points,se,ci95,errors
+taught90,1.2778,0.0060,0.0119,211.35
+late50,1.3187,0.0062,0.0122,212.43
+late50 less taught90,0.0380,0.0049,0.0096,7.78

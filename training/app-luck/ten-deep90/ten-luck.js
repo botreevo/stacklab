@@ -1,4 +1,4 @@
-// For ten-ending-4 and ten-careless-1 averaged: ../ten-both/ten-luck.js with other networks and curves. The levels of `odds` aren't fitted to these networks yet. README.md says what is new
+// For ten-ending-4 and ten-careless-1 averaged: ../ten-both/ten-luck.js with other networks and curves. The levels of `odds` are the old network's still; luck's strengths are in strengths.csv. README.md says what is new
 // Luck that leans on one thing: that ten Tetrises in 100 pieces, a perfect clear with the last of them, stay possible and become likely. The odds of the seven pieces for a board and a level.
 // README.md, "Luck for a perfect ten", says it in words.
 //   const ten = makeTenLuck(bytes, pruner, bytes2);       // bytes: ten-ending-4's, ../ten-ending-4/ten-value-16.weights. bytes2: ten-careless-1's, ten-careless-1-16.weights. pruner, only for best's search: those of ten-pruner-16.weights

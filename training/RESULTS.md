@@ -626,7 +626,8 @@ From networks of about 10 core-hours, three ways to go on, two seeds each, judge
 
 - **Look-ahead doesn't help:** -0.007 ± 0.009 against more of the same for equal hours, both seeds behind. It was -0.008 ± 0.009 at 15 core-hours.
 - **Columns against rows only is open:** +0.016 ± 0.006 on both blocks, but over two errors on only one of them, and the mark asked for both. If real it's about 1.3% more tens, no more than two seeds of one shape can differ by.
-- **Columns still gain with training,** by 2% more tens for twice the hours. They're going on to 30 core-hours.
+- **Columns still gain with training,** by 2% more tens for twice the hours, from 10 to 20.
+- **From 20 to 30 core-hours the gain isn't quite shown:** 1.224 ± 0.005% against 1.213 ± 0.005%, +0.011 ± 0.006, which is 1.9 errors where the mark was two. Both seeds are up. If real it's 0.9% more tens, so more of the same is nearly used up for a network of this size ([numbers](results/tens/longer/columns-30h.csv)).
 - **With the ending taught, ten more hours don't show.** Columns 7 at 20 core-hours against [`ten-ending-4`](models/hundred/ten-ending-4.bin), the same network at 10, both with `today025`: 1.219 ± 0.007% against 1.216 ± 0.007%, +0.003 ± 0.009 on 40,000 deals ([games](results/tens/longer/ending-20h.csv)). `ten-ending-4` stays the best network.
 
 [Columns and rows](results/tens/longer/columns-20h.csv), [look-ahead](results/tens/longer/ahead-20h.csv), [at 15 core-hours](results/tens/longer/ahead-columns-15h.csv), [the plan](PLAN.md#perfect-tens-from-random-weights-values-one-piece-on-and-columns-for-longer-fixed-26-december-0107-utc-before-any-network-of-these-had-played).
@@ -647,9 +648,44 @@ From networks of about 10 core-hours, three ways to go on, two seeds each, judge
 - **The boards promised half as much,** 2.3%. They're good for picking a setting, and poor at saying what it will gain.
 - **No wild claims** in these 80,000 games, with `BELIEVE=1.5`. The largest luck of a single piece with over 11 to come was a plain 0.009.
 - **The machines agree:** Turbo5 played 15,000 of the deals. 250 stored games of each player came out the same on its machine first.
-- **Next:** [most of this gain at 5 ms](PLAN.md#perfect-tens-most-of-the-deep-searchs-gain-at-5-ms-a-move-written-26-december-2000-utc-before-deep90s-confirmation-was-read).
+- **Since then:** [about three quarters of this gain at 4.4 ms](#the-best-quick-player-1319-at-44-ms-a-move).
 
 To play it: `deep90` in place of `taught90` in the commands of the next section. Data: [these deals](results/tens/pruner/deep-64m.csv), [the sturdy way](results/tens/pruner/deep-64m-sturdy.csv), which gives the luck-out figures, [the first 40,000](results/tens/pruner/deep-56m-sturdy.csv), [times](results/tens/pruner/times-deep.csv).
+
+### The best quick player: 1.319%, at 4.4 ms a move
+
+27 December, 01:47 UTC, Turbo6 with Turbo2. **Searching deeper only for the last 50 pieces gives 3.0 ± 0.8% more perfect tens for 1.7 times the time.** That's about three quarters of what [the strongest player](#the-strongest-perfect-ten-player-1338-at-17-ms-a-move) gains, in a quarter of its time. [The plan](PLAN.md#perfect-tens-most-of-the-deep-searchs-gain-at-5-ms-a-move-written-26-december-2000-utc-before-deep90s-confirmation-was-read) and the mark, a lead of over two errors, came first, and the 60,000 fresh deals from 65,000,000 were read once. ± is 95%.
+
+| Same network and pruner | Perfect tens, luck out | Luck left in | Average move | Median move | 1 in 100 over | Pieces for each, with restarts |
+|---|---:|---:|---:|---:|---:|---:|
+| `taught90` | 1.278 ± 0.012% | 1.279 ± 0.027% | 2.7 ms | 1.5 ms | 11 ms | 5,090 ± 44 |
+| **`late50`** | **1.319 ± 0.012%** | 1.297 ± 0.027% | 4.4 ms | 1.6 ms | 46 ms | **4,936 ± 42** |
+| Difference, same deals | **+0.038 ± 0.010 (7.8 errors)** | | | | | -154 |
+
+- **Both halves of the deals agree:** +0.035 ± 0.014 and +0.042 ± 0.013. The difference is measured deal by deal, so it isn't exactly the gap between the two rows.
+- **What it does:** it plays as `taught90` until 50 pieces are left. Then it follows the best 8 landings, not 5: three pieces ahead where they're within 12%, and four where they're within 4%.
+- **Its slowest moves are slower,** 46 ms for 1 in 100 against 11, and practically all of them come with 50 pieces or fewer left.
+- **`deep90` is still the strongest.** It led `taught90` by 0.051 ± 0.017 on its own fresh deals. The two haven't met on fresh deals, so "three quarters" is rough.
+- **No wild claims** in these 120,000 games, with `BELIEVE=1.5`. The largest luck of a single piece with over 11 to come was 0.008.
+
+To play it: `late50` in place of `taught90` in the commands of the section on the pruner, below. Data: [these deals](results/tens/pruner/late-65m.csv), [the sturdy way](results/tens/pruner/late-65m-sturdy.csv), which gives the luck-out figures, [the 20,000 deals it was picked on](results/tens/pruner/late-56m-sturdy.csv), [times by turns](results/tens/pruner/times-where.csv). The times in the first file aren't by turns, so don't use them.
+
+### Keeping .85 of the pruner's odds costs no tens that show, and saves roughly 15% of the time
+
+27 December, 04:32 UTC, Turbo3 with Turbo2. The search drops the replies the pruner thinks least likely to be best, once it has kept a share of the odds: .90 until now. **With .85, `ten-ending-4` makes as many perfect tens as before, as far as 20,000 deals can show, both as `taught90` and as `late50`.** [The plan and the mark](PLAN.md#does-ten-ending-4-lose-anything-by-keeping-85-of-the-pruners-odds-fixed-27-december-0030-utc-before-any-of-its-games-or-times), at most one error behind, came first. These are development deals, from 50,000,000, paired. ± is one standard error.
+
+| `ten-ending-4` as | .90 kept | .85 kept | .85 less .90, points | Average move, median of ten rounds | Fastest round |
+|---|---:|---:|---:|---:|---:|
+| `taught90`, `taught85` | 1.274% | 1.278% | **+0.004 ± 0.004** | 3.27 to 2.43 ms, 26% less | 2.58 to 2.12 ms, 18% less |
+| `late50`, `late50-85` | 1.307% | 1.310% | **+0.002 ± 0.005** | 5.38 to 4.82 ms, 10% less | 4.22 to 3.63 ms, 14% less |
+
+- **So a loss of over about 0.005 points for `taught85`, or 0.007 for `late50-85`, is unlikely** (two errors below the figures). `late50`'s own lead over `taught90` is 0.032 ± 0.009 on these deals, and `late50-85`'s is 0.035 ± 0.009.
+- **The times are rough.** One player on the same moves took up to 1.7 times as long in one round as in another, most likely from other work on the machine. .85 was faster in 9 of 10 rounds for `taught85` and in 8 of 10 for `late50-85`. The fastest rounds are the least disturbed, and they match the times already known for .90, 2.7 and 4.4 ms.
+- **These times are with `FLOOR=1e-6`,** which doesn't search lost games. The tens were played without it. Without it `late50` takes 14.7 ms, and .85 saves 11% of that. `taught85` saved 10% over six rounds.
+- **The larger rows-only pair said the same:** [−0.003 ± 0.003 points for 14% less time](#at-equal-time-a-move-too-the-larger-network-makes-19-more-tens).
+- **Not confirmed on fresh deals.**
+
+To play it, `PRUNE=8,.85` with `taught85` or `late50-85` in the commands of the next section. Data: [tens](results/tens/share85.csv), [every round of times, floor and none](results/tens/share85-times.csv). In the first, `taught90` is `ten-ending-4` as played before.
 
 ### A pruner that knows tens: 4.4% more perfect tens in the same time, or a little more in half
 
@@ -907,6 +943,23 @@ With the luck left in, −0.012 ± 0.029. ([Table](results/tens/larger-ending.cs
 - **It misses the mark,** at 0.4 errors behind. The 60,000 fresh deals weren't played, and `ten-ending-4` stays.
 - **Teaching the ending didn't help here, and may have hurt:** −0.018 ± 0.008 points, 2.3 errors, though its error on late boards held out was the best yet, 0.0280. No mark was set for this. Part of it could be that seed 8 was picked for a high reading on these very deals, which the taught one doesn't share in full. The small rows-only pair gained +0.024 and −0.004 from the same lesson, so for rows only it's worth little on average.
 - **It's level in 0.81 of the time.** That isn't a win at equal time: `ten-ending-4` could be narrowed too, and hasn't been.
+
+#### Larger with columns, at 60,000 updates: ahead of both, by too little to call
+
+27 December, 03:05 UTC. Turbo4. The larger network with columns (80,632 weights, seeds 7 and 8) against ordinary columns (51,898) and Turbo3's larger rows only (82,238), all from random weights at 60,000 updates. [Marks fixed before training](PLAN.md#perfect-tens-from-random-weights-the-larger-network-with-columns-fixed-26-december-1113-utc-before-any-of-it-was-trained). 20,000 deals from 50,000,000 by [the one setting](PLAN.md#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc), no ending taught, luck out, left wells mirrored. ± is one standard error, for the luck of the deals.
+
+| | Seed 7 | Seed 8 | Mean | Larger columns less it | Errors |
+|---|---|---|---|---|---|
+| **Larger, columns** | 1.265 ± 0.010% | 1.242 ± 0.010% | **1.254 ± 0.007%** | | |
+| Larger, rows only | 1.240 ± 0.010% | 1.258 ± 0.010% | 1.249 ± 0.008% | +0.005 ± 0.009 | 0.5 |
+| Ordinary, columns | 1.249 ± 0.010% | 1.232 ± 0.010% | 1.241 ± 0.008% | +0.013 ± 0.009 | 1.5 |
+
+- **It goes on.** The mark for that was not being behind ordinary columns by over two errors.
+- **Size isn't shown to help columns yet:** 1.1 ± 0.7% more tens, both seeds ahead, 1.5 errors where the mark was two. The 95% interval runs from 0.4% fewer to 2.5% more.
+- **Columns aren't shown to help at this size:** level with rows only, one seed ahead and one behind.
+- **Seeds 9 and 10, which decide nothing:** 1.272 ± 0.010% and 1.234 ± 0.010%, mean 1.253 ± 0.007%, the same as the pair. The four together are +0.013 ± 0.008 over the two ordinary ones and +0.004 ± 0.008 over the two larger rows. Their four scores run from 1.234 to 1.272%, wider than the luck of the deals alone would usually make it.
+- **It costs more.** It took about 1.3 times the training time here, on different days, and its moves take longer. Both are timed properly for the next readings, at equal core-hours and at 140,000 updates.
+- Only two seeds, on deals used for many readings. [Figures](results/tens/larger-columns-60000.csv), by [`tensturdypair.py`](tools/tensturdypair.py). Turbo3 played the larger rows, and the first 250 games of each came out the same here.
 
 ### Perfect tens: letting the learning rate fall gains nothing that shows
 
@@ -9147,6 +9200,27 @@ With Zen #38: [every level](results/luck/app-levels.csv), [every game](results/l
 
 [Levels -4 to 6, and 10](results/luck/dealt-100-pieces.csv). [`tools/luckdealt.sh`](tools/luckdealt.sh), [`src/dealtbest.c`](src/dealtbest.c) for whole games, not run.
 
+#### By judges of its own line, our best player gives up only about 2% of its tens
+
+**Added up over a game, `deep90`'s choices give up 2.2 ± 0.9% of the chance, `taught90`'s 3.6 ± 1.1% and `taught50`'s 6.6 ± 1.5%. The same network with no search gives up about 44 ± 6%.** 27 December, Turbo7. So looking still deeper with today's networks has perhaps 2 to 3% left, and larger gains need networks that play differently.
+
+**The judge shares their habits.** It's a search four pieces deep that ends in another network of the same line. It says what deeper search would change, not what's true. A mistake that all of these networks make doesn't show here. The networks from random weights made 5% more tens than the line before, and [judges of that line couldn't see why](#why-do-the-networks-from-random-weights-make-more-perfect-tens-not-from-truer-values-among-good-landings).
+
+| Pieces to come | Boards | No search | `taught50` | `taught90` | `deep90` |
+|---|---:|---:|---:|---:|---:|
+| 81 to 100 | 295 | 0.35% | 0.077% | 0.043% | 0.015% |
+| 61 to 80 | 313 | 0.46% | 0.062% | 0.037% | 0.015% |
+| 46 to 60 | 163 | 0.57% | 0.084% | 0.041% | 0.017% |
+| 31 to 45 | 121 | 0.44% | 0.057% | 0.012% | 0.022% |
+| 21 to 30 | 63 | 0.77% | 0.019% | 0.019% | 0.000% |
+| 12 to 20 | 41 | 0.52% | 0.169% | 0.112% | 0.112% |
+
+Chance given up a move, on 996 boards from strong play, with the app's next pair at the end of each search. Each stretch rests on few boards: [the errors](results/tens/app-new/lost-by-pieces.csv) are a third to all of the figure. Below 12 to come isn't counted. The landings compared are those that some network or player had among its best.
+
+- **Teaching the ending further back wouldn't show.** From 12 to 20 to come `taught90` gives up about 1.0 ± 0.9% in all, so that plan was dropped before any training.
+- With as many boards with overhangs beside them it's 3.2, 6.0, 7.9 and 57%.
+- The boards were judged for another question, and this reading of them wasn't planned beforehand. By [`tools/tenlost.py`](tools/tenlost.py); the judged landings are in the shared store as `turbo7/overhang-search-judged.tgz`.
+
 #### The app's chance goes by `ten-ending-4` and the careless network, and shows what our best player makes
 
 **The app's next pair, `ten-ending-4` and `ten-careless-1` averaged, tells landings apart better than any other choice and shows what happens to within 1%.** 27 December, Turbo7. Over 40,000 held-out games of `deep90` it shows 1.818% on average, and 1.818% happened. The pair the app has shows 1.550%. The files are in [`app-luck/ten-deep90`](app-luck/ten-deep90/README.md).
@@ -9269,6 +9343,29 @@ Same deals for both, 75,000,000 on, each led by its own favourite landings witho
 - **Without a search only.** The hunter searches, which should catch many of the blunders if that's what they are.
 
 [Counts](results/tens/app-new/early.csv), [its hunts](results/tens/app-new/early-alone.csv.gz), [the present network's](results/tens/app-new/early-present.csv.gz), [`tools/earlyloss.py`](tools/earlyloss.py).
+
+#### Luck in hunts by the app's next pair: within 1.7% of the set push
+
+**With its own strengths the next pair, `ten-ending-4` and `ten-careless-1` ([`app-luck/ten-deep90`](app-luck/ten-deep90/README.md)), deals within 1.7% of the set push at every level from +1 to +20, and 0.7 to 2.5% under it from -1 to -10.** 27 December, Turbo7. The mark was 3% or two errors. The rule for luck is the approved one, unchanged.
+
+| Level | Push, the next pair, % off | Push, the present pair, % off | Tens, the next pair, % | Tens, the present pair, % | Difference |
+|---:|---:|---:|---:|---:|---:|
+| +1 | +0.6 | +1.0 | 3.3 | 3.3 | +0.1 ± 0.3 |
+| +3 | +0.4 | +0.3 | 10.5 | 8.4 | +2.1 ± 0.8 |
+| +5 | +0.1 | -0.5 | 27.1 | 27.2 | -0.1 ± 0.6 |
+| +7 | -0.1 | -0.3 | 48.7 | 51.7 | **-2.9 ± 0.8** |
+| +10 | +1.4 | +0.6 | 84.6 | 83.5 | +1.2 ± 1.3 |
+| +12 | +0.4 | +0.6 | 93.1 | 93.6 | -0.5 ± 0.5 |
+| +20 | -0.8 | +0.7 | 99.8 | 99.7 | +0.1 ± 0.2 |
+
+4,000 hunts a level at +5, +7 and +12, 1,000 at the others, the same deals for both from 760,000, played by `ten-ending-4` with 1.5 ms of search. ± is one standard error.
+
+- **Fewer tens at +7,** by 3.7 errors at the same push. +3 and +4 have about 2 points more, by 2.6 and 2.0 errors, and the levels beside +7 show nothing (+0.2 ± 1.5 at +6, -0.5 ± 1.6 at +8). I have no explanation for it. Tens are reported and decide nothing here.
+- **Strengths:** 3,000 hunts at each of 29 strengths from deal 750,000, the same curve as before, errors 0.3 to 0.5%. Above 0 they're 7% over the present pair's at +1, 2% at +5 and 1.1% or less from +9. Below 0 they're 11 to 19% stronger.
+- **-11 to -20 weren't checked on fresh hunts,** as with the pairs before. They come from the fit.
+- **The cap never acts in luck here:** 0 of 3.0 million deals with 12 or more to come, highest claim 0.73 of it.
+
+[Strengths and first piece](app-luck/ten-deep90/strengths.csv), [how they were fitted](results/luck/strengths/ten-deep90/hunts.csv), [every level](results/luck/strengths/ten-deep90/levels.csv), [claims beside the cap](results/luck/strengths/ten-deep90/under-the-cap.csv). The hunts are in the shared store as `turbo7/luck-hunts-ten-deep90.tgz`.
 
 #### Luck in hunts by both of the app's networks together: within 1% of the set push
 
@@ -9493,6 +9590,33 @@ Played, 1,000 hunts each on deals 630,000 on:
 - **A perfect ten need not be that unlikely.** About 1 hunt in 100 makes one with fair pieces, so in principle a dealer could make one nearly every time with luck of about 1 in 100. If the budget counted luck in that way instead of as push, the best rule would be another one.
 
 [Figures](results/luck/budget/table2.csv), [on paper](results/luck/budget/paper2.csv), [V, helping](results/luck/budget/solve.table.gz) and [hurting](results/luck/budget/hurt.table.gz), [`tools/safeluck.py`](tools/safeluck.py).
+
+#### Spending the level's full push on likelier pieces: it works from -2 to +20, and misses its mark at -5 by a hair
+
+**At the same push as the approved design, a trained dealer makes 40.0% perfect tens at +5 against 24.7%, with a typical hunt 1 in 1.0 against 1 in 4.3.** 27 December. At +1 and +2 it makes 2.0 and 2.6 times the tens. At +10 and +20 it makes 2.0 and 1.1 points fewer. By the [marks set beforehand](PLAN.md#a-dealer-that-spends-the-levels-full-push-on-the-least-unlikely-pieces-fixed-27-december-0135-utc-before-any-hunt-by-it) it passes at seven of eight levels. At -5 the push is 96.99% of the level's, and the mark was 97%.
+
+5,000 hunts a level above 0 and 2,000 below, unused before and played once, the same for both dealers, the same player and search. Push is as a share of 0.0425 x level.
+
+| Level | Push: approved | Full push | Typical 1 in N: approved | Full push | One hunt in 20 is past: approved | Full push | Tens: approved | Full push | Full push less approved |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| -5 | 0.995 | **0.970** | 3.10 | 2.50 | 14 | 19 | 0% | 0% | |
+| -2 | 0.990 | 0.972 | 1.34 | 1.24 | 2.8 | 2.4 | 0.03% | 0.07% | +0.04 ± 0.04 |
+| -1 | 0.989 | 0.989 | 1.10 | 1.10 | 1.6 | 1.5 | 0.15% | 0.31% | +0.16 ± 0.08 |
+| +1 | 1.004 | 1.001 | 1.02 | 0.90 | 2.2 | 3.6 | 2.41% | 4.86% | +2.4 ± 0.3 |
+| +2 | 1.000 | 1.010 | 1.13 | 0.82 | 5.8 | 15 | 4.75% | 12.5% | +7.7 ± 0.5 |
+| +5 | 0.991 | 0.980 | 4.3 | 0.99 | 162 | 87 | 24.7% | 40.0% | +15.3 ± 0.8 |
+| +10 | 1.002 | 1.001 | 90.8 | 90.9 | 2,440 | 314 | 79.8% | 77.8% | -2.0 ± 0.7 |
+| +20 | 1.004 | 1.010 | 276 | 194 | 1,110 | 1,940 | 99.1% | 98.0% | -1.1 ± 0.2 |
+
+- **How:** above 0 the dealer ([`full-1.bin`](results/luck/trained/full-1.bin), 1,117 weights) pays a price for unlikely pieces and starts each hunt with a purse no hunt can overspend. The price falls smoothly as the level rises, 0.19 / (1 + (level/15.7)^3), and the purse is set so that hunts spend the level's push on average.
+- **+10 is a tie on the typical hunt,** 90.9 ± 1.5 against 90.8 ± 2.4, but the tail is much better: one hunt in 20 is past 1 in 314, against 1 in 2,440.
+- **It gets worse in the tail at +1, +2, +20 and -5:** there, the most unlikely hunt in 20 has less likely pieces than the approved design's. The marks were only about the typical hunt.
+- **Below 0 another network deals:** [`small-1.bin`](results/luck/trained/small-1.bin), with no price. Once a ten is out of reach nothing more is worth paying for, so a price leaves the push unspent there. Both purses go smoothly to nothing at 0, so there's no jump, but it isn't one network for every level.
+- **It doesn't work below -5.** At -10, in a check beforehand, it spent 27% too much on pieces 1 in 1,300. The purse curve was fitted only down to -5.
+- **The misses:** at -5 the push is 3.01% under. In the last check -3, which isn't one of the levels counted, was 4.6% under. The purse there could be raised, but that would need new hunts.
+- **The purse is fitted to this player.** With a weaker one the push would come out different, and that wasn't measured.
+
+[Every figure](results/luck/trained/full-push-test.csv). Curves: [`tools/fullpush_curve.py`](tools/fullpush_curve.py). Played by [`tools/pushluck.sh`](tools/pushluck.sh), read by [`tools/fullpush_read.py`](tools/fullpush_read.py). Research only: the app's rule doesn't change.
 
 #### A trained dealer with a price on unlikely luck: more tens at +2 to +10, but no price beats the approved design everywhere
 

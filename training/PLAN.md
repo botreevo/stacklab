@@ -1952,7 +1952,7 @@ Asked for by the coordinator. `deep90` spends three quarters of its extra time o
 
 - **The mark** was a range that stays above -0.026. It starts at -0.003. Over `taught90` it's +0.064 ± 0.017.
 - **Whether it's stronger isn't shown:** 1.3 errors, all of it in the first 20,000 deals (+0.014 ± 0.015, then +0.001 ± 0.015).
-- Turbo2 played 10,000 of the deals and Turbo3 5,000. 250 of my games came out the same on both machines first. [Data](results/tens/pruner/half-56m.csv), [the sturdy way](results/tens/pruner/half-56m-sturdy.csv).
+- Turbo2 played the last 12,500 of the deals and Turbo3 up to 5,000 before them. 250 of my games came out the same on both machines first. [Data](results/tens/pruner/half-56m.csv), [the sturdy way](results/tens/pruner/half-56m-sturdy.csv).
 - **The confirmation started at 05:13 UTC,** on 79,000,000 to 79,059,999 by the marks above, with Turbo2 and Turbo3.
 
 [Every setting and mix](results/tens/pruner/mixes-17ms.txt), [by pieces to come](results/tens/pruner/where-17ms.txt), [times](results/tens/pruner/times-17ms.csv).

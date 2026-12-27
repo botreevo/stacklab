@@ -985,6 +985,22 @@ With the luck left in, −0.012 ± 0.029. ([Table](results/tens/larger-ending.cs
 - **Teaching the ending didn't help here, and may have hurt:** −0.018 ± 0.008 points, 2.3 errors, though its error on late boards held out was the best yet, 0.0280. No mark was set for this. Part of it could be that seed 8 was picked for a high reading on these very deals, which the taught one doesn't share in full. The small rows-only pair gained +0.024 and −0.004 from the same lesson, so for rows only it's worth little on average.
 - **It's level in 0.81 of the time.** That isn't a win at equal time: `ten-ending-4` could be narrowed too, and hasn't been.
 
+#### Columns 8 at 30 core-hours with the ending: 1.9 errors ahead of `ten-ending-4`, just under the mark
+
+27 December, 15:50 UTC. Turbo3, for Turbo8's [plan](PLAN.md). Columns 8 trained from random weights to 214,000 updates, then taught the exact ending as `ten-ending-4` was. 40,000 whole games each on the same deals from 61,000,000, by [the one setting](PLAN.md#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc), luck out, read once. ± is one standard error.
+
+| | Perfect tens | Luck left in |
+|---|---|---|
+| `ten-ending-4` | 1.265 ± 0.007% | 1.278% |
+| Columns 8 | 1.285 ± 0.007% | 1.258% |
+| **Columns 8 less `ten-ending-4`** | **+0.017 ± 0.009 points, 1.87 errors** | −0.020 |
+
+([Table](results/tens/columns-8-214000-ending.csv).)
+
+- **It misses.** The mark was over two errors, so `ten-ending-4` stays, no fresh deals are asked for, and the time a move wasn't measured.
+- **It may well be a little better.** The gain is close to the 0.02 points expected, about 1.4% more tens. The 95% range runs from 0.001 points worse to 0.035 better. Telling a gain that small from none needs more games than these, and playing on now because it came close would make the mark mean less.
+- **The ending took well:** 0.0293 on the held-out late boards, where 0.0309 was asked.
+
 #### No better at 200,000 updates than at 134,000, so far
 
 27 December, 08:46 UTC. The larger rows-only pair is being [trained on to 268,000 updates](PLAN.md#does-the-larger-rows-only-network-keep-getting-better-with-twice-the-training-fixed-26-december-2157-utc-before-any-of-this-training). This is the one reading on the way, for the shape of the curve, and it passes nothing. Same 20,000 deals from 50,000,000, by [the one setting](PLAN.md#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc), luck out.
@@ -999,7 +1015,7 @@ With the luck left in, −0.001 ± 0.017. ([Table](results/tens/larger-new-prune
 
 - **Half as much training again gave nothing that shows.** Two errors either way leaves room for anything from 0.020 points worse to 0.012 better.
 - **Seed 8's lead at 134,000 was probably part luck.** It was the best of the readings on these deals, and it's now level with seed 7.
-- **The training goes on:** the reading that counts is at 268,000 updates.
+- **Stopped at 225,000 updates,** to free the cores for the endless network. The reading that counts, at 268,000, hasn't been made; the state is kept.
 
 #### Larger with columns, at 60,000 updates: ahead of both, by too little to call
 

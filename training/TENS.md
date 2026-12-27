@@ -135,7 +135,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 59,300,000 | Turbo8: 24,000 games of `ten-ending-3` with today's search, only for the boards they pass through (search time by pieces to come), to 59,323,999. No result of theirs is read |
 | 61,000,000 | Turbo4: the same network against `ten-ending-3`, 40,000 whole games each, to 61,039,999, read once. Played |
 | 61,000,000 | Turbo8: columns 7 at 20 core-hours with the ending, against `ten-ending-4`'s stored games there, to 61,039,999. Development. Played |
-| 61,000,000 | Turbo3 for Turbo8: columns 8 at 30 core-hours with the ending, against `ten-ending-4`, both by the one setting, to 61,039,999. Development, read once. Being played (27 December) |
+| 61,000,000 | Turbo3 for Turbo8: columns 8 at 30 core-hours with the ending, against `ten-ending-4`, both by the one setting, to 61,039,999. Development, read once. Played |
 | 62,000,000 | Turbo2: untidy boards for the live % of `ten-ending-4`, 100,000 games to 62,099,999, the first 10 to 60 pieces placed carelessly |
 | 63,000,000 | Turbo6: the player with the pruner taught by chance against the old one, 60,000 whole games each, to 63,059,999, read once. Played |
 | 64,000,000 | Turbo6: `deep90` against `taught90`, 40,000 whole games each, to 64,039,999, read once. Played |

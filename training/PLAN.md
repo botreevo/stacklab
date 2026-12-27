@@ -7558,6 +7558,7 @@ It was behind by 0.008 at 15 core-hours too. A gain of over about 0.011 points, 
   - **The mark:** over two errors ahead, at no more than 1.05 times the time a move on 200 games from 59,500,000, by turns, twice. Then I ask for fresh deals. Otherwise `ten-ending-4` stays.
   - **What I expect:** untaught, columns 8 at 30 leads columns 7 at 10, which `ten-ending-4` was taught from, by about 0.02 points with the old pruner. With an error near 0.009 it passes a little less often than not. The last candidate looked half as good on paper and came out level.
   - **Taken up by Turbo3** (the coordinator, 27 December, 10:56 UTC, before it was taught or played). Network, recipe, deals and mark as above. One core teaches it from 10:57 UTC while another plays `ten-ending-4`'s games. Due at about 15:00 UTC, or later if the endless network's judging needs the cores first.
+  - **Read 15:42 UTC: missed, narrowly.** The ending came out at 0.0293. Columns 8 is ahead by 0.017 ± 0.009 points, [1.87 errors](RESULTS.md#columns-8-at-30-core-hours-with-the-ending-19-errors-ahead-of-ten-ending-4-just-under-the-mark), so `ten-ending-4` stays. No times taken.
 
 ## One shared first layer: self-play for all three goals on top (fixed 26 December, 01:55 UTC, before any of this training)
 

@@ -9797,6 +9797,39 @@ New hunts from 1,270,000, played once, the same for both dealers, the same playe
 
 [Every figure](results/luck/trained/one-dealer-test.csv), [per hunt](results/luck/trained/one-dealer-per-hunt.csv), [jumps](results/luck/trained/one-dealer-jumps.csv), [every price tried](results/luck/trained/one-dealer-prices.csv), [weaker player](results/luck/trained/one-dealer-weaker-player.csv). The network is [`one-1.bin`](results/luck/trained/one-1.bin), 1,141 weights, and its curves are in [`tools/onedealer_curve.py`](tools/onedealer_curve.py). Played by [`tools/pushluck.sh`](tools/pushluck.sh), read by [`tools/onedealer_read.py`](tools/onedealer_read.py) and [`tools/onedealer_more.py`](tools/onedealer_more.py). Research only: the app's rule doesn't change.
 
+#### Sharing the push fairly takes most of the trained dealer's lead, and much of what it then spends is hollow
+
+**A limit can make the single trained network give every hunt its level's push, whoever plays. With pieces as unlikely on average as the approved design's, the looser of two limits makes more tens at +5 only, about as many at +2 and +10, and fewer at +20. The stricter one is behind at +10 and +20 and never ahead.** 27 December, on development hunts, with no training for the limit. **So I don't plan to train a dealer for it.** [Plan](PLAN.md#can-the-single-network-share-its-push-fairly-development-hunts-only-27-december).
+
+**The limit:** at every deal, what a hunt has spent so far stays within K deals' worth of what its level gives by then. One K does for every level from -10 to +20, and for every player.
+
+Below, [`one-1.bin`](results/luck/trained/one-1.bin) under two limits, on the same 1,000 hunts a level as the approved design. Its price on unlikely pieces and its push were set at each level to match the approved design's push and its mean ln(1 in N), for a fair comparison. They came out within 0.2 of each other in mean ln. That's not a rule for a dealer, and the two were set on half of these same hunts.
+
+| Level | Typical 1 in N: approved | K 10 | K 20 | One hunt in 20 is past: approved | K 10 | K 20 | Tens: approved | K 10 less approved | K 20 less approved | Weaker player's push, of the level's: approved | K 10 | K 20 |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| +2 | 1.2 | 1.2 | 1.2 | 5.5 | 6.2 | 6.2 | 5.4% | -1.3 ± 0.8 | +0.1 ± 0.8 | 81% | 97% | 102% |
+| +5 | 4.3 | 4.2 | 3.7 | 197 | 133 | 122 | 24.2% | -1.6 ± 1.5 | +4.8 ± 1.6 | 75% | 97% | 99% |
+| +10 | 97 | 161 | 182 | 1,896 | 1,060 | 898 | 77.8% | -6.9 ± 1.6 | -0.5 ± 1.6 | 72% | 96% | 98% |
+| +20 | 280 | 299 | 244 | 1,032 | 928 | 845 | 99.5% | -6.5 ± 0.7 | -3.4 ± 0.6 | 81% | 96% | 94% |
+
+- **Why the lead goes:** a push does most for a ten near the end. The approved design spends 50% of all its push in the last ten pieces at +5 and 89% at +20, so hunts that die before then miss out. A dealer that has to give every hunt its push along the way can't save it up like that. K 10 spends 19 to 22% there.
+- **Much of the push is hollow.** Holding one piece back hard is the cheapest way to spend push: however large the push, it makes the other pieces only 7/6 as likely. At +5 and up, 38 to 80% of K 10's push goes in deals that do almost only that, and 70 to 92% with the weaker player. With the approved design it's 5 to 16%. So the weaker player gets the level's push in full from the limit, and no more tens for it.
+- **The number alone can't tell a real push from a hollow one.** That holds for any dealer trained to spend its push on the least unlikely pieces.
+
+| Level | Push spent on holding one piece back, strong player: approved | K 10 | K 20 | Weaker player: approved | K 10 | K 20 | Push spent in the last ten pieces, strong player: approved | K 10 | K 20 | Push spent once the best chance is under 1 in 10,000, weaker player: approved | K 10 | K 20 |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| +2 | 5% | 3% | 3% | 7% | 39% | 54% | 35% | 12% | 18% | 55% | 42% | 56% |
+| +5 | 5% | 38% | 41% | 8% | 70% | 77% | 50% | 19% | 27% | 50% | 35% | 45% |
+| +10 | 7% | 60% | 51% | 9% | 82% | 79% | 70% | 22% | 31% | 53% | 32% | 48% |
+| +20 | 16% | 80% | 71% | 12% | 92% | 88% | 89% | 20% | 28% | 65% | 30% | 40% |
+
+- **No odd pieces at the end to use up what's left.** The best odds any one piece had in a hunt's last ten pieces were 0.28, 0.41 and 0.48 in the middle hunt at +5, +10 and +20 under K 10, against 0.38, 0.44 and 0.50 with the approved design. One hunt in 20 was past 0.44, 0.63 and 0.78, against 0.53, 0.89 and 0.74. This is on 500 hunts at the network's own price.
+- **When a ten is as good as gone,** the approved design spends more: with the weaker player, half to two thirds of all its push goes on boards whose best chance is under 1 in 10,000, against 30 to 42% under K 10. A hunt here ends when a ten is impossible, so nothing is spent after that.
+- **Below 0,** at the network's own price and 500 hunts, K 10 gives every hunt its push at -10, with a typical hunt 1 in 2.3 against 11, and one in 20 past 1 in 6.7 against 107. But 93% of that push is spent holding one piece back, and the hunts last 55 deals against 46, so it's much milder bad luck for the same number.
+- **What this doesn't show:** what a network trained under the limit would do. It would plan for the limit, and could well gain some of this back. The limit would still keep it from saving push for the end, and nothing in its aim would stop the hollow pushes.
+
+[Matched, every figure](results/luck/trained/dealer-limit-matched.csv), [at the network's own price](results/luck/trained/dealer-limit-own-price.csv), read by [`tools/dealerlimit.py`](tools/dealerlimit.py). The limit is `SPREAD` in [`src/pushten.c`](src/pushten.c). Research only: the app's rule doesn't change.
+
 #### How the trained dealers share the push: above 0, both save it for hunts that go well, and a weaker player gets about half
 
 **The two-network dealer passed its marks at +1 to +5 on averages alone. There the middle hunt gets 65 to 77% of the level's push, less than with the single network, and at +1 a tenth of the hunts take 41% of all of it.** 27 December, no training. Below 0 it shares as evenly as the approved design from -1 to -5, and gives a weaker player a little more. [Plan](PLAN.md#how-the-two-network-dealer-shares-its-push-fixed-27-december-1141-utc-before-any-of-these-hunts-by-it).

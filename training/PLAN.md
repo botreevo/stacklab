@@ -8543,6 +8543,19 @@ By Turbo2, asked by the coordinator. Research for target B, nothing for the app.
 
 **Done, 27 December, 15:26 UTC** ([result](RESULTS.md#how-the-trained-dealers-share-the-push-above-0-both-save-it-for-hunts-that-go-well-and-a-weaker-player-gets-about-half)). Right below 0 and about the weaker player, wrong above 0: at +1 to +5 the middle hunt gets 65 to 77% of the level's push, less than with the single network.
 
+## Can the single network share its push fairly? (development hunts only, 27 December)
+
+By Turbo2, asked by the coordinator. Research for target B, nothing for the app. These were first looks, with no marks fixed beforehand, so nothing here is confirmed.
+
+- **The limit** (`SPREAD=K` in [`src/pushten.c`](src/pushten.c), solved in `pDealBetween` in [`src/dealp.h`](src/dealp.h)): what a hunt has spent stays within K deals' worth of what its level gives by then. The purse is the level's own and K deals' worth more.
+- **Three tries.** The first spent what it was made to by lifting good pieces, and was wildly unlikely at +20. The second spent the least it could at each deal, which was dear too, and its purse was too small for good hunts to make up for short ones. The third, used from here on, spends any arrears where a push loses least, and has the larger purse.
+- **Played,** all on 610,000 to 610,999: K from 1 to 100, both players, eight levels; then K 5 to 40 done the third way; then prices from a thirtieth to the whole of the network's own; then the comparison with the approved design at matched unlikeliness and push.
+- **The question that decides it,** set by the coordinator before the last three: once the push is shared as fairly as the approved design shares it, what does the trained dealer still gain at the same push? If little, no training.
+
+**Done, 27 December, 17:20 UTC: little, so no training is planned** ([result](RESULTS.md#sharing-the-push-fairly-takes-most-of-the-trained-dealers-lead-and-much-of-what-it-then-spends-is-hollow)). At +5 it's 4.8 ± 1.6 points ahead with K 20, at +20 it's 3.4 ± 0.6 behind, and level between. Much of its push goes on holding back one piece, which meets the number and gives hardly any luck.
+
+**If someone takes this up again,** the aim needs something that a hollow push can't satisfy. The unlikeliness of the pieces is one such measure, but a level is its push, so using it would be Andrew's decision.
+
 ## Handover from Turbo5 (27 December)
 
 For a session with none of my context. Paths are from `training/`. Nothing of mine is running, and nothing here is for the app: the approved design stays until Andrew says which rule it is.

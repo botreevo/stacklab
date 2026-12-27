@@ -1,0 +1,806 @@
+// The search for perfect tens (src/tentime.c's player, as src/tenphone.c has it) in wac: the same landings, to time it against the C build.
+// One player is a Tens, made by create(). The host fills in the weights and the settings, and asks move() for the number of the landing to play.
+// Rows count from the top, bit 9 is the left column. Columns have bit 0 at the bottom. A board is one array: ten columns, then twenty rows.
+import { math } from "core";
+
+static i32[] GRIDS = [
+  0x00F0, 0x2222, 0x00F0, 0x2222, 0x0660, 0x0660, 0x0660, 0x0660, 0x0E20, 0x44C0, 0x8E00, 0x6440,
+  0x0E80, 0xC440, 0x2E00, 0x4460, 0x06C0, 0x4620, 0x06C0, 0x4620, 0x0C60, 0x2640, 0x0C60, 0x2640,
+  0x0E40, 0x4C40, 0x4E00, 0x4640,
+];
+static i32 PLACES = 1024;      // the most landings of one piece
+static i32 WAYS = 256;         // a share of the network is remembered in one of so many places
+static i32 HELD = 262144;      // boards searched already
+static i32 SEEN = 65536;       // late boards counted in this move
+static i32 COUNTS = 20000;     // and how many of them at most
+static i32 SOLVED = 524288;    // last Tetrises worked out
+static f32 PAY = 100000.0;
+static u64 GOLD = 0x9E3779B97F4A7C15;
+static u64 TOP = 0x8000000000000000;
+
+i32 bitLength(i32 v) { return 32 - v.leadingZeros(); }
+u64 wide(i32 v) { return (v as@ u32) as u64; }
+
+struct Board { i32[] c; bool lost; i32 cleared; }
+Board empty() { return Board(i32[].filled(30, 0), false, 0); }
+Board[] boards(i32 n) {
+  Board[] a = Board[].filled(n, empty());
+  for (i32 i = 0; i < n; i++) { a[i] = empty(); }
+  return a;
+}
+
+// A network's first part: what each window of 4x3 cells adds to the row and column layers, and what each row and column adds to the dense layer
+struct Trunk {
+  i32 r; i32 d;                       // row outputs and the dense layer's width. There are 16 column outputs
+  f32 leak; bool rightFirst;          // the two networks were trained with their windows in opposite orders
+  f32[] row; f32[] col;               // [10][4096][r], [18][4096][16]
+  f32[] rowBias; f32[] colBias;
+  f32[] dense; i32 denseAt;           // [18 r + 160][d]
+  u64[] rowKey; u64[] colKey;
+  f32[] rowPart; f32[] colPart;       // [18][WAYS][d], [10][WAYS][d]
+  f32[] z;                            // the outputs being added up
+}
+Trunk trunk(i32 r, i32 d, f32 leak, bool rightFirst, f32[] w, i32 rowBias, i32 colBias, i32 dense) {
+  Trunk t = Trunk(r, d, leak, rightFirst, f32[].filled(40960 * r, 0.0), f32[].filled(73728 * 16, 0.0), f32[].filled(r, 0.0), f32[].filled(16, 0.0), w, dense,
+    u64[].filled(18 * WAYS, 0), u64[].filled(10 * WAYS, 0), f32[].filled(18 * WAYS * d, 0.0), f32[].filled(10 * WAYS * d, 0.0), f32[].filled(32, 0.0));
+  t.rowBias.copyFrom(w, rowBias, 0, r);
+  t.colBias.copyFrom(w, colBias, 0, 16);
+  return t;
+}
+// z[zAt..] += x times w, n inputs to m outputs
+void add4(i32 n, i32 m, f32[] x, f32[] w, i32 at, f32[] z, i32 zAt) {
+  i32 i = 0;
+  for (; i + 4 <= n; i += 4) {
+    const f32 p = x[i]; const f32 q = x[i + 1]; const f32 r = x[i + 2]; const f32 s = x[i + 3];
+    i32 a = at + i * m;
+    const i32 m2 = 2 * m; const i32 m3 = 3 * m;
+    for (i32 j = 0; j < m; j++) {
+      z[zAt + j] = z[zAt + j] + ((p * w[a] + q * w[a + m]) + (r * w[a + m2] + s * w[a + m3]));
+      a++;
+    }
+  }
+  for (; i < n; i++) {
+    const f32 p = x[i];
+    const i32 a = at + i * m;
+    for (i32 j = 0; j < m; j++) { z[zAt + j] = z[zAt + j] + p * w[a + j]; }
+  }
+}
+// the same, eight inputs at a time, as the network that judges boards adds them up
+void add8(i32 n, i32 m, f32[] x, f32[] w, i32 at, f32[] z, i32 zAt) {
+  for (i32 i = 0; i + 8 <= n; i += 8) {
+    const f32 a = x[i]; const f32 b = x[i + 1]; const f32 c = x[i + 2]; const f32 d = x[i + 3];
+    const f32 e = x[i + 4]; const f32 f = x[i + 5]; const f32 g = x[i + 6]; const f32 h = x[i + 7];
+    i32 u = at + i * m;
+    const i32 m2 = 2 * m; const i32 m3 = 3 * m; const i32 m4 = 4 * m; const i32 m5 = 5 * m; const i32 m6 = 6 * m; const i32 m7 = 7 * m;
+    for (i32 j = 0; j < m; j++) {
+      z[zAt + j] = z[zAt + j] + (a * w[u] + b * w[u + m] + c * w[u + m2] + d * w[u + m3] + e * w[u + m4] + f * w[u + m5] + g * w[u + m6] + h * w[u + m7]);
+      u++;
+    }
+  }
+}
+i32 window(Trunk t, i32 a, i32 b, i32 c, i32 d, i32 s) {
+  if (t.rightFirst) { return ((a >>> s) & 7) | (((b >>> s) & 7) << 3) | (((c >>> s) & 7) << 6) | (((d >>> s) & 7) << 9); }
+  return (((a >>> s) & 7) << 9) | (((b >>> s) & 7) << 6) | (((c >>> s) & 7) << 3) | ((d >>> s) & 7);
+}
+i32 way(u64 key) { return (((key * GOLD) >> 40) & 255) as@ i32; }
+void leaky(f32[] z, i32 n, f32 leak) { for (i32 j = 0; j < n; j++) { const f32 v = z[j]; if (!(v > 0.0)) { z[j] = v * leak; } } }
+// Adds every row's and column's share to h. r: the rows with a wall each side, and the floor. c: the columns with a wall each side
+void shares(Trunk t, i32[] r, i32[] c, f32[] h) {
+  const i32 d = t.d; const i32 n = t.r;
+  f32[] z = t.z;
+  for (i32 y = 0; y < 18; y++) {
+    const u64 key = TOP | (wide(r[y]) << 36) | (wide(r[y + 1]) << 24) | (wide(r[y + 2]) << 12) | wide(r[y + 3]);
+    const i32 w = y * WAYS + way(key);
+    i32 at = w * d;
+    f32[] part = t.rowPart;
+    if (t.rowKey[w] != key) {
+      z.copyFrom(t.rowBias, 0, 0, n);
+      f32[] row = t.row;
+      for (i32 x = 0; x < 10; x++) {
+        i32 a = (x * 4096 + window(t, r[y], r[y + 1], r[y + 2], r[y + 3], t.rightFirst ? x : 9 - x)) * n;
+        for (i32 j = 0; j < n; j++) { z[j] = z[j] + row[a]; a++; }
+      }
+      leaky(z, n, t.leak);
+      part.fill(0.0, at, d);
+      if (t.rightFirst) { add8(n, d, z, t.dense, t.denseAt + y * n * d, part, at); } else { add4(n, d, z, t.dense, t.denseAt + y * n * d, part, at); }
+      t.rowKey[w] = key;
+    }
+    for (i32 j = 0; j < d; j++) { h[j] = h[j] + part[at]; at++; }
+  }
+  for (i32 x = 0; x < 10; x++) {
+    const i32 i = t.rightFirst ? 9 - x : x;           // the column in the middle of the window, from the left
+    const u64 key = TOP | (wide(c[i]) << 40) | (wide(c[i + 1]) << 20) | wide(c[i + 2]);
+    const i32 w = x * WAYS + way(key);
+    i32 at = w * d;
+    f32[] part = t.colPart;
+    if (t.colKey[w] != key) {
+      z.copyFrom(t.colBias, 0, 0, 16);
+      f32[] col = t.col;
+      const i32 s = 9 - i;
+      for (i32 y = 0; y < 18; y++) {
+        i32 a = (y * 4096 + window(t, r[y], r[y + 1], r[y + 2], r[y + 3], s)) * 16;
+        for (i32 j = 0; j < 16; j++) { z[j] = z[j] + col[a]; a++; }
+      }
+      leaky(z, 16, t.leak);
+      part.fill(0.0, at, d);
+      const i32 from = t.denseAt + (18 * n + x * 16) * d;
+      if (t.rightFirst) { add8(16, d, z, t.dense, from, part, at); } else { add4(16, d, z, t.dense, from, part, at); }
+      t.colKey[w] = key;
+    }
+    for (i32 j = 0; j < d; j++) { h[j] = h[j] + part[at]; at++; }
+  }
+}
+
+struct Shape { f32[] mass; f32[] within; i32[] replies; u64 id; }
+struct Setting { i32 top; f32 within; f32[] near; Shape[] shape; }
+struct Spots { i32[] slot; i32[] row; i32[] col; i32[] high; i32 n; }
+struct Deep { Board[] a; f32[] w; f32[] odds; f32[] y; i32[] order; }       // room for one depth of the search
+
+export struct Tens {
+  f32[] net; f32[] prune; Trunk sees; Trunk picks;
+  f32[] clock;                                                                // [101][64], the pieces to come
+  i32[] r; i32[] c; f32[] h; f32[] g; f32[] ph; f32[] pg;                    // one board's working out
+  i32[] mirror;
+  i32[] cells; i32[] turns; i32[] slotOf; i32[] leftOf;
+  i32[] rest; i32[] legal; i32[] drop; i32[] reach; i32[] legacy; i32[] er; i32[] ec; i32[] es; Spots spots; f32[] p;
+  f64[] expTab; f32[] believed;
+  Setting[] setting; Deep[] deep; u64[] heldKey; f32[] heldV; u64 era;
+  u64[] seenA; u64[] seenB; f64[] seenV; i32 used; bool over;
+  u64[] solveKey; f32[] solveV;
+  i32[][] lows; i32[] lw; i32[] fit; i32[] lr; i32[][] rests; i32[] e; i32[] by; i32[] left; i32[] area;
+  Board given; Board[] landed; i32 many; f32[] u; f32[] v; i32[] at; f32[] w;
+  i32 looked; i32 most; bool cut; i32 solves;
+}
+
+export Tens create() {
+  f32[] net = f32[].filled(51898, 0.0);
+  f32[] prune = f32[].filled(150516, 0.0);
+  Setting[] sets = Setting[].filled(8, Setting(0, 0.0, f32[].filled(2, -1.0), Shape[].filled(0, Shape(f32[].filled(0, 0.0), f32[].filled(0, 0.0), i32[].filled(0, 0), 0))));
+  for (i32 k = 0; k < 8; k++) {
+    Shape[] a = Shape[].filled(3, Shape(f32[].filled(4, 0.0), f32[].filled(4, 0.0), i32[].filled(4, 0), 0));
+    for (i32 d = 0; d < 3; d++) { a[d] = Shape(f32[].filled(4, 0.0), f32[].filled(4, 0.0), i32[].filled(4, 0), wide(10 + 3 * k + d)); }
+    sets[k] = Setting(0, 0.0, f32[].filled(2, -1.0), a);
+  }
+  Deep[] deep = Deep[].filled(4, Deep(boards(0), f32[].filled(0, 0.0), f32[].filled(0, 0.0), f32[].filled(0, 0.0), i32[].filled(0, 0)));
+  for (i32 d = 0; d < 4; d++) { deep[d] = Deep(boards(8), f32[].filled(8, 0.0), f32[].filled(380, 0.0), f32[].filled(PLACES, 0.0), i32[].filled(8, 0)); }
+  i32[][] lows = i32[][].defaulted(12);
+  i32[][] rests = i32[][].defaulted(4);
+  for (i32 n = 0; n < 12; n++) { lows[n] = i32[].filled(256 * 13, 0); }
+  for (i32 n = 0; n < 4; n++) { rests[n] = i32[].filled(12, 0); }
+  Trunk none = trunk(0, 0, 0.0, true, net, 0, 0, 0);
+  Tens t = Tens {
+    net: net, prune: prune, sees: none, picks: none, clock: f32[].filled(101 * 64, 0.0),
+    r: i32[].filled(21, 0), c: i32[].filled(12, 0), h: f32[].filled(64, 0.0), g: f32[].filled(64, 0.0), ph: f32[].filled(128, 0.0), pg: f32[].filled(128, 0.0),
+    mirror: i32[].filled(1024, 0), cells: i32[].filled(224, 0), turns: i32[].filled(7, 0), slotOf: i32[].filled(28, 0), leftOf: i32[].filled(28, 4),
+    rest: i32[].filled(400, 0), legal: i32[].filled(56, 0), drop: i32[].filled(56, 0), reach: i32[].filled(56, 0), legacy: i32[].filled(56, 0),
+    er: i32[].filled(PLACES, 0), ec: i32[].filled(PLACES, 0), es: i32[].filled(PLACES, 0),
+    spots: Spots(i32[].filled(PLACES, 0), i32[].filled(PLACES, 0), i32[].filled(PLACES, 0), i32[].filled(10, 0), 0), p: f32[].filled(PLACES, 0.0),
+    expTab: f64[].filled(32, 0.0), believed: f32[].filled(101, 1.0e30),
+    setting: sets, deep: deep, heldKey: u64[].filled(HELD, 0), heldV: f32[].filled(HELD, 0.0), era: 0,
+    seenA: u64[].filled(SEEN, 0), seenB: u64[].filled(SEEN, 0), seenV: f64[].filled(SEEN, 0.0), used: 0, over: false,
+    solveKey: u64[].filled(SOLVED, 0), solveV: f32[].filled(SOLVED, 0.0),
+    lows: lows, lw: i32[].filled(24, 0), fit: i32[].filled(72, 0), lr: i32[].filled(72, 0), rests: rests,
+    e: i32[].filled(12, 0), by: i32[].filled(12, 0), left: i32[].filled(12, 0), area: i32[].filled(12, 0),
+    given: empty(), landed: boards(256), many: 0, u: f32[].filled(PLACES, 0.0), v: f32[].filled(PLACES, 0.0), at: i32[].filled(PLACES, 0), w: f32[].filled(PLACES, 0.0),
+    looked: 0, most: 0, cut: false, solves: 0,
+  };
+  return t;
+}
+export void setNet(Tens t, i32 i, f32 x) { t.net[i] = x; }
+export void setPrune(Tens t, i32 i, f32 x) { t.prune[i] = x; }
+export void setTop(Tens t, i32 k, i32 top, f32 within, f32 near0, f32 near1) { t.setting[k].top = top; t.setting[k].within = within; t.setting[k].near[0] = near0; t.setting[k].near[1] = near1; }
+export void setShape(Tens t, i32 k, i32 d, i32 i, f32 mass, i32 replies, f32 within) { Shape s = t.setting[k].shape[d]; s.mass[i] = mass; s.replies[i] = replies; s.within[i] = within; }
+export void setRow(Tens t, i32 y, i32 row) { t.given.c[10 + y] = row; }
+export i32 looked(Tens t) { return t.looked; }
+export i32 solved(Tens t) { return t.solves; }
+export i32 counted_(Tens t) { return t.used; }
+export i32 landings(Tens t) { return t.many; }
+export i32 landedRow(Tens t, i32 i, i32 y) { return t.landed[i].c[10 + y]; }
+
+// Files the weights, in the order of the C structs, and works out the tables
+export void ready(Tens t) {
+  for (i32 s = 0; s < 28; s++) {
+    i32 n = 0;
+    for (i32 k = 0; k < 16; k++) { if ((GRIDS[s] & (1 << (15 - k))) != 0) { t.cells[s * 8 + 2 * n] = k / 4; t.cells[s * 8 + 2 * n + 1] = k % 4; n++; } }
+  }
+  i32 slots = 0;
+  for (i32 s = 0; s < 28; s++) {
+    const i32 base = s / 4 * 4;
+    i32 first = base;
+    while (GRIDS[first] != GRIDS[s]) { first++; }
+    if (first == s) { t.slotOf[s] = slots; slots++; } else { t.slotOf[s] = t.slotOf[first]; }
+    for (i32 j = 0; j < 4; j++) { if (t.cells[s * 8 + 2 * j + 1] < t.leftOf[s]) { t.leftOf[s] = t.cells[s * 8 + 2 * j + 1]; } }
+    if (s % 4 == 3) { t.turns[s / 4] = first - base + 1; }
+  }
+  for (i32 r = 0; r < 1024; r++) { i32 x = 0; for (i32 j = 0; j < 10; j++) { x |= ((r >>> j) & 1) << (9 - j); } t.mirror[r] = x; }
+  for (i32 i = 0; i < 32; i++) { t.expTab[i] = math.pow(2.0, (i as f64) / 32.0); }
+  // the network that judges boards: kernel[13][16], rows[161][24], cols[289][16], dense[608][64], residual[65][64], out[65], win[65]
+  f32[] w = t.net;
+  const i32 rows = 208; const i32 cols = rows + 161 * 24; const i32 dense = cols + 289 * 16;
+  t.sees = trunk(24, 64, 0.05, true, w, rows + 160 * 24, cols + 288 * 16, dense);
+  f32[] z = f32[].filled(4096 * 16, 0.0);
+  z.copyFrom(w, 12 * 16, 0, 16);
+  for (i32 p = 1; p < 4096; p++) { const i32 a = (p & (p - 1)) * 16; const i32 k = p.trailingZeros() * 16; for (i32 j = 0; j < 16; j++) { z[p * 16 + j] = z[a + j] + w[k + j]; } }
+  for (i32 i = 0; i < 4096 * 16; i++) { if (!(z[i] > 0.0)) { z[i] = z[i] * 0.05; } }
+  f32[] x16 = f32[].filled(16, 0.0);
+  for (i32 p = 0; p < 4096; p++) {
+    x16.copyFrom(z, p * 16, 0, 16);
+    for (i32 x = 0; x < 10; x++) { add8(16, 24, x16, w, rows + x * 16 * 24, t.sees.row, (x * 4096 + p) * 24); }
+    for (i32 y = 0; y < 18; y++) { add8(16, 16, x16, w, cols + y * 16 * 16, t.sees.col, (y * 4096 + p) * 16); }
+  }
+  f32[] basis = f32[].filled(16, 0.0);
+  for (i32 n = 0; n <= 100; n++) {
+    for (i32 j = 0; j < 14; j++) { const f64 d = (j as f64) - 13.0 * math.log1p(n as f64) / math.log1p(100.0); basis[j] = math.exp(-0.5 * d * d) as~ f32; }
+    basis[14] = (n as~ f32) / 100.0;
+    basis[15] = 1.0;
+    add8(16, 64, basis, w, dense + 592 * 64, t.clock, n * 64);
+  }
+  // the one that picks landings: conv[13][16], rows[161][24], cols[289][16], d1[596][128], d2[129][128], out[129][380]
+  w = t.prune;
+  const i32 pRows = 208; const i32 pCols = pRows + 161 * 24; const i32 pDense = pCols + 289 * 16;
+  t.picks = trunk(24, 128, 0.0, false, w, pRows + 160 * 24, pCols + 288 * 16, pDense);
+  for (i32 p = 0; p < 4096; p++) {
+    for (i32 k = 0; k < 16; k++) {
+      f32 v = w[12 * 16 + k];
+      for (i32 i = 0; i < 12; i++) { if (((p >>> (11 - i)) & 1) != 0) { v += w[i * 16 + k]; } }
+      if (v <= 0.0) { continue; }
+      f32[] row = t.picks.row; f32[] col = t.picks.col;
+      for (i32 x = 0; x < 10; x++) { const i32 a = (x * 4096 + p) * 24; const i32 b = pRows + (x * 16 + k) * 24; for (i32 j = 0; j < 24; j++) { row[a + j] = row[a + j] + v * w[b + j]; } }
+      for (i32 y = 0; y < 18; y++) { const i32 a = (y * 4096 + p) * 16; const i32 b = pCols + (y * 16 + k) * 16; for (i32 j = 0; j < 16; j++) { col[a + j] = col[a + j] + v * w[b + j]; } }
+    }
+  }
+  const f64[] pieces = [12.0, 16.0, 20.0, 25.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 88.0, 100.0];
+  const f64[] most = [0.0096, 0.0061, 0.0050, 0.0040, 0.0038, 0.0028, 0.0022, 0.0017, 0.0013, 0.00103, 0.00082, 0.00063];
+  for (i32 h = 12; h <= 100; h++) {
+    i32 i = 0;
+    while (i < 10 && (h as f64) > pieces[i + 1]) { i++; }
+    const f64 a = ((h as f64) - pieces[i]) / (pieces[i + 1] - pieces[i]);
+    t.believed[h] = (1.5 * 100000.0 * math.exp(math.log(most[i]) + (math.log(most[i + 1]) - math.log(most[i])) * a)) as~ f32;
+  }
+}
+
+// e to the power x in f32, as musl works it out
+f32 expf(Tens t, f32 x) {
+  if (x < -103.9) { return 0.0; }
+  const f64 z = 46.16624130844683 * (x as f64);
+  const f64 shift = 6755399441055744.0;
+  const f64 kd = (z + shift) - shift;
+  const i32 k = kd as~ i32;
+  const f64 r = z - kd;
+  const f64 s = t.expTab[k & 31] * f64.fromBits(((k >> 5) + 1023) as@ u32 as u64 << 52);
+  const f64 a = 1.6938359250920212e-06 * r + 0.00023459809789509004;
+  const f64 y = a * (r * r) + (0.021660849396613134 * r + 1.0);
+  return (y * s) as~ f32;
+}
+
+i32 maxHeight(Board b) { i32 h = 0; for (i32 j = 0; j < 10; j++) { const i32 x = bitLength(b.c[j]); if (x > h) { h = x; } } return h; }
+i32 filled(Board b) { i32 n = 0; for (i32 y = 10; y < 30; y++) { n += b.c[y].onesCount(); } return n; }
+
+u64 hash(u64 k) { const u64 h = (k ^ (k >> 31)) * GOLD; return h ^ (h >> 29); }
+u64 mix(u64 a) { u64 z = (a ^ (a >> 30)) * 0xBF58476D1CE4E5B9; z = (z ^ (z >> 27)) * 0x94D049BB133111EB; return z ^ (z >> 31); }
+
+// ---- the last pieces, worked out
+
+// The boards piece q makes of the lowest rows r (the bottom first), none higher than H, with no row filled or a Tetris. Each takes 13 places in out: twelve rows and whether it made one
+i32 lands(Tens t, i32[] r, i32 rAt, i32 q, i32 H, i32[] out) {
+  const i32 T = t.turns[q];
+  i32 k = 0;
+  i32[] w = t.lw; i32[] fit = t.fit; i32[] reach = t.lr;
+  for (i32 y = -4; y < H + 4; y++) { w[y + 4] = y < 0 ? 0xFFFF : (y < H ? ((r[rAt + y] << 3) | 0xE007) : 0xE007); }
+  for (i32 a = 0; a < T; a++) {
+    const i32 g = GRIDS[q * 4 + a];
+    for (i32 R = 0; R < H + 4; R++) {
+      i32 bad = 0;
+      for (i32 i = 0; i < 4; i++) {
+        const i32 s = (g >>> (12 - 4 * i)) & 15;
+        if (s == 0) { continue; }
+        const i32 line = w[H + 7 - R - i];
+        for (i32 c = 0; c < 4; c++) { if (((s >>> c) & 1) != 0) { bad |= line >>> c; } }
+      }
+      fit[a * 18 + R] = ~bad & 0x1FFF;
+    }
+    fit[a * 18 + H + 4] = 0;
+  }
+  for (i32 R = 0; R < H + 4; R++) {
+    for (i32 a = 0; a < T; a++) { reach[a * 18 + R] = R > 0 ? (fit[a * 18 + R] & reach[a * 18 + R - 1]) : fit[a * 18]; }
+    bool more = true;
+    while (more) {
+      more = false;
+      for (i32 a = 0; a < T; a++) {
+        const i32 F = fit[a * 18 + R];
+        const i32 was = reach[a * 18 + R];
+        i32 x = was;
+        if (T > 1) { x |= (reach[(a + 1) % T * 18 + R] | reach[(a + T - 1) % T * 18 + R]) & F; }
+        i32 b = -1;
+        while (x != b) { b = x; x |= ((x << 1) | (x >>> 1)) & F; }
+        if (x != was) { reach[a * 18 + R] = x; more = true; }
+      }
+    }
+    for (i32 a = 0; a < T; a++) {
+      const i32 g = GRIDS[q * 4 + a];
+      for (i32 e = reach[a * 18 + R] & ~fit[a * 18 + R + 1]; e != 0; e &= e - 1) {
+        const i32 c = e.trailingZeros();
+        const i32 o = k * 13;
+        out.copyFrom(r, rAt, o, 12);
+        bool ok = true;
+        i32 full = 0;
+        for (i32 i = 0; i < 4; i++) {
+          const i32 s = (g >>> (12 - 4 * i)) & 15;
+          if (s == 0) { continue; }
+          const i32 y = H + 3 - R - i;
+          if (y >= H) { ok = false; break; }
+          out[o + y] |= (s << c) >>> 3;
+          if (out[o + y] == 1023) { full++; }
+        }
+        if (!ok || (full != 0 && full != 4)) { continue; }
+        out[o + 12] = full > 0 ? 1 : 0;
+        if (full > 0) {
+          i32 z = 0;
+          for (i32 y = 0; y < 12; y++) { if (out[o + y] != 1023) { out[o + z] = out[o + y]; z++; } }
+          while (z < 12) { out[o + z] = 0; z++; }
+        }
+        k++;
+      }
+    }
+  }
+  return k;
+}
+// Whether every empty area can hold whole pieces, with rows neighbours as t.by says
+bool regions(Tens t, i32 h) {
+  i32[] left = t.left; i32[] p = t.area; i32[] by = t.by;
+  for (i32 y = 0; y < h; y++) { left[y] = t.e[y]; }
+  i32 y = 0;
+  while (true) {
+    while (y < h && left[y] == 0) { y++; }
+    if (y == h) { return true; }
+    p.fill(0, 0, 12);
+    i32 todo = 1 << y;
+    i32 c = 0;
+    p[y] = left[y] & -left[y];
+    while (todo != 0) {
+      const i32 i = todo.trailingZeros();
+      todo &= todo - 1;
+      i32 s = p[i];
+      i32 b = 0;
+      while (b != s) { b = s; s |= ((s << 1) | (s >>> 1)) & left[i]; }
+      p[i] = s;
+      for (i32 u = by[i] & ~(1 << i); u != 0; u &= u - 1) {
+        const i32 j = u.trailingZeros();
+        const i32 more = s & left[j] & ~p[j];
+        if (more != 0) { p[j] |= more; todo |= 1 << j; }
+      }
+    }
+    for (i32 i = y; i < h; i++) { c += p[i].onesCount(); left[i] &= ~p[i]; }
+    if ((c & 3) != 0) { return false; }
+  }
+}
+// Whether m upright I pieces can finish the 4m rows left, listed in t.rests[m], with pieces of four for the rest
+bool wells(Tens t, i32 m, i32 h) {
+  if (m == 0) { return regions(t, h); }
+  i32[] e = t.e; i32[] by = t.by; i32[] at = t.rests[m]; i32[] rest = t.rests[m - 1];
+  for (i32 k = 0; k <= 4 * m - 4; k++) {
+    i32 a = e[at[k]] & e[at[k + 1]] & e[at[k + 2]] & e[at[k + 3]];
+    if (a == 0) { continue; }
+    i32 j = 0;
+    for (i32 i = 0; i < 4 * m; i++) { if (i < k || i > k + 3) { rest[j] = at[i]; j++; } }
+    const i32 x = k > 0 ? at[k - 1] : -1;
+    const i32 y = k < 4 * m - 4 ? at[k + 4] : -1;
+    const bool both = x >= 0 && y >= 0;
+    i32 bx = 0; i32 b2 = 0;
+    if (both) { bx = by[x]; b2 = by[y]; by[x] |= 1 << y; by[y] |= 1 << x; }
+    bool ok = false;
+    while (a != 0 && !ok) {
+      const i32 w = a & -a;
+      for (i32 i = 0; i < 4; i++) { e[at[k + i]] &= ~w; }
+      ok = wells(t, m - 1, h);
+      for (i32 i = 0; i < 4; i++) { e[at[k + i]] |= w; }
+      a &= a - 1;
+    }
+    if (both) { by[x] = bx; by[y] = b2; }
+    if (ok) { return true; }
+  }
+  return false;
+}
+bool hopeful(Tens t, i32[] r, i32 rAt, i32 m) {
+  const i32 h = 4 * m;
+  for (i32 y = 0; y < h; y++) { t.e[y] = ~r[rAt + y] & 1023; t.by[y] = (1 << y) | (y > 0 ? 1 << (y - 1) : 0) | (y < h - 1 ? 1 << (y + 1) : 0); t.rests[m][y] = y; }
+  return wells(t, m, h);
+}
+// The chance of the last Tetris, n pieces to come, the last an I
+f32 solve(Tens t, i32[] r, i32 at, i32 n) {
+  if (n <= 1) {
+    const i32 gap = ~r[at] & 1023;
+    return (n == 1 && gap != 0 && (gap & (gap - 1)) == 0 && r[at + 1] == r[at] && r[at + 2] == r[at] && r[at + 3] == r[at]) ? 1.0 : 0.0;
+  }
+  const u64 k = (wide(n) << 40) | (wide(r[at + 3]) << 30) | (wide(r[at + 2]) << 20) | (wide(r[at + 1]) << 10) | wide(r[at]);
+  const i32 h = (hash(k) >> 45) as@ i32;
+  if (t.solveKey[h] == k) { return t.solveV[h]; }
+  if (!hopeful(t, r, at, 1)) { return 0.0; }
+  t.solves++;
+  f64 s = 0.0;
+  i32[] l = t.lows[n];
+  for (i32 q = 0; q < 7; q++) {
+    const i32 m = lands(t, r, at, q, 4, l);
+    f32 top = 0.0;
+    for (i32 j = 0; j < m; j++) { if (l[j * 13 + 12] == 0) { const f32 u = solve(t, l, j * 13, n - 1); if (u > top) { top = u; } } }
+    s += top as f64;
+  }
+  const f32 v = (s / 7.0) as~ f32;
+  t.solveKey[h] = k;
+  t.solveV[h] = v;
+  return v;
+}
+// The chance with m Tetrises to make. Once too many boards are tried, t.over is set and it means nothing
+f64 low(Tens t, i32[] r, i32 at, i32 n, i32 m) {
+  if (m == 1 && !t.over) { return solve(t, r, at, n) as f64; }
+  if (t.over || m > n) { return 0.0; }
+  if (!hopeful(t, r, at, m)) { return 0.0; }
+  u64 a = wide(n) << 60;
+  u64 c = 0;
+  for (i32 i = 0; i < 6; i++) { a |= wide(r[at + i]) << (10 * i); c |= wide(r[at + i + 6]) << (10 * i); }
+  i32 p = (hash(a ^ hash(c + 1)) & 65535) as@ i32;
+  while (t.seenA[p] != 0) { if (t.seenA[p] == a && t.seenB[p] == c) { return t.seenV[p]; } p = (p + 1) & (SEEN - 1); }
+  if (t.used >= COUNTS) { t.over = true; return 0.0; }
+  f64 s = 0.0;
+  i32[] l = t.lows[n];
+  for (i32 q = 0; q < 7; q++) {
+    const i32 k = lands(t, r, at, q, 4 * m, l);
+    f64 top = 0.0;
+    for (i32 j = 0; j < k && !t.over; j++) { const f64 u = low(t, l, j * 13, n - 1, m - l[j * 13 + 12]); if (u > top) { top = u; } }
+    s += top;
+  }
+  if (t.over) { return 0.0; }
+  p = (hash(a ^ hash(c + 1)) & 65535) as@ i32;
+  while (t.seenA[p] != 0) { p = (p + 1) & (SEEN - 1); }
+  t.seenA[p] = a; t.seenB[p] = c; t.seenV[p] = s / 7.0;
+  t.used++;
+  return s / 7.0;
+}
+// The chance if no network is needed for it, or -1
+f32 known(Tens t, Board b, i32 n) {
+  if (b.lost) { return 0.0; }
+  const i32 h = maxHeight(b);
+  const i32 m = (filled(b) + 4 * n) / 40;
+  if (h > 4 * m || m > n) { return 0.0; }
+  if (m != 1 || n > 8) { return -1.0; }
+  i32[] r = t.lows[11];
+  for (i32 y = 0; y < 12; y++) { r[y] = b.c[29 - y]; }
+  return solve(t, r, 0, n);
+}
+// Every landing's chance with n to come, to t.u, if they can all be counted out
+bool counted(Tens t, i32 m, i32 n) {
+  if (n > 9 || m < 1) { return false; }
+  i32 cells = 0;
+  for (i32 j = 0; j < m; j++) { if (!t.landed[j].lost) { const i32 c = 4 * n + filled(t.landed[j]); if (c > cells) { cells = c; } } }
+  if (cells > 120 || (n > 8 && cells == 40)) { return false; }
+  t.seenA.fill(0, 0, SEEN);
+  t.used = 0; t.over = false;
+  for (i32 j = 0; j < m && !t.over; j++) {
+    Board b = t.landed[j];
+    if (b.lost) { t.v[j] = 0.0; continue; }
+    f64 v = known(t, b, n) as f64;
+    if (v < 0.0) {
+      i32[] r = t.lows[11];
+      for (i32 y = 0; y < 12; y++) { r[y] = b.c[29 - y]; }
+      v = low(t, r, 0, n, (filled(b) + 4 * n) / 40);
+    }
+    t.v[j] = v as~ f32;
+  }
+  if (t.over) { return false; }
+  for (i32 j = 0; j < m; j++) { t.u[j] = t.v[j]; }
+  return true;
+}
+
+// ---- landings
+
+void removeRow(i32[] c, i32 i) {
+  for (i32 r = i; r >= 1; r--) { c[10 + r] = c[9 + r]; }
+  c[10] = 0;
+  const i32 keep = (1 << (19 - i)) - 1;
+  for (i32 j = 0; j < 10; j++) { const i32 v = c[j]; c[j] = (~keep & (v >>> 1)) | (keep & v); }
+}
+void after(Tens t, Board src, i32 slot, i32 row, i32 col, Board b) {
+  i32[] c = b.c;
+  c.copyFrom(src.c, 0, 0, 30);
+  for (i32 k = slot * 8; k < slot * 8 + 8; k += 2) {
+    const i32 i = row + t.cells[k];
+    if (i < 0) { continue; }
+    const i32 j = col + t.cells[k + 1];
+    c[10 + i] ^= 1 << (9 - j);
+    c[j] ^= 1 << (19 - i);
+  }
+  i32 n = 0;
+  for (i32 i = 0; i < 20; i++) { if (c[10 + i] == 0x3FF) { removeRow(c, i); n++; } }
+  b.cleared = n;
+  bool lost = src.lost || n % 4 != 0;
+  for (i32 j = 0; j < 10; j++) { if (bitLength(c[j]) > 15) { lost = true; } }
+  b.lost = lost;
+}
+// Every place where a piece can come to rest, to t.spots: first those it can drop to with one move at the end, then the rest
+void placements(Tens t, Board b, i32 piece) {
+  i32[] rest = t.rest; i32[] legal = t.legal; i32[] drop = t.drop; i32[] reach = t.reach; i32[] legacy = t.legacy; i32[] cells = t.cells;
+  Spots o = t.spots;
+  i32[] cols = b.c;
+  i32 nr = 0;
+  for (i32 j = 0; j < 10; j++) {
+    const i32 v = cols[j];
+    const i32 hh = bitLength(v);
+    o.high[j] = hh;
+    if (hh != 20) { rest[nr] = 19 - hh; rest[nr + 1] = j; nr += 2; }
+    if (v == (1 << hh) - 1) { continue; }
+    for (i32 i = 21 - hh; i < 20; i++) {
+      if ((v & (1 << (19 - i))) == 0 && (i == 19 || (v & (1 << (18 - i))) != 0)) { rest[nr] = i; rest[nr + 1] = j; nr += 2; }
+    }
+  }
+  const i32 mask = 0xFFFFFF;
+  const i32 turns = t.turns[piece];
+  legal.fill(0, 0, 56); drop.fill(0, 0, 56); reach.fill(0, 0, 56); legacy.fill(0, 0, 56);
+  for (i32 r = 0; r < turns; r++) {
+    for (i32 x = -2; x <= 9; x++) {
+      const i32 k = r * 14 + x + 3;
+      i32 blocked = 0;
+      for (i32 c = 0; c < 4; c++) {
+        const i32 p = (piece * 4 + r) * 8 + 2 * c;
+        const i32 j = x + cells[p + 1];
+        if (j < 0 || j >= 10) { blocked = mask; break; }
+        blocked |= (cols[j] << cells[p]) | ((1 << cells[p]) - 1);
+      }
+      legal[k] = mask ^ blocked;
+      drop[k] = (mask << bitLength(blocked)) & mask;
+    }
+  }
+  bool first = true;
+  while (true) {
+    i32[] from = first ? drop : reach;
+    bool changed = false;
+    for (i32 r = 0; r < turns; r++) {
+      const i32 cw = ((r + 1) % turns - r) * 14;
+      const i32 ccw = ((r + turns - 1) % turns - r) * 14;
+      for (i32 k = r * 14 + 1; k < (r + 1) * 14 - 1; k++) {
+        const i32 here = from[k];
+        const i32 next = here | (legal[k] & ((here >>> 1) | from[k - 1] | from[k + 1] | from[k + cw] | from[k + ccw]));
+        if (first) { legacy[k] = next; }
+        if (next != here) { changed = true; }
+        reach[k] = next;
+      }
+    }
+    if (!changed) { break; }
+    first = false;
+  }
+  i32 n = 0; i32 extra = 0;
+  for (i32 r = 0; r < turns; r++) {
+    const i32 slot = piece * 4 + r;
+    for (i32 c = slot * 8; c < slot * 8 + 8; c += 2) {
+      for (i32 p = 0; p < nr; p += 2) {
+        const i32 row = rest[p] - cells[c];
+        const i32 col = rest[p + 1] - cells[c + 1];
+        const i32 k = r * 14 + col + 3;
+        const i32 bit = 1 << (19 - row);
+        if ((reach[k] & bit) == 0) { continue; }
+        reach[k] ^= bit;
+        if ((legacy[k] & bit) == 0) { t.es[extra] = slot; t.er[extra] = row; t.ec[extra] = col; extra++; continue; }
+        o.slot[n] = slot; o.row[n] = row; o.col[n] = col; n++;
+      }
+    }
+  }
+  o.slot.copyFrom(t.es, 0, n, extra); o.row.copyFrom(t.er, 0, n, extra); o.col.copyFrom(t.ec, 0, n, extra);
+  o.n = n + extra;
+}
+
+// ---- the networks
+
+// What a board is worth with n to come: PAY times its chance
+f32 value(Tens t, Board b, i32 n) {
+  t.looked++;
+  const f32 sure = known(t, b, n);
+  f32 v = 0.0;
+  if (sure >= 0.0) { v = PAY * sure; }
+  else if (n > 0) {
+    // this network has its well on the other side, so it sees the board in a mirror
+    i32[] r = t.r; i32[] c = t.c; i32[] cells = b.c;
+    for (i32 y = 0; y < 20; y++) { r[y] = 2049 | (t.mirror[cells[10 + y]] << 1); }
+    r[20] = 4095; c[0] = 0xFFFFF; c[11] = 0xFFFFF;
+    for (i32 j = 0; j < 10; j++) { c[j + 1] = cells[9 - j]; }
+    f32[] h = t.h; f32[] g = t.g; f32[] w = t.net;
+    h.copyFrom(t.clock, n * 64, 0, 64);
+    shares(t.sees, r, c, h);
+    leaky(h, 64, 0.05);
+    const i32 residual = 208 + 161 * 24 + 289 * 16 + 608 * 64;
+    g.copyFrom(w, residual + 64 * 64, 0, 64);
+    add8(64, 64, h, w, residual, g, 0);
+    leaky(g, 64, 0.05);
+    const i32 out = residual + 65 * 64;
+    f32 z = w[out + 64];
+    for (i32 j = 0; j < 64; j++) { z += (h[j] + g[j]) * w[out + j]; }
+    z = ((((z * 1000.0) as f64) / 1000.0) as~ f32);
+    if (z < -8.0) { z = -8.0; }
+    if (z > 10.0) { z = 10.0; }
+    v = PAY * expf(t, z - 10.0);
+  }
+  return v > t.believed[n] ? 0.0 : v;
+}
+// Scores of all 380 landings of all pieces, to z
+void favours(Tens t, Board b, i32 n, f32[] z) {
+  i32[] r = t.r; i32[] c = t.c; i32[] cells = b.c;
+  for (i32 y = 0; y < 20; y++) { r[y] = 2049 | (cells[10 + y] << 1); }
+  r[20] = 4095; c[0] = 0xFFFFF; c[11] = 0xFFFFF;
+  for (i32 j = 0; j < 10; j++) { c[j + 1] = cells[j]; }
+  i32 lines = (filled(b) + 4 * n - 60) / 10;
+  if (lines < 1) { lines = 1; }
+  f32[] h = t.ph; f32[] g = t.pg; f32[] w = t.prune;
+  const i32 dense = 208 + 161 * 24 + 289 * 16;
+  const i32 d2 = dense + 596 * 128;
+  const i32 out = d2 + 129 * 128;
+  h.copyFrom(w, dense + 595 * 128, 0, 128);
+  shares(t.picks, r, c, h);
+  const f32 a = (lines as~ f32) / 130.0;
+  const f32 e = ((lines < 10 ? lines : 10) as~ f32) / 10.0;
+  const f32 f = lines <= 4 ? 1.0 : 0.0;
+  const i32 at = dense + 592 * 128;
+  for (i32 j = 0; j < 128; j++) { h[j] = ((h[j] + a * w[at + j]) + e * w[at + 128 + j]) + f * w[at + 256 + j]; }
+  leaky(h, 128, 0.0);
+  g.copyFrom(w, d2 + 128 * 128, 0, 128);
+  add4(128, 128, h, w, d2, g, 0);
+  for (i32 j = 0; j < 128; j++) { const f32 v = g[j]; g[j] = (v > 0.0 ? v : 0.0) + h[j]; }
+  z.copyFrom(w, out + 128 * 380, 0, 380);
+  add4(128, 380, g, w, out, z, 0);
+}
+// The landings of a piece that the odds favour, best first, to d.a: until they add up to mass, eight at most
+i32 candidates(Tens t, Board b, i32 piece, Deep d, f32 mass) {
+  placements(t, b, piece);
+  Spots o = t.spots;
+  const i32 n = o.n;
+  f32[] y = d.y; f32[] p = t.p; i32[] cells = t.cells;
+  f32 top = -1.0e30;
+  for (i32 j = 0; j < n; j++) {
+    const i32 s = o.slot[j]; const i32 row = o.row[j]; const i32 col = o.col[j];
+    i32 tuck = 0;
+    for (i32 c = s * 8; c < s * 8 + 8; c += 2) { if (20 - (row + cells[c]) <= o.high[col + cells[c + 1]]) { tuck = 1; } }
+    const f32 v = d.odds[(t.slotOf[s] * 10 + col + t.leftOf[s]) * 2 + tuck];
+    y[j] = v;
+    if (v > top) { top = v; }
+  }
+  f32 sum = 0.0; f32 got = 0.0;
+  for (i32 j = 0; j < n; j++) { const f32 v = expf(t, y[j] - top); p[j] = v; sum += v; }
+  i32 k = 0;
+  while (k < n && k < 8 && (k == 0 || got < mass * sum)) {
+    i32 best = 0;
+    for (i32 i = 1; i < n; i++) { if (p[i] > p[best]) { best = i; } }
+    after(t, b, o.slot[best], o.row[best], o.col[best], d.a[k]);
+    got += p[best];
+    p[best] = -1.0;
+    k++;
+  }
+  return k;
+}
+
+// ---- the search
+
+i32 best(f32[] w, i32 m) { i32 i = 0; for (i32 j = 1; j < m; j++) { if (w[j] > w[i]) { i = j; } } return i; }
+
+// The mean over the next piece of its best reply, `more` further pieces ahead for the best of them
+f32 lookOn(Tens t, Board b, i32 n, i32 more, Shape s) {
+  const f32 sure = known(t, b, n);
+  if (sure >= 0.0) { return PAY * sure; }
+  if (t.most > 0 && t.looked > t.most) { t.cut = true; return 0.0; }
+  u64 k = mix((t.era << 32) ^ ((s.id << 16) | (wide(n) << 8) | wide(more)));
+  for (i32 i = 0; i < 20; i += 5) { u64 r = 0; for (i32 j = 0; j < 5; j++) { r = (r << 10) | wide(b.c[10 + i + j]); } k = mix(k ^ r); }
+  k |= 1;
+  const i32 at = (k >> 46) as@ i32;
+  if (t.heldKey[at] == k) { return t.heldV[at]; }
+  Deep d = t.deep[more];
+  favours(t, b, n, d.odds);
+  f32[] w = d.w;
+  f32 sum = 0.0;
+  for (i32 q = 0; q < 7; q++) {
+    const i32 m = candidates(t, b, q, d, s.mass[more]);
+    f32 top = 0.0;
+    for (i32 j = 0; j < m; j++) { const f32 v = value(t, d.a[j], n - 1); w[j] = v; if (v > top) { top = v; } }
+    if (more > 0 && top > 0.0) {
+      const f32 least = top * expf(t, -s.within[more]);
+      f32 high = 0.0;
+      for (i32 c = 0; c < s.replies[more] && c < m; c++) {
+        const i32 i = best(w, m);
+        if (w[i] <= 0.0 || (c > 0 && w[i] < least)) { break; }
+        w[i] = -1.0;
+        const f32 u = lookOn(t, d.a[i], n - 1, more - 1, s);
+        if (u > high) { high = u; }
+      }
+      top = high;
+    }
+    sum += top;
+  }
+  if (t.cut) { return 0.0; }
+  const f32 v = sum / 7.0;
+  t.heldKey[at] = k;
+  t.heldV[at] = v;
+  return v;
+}
+// The plainer look ahead for the pieces just before the count
+f32 reply(Tens t, Board b, i32 n, i32 deeper) {
+  const f32 sure = known(t, b, n);
+  if (sure >= 0.0) { return PAY * sure; }
+  Deep d = t.deep[deeper];
+  favours(t, b, n, d.odds);
+  f32[] w = d.w;
+  f32 sum = 0.0;
+  for (i32 q = 0; q < 7; q++) {
+    const i32 m = candidates(t, b, q, d, 0.9);
+    f32 top = 0.0;
+    for (i32 j = 0; j < m; j++) { const f32 v = value(t, d.a[j], n - 1); w[j] = v; if (v > top) { top = v; } }
+    if (deeper > 0 && top > 0.0) {
+      const f32 least = top * expf(t, -1.0);
+      f32 high = 0.0;
+      for (i32 c = 0; c < 3 && c < m; c++) {
+        const i32 i = best(w, m);
+        if (w[i] <= 0.0 || (c > 0 && w[i] < least)) { break; }
+        w[i] = -1.0;
+        const f32 u = reply(t, d.a[i], n - 1, 0);
+        if (u > high) { high = u; }
+      }
+      top = high;
+    }
+    sum += top;
+  }
+  return sum / 7.0;
+}
+// The number of the landing to play for the board given by setRow, with `left` pieces to come, this one included, by the k-th setting. most: the most boards to look at, 0 for no limit
+export i32 move(Tens t, i32 k, i32 piece, i32 left, i32 most) {
+  Board b = t.given;
+  for (i32 j = 0; j < 10; j++) { b.c[j] = 0; }
+  for (i32 y = 0; y < 20; y++) { for (i32 j = 0; j < 10; j++) { if (((b.c[10 + y] >>> (9 - j)) & 1) != 0) { b.c[j] |= 1 << (19 - y); } } }
+  placements(t, b, piece);
+  const i32 m = t.spots.n;
+  const i32 n = left - 1;
+  t.many = m; t.looked = 0; t.solves = 0; t.used = 0; t.cut = false; t.most = most; t.era++;
+  if (m == 0) { return -1; }
+  f32[] u = t.u; f32[] w = t.w; i32[] at = t.at;
+  i32 top = 0;
+  for (i32 j = 0; j < m; j++) { after(t, b, t.spots.slot[j], t.spots.row[j], t.spots.col[j], t.landed[j]); }
+  for (i32 j = 0; j < m; j++) { u[j] = value(t, t.landed[j], n); if (u[j] > u[top]) { top = j; } }
+  if (counted(t, m, n)) { return best(u, m); }
+  Setting x = t.setting[k];
+  if (x.top == 0) { return top; }
+  if (left <= 10) {
+    f32 high = -1.0;
+    const f32 least = u[top] * expf(t, -1.0);
+    i32 pick = top;
+    i32 close = 0;
+    for (i32 j = 0; j < m; j++) { if (u[j] >= least) { close++; } }
+    if (close > 1 && u[top] > 0.0) {
+      for (i32 c = 0; c < 3 && c < m; c++) {
+        const i32 i = best(u, m);
+        if (u[i] < 0.0 || (c > 0 && u[i] < least)) { break; }
+        u[i] = -1.0;
+        const f32 v = reply(t, t.landed[i], n, 1);
+        if (v > high) { high = v; pick = i; }
+      }
+    }
+    return pick;
+  }
+  if (u[top] <= 0.1) { return top; }
+  const f32 floor = u[top] * expf(t, -x.within);
+  i32 l = 0;
+  while (l < x.top && l < m) {
+    const i32 i = best(u, m);
+    if (l > 0 && u[i] < floor) { break; }
+    at[l] = i;
+    l++;
+    u[i] = -1.0;
+  }
+  i32 pick = at[0];
+  if (l < 2) { return pick; }
+  for (i32 d = 0; d < 3; d++) {
+    f32 high = 0.0;
+    const i32 was = pick;
+    for (i32 i = 0; i < l && !t.cut; i++) { w[i] = lookOn(t, t.landed[at[i]], n, d + 1, x.shape[d]); if (w[i] > high) { high = w[i]; pick = at[i]; } }
+    if (t.cut) { return was; }
+    if (d == 2 || x.near[d] < 0.0 || high <= 0.0) { break; }
+    const f32 least = high * expf(t, -x.near[d]);
+    i32 kept = 0;
+    for (i32 i = 0; i < l; i++) { if (w[i] >= least) { at[kept] = at[i]; kept++; } }
+    l = kept;
+    if (l < 2) { break; }
+  }
+  return pick;
+}

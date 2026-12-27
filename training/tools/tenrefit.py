@@ -12,7 +12,7 @@ import tensearched as X
 bits=np.array([bin(i).count('1') for i in range(1024)]);BANDS=((81,100),(61,80),(41,60),(31,40),(21,30),(16,20),(12,15),(9,11))
 band=lambda n:sum(i*((n>=lo)&(n<=hi)) for i,(lo,hi) in enumerate(BANDS))
 OWN=os.environ.get('OWN','pair')
-OVER=0 # whether a D also says which boards have an overhang
+OVER=0 # games from tools/tenrefit.sh's spots are numbered in thousands. OVER: whether a D also says which boards have an overhang
 def overhang(b): # by the lower outer edge, a row with the outer two columns open and the second of them covered higher up
     out=np.zeros(len(b),bool)
     for a,c in((0,1),(9,8)):
@@ -96,7 +96,7 @@ if __name__=='__main__':
                     q=k&(e>=l)&(e<h)
                     if len(np.unique(d.g[q]))<300:continue
                     r,z=off(e[q],y[q],d.g[q]);F.append([kind,lo,hi,100*l,100*h,int(q.sum())]+['%.4g'%v for v in(100*y[q].mean(),100*e[q].mean(),100*o[q].mean(),r,z,(r-1)/z)])
-            for part,k in(('all',d.n>0),('over 20',d.n>20),('9 to 20',d.n<=20),('overhang',d.over),('overhang over 20',d.over&(d.n>20)),('no overhang',~d.over),*((('kind '+q,K[d.raw]==q) for q in sorted(set(K))) if kind=='wrecked' and len(K) else ())):
+            for part,k in(('all',d.n>0),('over 20',d.n>20),('9 to 20',d.n<=20),('overhang',d.over),('overhang over 20',d.over&(d.n>20)),('no overhang',~d.over),*((('kind '+q,K[d.raw//1000]==q) for q in sorted(set(K))) if kind=='wrecked' and len(K) else ())):
                 if y[k].sum()<=0:continue
                 g,z=score(e[k],o[k],y[k],d.g[k]);C.append([kind,part,'%.3f'%g,'%.3f'%z]);r,z1=off(e[k],y[k],d.g[k]);C[-1]+=[int(k.sum())]+['%.4g'%v for v in(100*y[k].mean(),100*e[k].mean(),100*o[k].mean(),r,z1)];print(f'truer than now, {part}: %+.3f +- %.3f'%(g,z),'  happened %.3f, shows %.3f, now %.3f, over shown %.3f +- %.3f'%(100*y[k].mean(),100*e[k].mean(),100*o[k].mean(),r,z1))
             bad=[f for f in F if f[0]==kind and abs(float(f[-1]))>3];print(len(bad),'of',sum(f[0]==kind for f in F),'finer cells off by over three errors');[print('  ',f) for f in bad]

@@ -636,6 +636,25 @@ From networks of about 10 core-hours, three ways to go on, two seeds each, judge
 
 [Columns and rows](results/tens/longer/columns-20h.csv), [look-ahead](results/tens/longer/ahead-20h.csv), [at 15 core-hours](results/tens/longer/ahead-columns-15h.csv), [the plan](PLAN.md#perfect-tens-from-random-weights-values-one-piece-on-and-columns-for-longer-fixed-26-december-0107-utc-before-any-network-of-these-had-played).
 
+### As many perfect tens as the strongest player, in half the time: 1.344% at 7.8 ms a move
+
+27 December, 11:35 UTC, Turbo6 with Turbo2 and Turbo3. **`deep80-12` makes as many perfect tens as `deep90`, below, in 0.48 of the time a move, so it's the player to use in its place.** [The plan and mark](PLAN.md#perfect-tens-17-ms-a-move-spent-where-the-gain-is-on-paper-fixed-26-december-2339-utc-before-any-of-it-was-scored) came first, and the 60,000 fresh deals from 79,000,000 were read once. ± is 95%.
+
+| Same network and pruner | Perfect tens, luck out | Luck left in | Average move | Median move | 1 in 100 over | Pieces for each, with restarts |
+|---|---:|---:|---:|---:|---:|---:|
+| `deep90` | 1.337 ± 0.012% | 1.333 ± 0.027% | 16.2 ms | 4.6 ms | 77 ms | 4,941 ± 42 |
+| **`deep80-12`** | **1.344 ± 0.012%** | 1.340 ± 0.027% | **7.8 ms** | 3.2 ms | 50 ms | 4,919 ± 41 |
+| Difference, same deals | **+0.007 ± 0.008** | | | | | -22 |
+
+- **The mark** was that the 95% range stays above -0.026 points, half of `deep90`'s lead over `taught90`. It starts at -0.002.
+- **It isn't shown to be stronger.** That needed two errors, and the lead is 1.6. The first 40,000 deals, where it was tried, gave the same: +0.007 ± 0.011.
+- **Both halves of the deals agree:** +0.008 ± 0.012 and +0.006 ± 0.012.
+- **What it does differently:** it keeps .80 of the pruner's odds, not .90, and looks at a fourth piece for landings within 4%, not 8%. That halves the time. For the last 25 pieces, which are cheap, it follows 12 landings, not 8.
+- **Times** are by turns on one machine, about 6,800 moves each, twice.
+- **No wild claims** in these 120,000 games, with `BELIEVE=1.5`. The largest luck of a single piece with over 11 to come was 0.008.
+
+To play it: [the handover](PLAN.md#handover-searching-for-perfect-tens-turbo6-27-december) has the commands. Data: [these deals](results/tens/pruner/half-79m.csv), [the sturdy way](results/tens/pruner/half-79m-sturdy.csv), which gives the luck-out figures, [the first 40,000](results/tens/pruner/half-56m-sturdy.csv), [times](results/tens/pruner/times-17ms.csv).
+
 ### The strongest perfect-ten player: 1.338%, at 17 ms a move
 
 26 December, 20:59 UTC, Turbo6 with Turbo3 and Turbo5. **With the pruner that knows tens, looking deeper pays: 4.0 ± 1.3% more perfect tens for 6.5 times the time.** [The plan and marks](PLAN.md#perfect-tens-what-does-the-pruner-that-knows-tens-buy-at-22-ms-a-move-fixed-26-december-1236-utc-before-any-setting-was-scored) came first, and the 40,000 fresh deals from 64,000,000 were read once. ± is 95%.
@@ -652,7 +671,7 @@ From networks of about 10 core-hours, three ways to go on, two seeds each, judge
 - **The boards promised half as much,** 2.3%. They're good for picking a setting, and poor at saying what it will gain.
 - **No wild claims** in these 80,000 games, with `BELIEVE=1.5`. The largest luck of a single piece with over 11 to come was a plain 0.009.
 - **The machines agree:** Turbo5 played 15,000 of the deals. 250 stored games of each player came out the same on its machine first.
-- **Since then:** [about three quarters of this gain at 4.4 ms](#the-best-quick-player-1319-at-44-ms-a-move).
+- **Since then:** [the same strength at 7.8 ms](#as-many-perfect-tens-as-the-strongest-player-in-half-the-time-1344-at-78-ms-a-move), and [about three quarters of this gain at 4.4 ms](#the-best-quick-player-1319-at-44-ms-a-move).
 
 To play it: `deep90` in place of `taught90` in the commands of the next section. Data: [these deals](results/tens/pruner/deep-64m.csv), [the sturdy way](results/tens/pruner/deep-64m-sturdy.csv), which gives the luck-out figures, [the first 40,000](results/tens/pruner/deep-56m-sturdy.csv), [times](results/tens/pruner/times-deep.csv).
 
@@ -676,7 +695,7 @@ To play it: `late50` in place of `taught90` in the commands of the section on th
 
 ### Boards made backwards: no route to a perfect ten that our networks miss
 
-27 December, 08:25 UTC, Turbo6. **We built boards backwards from finished perfect tens, to look for good ones our networks never see and wrongly dislike. The best network is blind to one shape at the very end, where the player counts exactly anyway. Further back we found nothing it undervalues.** [The plan and its marks](PLAN.md#perfect-tens-are-there-good-boards-our-networks-never-see-and-dislike-fixed-27-december-0521-utc-after-100-boards-to-try-the-program-and-before-any-that-count) came first. All chances here are plain, without the ending's 12.25 times.
+27 December, 08:20 UTC, Turbo6. **We built boards backwards from finished perfect tens, to look for good ones our networks never see and wrongly dislike. The best network is blind to one shape at the very end, where the player counts exactly anyway. Further back we found nothing it undervalues.** [The plan and its marks](PLAN.md#perfect-tens-are-there-good-boards-our-networks-never-see-and-dislike-fixed-27-december-0521-utc-after-100-boards-to-try-the-program-and-before-any-that-count) came first. All chances here are plain, without the ending's 12.25 times.
 
 - **With 10 pieces to come, `ten-ending-4` misses one shape almost completely:** four rows ready for a Tetris, lying over a hollow. The 2,859 such boards have a true chance of 0.20% on average, against 0.35% for the boards our player really has there. The network gives nine in ten of them under 0.0001%. It costs next to nothing at that point, because the player nearly always counts instead of asking the network.
 - **With 12 to 40 to come, made boards are poor.** 6,000 of them, played on twice each by `deep80-12`, made tens 0.0007% of the time. Our own boards at the same distance make 0.28%.
@@ -9233,6 +9252,23 @@ With Zen #38: [every level](results/luck/app-levels.csv), [every game](results/l
 - **It's uneven:** a tenth of the games hold about a third of the luck dealt at +1.
 
 [Levels -4 to 6, and 10](results/luck/dealt-100-pieces.csv). [`tools/luckdealt.sh`](tools/luckdealt.sh), [`src/dealtbest.c`](src/dealtbest.c) for whole games, not run.
+
+#### Learning from what the search works out: 2% more perfect tens, waiting for its confirmation
+
+Turbo7, 27 December. Training games choose their moves by a search, and the network then learns the deeper values that search has just worked out, not only its own word one landing on ([plan](PLAN.md#perfect-tens-learning-from-what-the-search-has-worked-out-fixed-27-december-0145-utc-after-60-updates-to-time-it-and-before-any-training-that-counts)). Read once at 11:29 UTC, on 20,000 deals from 50,000,000 with the one setting and `BELIEVE=10`, luck out, ± one standard error:
+
+| Five more core-hours each from the same network | Seed 901 | Seed 902 | Pair |
+|---|---:|---:|---:|
+| Learning from the search, 34,000 updates | 1.296 | 1.306 | **1.300 ± 0.007%** |
+| Ordinary training, 74,000 and 76,000 updates | 1.278 | 1.272 | 1.275 ± 0.008% |
+| Learning less the ordinary pair | +0.022 ± 0.011 | +0.031 ± 0.011 | **+0.026 ± 0.009** |
+
+- **It passes the mark:** 2.8 errors ahead where it had to be two, and both seeds are ahead of the ordinary pair's mean. That's 2.1 ± 0.7% more tens. With each network's luck taken out alone it's +0.025 ± 0.009, so that choice doesn't matter.
+- **It isn't confirmed yet.** The error counts the luck of the deals, not that of training, and there are only two seeds. Both networks and the ordinary pair now play 40,000 fresh deals.
+- **What the lessons do alone isn't known yet.** Turbo1's first searching pair, without them, made 1.223%, but its training was hampered by the limit on claims. Its new pair is the fair comparison.
+- **No drift.** At 34,000 updates the networks' claims on 20,000 held-out boards average 1.31 and 1.26%, where `deep90` made 1.80%, and they give the empty board 0.97 and 0.87%, less than they make from it with search.
+
+[The figures](results/tens/search-lessons/first-20000.csv). To train one: `KINDS=lesson BELIEVE=10` [`tools/tenseek.sh`](tools/tenseek.sh).
 
 #### By judges of its own line, our best player gives up only about 2% of its tens
 

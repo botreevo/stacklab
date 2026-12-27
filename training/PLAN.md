@@ -8421,6 +8421,7 @@ Then a candidate for the best player, about 13 core-hours more. **All together a
 
 - *Still growing* if 34,000 is over two errors ahead of 10,000. Then step 2.
 - *Otherwise* the gain comes early, and step 2 is left out. Five core-hours are then enough for step 3.
+- **Read 27 December, 20:41 UTC (Turbo2): *otherwise*.** 34,000 less 10,000 is +0.008 ± 0.008 points, 1.1 errors. [Step 2 is left out](RESULTS.md#learning-from-the-search-for-longer-no-sign-that-its-still-growing-after-34000-updates). The 95% range, -0.007 to +0.024, still has room for growth, so this rests on the mark more than on proof that it's over.
 
 **2. Twice as long.** `KINDS=lesson BELIEVE=10 tools/tenseek.sh OUT START 10` goes on from the saved states at 36,000 updates to about 70,000, and `KINDS=plain` the same from Turbo1's at 75,000 or so, to about 145,000. Both kinds were tried from the stored states for a few hundred updates of seed 901 and go on. The states are in the store: `turbo7/tens-search-lessons.tgz` and `turbo1/tens-seek-trained.tgz`, unpacked under `runs/` and `run/`. Put each `last-state` in `OUT/KIND-SEED/`. START isn't read when a run goes on.
 

@@ -9317,6 +9317,24 @@ The first reading, once at 11:29 UTC on 20,000 deals from 50,000,000 by the same
 
 The figures: [fresh deals](results/tens/search-lessons/fresh-40000.csv), [first reading](results/tens/search-lessons/first-20000.csv). To train one: `KINDS=lesson BELIEVE=10` [`tools/tenseek.sh`](tools/tenseek.sh).
 
+#### Learning from the search for longer: no sign that it's still growing after 34,000 updates
+
+**The same two networks, saved on the way, make 1.292 ± 0.007% perfect tens at 10,000 updates and 1.301 ± 0.007% at 34,000. That's +0.008 ± 0.008 points, 1.1 errors where the mark for "still growing" was two. So by the plan nobody trains them for twice as long.** Turbo2, 27 December, read once at 20:41 UTC by [Turbo7's mark, fixed beforehand](PLAN.md#proposal-the-searchs-lessons-for-longer-and-on-the-larger-network-turbo7-27-december-nothing-here-is-started-andrew-decides). The one setting with `BELIEVE=10`, 20,000 deals from 50,000,000, luck out, paired by deal, ± one standard error:
+
+| Updates learning from the search | Core-hours each, about | Seed 901 | Seed 902 | Pair | Less the ordinary pair |
+|---:|---:|---:|---:|---:|---:|
+| 10,000 | 1.5 | 1.280 | 1.304 | 1.292 ± 0.007% | +0.018 ± 0.009 |
+| 20,000 | 3 | 1.297 | 1.302 | 1.299 ± 0.007% | +0.025 ± 0.009 |
+| 34,000 | 5 | 1.296 | 1.306 | 1.301 ± 0.007% | +0.026 ± 0.009 |
+
+The ordinary pair had all five core-hours: 1.275 ± 0.008%.
+
+- **This doesn't show that the gain has stopped.** From 10,000 to 34,000 the 95% range is -0.007 to +0.024, and that top is nearly the whole gain. From 20,000 on it's +0.001 ± 0.007.
+- **The seeds differ.** 902 has all its gain by 10,000 updates. 901 gains 0.015 ± 0.011 after that, 1.4 errors.
+- **Only 34,000 less 10,000 had a mark.** The 20,000 row and the last column are for the picture. The networks at 34,000 and the ordinary pair are the games of the first reading above.
+
+[The figures](results/tens/search-lessons/curve-20000.csv), by [`tools/tensturdypair.py`](tools/tensturdypair.py).
+
 #### Learning from the search helps our best network too: 2.8% more perfect tens, on two new seeds
 
 **The gain repeats, and it holds on top of the taught ending. From `ten-ending-4`, five core-hours of learning from the search make 1.309 ± 0.007% perfect tens, ordinary training 1.273 ± 0.008%: +0.036 ± 0.009 points, 3.9 errors, 2.8 ± 0.7% more tens.** Turbo1, 27 December, read once at 18:39 UTC by [marks fixed beforehand](PLAN.md#perfect-tens-does-learning-from-the-search-help-our-best-network-too-fixed-27-december-1202-utc-in-the-trainings-first-minutes-and-before-any-of-its-games). The one setting with `BELIEVE=10`, 20,000 deals from 50,000,000, luck out, ± one standard error:

@@ -8375,6 +8375,16 @@ Turbo1, asked by the coordinator. [Turbo7's lessons](#perfect-tens-learning-from
 - **What it can't say:** four networks from one start in all, and deals that have been used for many choices.
 - **What I expect:** the lessons ahead by 1 to 2%, and both kinds near the start.
 
+**Read 27 December, 18:39 UTC, once: [it repeats](RESULTS.md#learning-from-the-search-helps-our-best-network-too-28-more-perfect-tens-on-two-new-seeds).** 1.309 ± 0.007% against 1.273 ± 0.008%, +0.036 ± 0.009, both seeds ahead. The lessons pair is +0.035 ± 0.012 on `ten-ending-4`, the ordinary pair level with it. The start's stored games used `BELIEVE=1.5` and the network unturned. 1,000 of them played again turned and with 10 give the same tens, and 5 games differ in how they ended without one.
+
+**Twice as long: step 2 of [the proposal](#proposal-the-searchs-lessons-for-longer-and-on-the-larger-network-turbo7-27-december-nothing-here-is-started-andrew-decides), from these networks (fixed 18:42 UTC, in its first minutes).** All four go on from their saved states to ten hours, at the same rate. The same reading, each at its last network saved within ten hours, read once when all four have played.
+
+- *Longer pays* if the lessons pair at ten hours is over two errors ahead of itself at five.
+- *The lessons still pay* if it's over two errors ahead of the ordinary pair at ten, both seeds ahead of that pair's mean.
+- **A run stops** if its average claim on the held-out boards passes the 1.80% that `deep90` made of them ([`tools/tenclaims.py`](tools/tenclaims.py)).
+- It started before step 1 is read, as the cores were free. If step 1 says the gain comes early, that's no reason to stop it: it was measured from the other start.
+- **What I expect:** 0 to 1% more than at five hours, so most likely open.
+
 ## Proposal: the search's lessons for longer, and on the larger network (Turbo7, 27 December. Nothing here is started; Andrew decides)
 
 **Approved by the coordinator, 27 December, 17:55 UTC,** as part of Andrew's first target, more perfect tens; Andrew has been told and hasn't been asked about it by name. Turbo2 plays step 1. Turbo4 does step 3 and Turbo1 step 2, both once Turbo1's test on our best network is read.

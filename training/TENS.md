@@ -4,6 +4,8 @@ Notes to pick the work up from, 25 December, 07:00 UTC. A perfect ten is ten Tet
 
 **The strongest player, in half the time, 27 December, 11:35 UTC: 1.344 ± 0.012% (95%) at 7.8 ms a move, [level with `deep90`](RESULTS.md#as-many-perfect-tens-as-the-strongest-player-in-half-the-time-1344-at-78-ms-a-move), below (+0.007 ± 0.008 on the same 60,000 deals).** It's `deep80-12` in [`tentime.txt`](tools/tentime.txt). [How to play it](PLAN.md#handover-searching-for-perfect-tens-turbo6-27-december), with what's closed and what's open.
 
+**The best way to train on, 27 December, 18:39 UTC: let the network learn the values its search works out.** From `ten-ending-4`, five core-hours of it make [2.8 ± 0.7% more tens than ordinary training](RESULTS.md#learning-from-the-search-helps-our-best-network-too-28-more-perfect-tens-on-two-new-seeds), which adds nothing there. [From another start it's 2.3 ± 0.5%](RESULTS.md#learning-from-what-the-search-works-out-2-more-perfect-tens-confirmed-on-fresh-deals), confirmed on fresh deals. No network from it has played for best player yet. Play them with `BELIEVE=10`.
+
 **The one it replaces, 26 December, 20:59 UTC: 1.338 ± 0.015% (95%) at 17 ms a move, [4.0 ± 1.3% more tens](RESULTS.md#the-strongest-perfect-ten-player-1338-at-17-ms-a-move) than `taught90`, below.** It's `deep90` in [`tentime.txt`](tools/tentime.txt), the same network and pruner with a deeper search.
 
 **The best quick player, 27 December, 01:47 UTC: 1.319 ± 0.012% (95%) at 4.4 ms a move, [3.0 ± 0.8% more tens](RESULTS.md#the-best-quick-player-1319-at-44-ms-a-move) than the one below on the same deals.** It's `late50`: `taught90` until 50 pieces are left, then a deeper search.

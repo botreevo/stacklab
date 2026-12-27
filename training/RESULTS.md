@@ -9301,6 +9301,25 @@ The first reading, once at 11:29 UTC on 20,000 deals from 50,000,000 by the same
 
 The figures: [fresh deals](results/tens/search-lessons/fresh-40000.csv), [first reading](results/tens/search-lessons/first-20000.csv). To train one: `KINDS=lesson BELIEVE=10` [`tools/tenseek.sh`](tools/tenseek.sh).
 
+#### Learning from the search helps our best network too: 2.8% more perfect tens, on two new seeds
+
+**The gain repeats, and it holds on top of the taught ending. From `ten-ending-4`, five core-hours of learning from the search make 1.309 ± 0.007% perfect tens, ordinary training 1.273 ± 0.008%: +0.036 ± 0.009 points, 3.9 errors, 2.8 ± 0.7% more tens.** Turbo1, 27 December, read once at 18:39 UTC by [marks fixed beforehand](PLAN.md#perfect-tens-does-learning-from-the-search-help-our-best-network-too-fixed-27-december-1202-utc-in-the-trainings-first-minutes-and-before-any-of-its-games). The one setting with `BELIEVE=10`, 20,000 deals from 50,000,000, luck out, ± one standard error:
+
+| | Updates | Seed 903 | Seed 904 | Pair | Less the start |
+|---|---:|---:|---:|---:|---:|
+| [Learning from the search](#learning-from-what-the-search-works-out-2-more-perfect-tens-confirmed-on-fresh-deals) | 26,000 each | 1.315 | 1.303 | **1.309 ± 0.007%** | **+0.035 ± 0.012** |
+| Ordinary training | 56,000 and 55,000 | 1.284 | 1.261 | 1.273 ± 0.008% | -0.001 ± 0.011 |
+| The start, `ten-ending-4` | | | | 1.274 ± 0.011% | |
+
+- **Both new networks are ahead** of the ordinary pair's mean, by 4.0 and 2.8 errors.
+- **They beat `ten-ending-4` itself** by 3.0 errors, 2.8 ± 0.9% more tens with the same search. So they're candidates for the best player. These deals have been used for many choices, so that needs fresh ones.
+- **Ordinary training adds nothing here,** and doesn't undo the taught ending either.
+- **With fewer updates than Turbo7's** (34,000), as this machine was slower. All four ran side by side, so the comparison is fair.
+- **What it doesn't cover:** the errors count the luck of the deals, not that of training. That's now four networks of each kind from two starts, all ahead of their ordinary pair.
+- **No breakdowns, no drift:** at the end they value the empty board at 0.93 and 1.03%, less than they make from it with search.
+
+[The figures](results/tens/seek/from-ten-ending-4.csv), [the empty board by update](results/tens/seek/from-ten-ending-4-empty-board.csv). To train one: `tools/tenturn.py models/hundred/ten-ending-4.bin START same`, then `KINDS=lesson` [`tools/tenseek.sh`](tools/tenseek.sh) `OUT START 5`. Networks, states and games are in the shared store as `turbo1/tens-lessons-from-ten-ending-4-*.tgz`.
+
 #### Training games that search: no clear gain by themselves
 
 **Letting a search choose the moves in training makes 1.282 ± 0.007% perfect tens, ordinary training 1.275 ± 0.008%, for equal computing. That's +0.007 ± 0.010 points: open, and small at best (95%: 0.9% fewer to 2.1% more tens).** Turbo1, 27 December, read once at 11:56 UTC ([plan](PLAN.md#the-searching-pair-again-with-the-limit-at-10-fixed-27-december-0504-utc-before-its-training)). Every network trained five more core-hours from the same start. All were read by [the one setting](PLAN.md#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc) with `BELIEVE=10`, on 20,000 deals from 50,000,000, luck out, ± one standard error:

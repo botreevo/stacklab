@@ -8042,6 +8042,22 @@ Asked by the coordinator. `KINDS=seek BELIEVE=10 tools/tenseek.sh`: the same sta
 - **A seed stops** if from 10,000 updates on it claims over twice what it makes, or its claim rises by over 15% between 10,000 and 20,000.
 - **The first explanation holds** if at 10,000 updates both seeds claim within 15% of what they make. **The second** if both claim over 1.3 times as much. Otherwise it's some of each.
 
+**Is the excess the same for every kind of board?** (27 December, 07:25 UTC, asked by the coordinator, while the new pair trains. Not planned beforehand, and it decides nothing.) [`tools/tenexcess.py`](tools/tenexcess.py) sets each network's word for 20,000 held-out boards against what `deep90` made from them, luck out. The new pair is at 10,000 updates.
+
+| Said over made | Ordinary pair | New searching pair |
+|---|---:|---:|
+| All boards | 0.51 | 0.99 |
+| Tidy, untidy | 0.49, 0.52 | 1.00, 0.99 |
+| Nothing covered, 1, 2 to 3, 4 or more covered gaps | 0.52, 0.43, 0.39, 0.48 | 0.99, 0.97, 0.98, 1.03 |
+| Overhangs | 0.48 | 1.02 |
+| 9 to 29, 30 to 49, 50 to 69, 70 to 100 to come | 0.60, 0.51, 0.46, 0.42 | 0.89, 0.98, 1.03, 1.13 |
+
+- **By kind of board, no.** The new pair's word is within 4% of what our best player makes on every kind looked at. It's the ordinary networks that say half of it, and least for damaged boards. By pieces to come, yes: 0.89 to 1.13. But the landings of one piece all have as many to come, so that hardly touches a choice.
+- **So most of "1.3 times too high" is the yardstick:** the training's own search makes 1.19%, `deep90` 1.34%.
+- **At equal pieces to come, the searching networks judge better.** Scaled alike by pieces to come, their squared error is lower than the ordinary networks' by 3.4 and 2.9 errors (new pair) and 3.4 and 2.3 (hampered pair).
+- **Yet the hampered pair makes fewer tens.** A likely reason, not shown: these boards come from strong play, and a search also has to turn down boards that strong play never reaches. Where the searching networks say little, they say too much: what's made is 0.80 of their word on the lowest boards, against 1.03 for the ordinary ones. Games that search seldom visit such boards.
+- **So no correction for best-of-several is planned.** If the new pair ends behind or level, the first thing to try is games of both kinds, some searched and some not.
+
 ## Perfect tens: learning from what the search has worked out (fixed 27 December, 01:45 UTC, after 60 updates to time it and before any training that counts)
 
 Turbo7, asked by the coordinator. In [the searching training games](#perfect-tens-training-games-that-search-fixed-26-december-2133-utc-in-the-trainings-first-minutes-and-before-any-game-that-counts) only the moves come from the search. The lesson for a board is still the network's own word one landing on, though the search has just valued the same board a piece deeper. **Does a network that learns those deeper values make more tens with search?**

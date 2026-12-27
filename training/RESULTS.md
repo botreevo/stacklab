@@ -9190,6 +9190,23 @@ The coordinator's decision is to ship it with these misses, unless the open one 
 
 [All of them](results/tens/app-new/overhang-search.csv), with `taught50` and `deep90`.
 
+#### Looking one piece further nearly halves the wrong mistake warnings
+
+**With the app's next pair, `ten-ending-4` and `ten-careless-1`, looking one piece further before calling a landing a mistake cuts missed mistakes from 6.6% to 3.1% on boards from strong play, and false alarms from 6.9% to 3.8%.** 27 December, Turbo2.
+
+| Networks | Looks further by | Strong play: missed | False alarms | All boards: missed | False alarms |
+|---|---|---:|---:|---:|---:|
+| `ten-ending-2` + `ten-ending-4` | nothing | 5.6% | 8.1% | 8.9% | 11.4% |
+| `ten-ending-4` + `ten-careless-1` | nothing | 6.6% | 6.9% | 6.1% | 8.8% |
+| **`ten-ending-4` + `ten-careless-1`** | **1 piece, every landing** | **3.1%** | **3.8%** | **3.4%** | **5.5%** |
+| | 2 pieces, `.50` | 2.1% | 3.0% | 2.1% | 4.1% |
+| `ten-ending-4` | 1 piece, every landing | 3.8% | 4.6% | 3.7% | 5.8% |
+| | 3 pieces, `.50` | 1.5% | 2.7% | 1.7% | 3.6% |
+
+These are [Turbo7's 3,951 boards and judge](#the-apps-chance-goes-by-ten-ending-4-and-the-careless-network-and-shows-what-our-best-player-makes), 986 of the boards from strong play. A mistake is a landing under 75% of the best. The second judge is within 0.5 points. Both judges search much as these do, which may flatter the deeper rows, and the boards come from our players, not from people. [All rows](results/tens/search-on-a-phone/warnings.csv).
+
+**It's cheap enough for a phone.** Every landing of a piece, each one piece further, takes 62 ms typically and 142 ms for 1 piece in 100 without SIMD, on a server about as fast as a Pixel 8 Pro. With `ten-ending-4` alone it takes 29 and 66 ms. [Times for eleven searches](results/tens/search-on-a-phone/times-2.3GHz.csv), in [C](src/tenphone.c) and in [wac](wac/search.wac), which plays the same landings. The one-piece search is `nextPair` in the wac file.
+
 #### The careless network can take `ten-ending-4`'s place in the app's pair: truer on careless wrecks, level in perfect tens
 
 **On data nobody had read, [`ten-careless-1`](#training-with-careless-games-in-it-cures-most-of-the-hopeless-boards-called-likely-at-no-cost-in-perfect-tens) averaged with `ten-ending-2` passed all three [marks set beforehand](PLAN.md#the-careless-network-in-the-apps-pair-on-data-nobody-has-read-fixed-26-december-1941-utc-before-any-of-it-was-played) against the present pair, `ten-ending-4` with `ten-ending-2`.** 26 December, Turbo7. Andrew decides whether the app gets it. Its luck strengths come next.

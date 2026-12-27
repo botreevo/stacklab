@@ -7253,6 +7253,16 @@ It was behind by 0.008 at 15 core-hours too. A gain of over about 0.011 points, 
 - **The mark was over two errors and it's 1.9.** Both seeds are up, seed 7 by 0.005 ± 0.008 and seed 8 by 0.017 ± 0.008.
 - **Each hour buys less:** 0.024 points for hours 10 to 20, about 0.011 for 20 to 30. That's 0.9% more tens for half as much training again.
 
+**Added 27 December, 02:33 UTC, before any of the games below were played.** All with [the one setting](#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc).
+
+- **Seeds 9 and 10 keep their wells on the left,** so they're played mirrored, like 7. Found at 80,000 updates by what the new pruner loses on each network's own boards either way round: 0.05% a reply on one side, 5% on the other.
+- **How much seeds differ** (asked by the coordinator, for Turbo7): the four columns seeds, 7 to 10, all at 140,000 updates, on both blocks. Given as each seed, the largest gap, and the spread between seeds with the luck of the deals taken out of it. Seeds 7 and 8 play the second block for this too.
+- **The ending on columns 8 at 214,000 updates, 30 core-hours,** against `ten-ending-4`. Same recipe, with the late boards as they are, since its well is on the right: `LATE=build/late FLAGS="-DCLOCK=100 -DEXPECT=1 -DSURVIVAL=0" tools/tenending.sh NET OUT`. Seed 8 and not 7 because the coordinator and I picked it, when the two were level at 30.
+  - **Its fit** on the held-out late boards has to be at most 0.0309, as before, or that's looked into first.
+  - **Deals:** 61,000,000 to 61,039,999, 40,000 whole games each, both played for this. Neither network was chosen there, though `ten-ending-4` was confirmed on them with the old pruner. Luck by `tensturdy.py`, read once when all are in.
+  - **The mark:** over two errors ahead, at no more than 1.05 times the time a move on 200 games from 59,500,000, by turns, twice. Then I ask for fresh deals. Otherwise `ten-ending-4` stays.
+  - **What I expect:** untaught, columns 8 at 30 leads columns 7 at 10, which `ten-ending-4` was taught from, by about 0.02 points with the old pruner. With an error near 0.009 it passes a little less often than not. The last candidate looked half as good on paper and came out level.
+
 ## One shared first layer: self-play for all three goals on top (fixed 26 December, 01:55 UTC, before any of this training)
 
 **Question:** the shared networks were only ever taught. If all three goals go on by playing their own games, does the shared layer hold them back, and do they reach today's best with search?

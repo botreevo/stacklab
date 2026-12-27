@@ -1,0 +1,17 @@
+boards,networks,search,number,lost_percent,se,said_over_judge_at_best,median_ratio,under_a_tenth_percent,said_over_judge_at_favourite
+overhang,pair,none,979,4.361,0.342,0.132,0.016,91.011,0.180
+overhang,pair,taught50,979,4.062,0.420,0.450,0.414,8.478,0.483
+overhang,pair,taught90,979,2.831,0.341,0.489,0.429,0.511,0.515
+overhang,pair,deep90,979,2.600,0.327,nan,nan,0.000,nan
+overhang,ak,none,979,1.218,0.140,0.862,0.864,0.000,0.878
+overhang,ak,taught50,979,0.231,0.061,0.889,0.890,0.000,0.890
+overhang,ak,taught90,979,0.217,0.060,0.899,0.900,0.000,0.900
+overhang,ak,deep90,979,0.107,0.046,nan,nan,0.000,nan
+strong,pair,none,986,0.574,0.084,0.807,0.798,0.000,0.814
+strong,pair,taught50,986,0.322,0.089,0.813,0.806,0.000,0.817
+strong,pair,taught90,986,0.111,0.030,0.826,0.814,0.000,0.828
+strong,pair,deep90,986,0.099,0.029,nan,nan,0.000,nan
+strong,ak,none,986,0.552,0.074,0.893,0.889,0.101,0.902
+strong,ak,taught50,986,0.191,0.077,0.907,0.900,0.000,0.908
+strong,ak,taught90,986,0.076,0.025,0.918,0.908,0.000,0.919
+strong,ak,deep90,986,0.049,0.021,nan,nan,0.000,nan

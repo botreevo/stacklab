@@ -8666,6 +8666,8 @@ By Turbo2, asked by the coordinator. Andrew wants every hunt to get its level's 
 - **One K or C, one table and one formula for all levels,** so nothing can jump between levels. Rule 1 also needs the approved table of strengths, which is a smooth curve.
 - **Played:** +2, +5, +7, +10, +20, -2, -5 and -10, the third from last lucky too. The usual searching player, `ten-ending-2` with 1.5 ms, and the weaker one, any landing at all on 5 moves in 100.
 
+**Added 21:12 UTC, after the 125 trial hunts and before any others: the same push on each move.** Andrew asked for this one by name. A deal's push is what's left of the hunt's divided by the deals left: 1/98 of it, then 1/97 of the rest, and so on. What a deal can't take, because all seven pieces are worth the same, is shared by the later ones. It has the same marks and goes to the new hunts whatever it scores. For it the push left unspent is also given, by how long the hunt lasted: by the deal it gets its share exactly, but a hunt that ends after 40 deals has had 40 deals' worth and leaves the rest.
+
 **Marks,** at every level, for both players. A hunt's push is the root of what it spent a deal, against its level's:
 
 1. **No hunt over 110%.** This is the main one.

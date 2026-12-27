@@ -1,0 +1,22 @@
+deals,what,networks,percent_points,se,errors
+both,columns,cols9h20,1.2795,0.0067,191.8
+both,columns,cols10h20,1.2666,0.0068,186.0
+both,columns,mean,1.2733,0.0051,249.3
+both,rows,rows7h20,1.2472,0.0070,178.7
+both,rows,rows8h20,1.2424,0.0074,167.8
+both,rows,mean,1.2454,0.0054,231.0
+both,columns less rows,means,0.0275,0.0064,4.3
+first,columns,cols9h20,1.2581,0.0094,134.2
+first,columns,cols10h20,1.2570,0.0095,132.3
+first,columns,mean,1.2579,0.0072,175.1
+first,rows,rows7h20,1.2455,0.0099,125.9
+first,rows,rows8h20,1.2486,0.0106,118.0
+first,rows,mean,1.2475,0.0077,162.4
+first,columns less rows,means,0.0086,0.0090,1.0
+second,columns,cols9h20,1.3007,0.0095,137.2
+second,columns,cols10h20,1.2762,0.0098,130.6
+second,columns,mean,1.2885,0.0073,177.3
+second,rows,rows7h20,1.2485,0.0099,126.5
+second,rows,rows8h20,1.2356,0.0104,119.2
+second,rows,mean,1.2425,0.0076,163.6
+second,columns less rows,means,0.0464,0.0091,5.1

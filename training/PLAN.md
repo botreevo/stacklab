@@ -8491,7 +8491,7 @@ For a session with none of my context. Paths are from `training/`; "the store" i
 | Learning from what the search has worked out | [Plan](#perfect-tens-learning-from-what-the-search-has-worked-out-fixed-27-december-0145-utc-after-60-updates-to-time-it-and-before-any-training-that-counts), `KINDS=lesson BELIEVE=10 tools/tenseek.sh`. [Passes its first reading](RESULTS.md#learning-from-what-the-search-works-out-2-more-perfect-tens-waiting-for-its-confirmation); the confirmation is being played |
 | Training games that wander | [Plan](#perfect-tens-training-games-that-wander-fixed-27-december-0210-utc-while-the-first-part-tetrises-was-training-and-before-any-training-for-tens), [`tools/tenwander.sh`](tools/tenwander.sh). Unread at this writing |
 
-## How the two-network dealer shares its push (fixed 27 December, 11:50 UTC, before any of these hunts by it)
+## How the two-network dealer shares its push (fixed 27 December, 11:41 UTC, before any of these hunts by it)
 
 By Turbo2, asked by the coordinator. Research for target B, nothing for the app. No training here.
 

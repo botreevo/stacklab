@@ -9211,7 +9211,7 @@ These are [Turbo7's 3,951 boards and judge](#the-apps-chance-goes-by-ten-ending-
 
 **Grades gain as much as warnings.** With bands at 25, 50, 75 and 90% of the best landing's chance, the search puts 88.5% of landings from strong play in the judge's band, against 80.6% without it. [All four cuts](results/tens/search-on-a-phone/grades.csv).
 
-**The pruner in 8 bits a weight costs nothing we can see:** 1.251% perfect tens with the small search `taught50`, against 1.250% in full, +0.002 ± 0.016 on the same 10,000 deals. In 6 bits it lost 12% of them.
+**The pruner in 8 bits a weight costs nothing we can see:** 1.251% perfect tens with the small search `taught50`, against 1.241% in full, +0.010 ± 0.011 on the same 20,000 deals. In 6 bits it lost 12% of them, on the first 10,000.
 
 #### The careless network can take `ten-ending-4`'s place in the app's pair: truer on careless wrecks, level in perfect tens
 

@@ -892,6 +892,22 @@ With the luck left in, +0.024 ± 0.020. ([Table](results/tens/larger-new-pruner.
 - **Narrowing costs next to nothing:** .85 against .90 for the same networks is −0.003 ± 0.003 points, for 14% less time.
 - **Still two seeds on one block of deals,** the same ones as the readings above. How another seed would do isn't known.
 
+#### With its ending taught, the larger network is level with `ten-ending-4`, which stays the best
+
+27 December, 00:27 UTC. The better of the two larger networks, seed 8, was taught the last pieces by [`tenending.sh`](tools/tenending.sh) and played `ten-ending-4` on the 20,000 deals from 50,000,000, both by [the one setting](PLAN.md#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc). To go on to fresh deals it had to lead by over two errors.
+
+| | Perfect tens | Less `ten-ending-4`, points | Average move |
+|---|---|---|---|
+| `ten-ending-4` | 1.274 ± 0.011% | | 4.03 ms |
+| **Larger rows 8, ending taught** | **1.270 ± 0.010%** | **−0.005 ± 0.013** | 3.25 ms |
+| Before its ending was taught | 1.286 ± 0.010% | not a planned comparison | 3.12 ms, timed earlier |
+
+With the luck left in, −0.012 ± 0.029. ([Table](results/tens/larger-ending.csv), [times](results/tens/larger-ending-times.csv).)
+
+- **It misses the mark,** at 0.4 errors behind. The 60,000 fresh deals weren't played, and `ten-ending-4` stays.
+- **Teaching the ending didn't help here, and may have hurt:** −0.018 ± 0.008 points, 2.3 errors, though its error on late boards held out was the best yet, 0.0280. No mark was set for this. Part of it could be that seed 8 was picked for a high reading on these very deals, which the taught one doesn't share in full. The small rows-only pair gained +0.024 and −0.004 from the same lesson, so for rows only it's worth little on average.
+- **It's level in 0.81 of the time.** That isn't a win at equal time: `ten-ending-4` could be narrowed too, and hasn't been.
+
 ### Perfect tens: letting the learning rate fall gains nothing that shows
 
 Read 26 December, 14:39 UTC. [Plan](PLAN.md). Turbo4's two rows-only networks from random weights, carried on two ways to 281,000 updates, about 20 core-hours: at the same rate as before (Turbo4's own), and with the rate falling in a straight line to a tenth, from 136,000 updates for seed 7 and 124,000 for seed 8. Today's full search, 20,000 deals from 50,000,000, luck out, no ending taught.

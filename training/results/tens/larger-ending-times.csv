@@ -1,0 +1,7 @@
+round,network,moves,average_ms,median_ms,p90_ms,p99_ms,longest_ms
+1,larger-rows-8-134000-ending,13616,3.247,1.421,6.08,40.5,454
+1,ten-ending-4,13708,4.106,1.686,6.85,68.3,434
+2,larger-rows-8-134000-ending,13616,3.241,1.421,6.05,40.1,457
+2,ten-ending-4,13708,4.020,1.647,6.70,66.8,432
+3,larger-rows-8-134000-ending,13616,3.270,1.432,6.12,40.9,462
+3,ten-ending-4,13708,3.971,1.611,6.61,66.5,436

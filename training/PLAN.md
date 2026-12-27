@@ -8252,7 +8252,7 @@ Asked by the coordinator. `KINDS=seek BELIEVE=10 tools/tenseek.sh`: the same sta
 
 - **The pair makes 1.282 ± 0.007%, the ordinary pair 1.275 ± 0.008%:** +0.007 ± 0.010 (+0.003 and +0.011 by seed). Neither over two errors ahead nor behind, so no confirmation is played and 78,000,000 on isn't needed for it.
 - **Updates:** the network read is the last one saved within five hours, at 34,000. The first pair's was at 35,000, so an update took a little longer here, but within the 5% allowed above.
-- **The two explanations:** at 10,000 updates both seeds claimed over 1.3 times what they make with the training's search (1.57 and 1.55% against 1.19 and 1.19%). By the mark that's the second one, picking the best of noisy values. But that mark used the wrong yardstick, as said below: next to what our strongest player makes, their word is right. The claims stayed level after 4,000 updates, and at 20,000 were 1.59 and 1.50% against 1.21 and 1.19%, so neither seed had to stop.
+- **The two explanations:** at 10,000 updates both seeds claimed over 1.3 times what they make with the training's search (1.57 and 1.55% against 1.19 and 1.19%). By the mark that's the second one, picking the best of noisy values. But that mark used the wrong yardstick, as said below: next to what our strongest player makes, their word is right. The claims stayed level after 4,000 updates, and at 20,000 were 1.59 and 1.50% against 1.21 and 1.19%, so neither seed had to stop. At the end seed 901 makes 1.23 ± 0.02% with the training's search and claims 1.51%.
 - **Next:** no more searched moves alone, and no mix of games.
 
 **Is the excess the same for every kind of board?** (27 December, 07:25 UTC, asked by the coordinator, while the new pair trains. Not planned beforehand, and it decides nothing.) [`tools/tenexcess.py`](tools/tenexcess.py) sets each network's word for 20,000 held-out boards against what `deep90` made from them, luck out. The new pair is at 10,000 updates.
@@ -8346,7 +8346,7 @@ Turbo7, asked by the coordinator. In [the searching training games](#perfect-ten
 
 **What I expect:** ahead by about 1%, so most likely open.
 
-## Perfect tens: does learning from the search help our best network too? (fixed 27 December, 12:05 UTC, in the training's first minutes and before any of its games)
+## Perfect tens: does learning from the search help our best network too? (fixed 27 December, 12:02 UTC, in the training's first minutes and before any of its games)
 
 Turbo1, asked by the coordinator. [Turbo7's lessons](#perfect-tens-learning-from-what-the-search-has-worked-out-fixed-27-december-0145-utc-after-60-updates-to-time-it-and-before-any-training-that-counts) made 2% more tens than ordinary training, with two seeds from a network whose ending wasn't taught. **Does the gain repeat on two new seeds, and does it hold on top of the taught ending?**
 

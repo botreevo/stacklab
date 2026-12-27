@@ -8020,6 +8020,16 @@ The rule's limit there is 1.16%. So the search throws the searching networks' go
 - **It hampered the training too.** The training search had the same rule, and both searching networks passed the limit by about update 2,000 of 35,000. So this can't clear or condemn searched training done properly. That needs the searching pair again with 10.
 - **For any other reading at 1.5:** see [the rule for that](#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc).
 
+**Read 27 December, 07:23 UTC (the first half at 05:50): the hampered pair hurts, even with the limit at 10.** Perfect tens on the 20,000 deals, luck out, ± one standard error:
+
+| | Seed 901 | Seed 902 | Pair |
+|---|---:|---:|---:|
+| Ordinary, 74,000 and 76,000 updates | 1.278 | 1.272 | 1.275 ± 0.008% |
+| Searching, 35,000 updates each | 1.203 | 1.242 | 1.223 ± 0.007% |
+| Searching less ordinary | -0.075 ± 0.014 | -0.030 ± 0.014 | **-0.053 ± 0.010** |
+
+No run broke down. This says nothing about searched training with a search that works, which the next pair is for.
+
 ### The searching pair again, with the limit at 10 (fixed 27 December, 05:04 UTC, before its training)
 
 Asked by the coordinator. `KINDS=seek BELIEVE=10 tools/tenseek.sh`: the same start, deals 901 and 902, five hours, one core each. Nothing else changes, and the ordinary pair above stays its control. It starts when the first 10,000 deals of the corrected reading are in.
@@ -8037,6 +8047,35 @@ Asked by the coordinator. `KINDS=seek BELIEVE=10 tools/tenseek.sh`: the same sta
 
 - **A seed stops** if from 10,000 updates on it claims over twice what it makes, or its claim rises by over 15% between 10,000 and 20,000.
 - **The first explanation holds** if at 10,000 updates both seeds claim within 15% of what they make. **The second** if both claim over 1.3 times as much. Otherwise it's some of each.
+
+**Is the excess the same for every kind of board?** (27 December, 07:25 UTC, asked by the coordinator, while the new pair trains. Not planned beforehand, and it decides nothing.) [`tools/tenexcess.py`](tools/tenexcess.py) sets each network's word for 20,000 held-out boards against what `deep90` made from them, luck out. The new pair is at 10,000 updates.
+
+| Said over made | Ordinary pair | New searching pair |
+|---|---:|---:|
+| All boards | 0.51 | 0.99 |
+| Tidy, untidy | 0.49, 0.52 | 1.00, 0.99 |
+| Nothing covered, 1, 2 to 3, 4 or more covered gaps | 0.52, 0.43, 0.39, 0.48 | 0.99, 0.97, 0.98, 1.03 |
+| Overhangs | 0.48 | 1.02 |
+| 9 to 29, 30 to 49, 50 to 69, 70 to 100 to come | 0.60, 0.51, 0.46, 0.42 | 0.89, 0.98, 1.03, 1.13 |
+
+- **By kind of board, no.** The new pair's word is within 4% of what our best player makes on every kind looked at. It's the ordinary networks that say half of it, and least for damaged boards. By pieces to come, yes: 0.89 to 1.13. But the landings of one piece all have as many to come, so that hardly touches a choice.
+- **So most of "1.3 times too high" is the yardstick:** the training's own search makes 1.19%, `deep90` 1.34%.
+- **At equal pieces to come, the searching networks judge better.** Scaled alike by pieces to come, their squared error is lower than the ordinary networks' by 3.4 and 2.9 errors (new pair) and 3.4 and 2.3 (hampered pair).
+- **Yet the hampered pair makes fewer tens.** A likely reason, not shown: these boards come from strong play, and a search also has to turn down boards that strong play never reaches. Where the searching networks say little, they say too much: what's made is 0.80 of their word on the lowest boards, against 1.03 for the ordinary ones. Games that search seldom visit such boards.
+- **So no correction for best-of-several is planned.** If the new pair ends behind or level, the first thing to try is games of both kinds, some searched and some not.
+
+### Do the searching networks misjudge the landings a search turns down? (fixed 27 December, 07:30 UTC, before any of its games but 100 to time them, whose results weren't compared)
+
+Asked by the coordinator, before any training on games of both kinds. If searched games teach too little about boards that strong play avoids, the searching networks should see too small a gap between a good landing and one that's turned down.
+
+- **The pairs of boards:** the 4,000 boards of strong play above, three different pieces each. From each, the favourite landing of four networks together (both ordinary, both of the new pair at 10,000 updates), and one other at random among those the pruner keeps (.90 of its odds). 7,487 pairs, as some pieces leave no choice. By [`src/tenoff.c`](src/tenoff.c) and [`tools/tenoff.py`](tools/tenoff.py).
+- **What's true:** `ten-ending-4` with `taught90` plays on four times from each, the same pieces for both of a pair. Luck out at the slope 1.25 used before. Errors by board.
+- **Known already:** the ordinary pair says the turned-down landing is worth 0.86 of the favourite, the new pair 0.89.
+- **The explanation holds** if the new pair's share is above the true one by over two errors and by more than the ordinary pair's is, or if its squared error on the gaps is larger by over two errors, words scaled alike by pieces to come. Then games of both kinds are worth training.
+- **It fails** if the new pair's squared error is smaller by over two errors, or if the true share is nearer to its word than to the ordinary pair's, with the ordinary one off by over two errors. Then the mix isn't the fix.
+- Otherwise it's open, and the coordinator and I decide by the size of it.
+
+**What it can't say:** the player that decides what's true is itself descended from the start of all these networks, and it only sees landings the pruner keeps.
 
 ## Perfect tens: learning from what the search has worked out (fixed 27 December, 01:45 UTC, after 60 updates to time it and before any training that counts)
 

@@ -7824,6 +7824,15 @@ And both curves must be smooth, with tens rising from each level to the next. If
 - **Purse above 0:** the level's own, 100 x (0.0425 x level)^2, times (1 + 1.186 / (1 + level/5.54)^2.3)^2.
 - **Below 0** the price is a constant near nothing, and the purse is still being set. At 0 the purse is empty from either side, so the deal goes smoothly to an even one.
 
+**The first check, 02:38 UTC,** on 2,000 new hunts a level from 1,250,000: push within 4% of the level's at all eight levels above 0, 96% at +5 and 97% at +7 the furthest off. The typical 1 in N was 87 at +10 and under the approved design's elsewhere.
+
+**The one adjustment, 03:07 UTC, before the second check.**
+
+- **Purse above 0:** (1 + 1.119 / (1 + level/5.75)^2.25)^2 times the level's own. The price stays.
+- **Below 0 there's no price, and [`small-1.bin`](results/luck/trained/small-1.bin) deals.** A price near nothing is all that spends the push there, and at -5 `full-1.bin` and two networks with more practice below 0 came out no likelier than the approved design at the same push: 1.02 mean ln each. `small-1.bin`, trained without a price, comes out 7% lower. Its purse is the level's own times (1.05 - 0.15 x level^4 / (level^4 + 100))^2.
+- **Two networks, no jump:** both purses go smoothly to nothing at 0, where the deal is even. But it's no longer one network for every level.
+- The second check is on 1,255,000 to 1,256,999, also at -3 and -10. After it nothing changes.
+
 ## Perfect tens: training games that search (fixed 26 December, 21:33 UTC, in the training's first minutes and before any game that counts)
 
 Turbo1, asked by the coordinator. The networks learn from games played without search, which make about 0.8% tens, and are used in a search that makes 1.26%. So they mostly see the boards of a weaker player. **Does a network that trains on a searching player's boards make more tens with search?**

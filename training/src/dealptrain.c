@@ -2,7 +2,7 @@
    As dealvtrain.c, which says how a step goes, but every deal drawn also gets a price, from .01 to 1, and the aim is the chance of a ten less price x unlikeliness. The two sides of level 0 aren't tied. FROM, SLOW, OWN, DOWN and LR as there.
    ENDS=.15: for 7 in 10 of the deals taken as they really were, with the hunt's own price and purse, that share of the aim is how the hunt really ended. Without it the estimate feeds on itself for 97 deals and comes out too hopeful.
    The hunts must have been kept with WORTH=dealp, which puts the Tetrises still to make in the first of a board's 64 numbers.
-   PURSE (9.4) is the square root of the largest purse practised, LEAST (.01) the lowest price below level 0: spending the level's push there takes one far lower than above it.
+   PURSE (9.4) is the square root of the largest purse practised, LEAST (.01) the lowest price below level 0: spending the level's push there takes one far lower than above it. MOST (1) is the highest there. Under 1, hunts this rule dealt with bad luck lend their boards and purses but not their prices.
    Build: gcc -O3 -march=native -ffast-math -fopenmp src/dealptrain.c -lm */
 #include "dealernet.h"
 #include "dealp.h"
@@ -32,7 +32,7 @@ static void reality(void){real=malloc(count*sizeof*real);for(long i=count-1;i>=0
   float next=i+1<count&&d[1].game==d->game&&d[1].left==d->left-1?real[i+1]:0;real[i]=next-sign*pPrice(price,sign)*logf(7*d->odds);}}
 static int*order;static long upto[102];
 int main(int argc,char**argv){
- assert(argc>4);long steps=atol(argv[2]),seed=atol(argv[3]);float lr=getenv("LR")?atof(getenv("LR")):.002f,follow=getenv("SLOW")?atof(getenv("SLOW")):.005f,own=getenv("OWN")?atof(getenv("OWN")):.75f,down=getenv("DOWN")?atof(getenv("DOWN")):.4f;float ends=getenv("ENDS")?atof(getenv("ENDS")):0;int from=getenv("FROM")!=0;float purse=getenv("PURSE")?atof(getenv("PURSE")):9.4f,least=getenv("LEAST")?atof(getenv("LEAST")):.01f;
+ assert(argc>4);long steps=atol(argv[2]),seed=atol(argv[3]);float lr=getenv("LR")?atof(getenv("LR")):.002f,follow=getenv("SLOW")?atof(getenv("SLOW")):.005f,own=getenv("OWN")?atof(getenv("OWN")):.75f,down=getenv("DOWN")?atof(getenv("DOWN")):.4f;float ends=getenv("ENDS")?atof(getenv("ENDS")):0;int from=getenv("FROM")!=0;float purse=getenv("PURSE")?atof(getenv("PURSE")):9.4f,least=getenv("LEAST")?atof(getenv("LEAST")):.01f,most=getenv("MOST")?atof(getenv("MOST")):1;
  for(int i=4;i<argc;i++){int ours=argv[i][0]=='+';FILE*f=fopen(argv[i]+ours,"rb");assert(f);fseek(f,0,SEEK_END);long n=ftell(f)/sizeof(Deal);rewind(f);deals=realloc(deals,(count+n)*sizeof(Slim));static Deal part[512];long got;while((got=fread(part,sizeof(Deal),512,f))>0)for(long k=0;k<got;k++){Slim*to=deals+count;memcpy(to,part+k,offsetof(Slim,make));for(int q=0;q<8;q++)to->make[q]=part[k].f[q][0];assert(to->make[7]>0&&to->make[7]<11&&to->make[7]==part[k].f[7][0]);if(!ours)deals[count].purse=-1;count++;}fclose(f);}
  float*w=now.a[0],*v=slow.a[0];if(from)assert(pRead(&now,getenv("FROM")));else{for(int i=0;i<PIn*PHide;i++)now.a[i/PHide][i%PHide]=(unit(seed*1000003+i)*2-1)*2;for(int j=0;j<PHide;j++)now.a[PIn][j]=unit(seed*1000003+500+j)*2-1;for(int i=0;i<PHide*PHide;i++)now.b[i/PHide][i%PHide]=(unit(seed*1000003+99999+i)*2-1)*sqrtf(6.f/PHide);for(int j=1;j<VOut;j++)now.o[PHide][j]=-1;}
  slow=now;omp_set_num_threads(Threads);double t0=omp_get_wtime(),seen=0;printf("%ld deals, %d weights\n",count,Weights);
@@ -42,8 +42,8 @@ int main(int argc,char**argv){
   memset(grad,0,sizeof grad);float rate=lr*powf(.1f,(float)s/steps);double miss=0;
 #pragma omp parallel for schedule(dynamic,32) reduction(+:miss)
   for(int i=0;i<Batch;i++){uint64_t z=mix(seed*7919+s*Batch+i);int at=0;if(i%4==1&&far<100)at=near+1+z%(far-near);else if(i%2)at=4*powf((far+.99f)/4,unit(z+2));const Slim*d=deals+order[at?upto[at-1]+z/128%(upto[at]-upto[at-1]):z%upto[far]];
-   int as=ends>0&&unit(z+8)<.7f;int sign=unit(z+5)<down?-1:1,mine=d->purse!=-1&&unit(z+3)<own;float price=sign<0?powf(least,1-unit(z+6)):pPractice(unit(z+6));if(mine)sign=d->purse<0?-1:1,price=priceOf(d->game)*(as?1:expf(.6f*(unit(z+7)-.5f)));float b=mine?fminf(purse,sqrtf(fabsf(d->purse))*(as?1:expf(.2f*(unit(z+1)+unit(z+4)-1)))):purse*powf(unit(z+1),1.5f),h[VC],f[VC],g[VOut]={0};
-   float t=aim(d,b,price,sign);if(mine&&as&&d->left>4)t+=ends*(real[d-deals]-t);PCurve c;PCache k;pCurve(&now,d->lnq[7],d->left,d->make[7],price,sign,&c,&k);float p=worth(&c,b,price,sign),P=1/(1+expf(4.8f-2.4f*sign*b)),most=price*(logf(.0085f)+1/price+logf(1+expf(-1/price)/.0085f));P=fminf(P,most);float e=(p-t)/(P*(1-P)+(sign>0?.01f:.003f))/(1+b);e=fmaxf(-100,fminf(100,e));
+   int as=ends>0&&unit(z+8)<.7f;int sign=unit(z+5)<down?-1:1,mine=d->purse!=-1&&unit(z+3)<own;float price=sign<0?most*powf(least/most,1-unit(z+6)):pPractice(unit(z+6));if(mine)sign=d->purse<0?-1:1,price=sign<0&&most<1?price:priceOf(d->game)*(as?1:expf(.6f*(unit(z+7)-.5f)));float b=mine?fminf(purse,sqrtf(fabsf(d->purse))*(as?1:expf(.2f*(unit(z+1)+unit(z+4)-1)))):purse*powf(unit(z+1),1.5f),h[VC],f[VC],g[VOut]={0};
+   float t=aim(d,b,price,sign);if(mine&&as&&d->left>4&&(sign>0||most==1))t+=ends*(real[d-deals]-t);PCurve c;PCache k;pCurve(&now,d->lnq[7],d->left,d->make[7],price,sign,&c,&k);float p=worth(&c,b,price,sign),P=1/(1+expf(4.8f-2.4f*sign*b)),most=price*(logf(.0085f)+1/price+logf(1+expf(-1/price)/.0085f));P=fminf(P,most);float e=(p-t)/(P*(1-P)+(sign>0?.01f:.003f))/(1+b);e=fmaxf(-100,fminf(100,e));
    vBasis(b,h,f);int o=1+(sign<0?VC:0);for(int j=0;j<VC;j++)g[o+j]=sign*e*h[j]/(1+expf(-k.o[o+j]))/Batch;
    g[0]=e/Batch;
    back(&now,&k,g,(DealP*)grad[omp_get_thread_num()]);miss+=(p-t)*(p-t);}

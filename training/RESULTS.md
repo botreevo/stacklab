@@ -987,7 +987,7 @@ With the luck left in, −0.012 ± 0.029. ([Table](results/tens/larger-ending.cs
 
 #### Columns 8 at 30 core-hours with the ending: 1.9 errors ahead of `ten-ending-4`, just under the mark
 
-27 December, 15:50 UTC. Turbo3, for Turbo8's [plan](PLAN.md). Columns 8 trained from random weights to 214,000 updates, then taught the exact ending as `ten-ending-4` was. 40,000 whole games each on the same deals from 61,000,000, by [the one setting](PLAN.md#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc), luck out, read once. ± is one standard error.
+27 December, 15:43 UTC. Turbo3, for Turbo8's [plan](PLAN.md). Columns 8 trained from random weights to 214,000 updates, then taught the exact ending as `ten-ending-4` was. 40,000 whole games each on the same deals from 61,000,000, by [the one setting](PLAN.md#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc), luck out, read once. ± is one standard error.
 
 | | Perfect tens | Luck left in |
 |---|---|---|

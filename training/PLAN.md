@@ -7773,7 +7773,10 @@ Turbo4, asked by the coordinator. Turbo3's larger rows-only network is [4.4 ± 0
    - **Size helps columns** if it leads ordinary columns by over two errors, both seeds ahead. **The columns help at this size** if it leads larger rows by the same mark.
 2. **Equal core-hours:** its last network before the hours ordinary columns took to 66,000 updates, against those (1.184%), and against larger rows at the same hours. Hours are counted by the ratio of the two's times side by side on this machine.
    - *Made exact 13:16 UTC, with the four in their first hour of training and nothing read, after Turbo3 found its own equal point was 67,000 and not 75,000:* the ratio is timed over 1,000 updates or more of each, side by side, once for Tetrises and once for tens, and both parts count. The equal point is written here before its games.
+   - **The equal point is 44,000 updates** (27 December, 06:15 UTC, no game at 44,000 or 66,000 played by the setting used here). Two of each size, side by side: an update of tens takes the larger 0.554 s against 0.395 (1.40 times), and one of Tetrises 0.414 against 0.254 (1.63 times) ([times](results/tens/larger-columns-time.csv)). The ordinary one's 9,600 of Tetrises and 66,000 of tens cost 7.91 core-hours at those speeds. The larger one has done 44,265 of tens by then, so 44,000 is its last network saved before.
+   - **Played after training ends,** so as not to hold it up. The larger rows at the same hours aren't played: nobody has timed them beside these, and Turbo3 has read their size at equal hours.
 3. **The full length,** 140,000 updates, against ordinary columns there (Turbo8) and Turbo3's at 134,000.
+   - **Added with it: equal core-hours at the full length.** At those speeds 140,000 updates of the larger one cost 22.6 core-hours, the same as 200,300 of the ordinary one. So it's also played against ordinary columns 7 and 8 at 200,000, by the marks of reading 1: size helps at equal training time if it leads by over two errors with both seeds ahead. This says more than 44,000 against 66,000, as larger networks have only paid when trained long.
 - **It has to win at equal time a move in the end.** It looks at fewer boards then, so after reading 3 the search is narrowed until a move takes at most 1.05 times the ordinary one's, on the same games by turns, before any game that counts. A rough time is measured at the start.
 - **If Turbo8's columns fail their own reading** at 20 core-hours, I ask the coordinator before going past 60,000.
 - **Leaves the ground?** If a seed makes no tens by 1,500 updates I say so, and it counts as zero.
@@ -8054,6 +8057,10 @@ Turbo7, asked by the coordinator. In [the searching training games](#perfect-ten
 - **The games are read with `BELIEVE=10` too,** for all sides.
 - **The controls:** Turbo1's searching pair was hampered in the same way, so it isn't a fair control. Its ordinary pair is, as its training doesn't search. So the mark is against the ordinary pair, at equal core time. What the lessons do alone can only be said if Turbo1 trains a searching pair again with 10.
 - **My drift check was wrong as well.** It ran with the app's own limit on claims, so boards over that counted as nothing, and it looked level when it wasn't quite: at 18,000 updates the average claim was 1.31 and 1.29%, still rising. It never came near 1.80%. It's mended, and the empty board's claim is now looked at beside the average.
+
+**Which network is read (fixed 06:25 UTC, at 10,000 updates and before any game):** the one at 34,000 updates of each seed. Turbo1's searching pair made 35,000 in five hours and an update here takes 1.4% longer, so that's 34,500, and the last one saved before it. If its new searching pair ends at another number, that comparison is said to be off by as much.
+
+**With the limit at 10 there are no jumps:** at 4,000 to 10,000 updates both seeds give the empty board 0.85 to 0.93%, and the 20,000 boards 1.24 to 1.29% on average where `deep90` made 1.80%.
 
 **When it may stop early:** a network is kept every 1,000 updates. When Turbo1's pairs are read, about 04:00 UTC, and the searching pair is behind its ordinary pair by over two errors, I stop and rethink with the coordinator. If it's level or ahead, this goes on.
 

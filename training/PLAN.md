@@ -8527,6 +8527,8 @@ By Turbo2, asked by the coordinator. Research for target B, nothing for the app.
 
 **What I expect:** below 0, an even share, as `small-1.bin` has no price to make it stop. Above 0, much like the single network: the middle hunt near the level's push, and a weaker player getting about half.
 
+**Done, 27 December, 15:26 UTC** ([result](RESULTS.md#how-the-trained-dealers-share-the-push-above-0-both-save-it-for-hunts-that-go-well-and-a-weaker-player-gets-about-half)). Right below 0 and about the weaker player, wrong above 0: at +1 to +5 the middle hunt gets 65 to 77% of the level's push, less than with the single network.
+
 ## Handover from Turbo5 (27 December)
 
 For a session with none of my context. Paths are from `training/`. Nothing of mine is running, and nothing here is for the app: the approved design stays until Andrew says which rule it is.
@@ -8537,7 +8539,7 @@ For a session with none of my context. Paths are from `training/`. Nothing of mi
 
 | Dealer | Good for | Not good for |
 |---|---|---|
-| [`full-1.bin`](results/luck/trained/full-1.bin), curves in [`tools/fullpush_curve.py`](tools/fullpush_curve.py) | +1 to +20: 40% tens at +5 against 24.7%, at the same push | below 0, where [`small-1.bin`](results/luck/trained/small-1.bin) deals instead. Fails below -5 |
+| [`full-1.bin`](results/luck/trained/full-1.bin), curves in [`tools/fullpush_curve.py`](tools/fullpush_curve.py) | +1 to +20: 40% tens at +5 against 24.7%, at the same push on average. At +1 to +5 [the middle hunt gets 65 to 77% of it](RESULTS.md#how-the-trained-dealers-share-the-push-above-0-both-save-it-for-hunts-that-go-well-and-a-weaker-player-gets-about-half) | below 0, where [`small-1.bin`](results/luck/trained/small-1.bin) deals instead. Fails below -5 |
 | [`one-1.bin`](results/luck/trained/one-1.bin), curves in [`tools/onedealer_curve.py`](tools/onedealer_curve.py) | -3 to +20 with one network, about as many tens | below about -3, where most hunts get too little bad luck. A longer unlucky tail at +1 to +3 |
 
 **What I'd try next, in this order:**

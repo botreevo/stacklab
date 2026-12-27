@@ -9762,6 +9762,35 @@ New hunts from 1,270,000, played once, the same for both dealers, the same playe
 
 [Every figure](results/luck/trained/one-dealer-test.csv), [per hunt](results/luck/trained/one-dealer-per-hunt.csv), [jumps](results/luck/trained/one-dealer-jumps.csv), [every price tried](results/luck/trained/one-dealer-prices.csv), [weaker player](results/luck/trained/one-dealer-weaker-player.csv). The network is [`one-1.bin`](results/luck/trained/one-1.bin), 1,141 weights, and its curves are in [`tools/onedealer_curve.py`](tools/onedealer_curve.py). Played by [`tools/pushluck.sh`](tools/pushluck.sh), read by [`tools/onedealer_read.py`](tools/onedealer_read.py) and [`tools/onedealer_more.py`](tools/onedealer_more.py). Research only: the app's rule doesn't change.
 
+#### How the trained dealers share the push: above 0, both save it for hunts that go well, and a weaker player gets about half
+
+**The two-network dealer passed its marks at +1 to +5 on averages alone. There the middle hunt gets 65 to 77% of the level's push, less than with the single network, and at +1 a tenth of the hunts take 41% of all of it.** 27 December, no training. Below 0 it shares as evenly as the approved design from -1 to -5, and gives a weaker player a little more. [Plan](PLAN.md#how-the-two-network-dealer-shares-its-push-fixed-27-december-1141-utc-before-any-of-these-hunts-by-it).
+
+The three dealers on the same hunts: 5,000 a level above 0 and 2,000 below, then 1,000 a level by a weaker player, who takes any landing at all on 5 moves in 100. A hunt's push is the root of what it spent a deal. "One" is [`one-1.bin`](results/luck/trained/one-1.bin), "two" is `full-1.bin` above 0 and `small-1.bin` below.
+
+| Level | Middle hunt's push, of the level's: approved | One | Two | Top tenth of hunts take: approved | One | Two | Weaker player's push, of the level's: approved | One | Two |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| -10 | 103% | 25% | 129% | 16% | 83% | 11% | 92% | 37% | 123% |
+| -5 | 102% | 78% | 99% | 17% | 33% | 14% | 91% | 79% | 93% |
+| -3 | 101% | 100% | 96% | 18% | 17% | 15% | 90% | 96% | 90% |
+| -2 | 100% | 99% | 99% | 18% | 15% | 15% | 88% | 99% | 92% |
+| -1 | 99% | 100% | 100% | 19% | 13% | 15% | 86% | 93% | 95% |
+| +1 | 98% | 89% | 65% | 20% | 26% | 41% | 83% | 59% | 47% |
+| +2 | 97% | 88% | 65% | 21% | 23% | 32% | 82% | 56% | 45% |
+| +3 | 96% | 86% | 68% | 21% | 21% | 26% | 79% | 52% | 43% |
+| +5 | 95% | 87% | 77% | 21% | 19% | 20% | 75% | 47% | 43% |
+| +10 | 96% | 112% | 113% | 20% | 14% | 13% | 73% | 44% | 44% |
+| +20 | 100% | 102% | 105% | 18% | 14% | 11% | 79% | 45% | 49% |
+
+- **Why above 0:** the dealer gives each hunt the same purse, but only spends where that makes a ten likelier, so a hunt that goes badly ends with most of its purse unspent. At +5, hunts that end within 50 deals get about 32% of the level's push from the two networks and 39% from the single one, against 106% from the approved design. Hunts that reach the end get 120 and 115%, against 99%. Part of the extra tens must come from that, but I haven't measured how much.
+- **At +10 and +20 the middle hunt is fine** with the strong player, at 102 to 113%. A weaker player still gets only 44 to 49%.
+- **At -10 the two networks overspend,** 127% on average and 129% for the middle hunt, evenly, on pieces 1 in 1,400. The single network has the opposite trouble there. Neither will do.
+- **Errors** are at most 2 points for the middle hunt and 1 for the top tenth. For the weaker player they are 1 to 2, and 4 for the single network at -10.
+- **The same dealer as before:** 2,000 of its old hunts at -5 gave the published push and typical hunt again, and 500 stored hunts each for the approved design at -5 and +5 and the single network at -10 and +5 came out the same, deal for deal.
+- **The weaker player says how much a dealer depends on who plays,** and nothing about people.
+
+[Every figure](results/luck/trained/push-shares.csv), read by [`tools/dealershare.py`](tools/dealershare.py). Research only: the app's rule doesn't change.
+
 #### Spending the level's full push on likelier pieces: it works from -2 to +20, and misses its mark at -5 by a hair
 
 **At the same push as the approved design, a trained dealer makes 40.0% perfect tens at +5 against 24.7%, with a typical hunt 1 in 1.0 against 1 in 4.3.** 27 December. At +1 and +2 it makes 2.0 and 2.6 times the tens. At +10 and +20 it makes 2.0 and 1.1 points fewer. By the [marks set beforehand](PLAN.md#a-dealer-that-spends-the-levels-full-push-on-the-least-unlikely-pieces-fixed-27-december-0135-utc-before-any-hunt-by-it) it passes at seven of eight levels. At -5 the push is 96.99% of the level's, and the mark was 97%.

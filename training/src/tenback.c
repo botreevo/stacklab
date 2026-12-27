@@ -24,13 +24,14 @@ static int wayBack(const Board*b,Board*o){
  }return 0;}
 static int turned(const Board*b){return bitLength(b->cols[9])<=bitLength(b->cols[0]);}
 static double worth(const Board*b,int n){float v=value(*b,n);return believed[0]&&n<=RACE_H&&v>believed[n]?0:v/TENPAY;}
-// The shape: covered empty cells, those covered beside an open edge column (an overhang, as WIDE in src/tenroofs.c), the lowest column, how much lower it is than the lower of its neighbours, columns 3 or more under both neighbours, the highest and the mean column, steps between neighbours, rows full but for one, changes along the rows
-static const char*shapeNames="holes,overhang,low,depth,wells,high,mean,rough,ready,changes";
+// The shape: covered empty cells, those covered beside an open edge column (an overhang, as WIDE in src/tenroofs.c), the lowest column, how much lower it is than the lower of its neighbours, columns 3 or more under both neighbours, the highest and the mean column, steps between neighbours, rows full but for one, changes along the rows, empty cells under four rows that wait for one upright I
+static const char*shapeNames="holes,overhang,low,depth,wells,high,mean,rough,ready,changes,slab";
 static void shape10(const Board*b,char*s){int h[10],holes=0,over=0,low=0,wells=0,high=0,sum=0,rough=0,ready=0,changes=0;for(int x=0;x<10;x++){h[x]=bitLength(b->cols[x]);holes+=h[x]-__builtin_popcount(b->cols[x]);sum+=h[x];if(h[x]>high)high=h[x];if(h[x]<=h[low])low=x;if(x)rough+=abs(h[x]-h[x-1]);}
  for(int x=0;x<10;x++){int l=x?h[x-1]:99,r=x<9?h[x+1]:99;wells+=(l<r?l:r)-h[x]>=3;}int l=low?h[low-1]:99,r=low<9?h[low+1]:99,d=(l<r?l:r)-h[low];
  for(int e=0;e<2;e++){int in=e?0x100:2,out=e?0x200:1,well=1,roof=0;for(int y=0;y<20;y++){well&=!(b->rows[y]&out);if(b->rows[y]&in)roof=1;else if(roof&&well)over++;}}
  for(int y=0;y<20;y++)if(b->rows[y]){ready+=__builtin_popcount(b->rows[y])==9;int w=b->rows[y]<<1|0x801;changes+=__builtin_popcount((w^w>>1)&0x7ff);}
- sprintf(s,"%d,%d,%d,%d,%d,%d,%.1f,%d,%d,%d",holes,over,low+1,d,wells,high,sum/10.,rough,ready,changes);}
+ int slab=0;for(int y=0;y<16;y++){int g=1023^b->rows[y];if(__builtin_popcount(g)!=1||b->rows[y+1]!=b->rows[y]||b->rows[y+2]!=b->rows[y]||b->rows[y+3]!=b->rows[y])continue;int k=0;for(int z=y+4;z<20;z++)k+=__builtin_popcount(1023&~b->rows[z]&~g);if(k>slab)slab=k;}
+ sprintf(s,"%d,%d,%d,%d,%d,%d,%.1f,%d,%d,%d,%d",holes,over,low+1,d,wells,high,sum/10.,rough,ready,changes,slab);}
 int main(int argc,char**argv){
  assert(argc>3);char*mine[3]={0,0,argv[argc-1]};setup(3,mine);tenSetup();searchSetup();tenDepth=10;countUpTo(13,3000);if(getenv("BELIEVE"))believeSetup(atof(getenv("BELIEVE")));char s[200];int pos=getenv("POS")?atoi(getenv("POS")):0;
  if(!strcmp(argv[1],"look")||!strcmp(argv[1],"next")){int next=argv[1][0]=='n';FILE*f=fopen(argv[2],"rb");assert(f);Spot x;printf(next?"board,to_come,best,ratio,%s\n":"board,to_come,claim,exact,%s,rows\n",shapeNames);

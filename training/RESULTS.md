@@ -635,7 +635,7 @@ From networks of about 10 core-hours, three ways to go on, two seeds each, judge
 
 ### As many perfect tens as the strongest player, in half the time: 1.344% at 7.8 ms a move
 
-27 December, 11:35 UTC, Turbo6 with Turbo2 and Turbo3. **`deep80-12` makes as many perfect tens as `deep90`, below, in 0.48 of the time a move, so it's the player to use in its place.** [The plan and mark](PLAN.md#perfect-tens-17-ms-a-move-spent-where-the-gain-is-on-paper) came first, and the 60,000 fresh deals from 79,000,000 were read once. ± is 95%.
+27 December, 11:35 UTC, Turbo6 with Turbo2 and Turbo3. **`deep80-12` makes as many perfect tens as `deep90`, below, in 0.48 of the time a move, so it's the player to use in its place.** [The plan and mark](PLAN.md#perfect-tens-17-ms-a-move-spent-where-the-gain-is-on-paper-fixed-26-december-2339-utc-before-any-of-it-was-scored) came first, and the 60,000 fresh deals from 79,000,000 were read once. ± is 95%.
 
 | Same network and pruner | Perfect tens, luck out | Luck left in | Average move | Median move | 1 in 100 over | Pieces for each, with restarts |
 |---|---:|---:|---:|---:|---:|---:|

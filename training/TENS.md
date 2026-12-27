@@ -158,6 +158,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 79,000,000 | Turbo6: `deep80-12` against `deep90`, 60,000 whole games each, to 79,059,999, read once. Played |
 | 83,000,000 | Turbo7: untidy, lucky and wrecked starts for the shown chance of `deep90`, to 83,319,999, and `ten-careless-1`'s games for it, 83,400,000 to 83,403,999 |
 | 84,000,000 | Turbo7: no-search games of the candidates for the app's networks, to 84,039,999 |
+| 85,000,000 | Kept for the next candidate for best player against `ten-ending-4`, 60,000 whole games each with `deep80-12`'s search and `BELIEVE=10`, to 85,059,999. Mark first, then read once. Not played |
 | 84,210,000 | Turbo7: 139 landings the app's candidates call likely, 800 games each, to 84,210,138 |
 | 94,000,000 | Turbo6: games played on from boards made backwards, to 95,999,999 |
 

@@ -1,0 +1,55 @@
+own games: 1.3445% raw, 1.3400% luck out
+made over claimed, our own boards (rows: to come from; columns: claims from 1e-8 by half tens)
+   0   0.02      .      .      .      .      .      .      .   1.82   2.28   1.84   1.49      .      .   under 1e-8: 0.0e+00
+  10  16.61      .      .      .      .      .   4.19   3.13   2.67   2.17   1.81   1.52      .      .   under 1e-8: 0.0e+00
+  11  10.90      .      .      .      .      .   4.67   2.91   2.36   2.11   1.77   1.55      .      .   under 1e-8: 0.0e+00
+  12   0.86  10.32      .   8.85   2.61   4.02   3.17   2.70   2.36   1.98   1.79   1.60      .      .   under 1e-8: 0.0e+00
+  15   0.00      .      .   1.11   1.94   2.22   3.59   2.88   2.38   1.97   1.81   1.72      .      .   under 1e-8: 0.0e+00
+  18   0.00      .      .      .   0.33   4.08   3.30   2.60   2.03   1.97   1.84   1.74      .      .   under 1e-8: 0.0e+00
+  21   0.00   0.00      .  43.22  20.46   8.60   3.80   2.23   2.06   2.00   1.87   1.65      .      .   under 1e-8: 0.0e+00
+  26   0.00   0.00   0.00   0.00   0.88   0.29   2.84   2.74   2.36   2.13   1.92      .      .      .   under 1e-8: 0.0e+00
+  31   0.00   0.00   0.00  25.04   2.86   3.46   2.70   2.77   2.47   2.19   2.00      .      .      .   under 1e-8: 0.0e+00
+  41   7.12   0.00   0.26   0.14   2.92   3.35   3.02   3.03   2.74   2.46   2.13      .      .      .   under 1e-8: 0.0e+00
+made 10 to come: 3000 counted 3000
+   claims 0 to 1e-06 slab       2586  exact 0.002  claimed 5.4e-08  exact over .001 in 93%
+   claims 0 to 1e-06 overhang     12  exact 0.000256  claimed 7.74e-08  exact over .001 in 0%
+   claims 0 to 1e-06 rest        127  exact 0.00027  claimed 3.1e-08  exact over .001 in 2%
+   claims 1e-06 to 1e-05 slab        182  exact 0.00229  claimed 3.3e-06  exact over .001 in 98%
+   claims 1e-06 to 1e-05 rest          2  exact 0.000326  claimed 2.98e-06  exact over .001 in 0%
+   claims 1e-05 to 0.0001 slab         55  exact 0.00249  claimed 2.7e-05  exact over .001 in 96%
+   claims 0.0001 to 0.001 slab         34  exact 0.00233  claimed 0.000277  exact over .001 in 100%
+   claims 0.001 to 1 slab          2  exact 0.00453  claimed 0.00132  exact over .001 in 100%
+ours 10 to come: 6000 counted 857
+   claims 0 to 1e-06 overhang    108  exact 6.7e-07  claimed 5.13e-08  exact over .001 in 0%
+   claims 0 to 1e-06 rest        507  exact 8.44e-07  claimed 4.93e-08  exact over .001 in 0%
+   claims 1e-06 to 1e-05 overhang      5  exact 7.24e-07  claimed 4.43e-06  exact over .001 in 0%
+   claims 1e-06 to 1e-05 rest         53  exact 2.37e-05  claimed 4.19e-06  exact over .001 in 0%
+   claims 1e-05 to 0.0001 overhang     17  exact 9.53e-05  claimed 4.43e-05  exact over .001 in 0%
+   claims 1e-05 to 0.0001 rest        102  exact 9.08e-05  claimed 4.45e-05  exact over .001 in 0%
+   claims 0.0001 to 0.001 overhang     25  exact 0.000569  claimed 0.000283  exact over .001 in 12%
+   claims 0.0001 to 0.001 rest         40  exact 0.000305  claimed 0.000226  exact over .001 in 2%
+way 0 raw 2.33e-06 luck out 8.88e-06 claimed 6.63e-07 largest luck 0.0026
+way .5 raw 6.51e-06 luck out 4.68e-07 claimed 3.66e-06 largest luck 0.0153
+way 1 raw 2.13e-06 luck out 1.21e-05 claimed 1.46e-05 largest luck 0.00927
+  way 0                                                       2000  made 8.88e-06 ours 1.69e-06    5.26 times  over ours by   2.5, over 1.25 by   2.4 errors
+  way .5                                                      2000  made 4.68e-07 ours 8.47e-06    0.06 times  over ours by  -1.1, over 1.25 by  -1.4 errors
+  way 1                                                       2000  made 1.21e-05 ours 2.05e-05    0.59 times  over ours by  -1.0, over 1.25 by  -1.5 errors
+  12 to 14 to come                                            1524  made 2.55e-05 ours 6.21e-06    4.10 times  over ours by   3.5, over 1.25 by   3.1 errors  UNDERVALUED
+  15 to 20 to come                                            2644  made 1.95e-06 ours 1e-05    0.19 times  over ours by  -1.4, over 1.25 by  -1.7 errors
+  21 to 30 to come                                            1551  made 3.87e-06 ours 1.03e-05    0.37 times  over ours by  -0.8, over 1.25 by  -1.1 errors
+  31 to 40 to come                                             281  made -2.55e-05 ours 3.3e-05   -0.77 times  over ours by  -2.0, over 1.25 by  -2.1 errors
+the tree: found on one half
+  all [finding]                                               3000  made 5.16e-06 ours 1.02e-05    0.51 times  over ours by  -1.1, over 1.25 by  -1.6 errors
+  all [counted]                                               3000  made 9.11e-06 ours 1.02e-05    0.89 times  over ours by  -0.2, over 1.25 by  -0.6 errors
+kinds of their own (counting half, then all)
+  ready Tetris over a hollow                                   349  made 4.35e-08 ours 3.71e-07    0.12 times  over ours by  -1.5, over 1.25 by  -1.6 errors
+  ready Tetris over a hollow [all]                             686  made 5.55e-06 ours 4.81e-07   11.52 times  over ours by   1.2, over 1.25 by   1.1 errors
+  overhang                                                     254  made -1.81e-06 ours 3.9e-05   -0.05 times  over ours by  -2.2, over 1.25 by  -2.2 errors
+  overhang [all]                                               535  made 3.01e-06 ours 2.86e-05    0.11 times  over ours by  -1.5, over 1.25 by  -1.8 errors
+  overhang, no such Tetris                                     245  made -1.88e-06 ours 4.05e-05   -0.05 times  over ours by  -2.2, over 1.25 by  -2.2 errors
+  overhang, no such Tetris [all]                               518  made 3.11e-06 ours 2.96e-05    0.11 times  over ours by  -1.5, over 1.25 by  -1.8 errors
+  neither                                                     2406  made 1.15e-05 ours 8.57e-06    1.35 times  over ours by   0.4, over 1.25 by   0.1 errors
+  neither [all]                                               4796  made 7.8e-06 ours 9.52e-06    0.82 times  over ours by  -0.4, over 1.25 by  -0.9 errors
+2 and 3
+  all                                                factor 0.89; reachable from 99.26% of our boards, middle ratio 0.077; putting it right: 0.00% of the tens; makes 9.11e-06, our middle board 0.00266, middle live one 0.00296, average one 0.00281
+  ready Tetris over a hollow                         factor 0.12; reachable from 0.81% of our boards, middle ratio 0.164; putting it right: 0.00% of the tens; makes 4.35e-08, our middle board 0.0027, middle live one 0.00302, average one 0.00295

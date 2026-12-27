@@ -73,6 +73,7 @@ Play the same deals and take the difference of `chance`, game by game.
 - **A wider search:** 3.4 ± 1.1% on positions against 5.4 ± 1.4% for the third piece, for the same time. Not tried together.
 - **Never giving a game up in training (`TENQUIT=0`),** going on from `d1`: [+0.003 ± 0.006 points with search](PLAN.md#perfect-tens-ordinary-training-that-never-gives-a-game-up-fixed-26-december-0005-utc-before-any-of-its-networks-has-played), four runs against four. [From random weights too](RESULTS.md#perfect-tens-from-random-weights-never-giving-up-isnt-why-theyre-better-and-starting-part-way-makes-them-worse) it makes no difference after the first 3,000 updates: +0.002 ± 0.009 with giving up. Before that a run can die of giving up.
 - **Starting half the training games part-way** (`TENFROM=1`): [2.9 ± 0.8% fewer tens](RESULTS.md#perfect-tens-from-random-weights-never-giving-up-isnt-why-theyre-better-and-starting-part-way-makes-them-worse) from random weights, two seeds.
+- **Looking for good boards the networks never see,** made backwards from finished tens: [none worth reaching](RESULTS.md#boards-made-backwards-no-route-to-a-perfect-ten-that-our-networks-miss).
 - **Playing with restarts in mind, and a better rule for giving up:** [both under 3% on paper](RESULTS.md#a-player-that-knows-it-may-start-again-little-to-gain-for-perfect-tens), so nothing was trained. The best rule is very flat: dropping hunts after 33 pieces or 58 costs the same a ten.
 - **A third piece on every move:** no more than on near ties, for ten times the time.
 - **Counting faster in JavaScript:** a board takes 27 µs, most of it for seven pieces' landings and their checks. Skipping landings that can't be best hardly helps, as the bounds are too loose. I didn't find a way that keeps the answers.
@@ -147,7 +148,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 75,000,000 | Turbo7: is `ten-ending-4` alone worse early on? Hunts at luck 0 without search, to 75,079,999 |
 | 76,000,000 | Turbo7: early landings where `ten-ending-4` and the present network differ, hunts to 76,029,999. A pilot from 76,900,000 to 76,901,999 |
 | 77,000,000 | Turbo7: the careless network in the app's pair against the present pair, 60,000 whole games each, to 77,059,999. Also hunts from 75,100,000 to 75,179,999 and, in Turbo2's row, wrecks from 69,050,000 to 69,093,999 |
-| 78,000,000 | Kept for Turbo1: a network from self-play that searches, 60,000 to 78,059,999. Unread |
+| 78,000,000 | Kept for Turbo1: a network from self-play that searches, 60,000 to 78,059,999. Shared with Turbo7's search lessons (the first 40,000), if they pass on 50,000,000; the ordinary pair is played there once for both. Unread |
 | 79,000,000 | Turbo6: `deep80-12` against `deep90`, 60,000 whole games each, to 79,059,999, to be read once. Being played (27 December) |
 | 83,000,000 | Turbo7: untidy, lucky and wrecked starts for the shown chance of `deep90`, to 83,319,999, and `ten-careless-1`'s games for it, 83,400,000 to 83,403,999 |
 | 84,000,000 | Turbo7: no-search games of the candidates for the app's networks, to 84,039,999 |

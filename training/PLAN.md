@@ -1997,6 +1997,28 @@ At 10 to come it costs nothing, as the player counts such boards out. The questi
 
 **The second idea waits for this one:** pay for a habit in the first part of training, drop it, and see what stays. An undervalued kind would be the habit to pay for, in place of guesses. A middle well forced that way at 340 pieces [stayed and played worse](RESULTS.md#a-middle-well-learned-and-then-released).
 
+**Read 08:25 UTC: no to 2 and to 3, so no big route of these kinds is being missed** ([results](RESULTS.md#boards-made-backwards-no-route-to-a-perfect-ten-that-our-networks-miss)). No kind passed the mark. My guess, "undervalued kinds, certainly", was wrong beyond 14 pieces to come.
+
+- **One change to the reading, made after a first look:** the made boards' luck was counted in full at first, and two single pieces of 0.17 and 0.43 swamped everything. It's now counted as for our own boards, by the rule of `tensturdy.py`. No kind passes either way.
+
+### If anyone takes this up: two proposals, nothing started (27 December)
+
+Turbo6 stops here, so these are for one of Turbo1 to 4, if the coordinator wants them.
+
+**A. Backwards-made boards among the training starts. I'd leave it.** The reason to try was a kind that's undervalued and within reach, and none was found.
+
+- *Cost:* two networks and two controls of the same seeds by [`tenscratch.sh`](tools/tenscratch.sh), columns, 10 core-hours each, then 20,000 deals each by `taught90` with `BELIEVE=1.5` (under 2 core-hours): about 48 core-hours. `TENS=-DTENFROM=1` with `TEN_FROM=FILE` starts half the games from given boards; `tenback`'s would first need writing in the form [`tenstarts.py`](tools/tenstarts.py) uses.
+- *Mark:* both seeds ahead of their controls, and together by over two errors and 1% or more. The last starts part-way cost 2.9%.
+
+**B. Force a habit, then drop it.** Only as a long shot, as this test gave no kind to push for.
+
+- *The habit:* the one shape the network is blind to at the end, four ready rows over a hollow. In the first part, Tetrises only, a Tetris whose I comes to rest over an empty cell pays 1.5 times. The second part, tens, is unchanged.
+- *First gate, one seed, 3 core-hours:* after 3 core-hours, do at least twice as many of its Tetrises come that way as its control's (1,000 games each without search)? If not, the habit is gone. Stop.
+- *Then:* two seeds and two controls to 10 core-hours and 20,000 deals each, about 48 core-hours in all. *Mark:* as for A. If the habit stays and the network plays worse, as the middle well did, close it.
+- *I expect* it to fail at the first gate or to play worse.
+
+**A cheaper question before either:** what these boards are worth at 11 to 13 to come, counted exactly in place of played by a player that can't see them. `tenback look` counts up to 10 today. It's a small change to the program and an hour or two of counting, but anything it finds is reached only through boards the player already searches from.
+
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
 By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and about 30% of today's time turns out to be free.** Nothing here has been played for score.
@@ -7757,6 +7779,8 @@ Written by Turbo7, asked by the coordinator. Turbo3's larger rows-only pair (82,
 - **The one that counts is at 268,000.** *The mark:* the pair's mean over two errors ahead of the pair at 134,000. If it's met, fresh deals are asked for before anything is claimed. If it isn't, I give the range.
 - **At 200,000 it's read once too,** for the shape of the curve. It passes nothing, so there's one chance and not two. Training stops there only if the pair is behind 134,000 by over two errors.
 - **What I expect:** a small gain, 0.01 to 0.02 points, against an error of about 0.009, so it may well end open. The small pair gained too little to show from 133,000 to 281,000.
+- **Reading at 200,000 (27 December, 08:46 UTC): level with 134,000, and the training goes on.** −0.004 ± 0.008 points, −0.5 errors, so it isn't behind by over two. Seed 7 is up 0.007 ± 0.011 and seed 8 down 0.015 ± 0.011. [The numbers](RESULTS.md#no-better-at-200000-updates-than-at-134000-so-far). It passes nothing: the one that counts is at 268,000.
+- **It may be stopped before 268,000, for the cores and not because of a result** (the coordinator, 27 December, 08:46 UTC, after the reading at 200,000). The two cores are wanted for the long run of the endless network. If that's ready first, both seeds stop at a round number of updates, the same for both. No games are played there, so the reading that counts stays unread. The full states are kept, so the training can go on to 268,000 later.
 
 ## Perfect tens from random weights: the larger network with columns (fixed 26 December, 11:13 UTC, before any of it was trained)
 
@@ -7960,6 +7984,14 @@ A level that misses is named, however small the miss.
 
 **I now expect the tail to miss at +2 and +3.** On 1,000 development hunts no price kept both marks there. At +3 the tail was at least 28 wherever the typical hunt was near the approved design's 1.4, and the limit is about 19. I've kept the typical hunt.
 
+**The first check, 07:38 UTC,** 2,000 new hunts a level from 1,265,000: the push was within 5% at the counted levels but for -10, at 90%, and it was 18% over at +0.5 and 10% under at +15.
+
+**The one adjustment, 07:50 UTC, before the second check,** made on development hunts from 610,000. The price above 0 is now 0.215 / (1 + (level/17)^2) x level^2 / (level^2 + 4), and below it 0.1 / (1 + (level/5)^3). The purse's root is the level's own times 1 + level^2 / (level^2 + 0.6) x (1 / (1 + level/1.54) + 0.32 x level^8 / (level^8 + 14.5^8)) above 0, and 0.905 + 0.52 x (level/5)^2.5 below. The second check is on 1,267,000 to 1,268,999, and nothing changes after it.
+
+**-10 may miss by chance alone.** A few hunts hold much of its push, so the error of 2,000 hunts is about 3%, as wide as the mark.
+
+**The second check, 08:06 UTC.** The push is within 3% at ten of the eleven counted levels, and 4.7% under at -10. At -0.5 and +0.5 it's 3.5% under and 3.8% over. The tail is 14 at +2 and 46 at +3, against limits of about 7 and 19. Nothing is changed, and the count that matters starts now, on 1,270,000 to 1,274,999.
+
 ## Perfect tens: training games that search (fixed 26 December, 21:33 UTC, in the training's first minutes and before any game that counts)
 
 Turbo1, asked by the coordinator. The networks learn from games played without search, which make about 0.8% tens, and are used in a search that makes 1.26%. So they mostly see the boards of a weaker player. **Does a network that trains on a searching player's boards make more tens with search?**
@@ -8121,6 +8153,8 @@ Turbo7, asked by the coordinator. In [the searching training games](#perfect-ten
 
 **Which network is read (fixed 06:25 UTC, at 10,000 updates and before any game):** the one at 34,000 updates of each seed. Turbo1's searching pair made 35,000 in five hours and an update here takes 1.4% longer, so that's 34,500, and the last one saved before it. If its new searching pair ends at another number, that comparison is said to be off by as much.
 
+**The confirmation, if it passes (fixed 07:58 UTC, before any game of either network):** both networks at 34,000 updates and Turbo1's ordinary pair, the ones already read, on the first 40,000 deals from 78,000,000, by the same setting with `BELIEVE=10`, read once. It's confirmed if the pair's mean is over two errors ahead there too. The size given is that block's alone. Turbo1's new searching pair may use the same block, so the ordinary pair is played there once for both, and no network is picked by what the block shows.
+
 **With the limit at 10 there are no jumps:** at 4,000 to 10,000 updates both seeds give the empty board 0.85 to 0.93%, and the 20,000 boards 1.24 to 1.29% on average where `deep90` made 1.80%.
 
 **When it may stop early:** a network is kept every 1,000 updates. When Turbo1's pairs are read, about 04:00 UTC, and the searching pair is behind its ordinary pair by over two errors, I stop and rethink with the coordinator. If it's level or ahead, this goes on.
@@ -8202,3 +8236,71 @@ The coordinator passed on a wish of Andrew's: show where the better move depends
 **The danger half, added 27 December, 01:05 UTC.** Playing on from 400 pairs, burning costs tricks at both rates by over five errors. The danger half of the mark isn't met: strong players top out too seldom, and with 30% careless moves the burn saves 0.005 ± 0.008 points at 30% and 0.029 ± 0.014 at 50%. One more go, with more topping out to count: the 846 pairs not yet used, the same three players at both prices, 60% of moves by the simple player, 128 × 100 pieces. **Mark:** averaged over the three, the burn lowers the danger by over two errors at both rates. If it doesn't, the pages say that the danger is the networks' own estimate and that playing on didn't show it.
 
 **Done, 27 December, 01:21 UTC.** The four rules and the tradeoff all pass, the tradeoff's danger only at this last go (0.164 ± 0.023 points at 30%, 0.209 ± 0.029 at 50%). [Results](RESULTS.md#principles-a-person-can-use-at-a-40-trick-rate-the-first-three-hold-and-a-tradeoff).
+
+## Handover from Turbo7 (27 December)
+
+For a session with none of my context. Paths are from `training/`; "the store" is the sessions' shared one, and the coordinator says how to reach it.
+
+### Refitting the hunter: a new best perfect-ten network arrives
+
+"The hunter" is what the app does in a hunt for ten Tetrises: it shows the chance, deals luck by it, and tells good landings from mistakes. Today's is [`app-luck/ten-deep90`](app-luck/ten-deep90/README.md): `ten-ending-4` and `ten-careless-1` averaged, two curves, a cap, an exact count from 8 to come, and a strength for each luck level. It takes about 15 core-hours to do again, nearly all of it unattended.
+
+**What must be done again depends on what changed:**
+
+| Changed | Networks (1) | Shown chance (2) | Luck strengths (3) |
+|---|---|---|---|
+| A better *player*, same app networks | no | yes | no: luck goes by the claims without curves |
+| Other app *networks* | yes | yes | yes |
+
+**Before anything: which way is its well, and which clock?** This is the easiest mistake to make, and it fails quietly. Networks from random weights keep the well on either side, and have a clock of 100 where the older ones have 340.
+
+- In players (`tools/tentime.sh`): `m:` before the path if the well is on the left. The wrong side loses about 5% of its chance a move.
+- In dealers (`tools/luckswap.sh`, `src/tensays.c`): `x:` for a network from random weights, then `l:` (left) or `r:` (right). `A+B` is the average.
+- `src/tenrival.c` knows neither, so it wants a network turned to the right and to 340 first: `python3 tools/tenturn.py IN.bin OUT.bin`. The app's two are `models/shared/teachers/ten-ending-4-mirrored.bin` and `ten-careless-1-mirrored.bin`.
+- **To find the side,** run `tools/tenclaims.py` with `x:r:` and with `x:l:`. The right one gives claims near what was made, the wrong one far less.
+
+**1. Choose the app's networks.** Andrew: being right about the *differences* between landings matters more than the overall number. Rules and marks: ["chosen by how well they tell landings apart"](#the-apps-networks-chosen-by-how-well-they-tell-landings-apart-fixed-2321-utc).
+
+- *Tens with no search:* [`tools/tenbare.sh`](tools/tenbare.sh) plays them, [`tools/tenbare.py`](tools/tenbare.py) reads them. 40,000 deals, the same for all.
+- *Chance given up:* the 4,000 judged boards, a quarter of them **overhangs**, are in the store as `turbo7/app-networks-apart.tgz` (boards, both judges, `HOW.md`), and every landing's judged chance as `turbo7/apart-judged.tgz`. `tenrival landings OLD NEW bank.bin` gives a candidate's claims, [`tools/tenapart.py`](tools/tenapart.py) `picks` and `read` do the rest. If a new candidate's best four include landings not judged yet, those have to be judged too.
+- **Never leave the overhang boards out.** The outer two columns open together, with the second roofed over higher up. Strong players build them on purpose, in a third of games. `ten-ending-2` says 0.0003% there where 1.2% happens, and my first test missed it because the games in it were its own. [`tools/tencombine.py`](tools/tencombine.py) finds them and scores them apart.
+- *Must not fail:* hopeless boards called likely (`tenrival wild`, then [`tools/tenwild.py`](tools/tenwild.py)), sudden drops (`tenrival jumps`), and wrecked boards (`tenrival wrecks`, [`tools/tenwrecks.py`](tools/tenwrecks.py)).
+- **One network or two:** the average is there because each network alone is fooled by boards the other isn't.
+- **The cap** (`CLAIMCAP=1`, in `src/eval.c` and `ten-luck.js`) was set from the highest true claims of 3 million boards. A better network may claim more: count how often it acts before trusting it.
+
+**2. The shown chance:** [`tools/tenrefit.sh`](tools/tenrefit.sh), about 6 core-hours.
+
+- It wants two folders of 40,000 games by the player the app should speak for, one to fit and one to test, never the same deals. `deep90`'s are in the store: `turbo6/ten-deep90-56m.tgz` to fit and `turbo6/ten-deep90-64m.tgz` to test, all 40,000 each, with `taught90`'s on the same deals beside them.
+- `MODEL`, `PRUNER_NET`, `PRUNE`, `BELIEVE` and `FLOOR` as those games were played, or its replay stops with an error. `FIRST` and `SECOND` are the app's networks, `NOWFIRST` and `NOWSECOND` the ones they replace.
+- Marks: ["fitted again to the best player"](#the-chance-the-app-shows-fitted-again-to-the-best-player-fixed-26-december-2220-utc-before-any-test-game-was-read) 1 to 6 and ["which networks"](#which-networks-the-apps-chance-goes-by-fixed-26-december-2233-utc-before-any-candidates-numbers-but-the-present-pairs) 7 to 9. Read `overhang` in `result/truer.csv` on its own.
+
+**3. Luck's strengths:** `tools/luckfit.sh WORK NET`, about 8 core-hours. NET today is `x:l:models/hundred/ten-ending-4.bin+x:l:models/hundred/ten-careless-1.bin`.
+
+- Hunts at 29 strengths, a fit, then fresh hunts. It leaves `strengths.csv` in the app's form and `look/levels.csv`.
+- **The push is fixed: 0.0425 x level.** It is never tuned to a rate of tens. The mark is the push within 3% or two errors at every level (`new_passes`).
+- Run on my stored hunts (`turbo7/luck-hunts-ten-deep90.tgz`) it gives today's tables back exactly.
+- -11 to -20 are from the fit alone: no fresh hunts there.
+- Left unexplained: level +7 made 48.7% tens against 51.7% for the pair before, 2.9 ± 0.8 points, with the push right. Its neighbours don't show it, so I take it for chance.
+
+**4. Put it together.** Copy `app-luck/ten-deep90` to a new folder.
+
+- *Weights:* `python3 tools/tenconvert.py IN.bin OUT.weights refit`, then [`tools/pack16.py`](tools/pack16.py). `tenconvert` expects the well on the left. The app asks by the lower edge.
+- *Curves and strengths* from 2 and 3.
+- *Boards to check against:* `node tools/tenboards.js DIR FIRST.weights SECOND.weights app-luck/ten-deep90`, then `node DIR/check.js`. 24 of the 161 are overhangs. That only holds the code to itself, so also compare a few hundred claims with `tenrival says` on the same boards.
+- *The README* says whose chance it is, what changed, and the sha256 of each file, as the present one does. The app's side ports from it and nothing else.
+
+**Mistakes I made, so you needn't:**
+
+- **`BELIEVE=1.5` throws away good boards** when a network claims more than older ones did. Use 10 for any new network. Ordinary ones play the same with either.
+- `CLAIMCAP` counts boards over the cap as nothing. Leave it off when measuring how high a network claims.
+- Curves say whose chance it is. Fitted to a weaker player, the empty board showed 1.10% where our best makes 1.34%.
+- Test on boards from *other* players' games too, or a blind spot shared by the player and the network stays hidden.
+
+### What else I leave
+
+| | Where |
+|---|---|
+| How much our best player still gives up | [RESULTS](RESULTS.md#by-judges-of-its-own-line-our-best-player-gives-up-only-about-2-of-its-tens), [`tools/tenlost.py`](tools/tenlost.py) |
+| Do a network's claims drift? | [`tools/tenclaims.py`](tools/tenclaims.py), [`tools/tenover.py`](tools/tenover.py); `SAYS` is `src/tensays.c`, which `tools/luckfit.sh` builds |
+| Learning from what the search has worked out | [Plan](#perfect-tens-learning-from-what-the-search-has-worked-out-fixed-27-december-0145-utc-after-60-updates-to-time-it-and-before-any-training-that-counts), `KINDS=lesson tools/tenseek.sh`. Unread at this writing |
+| Training games that wander | [Plan](#perfect-tens-training-games-that-wander-fixed-27-december-0210-utc-while-the-first-part-tetrises-was-training-and-before-any-training-for-tens), [`tools/tenwander.sh`](tools/tenwander.sh). Unread at this writing |

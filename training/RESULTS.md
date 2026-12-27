@@ -9799,7 +9799,7 @@ New hunts from 1,270,000, played once, the same for both dealers, the same playe
 
 #### Sharing the push fairly takes most of the trained dealer's lead, and much of what it then spends is hollow
 
-**A limit can make the single trained network give every hunt its level's push, whoever plays. With pieces as unlikely on average as the approved design's, the looser of two limits makes more tens at +5 only, about as many at +2 and +10, and fewer at +20. The stricter one is behind at +10 and +20 and never ahead.** 27 December, on development hunts, with no training for the limit. **So I don't plan to train a dealer for it.** [Plan](PLAN.md#can-the-single-network-share-its-push-fairly-development-hunts-only-27-december).
+**A limit can make the single trained network give every hunt its level's push, whoever plays. With pieces as unlikely on average as the approved design's, the looser of two limits makes more tens at +5 only, about as many at +2 and +10, and fewer at +20. The stricter one is behind at +10 and +20 and never ahead.** 27 December. **This is a first look: development hunts only, no marks fixed beforehand, and no training for the limit.** It's enough to close the question without training a dealer for it. The app keeps the approved design. [Plan](PLAN.md#can-the-single-network-share-its-push-fairly-development-hunts-only-27-december).
 
 **The limit:** at every deal, what a hunt has spent so far stays within K deals' worth of what its level gives by then. One K does for every level from -10 to +20, and for every player.
 

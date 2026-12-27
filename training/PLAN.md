@@ -7932,7 +7932,7 @@ The rule's limit there is 1.16%. So the search throws the searching networks' go
 - **It hampered the training too.** The training search had the same rule, and both searching networks passed the limit by about update 2,000 of 35,000. So this can't clear or condemn searched training done properly. That needs the searching pair again with 10.
 - **For any other reading at 1.5:** see [the rule for that](#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc).
 
-### The searching pair again, with the limit at 10 (fixed 27 December, 05:15 UTC, before its training)
+### The searching pair again, with the limit at 10 (fixed 27 December, 05:04 UTC, before its training)
 
 Asked by the coordinator. `KINDS=seek BELIEVE=10 tools/tenseek.sh`: the same start, deals 901 and 902, five hours, one core each. Nothing else changes, and the ordinary pair above stays its control. It starts when the first 10,000 deals of the corrected reading are in.
 

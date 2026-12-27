@@ -7764,6 +7764,22 @@ Turbo1, asked by the coordinator. The networks learn from games played without s
 
 **What I expect:** searching ahead by about 0.01 points, so most likely open.
 
+### The setting was at fault: a corrected reading (27 December, 05:05 UTC, after 1,000 games and before the rest)
+
+**`BELIEVE=1.5` isn't fair to these networks.** It counts a board with 12 or more to come as worthless if the network values it at over 1.5 times the most that ten-ending-3 gave any board. It was made for a few strange boards called a certain ten. But training on searched games raises every value:
+
+| The empty board, in the network's own word | 1,000 updates | 2,000 | 10,000 | The end |
+|---|---:|---:|---:|---:|
+| Searching, 901 and 902 | 0.95, 0.85% | 1.34, 1.26% | 1.62, 1.68% | 1.79, 1.90% |
+| Ordinary, 901 and 902 | 0.49, 0.51% | | 0.51, 0.50% | 0.53, 0.52% |
+
+The rule's limit there is 1.16%. So the search throws the searching networks' good boards away. On the first 1,000 deals, luck left in, seed 901 makes 0.12% with the rule and 1.23% without. The ordinary 901 makes 0.95% both ways, by the same games.
+
+- **By the mark above, seed 901 fails:** all 20,000 of its games with `BELIEVE=1.5` make 0.15% (luck left in), against 1.27% for the ordinary 901. The rest of those games were stopped, because they'd only measure the rule.
+- **The corrected reading:** `BELIEVE=10` for every player, everything else as fixed. It still catches a claim of a certain ten (100%), and leaves room for these values. Same deals, same marks. It was chosen after seeing the figures above, so a pass needs the confirmation all the more.
+- **It hampered the training too.** The training search had the same rule, and both searching networks passed the limit by about update 2,000 of 35,000. So this can't clear or condemn searched training done properly. That needs the searching pair again with 10.
+- **For any other reading at 1.5:** first compare the network's value of the empty board with 1.16%.
+
 ## Principles a person can use at a 40% trick rate: the first three (fixed 26 December, 23:18 UTC, before any test board was looked at)
 
 Turbo5, asked by the coordinator. Six strong networks for endless play at a 40% trick rate, each from its own random start and its own games. Where they all prefer the same kind of landing, is there a reason a person could use?

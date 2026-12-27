@@ -440,6 +440,15 @@ static void tenTargets(const int*death){
 #else
 // The target is the logarithm of the chance averaged over the seven pieces. A change of d in the next board's logarithm moves it by d
 // times that board's share of the average, so the trace carries each correction back with that weight.
+// TENLESSON=1, with TENSEARCH: the lesson also has what the search found by looking a piece further. To the logarithm of the ordinary mean it adds that of the ratio between the search's values with and
+// without the further piece, both through the same pruner, so what the pruner leaves out doesn't pull the lessons down. The further value is the mean over seven pieces of the reply that looked best before
+// it was looked at, so no landing is picked for a lucky value of its own. The trace carries back only what the next board's lesson adds to its ordinary mean, as the further look has the rest.
+#ifndef TENLESSON
+#define TENLESSON 0
+#endif
+#if TENLESSON
+static float seekLesson(const Board*b,int n);static double lessonSum,lessonSquares;static long lessons;
+#endif
 static void tenTargets(const int *death){
  static float V[N];
  for(int i=N-1;i>=0;i--){
@@ -448,6 +457,9 @@ static void tenTargets(const int *death){
   V[i]=taughtValue[i];
 #else
   V[i]=evaluate(&b,&s.target,&slow,&c);
+#endif
+#if TENLESSON
+  V[i]=y;if(mean>0){float d=seekLesson(&b,b.horizon);y+=d;if(d){lessons++;lessonSum+=d;lessonSquares+=d*d;}}
 #endif
   if(V[i]<TENFLOOR)V[i]=TENFLOOR;
   if(!death[i]&&k<N&&mean>0)y+=TRACE*(kindRatio[i]>0?kindRatio[i]:1)*(tenChance(V[k])/mean)*(buf[k].y-V[k]);
@@ -700,6 +712,9 @@ static Board kindMove(int i,int j,const Board *b){
 #if TENSEARCH
 _Static_assert(TEN&&!KINDDEALS&&!CLUMSY,"TENSEARCH needs TEN and even deals");
 #include "tensearch.h"
+#if TENLESSON
+static float seekLesson(const Board*b,int n){float u=seekOn(b,n,0,seekShape);if(u<=seekLeast*TENPAY)return 0;float v=seekOn(b,n,1,seekShape);return v>0?fmaxf(-1,fminf(1,logf(v/u))):0;}
+#endif
 #endif
 static void collect(void){
  points=quads=heights=0;

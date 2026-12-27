@@ -7737,6 +7737,40 @@ Turbo1, asked by the coordinator. The networks learn from games played without s
 
 **What I expect:** searching ahead by about 0.01 points, so most likely open.
 
+## Perfect tens: learning from what the search has worked out (fixed 27 December, 01:45 UTC, after 60 updates to time it and before any training that counts)
+
+Turbo7, asked by the coordinator. In [the searching training games](#perfect-tens-training-games-that-search-fixed-26-december-2133-utc-in-the-trainings-first-minutes-and-before-any-game-that-counts) only the moves come from the search. The lesson for a board is still the network's own word one landing on, though the search has just valued the same board a piece deeper. **Does a network that learns those deeper values make more tens with search?**
+
+**Why it might, when look-ahead targets didn't:** those were [level with ordinary training](RESULTS.md#perfect-tens-from-random-weights-10-to-20-core-hours-more-training-still-pays-a-little-look-ahead-doesnt) for equal hours, though one of their updates cost 3.4 ordinary ones. Here the deeper values are nearly free: an update takes 1.4% longer than with searched moves alone (44.3 s against 43.7 for 60, side by side, one short run).
+
+**What else differs from them,** as Turbo1 asked: they were given to networks that then had 3.4 times fewer updates in the same hours. Here there are as many updates as with searched moves alone. That's the only reason I have to expect more than the -0.007 ± 0.009 they gave, so a level result here would close deeper lessons for tens.
+
+**The lesson,** `TENLESSON=1` in [`src/zen.c`](src/zen.c). To the logarithm of the ordinary lesson it adds log(deeper value / shallow value), both by the search's own look:
+
+- *Shallow:* the mean over all seven next pieces of the best reply's value by the network. *Deeper:* the same, but each piece's best reply is worth the mean over the seven pieces after it of its best reply.
+- **Against the lean of best-of-several:** the reply is picked by its shallow value and only then looked at deeper. No landing is picked for a lucky deeper value of its own, and every value is a mean over all seven pieces. What's left is the lean that ordinary lessons have too.
+- **Against the pruner's lean:** the training search keeps only half of the pruner's odds, so its values are low. Both values have the same pruner, so most of that divides out.
+- The correction is kept within a factor of e, and is nothing for boards under a chance of 0.000002.
+- The trace from the game's next board carries only what that board's lesson adds to its ordinary one, so nothing is counted twice.
+- In the 60 updates to time it, 94% of boards got a correction. In the logarithm it was +0.001 on average with a spread of 0.057, so no lean shows at the start.
+
+**The runs,** from Turbo1's start, deals 901 and 902, one core each, everything else as [`tools/tenseek.sh`](tools/tenseek.sh). Its searching pair and ordinary pair are the controls. The machines differ, so equal core time goes by updates: the searching pair's at five hours, times the searching update's time over this one's, timed by turns on this machine. Turbo1's have made about 36,000 in five hours at the rate seen so far, so about that. If the ratio of the updates' times differs much between the machines, the reading at the searching pair's own number of updates is given too.
+
+**The reading:** [the one setting](#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc), the 20,000 deals from 50,000,000, luck out, paired by deal, read once.
+
+- **It passes** if the pair's mean is over two errors ahead of the better of the two control pairs, and both seeds are ahead of that pair's mean. The error should be about 0.009 points, so it takes about 1.5% more tens.
+- **It hurts** if it's behind by as much. In between it's open, and I give the range.
+- **If it passes, a confirmation** on fresh deals, the ones Turbo1 keeps (78,000,000 to 78,059,999) if they're still unread, otherwise others.
+- **Which part helped:** this pair less the searching pair is the lessons alone.
+
+**Checked on the way,** as each lesson feeds the next. At 2,000, 5,000, 10,000 and 20,000 updates the networks' claims on 20,000 held-out boards from `deep90`'s games, against the start's claims and what those games made. **If the average claim passes what `deep90` really made, the run stops as drifting.** The claims should rise, since the lessons are nearer to what a searching player makes: the start gives these boards 0.89% on average, and `deep90` made 1.80 ± 0.02%. By [`tools/tenclaims.py`](tools/tenclaims.py).
+
+**When it may stop early:** a network is kept every 1,000 updates. When Turbo1's pairs are read, about 04:00 UTC, and the searching pair is behind its ordinary pair by over two errors, I stop and rethink with the coordinator. If it's level or ahead, this goes on.
+
+**What it can't say:** two sets of deals from one network, so the ± covers the luck of the deals and not how such runs vary.
+
+**What I expect:** ahead by about 1%, so most likely open.
+
 ## Principles a person can use at a 40% trick rate: the first three (fixed 26 December, 23:18 UTC, before any test board was looked at)
 
 Turbo5, asked by the coordinator. Six strong networks for endless play at a 40% trick rate, each from its own random start and its own games. Where they all prefer the same kind of landing, is there a reason a person could use?

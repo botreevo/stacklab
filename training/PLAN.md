@@ -8115,6 +8115,8 @@ Turbo7, asked by the coordinator. In [the searching training games](#perfect-ten
 
 **Which network is read (fixed 06:25 UTC, at 10,000 updates and before any game):** the one at 34,000 updates of each seed. Turbo1's searching pair made 35,000 in five hours and an update here takes 1.4% longer, so that's 34,500, and the last one saved before it. If its new searching pair ends at another number, that comparison is said to be off by as much.
 
+**The confirmation, if it passes (fixed 07:58 UTC, before any game of either network):** both networks at 34,000 updates and Turbo1's ordinary pair, the ones already read, on the first 40,000 deals from 78,000,000, by the same setting with `BELIEVE=10`, read once. It's confirmed if the pair's mean is over two errors ahead there too. The size given is that block's alone. Turbo1's new searching pair may use the same block, so the ordinary pair is played there once for both, and no network is picked by what the block shows.
+
 **With the limit at 10 there are no jumps:** at 4,000 to 10,000 updates both seeds give the empty board 0.85 to 0.93%, and the 20,000 boards 1.24 to 1.29% on average where `deep90` made 1.80%.
 
 **When it may stop early:** a network is kept every 1,000 updates. When Turbo1's pairs are read, about 04:00 UTC, and the searching pair is behind its ordinary pair by over two errors, I stop and rethink with the coordinator. If it's level or ahead, this goes on.

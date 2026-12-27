@@ -9861,6 +9861,29 @@ New hunts from 1,270,000, played once, the same for both dealers, the same playe
 
 [Every figure](results/luck/trained/one-dealer-test.csv), [per hunt](results/luck/trained/one-dealer-per-hunt.csv), [jumps](results/luck/trained/one-dealer-jumps.csv), [every price tried](results/luck/trained/one-dealer-prices.csv), [weaker player](results/luck/trained/one-dealer-weaker-player.csv). The network is [`one-1.bin`](results/luck/trained/one-1.bin), 1,141 weights, and its curves are in [`tools/onedealer_curve.py`](tools/onedealer_curve.py). Played by [`tools/pushluck.sh`](tools/pushluck.sh), read by [`tools/onedealer_read.py`](tools/onedealer_read.py) and [`tools/onedealer_more.py`](tools/onedealer_more.py). Research only: the app's rule doesn't change.
 
+#### Why one weaker player gets too little push and another too much: the kind of mistake
+
+**The approved design gives a player who often picks a slightly worse landing 1.4 to 1.5 times the level's push, and one who now and then makes a wild slip 0.7 to 0.8 times. Whether they search hardly matters.** 27 December, 250 development hunts a cell from 610,000, `ten-ending-2`'s chances. No marks, as it was a question and not a test. [Plan](PLAN.md#the-levels-push-for-every-hunt-fixed-27-december-2110-utc-after-125-hunts-a-rule-at--10-5-and-20-to-try-the-program-before-the-rest).
+
+Push, of the level's (± 0.01 to 0.02):
+
+| The player's mistakes | Searches | +7 | +10 | +20 | How much the pieces differ, +10 | Deals with the best chance under 1 in 10,000, +10 |
+|---|---|---:|---:|---:|---:|---:|
+| None | yes | 1.01 | 0.99 | 1.00 | 0.57 | 1% |
+| None | no | 1.05 | 1.05 | 1.02 | 0.64 | 1% |
+| Any landing at all, 5 moves in 100 | yes | 0.71 | 0.71 | 0.77 | 0.29 | 30% |
+| Any landing at all, 5 moves in 100 | no | 0.81 | 0.78 | 0.82 | 0.35 | 28% |
+| Odds of (chance / best)^(1/0.15) | no | 1.23 | 1.28 | 1.19 | 0.94 | 5% |
+| Odds of (chance / best)^(1/0.3) | no | 1.36 | 1.46 | 1.44 | 1.22 | 14% |
+
+- **Why:** the approved design multiplies how much the seven pieces differ by a fixed strength, so whoever builds boards where the next piece matters more gets more push. "How much they differ" is the mean square of ln chance less the seven's average.
+- **Many small mistakes** leave a rough board that's still alive, where the pieces differ about twice as much as on a strong player's.
+- **A wild slip** mostly ends the ten at once. Between slips this player builds as cleanly as the strong one, and the pieces matter little. After one, the best chance is often under 1 in 10,000, and there all seven pieces are nearly as hopeless.
+- **It makes the pieces far less likely for the first kind:** at +10 a typical hunt is 1 in 767, against 1 in 87 for the strong player and 1 in 4 for the slipping one.
+- **For the levels:** one fixed strength can't give every player the level's push. It's right for the player it was set on.
+
+[The figures](results/luck/even/weaker-players.csv). `CARELESS` and `SLIP` in [`tools/pushluck.sh`](tools/pushluck.sh).
+
 #### Sharing the push fairly takes most of the trained dealer's lead, and much of what it then spends is hollow
 
 **A limit can make the single trained network give every hunt its level's push, whoever plays. With pieces as unlikely on average as the approved design's, the looser of two limits makes more tens at +5 only, about as many at +2 and +10, and fewer at +20. The stricter one is behind at +10 and +20 and never ahead.** 27 December. **This is a first look: development hunts only, no marks fixed beforehand, and no training for the limit.** It's enough to close the question without training a dealer for it. The app keeps the approved design. [Plan](PLAN.md#can-the-single-network-share-its-push-fairly-development-hunts-only-27-december).

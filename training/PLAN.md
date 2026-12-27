@@ -8668,7 +8668,9 @@ By Turbo2, asked by the coordinator. Andrew wants every hunt to get its level's 
 
 **Added 21:12 UTC, after the 125 trial hunts and before any others: the same push on each move.** Andrew asked for this one by name. A deal's push is what's left of the hunt's divided by the deals left: 1/98 of it, then 1/97 of the rest, and so on. What a deal can't take, because all seven pieces are worth the same, is shared by the later ones. It has the same marks and goes to the new hunts whatever it scores. For it the push left unspent is also given, by how long the hunt lasted: by the deal it gets its share exactly, but a hunt that ends after 40 deals has had 40 deals' worth and leaves the rest.
 
-**Marks,** at every level, for both players. A hunt's push is the root of what it spent a deal, against its level's:
+**Added 21:16 UTC, before any hunts but the trials: a third player.** It picks landings with odds in proportion to (chance / best chance)^(1/0.3) and doesn't search. The approved design gives it 1.4 to 1.5 times the level's push, where our weaker player gets 0.7 to 0.8 times ([why](RESULTS.md#why-one-weaker-player-gets-too-little-push-and-another-too-much-the-kind-of-mistake)). So the rules have to hold for both kinds. Same hunts, same marks; on the new hunts, 1,285,000 to 1,285,999.
+
+**Marks,** at every level, for all three players. A hunt's push is the root of what it spent a deal, against its level's:
 
 1. **No hunt over 110%.** This is the main one.
 2. **Hunts that end within 50 deals get 95 to 110%,** all of them taken together, where there are 20 or more.
@@ -8684,6 +8686,8 @@ Tens are only information. So are, for each: the middle 90% of hunts, how unlike
 **Already seen,** on 125 development hunts: all the limits hold. The purse alone doesn't share fairly, 30 to 91% at +20 and 66 to 162% at -10. And **at +20 every even rule is very unlikely, about 1 in 10^12 for a typical hunt against 1 in 277, and makes fewer tens, 85 to 90% against 100%.** The approved design spends 89% of its push there in the last ten pieces. Spread over 98 deals, the same push leans on every piece dealt.
 
 **The other question, no pass or fail:** why does our weaker player get less than the level's push from the approved design (73 to 83%), when another weaker player, who picks landings with odds in proportion to (chance / best chance)^(1/0.3) and doesn't search, is said to get about 1.5 times it? 250 development hunts at +7, +10 and +20 for each: that player (`CARELESS=.3`), ours, ours without search, and no slips at all with and without search.
+
+**Answered 21:13 UTC: the kind of mistake does it, not the search** ([result](RESULTS.md#why-one-weaker-player-gets-too-little-push-and-another-too-much-the-kind-of-mistake)).
 
 ## Perfect tens: .85 in deep80-12's last 25 pieces (fixed 27 December, 17:21 UTC, before any timing or game)
 

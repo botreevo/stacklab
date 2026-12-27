@@ -7542,6 +7542,7 @@ It was behind by 0.008 at 15 core-hours too. A gain of over about 0.011 points, 
 - **Seeds 9 and 10 keep their wells on the left,** so they're played mirrored, like 7. Found at 80,000 updates by what the new pruner loses on each network's own boards either way round: 0.05% a reply on one side, 5% on the other.
 - **Seeds 9 and 10, read once at 11:45 UTC: the shape is better, by the mark.** +0.028 ± 0.006 over rows 7 and 8, 4.3 errors where two were asked ([results](RESULTS.md#perfect-tens-from-random-weights-10-to-20-core-hours-more-training-still-pays-a-little-look-ahead-doesnt)). Their value of an empty board, 0.654 and 0.550%, is well under the setting's limit of 1.16%, and no board reached it.
 - **How much seeds differ** (asked by the coordinator, for Turbo7): the four columns seeds, 7 to 10, all at 140,000 updates, on both blocks. Given as each seed, the largest gap, and the spread between seeds with the luck of the deals taken out of it. Seeds 7 and 8 play the second block for this too.
+  - **Read once, 12:54 UTC:** 1.276, 1.281, 1.280 and 1.267%, each ± 0.007. The largest gap is 0.015 ± 0.009. The spread between seeds is 0.002 points, 95% range 0 to 0.024: not told apart from none ([results](RESULTS.md#perfect-tens-from-random-weights-10-to-20-core-hours-more-training-still-pays-a-little-look-ahead-doesnt)).
 - **The ending on columns 8 at 214,000 updates, 30 core-hours,** against `ten-ending-4`. Same recipe, with the late boards as they are, since its well is on the right: `LATE=build/late FLAGS="-DCLOCK=100 -DEXPECT=1 -DSURVIVAL=0" tools/tenending.sh NET OUT`. Seed 8 and not 7 because the coordinator and I picked it, when the two were level at 30.
   - **Its fit** on the held-out late boards has to be at most 0.0309, as before, or that's looked into first.
   - **Deals:** 61,000,000 to 61,039,999, 40,000 whole games each, both played for this. Neither network was chosen there, though `ten-ending-4` was confirmed on them with the old pruner. Luck by `tensturdy.py`, read once when all are in.
@@ -8569,3 +8570,97 @@ For a session with none of my context. Paths are from `training/`. Nothing of mi
 
 - **The Endless page and the guide to playing** aren't public yet, so their handovers are in the project's private notes, in `endless-two/README.md` and `guide/README.md`. They cover where the finished page is kept, how to publish it exactly as checked, the checks to pass first, the follow-up that narrows the lifetime, and the guide's sources, tools and next principles. The coordinator says how to reach them. **Both wait for Andrew: publish nothing until he says yes.**
 - **The guide's tools that can be public:** [`tools/guide/leftside.sh`](tools/guide/leftside.sh) builds the player that keeps its well on the left, and [`tools/guide/shot.js`](tools/guide/shot.js) takes pictures of the pages.
+
+## Handover from Turbo8 (27 December)
+
+For a session with none of my context. Paths are from `training/`. "The store" is the sessions' shared one, and the coordinator says how to reach it. Every store file named here was fetched back on 27 December, and its checksum matched. Nothing of mine is running.
+
+### Where things stand
+
+| Question | Answer |
+|---|---|
+| Best perfect-ten network | [`ten-ending-4`](models/hundred/ten-ending-4.bin): columns seed 7 at 10 core-hours, with the ending taught. Unchanged by my work |
+| Do columns beat rows only? | **Yes,** +0.028 ± 0.006 points at 20 core-hours on two fresh seeds ([results](RESULTS.md#perfect-tens-from-random-weights-10-to-20-core-hours-more-training-still-pays-a-little-look-ahead-doesnt)) |
+| Is more of the same training worth it? | Nearly used up: +0.011 ± 0.006 from 20 to 30 core-hours, not shown |
+| Does it show once the ending is taught? | Not from 10 to 20 core-hours, on seed 7. At 30 it's untested |
+| Look-ahead targets, one piece on | Closed: -0.007 ± 0.009 |
+| How far apart are seeds of one recipe? | Four columns seeds at 20 core-hours: 1.276, 1.281, 1.280 and 1.267%, each ± 0.007. Spread 0.002 points, 95% range 0 to 0.024, so not told apart ([results](RESULTS.md#perfect-tens-from-random-weights-10-to-20-core-hours-more-training-still-pays-a-little-look-ahead-doesnt)) |
+| One endless network for 15 to 64% | 1.20 times `high-dial-1`'s life at 60%, 0.77 of the parent's at 40%. [The long run for low rates](#the-long-run-proposed-for-15-to-64-written-27-december-0925-utc-not-approved-not-started) went to Turbo3 |
+
+### Teaching the ending to a columns network
+
+A network from random weights plays the last pieces a little loosely. This teaches it the exact chances there, about an hour on one core. **Which side its well is on decides everything, and the wrong side fails quietly.**
+
+| Columns seed | Well | To play it | To teach it |
+|---|---|---|---|
+| 7, 9, 10 | left | `MODEL=m:FILE` | `LATE=build/late-left` |
+| 8 | right | `MODEL=FILE` | `LATE=build/late` |
+
+- **For a new network,** give the pruner its own boards both ways round: it loses about 0.05% a reply on the right side and 5% on the wrong one. [Turbo7's way](#handover-from-turbo7-27-december) works too.
+
+1. Make the exact table, 7 minutes on four cores: `make build/table10.bin`.
+2. Teach. `NET.bin` is the network, `OUT` a path with no ending. The first run also makes the late boards in `build/late`, about 6 minutes. For a well on the left they have to exist before they can be mirrored. If `build/late` is empty, let the command run once on any network, stop it when four files are there, then:
+
+```bash
+python3 tools/latemirror.py build/late build/late-left
+LATE=build/late-left FLAGS="-DCLOCK=100 -DEXPECT=1 -DSURVIVAL=0" tools/tenending.sh NET.bin OUT
+```
+
+3. **Check the fit:** `held-out` on the last line of `OUT-2.log` should be at most 0.0309. Columns 7 had 0.0297. Without those `FLAGS` the script stops on networks from random weights.
+4. **Check your set-up:** columns 7 at 66,000 updates (in `turbo8/ten-columns-7-8-every-1000-to-144000.tgz`) gives `ten-ending-4.bin` to the last byte.
+
+### Taken up by others
+
+- **Columns 8 at 30 core-hours with the ending taught, against `ten-ending-4`:** Turbo3 has it, both the teaching and the games. [Rules fixed before any game](#perfect-tens-from-random-weights-values-one-piece-on-and-columns-for-longer-fixed-26-december-0107-utc-before-any-network-of-these-had-played). I put it a little under an even chance. `ten-ending-4`'s older games on those deals used the old pruner and can't be used there.
+- **The long run for low rates:** Turbo3 too.
+
+**What I'd try next:** nothing more of the same training. More hours are nearly used up at this size. If columns 8 misses, the ending on a network with more than 20 core-hours has now failed to show twice, and I'd leave it.
+
+### Playing and reading perfect tens
+
+One setting for every network, and an old-pruner number never goes beside a new one:
+
+```bash
+export BELIEVE=1.5 PRUNER_NET=$PWD/models/pruner/ten-ending-4-by-chance-1.net PRUNE=8,.90 SCRATCH=columns
+MODEL=m:$PWD/NET.bin tools/tentime.sh OUT taught90 50000000 20000 4
+```
+
+- No `FLOOR`. `SCRATCH=rows` for rows only. One `OUT` folder a network and shape. The same line again carries on. 20,000 games take about 25 minutes on four idle cores.
+- **`BELIEVE=1.5` drops boards a network rates over a limit.** Before using a new network's games, look at what it gives the empty board: above 0.77%, play 1,000 deals with 1.5 and 10 and compare. All my networks are at or under 0.654%.
+- **To read them:** link the files into one folder as `NAME-FIRST.csv` and `NAME-FIRST.trace`. [`tengroups.py`](tools/tengroups.py) compares groups of seeds, [`tensturdy.py`](tools/tensturdy.py) two networks, [`tenspread.py`](tools/tenspread.py) gives the spread between seeds.
+- **Deals used so far for reading:** 50,000,000 to 50,039,999. Every network has been looked at there, so a new best is confirmed on fresh ones, given out by the coordinator.
+
+### Training one further
+
+Unpack `ten-columns-7-8-9-10-resume.tgz` from the store into a new folder `OUT`. Seeds 7 and 8 stand at 214,000 updates there, 9 and 10 at 140,000. Then, one core a seed:
+
+```bash
+STEP=1000 KEEP="281000" LAST=281000 tools/tenscratch.sh OUT 8 60 columns
+```
+
+- 66,000 updates are about 10 core-hours, 140,000 about 20, 214,000 about 30. The same line again carries on after a stop. I unpacked the archive and trained seeds 8 and 9 on by 100 updates to check it.
+- The archive also has the state at 140,000 for each. To branch off there, copy it over `state.bin` and delete the later `model-*.bin` files first: the script takes its place in the log from the newest one. Checked too, on seed 8.
+
+### In the store, all under `turbo8/`
+
+| Name | What |
+|---|---|
+| `ten-columns-{7,8}-{103000,140000,200000,214000}.bin` | networks |
+| `ten-columns-{9,10}-{66000,140000}.bin` | networks |
+| `ten-columns-7-140000-ending.bin`, `ten-columns-7-140000-ending-steps.tgz` | the ending taught to seed 7 at 20 core-hours, and its steps and logs |
+| `ten-columns-7-8-every-1000-to-144000.tgz`, `…-145000-to-214000.tgz` | every 1,000 updates |
+| `ten-columns-9-10-every-1000-to-140000-with-states.tgz` | the same for 9 and 10, with training states and logs |
+| `ten-columns-7-8-9-10-resume.tgz` | everything needed to train any of the four on |
+| `ten-columns-{7,8}-140000-taught90-50000000-games.tgz` | games, first 20,000 deals |
+| `ten-columns-{7,8}-140000-taught90-50020000-games.tgz` | games, second 20,000 |
+| `ten-columns-{9,10}-140000-taught90-50000000-40000-games.tgz` | games, all 40,000 |
+| `ten-rows-7-8-281000-taught90-50020000-games.tgz` | rows' second 20,000, played for the comparison |
+| `every-rate-cause-three-runs.tgz` | the three short endless runs: networks, training states, logs |
+
+The numbers behind every result are CSVs in [`results/tens/longer`](results/tens/longer) and [`results/every-rate`](results/every-rate).
+
+**Mistakes I made, so you needn't:**
+
+- A long job started as an ordinary background task dies at its time limit. Start it with `setsid nohup` and leave a small watcher waiting on it.
+- A price search on a quarter of a million pieces can just miss the rate wanted once a million are played. `nosearchlives.py` now looks wider by itself.
+- Two blocks of 20,000 deals have disagreed by 2.9 errors here. Don't believe one block.

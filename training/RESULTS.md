@@ -9231,6 +9231,23 @@ With Zen #38: [every level](results/luck/app-levels.csv), [every game](results/l
 
 [Levels -4 to 6, and 10](results/luck/dealt-100-pieces.csv). [`tools/luckdealt.sh`](tools/luckdealt.sh), [`src/dealtbest.c`](src/dealtbest.c) for whole games, not run.
 
+#### Learning from what the search works out: 2% more perfect tens, waiting for its confirmation
+
+Turbo7, 27 December. Training games choose their moves by a search, and the network then learns the deeper values that search has just worked out, not only its own word one landing on ([plan](PLAN.md#perfect-tens-learning-from-what-the-search-has-worked-out-fixed-27-december-0145-utc-after-60-updates-to-time-it-and-before-any-training-that-counts)). Read once at 11:29 UTC, on 20,000 deals from 50,000,000 with the one setting and `BELIEVE=10`, luck out, ± one standard error:
+
+| Five more core-hours each from the same network | Seed 901 | Seed 902 | Pair |
+|---|---:|---:|---:|
+| Learning from the search, 34,000 updates | 1.296 | 1.306 | **1.300 ± 0.007%** |
+| Ordinary training, 74,000 and 76,000 updates | 1.278 | 1.272 | 1.275 ± 0.008% |
+| Learning less the ordinary pair | +0.022 ± 0.011 | +0.031 ± 0.011 | **+0.026 ± 0.009** |
+
+- **It passes the mark:** 2.8 errors ahead where it had to be two, and both seeds are ahead of the ordinary pair's mean. That's 2.1 ± 0.7% more tens. With each network's luck taken out alone it's +0.025 ± 0.009, so that choice doesn't matter.
+- **It isn't confirmed yet.** The error counts the luck of the deals, not that of training, and there are only two seeds. Both networks and the ordinary pair now play 40,000 fresh deals.
+- **What the lessons do alone isn't known yet.** Turbo1's first searching pair, without them, made 1.223%, but its training was hampered by the limit on claims. Its new pair is the fair comparison.
+- **No drift.** At 34,000 updates the networks' claims on 20,000 held-out boards average 1.31 and 1.26%, where `deep90` made 1.80%, and they give the empty board 0.97 and 0.87%, less than they make from it with search.
+
+[The figures](results/tens/search-lessons/first-20000.csv). To train one: `KINDS=lesson BELIEVE=10` [`tools/tenseek.sh`](tools/tenseek.sh).
+
 #### By judges of its own line, our best player gives up only about 2% of its tens
 
 **Added up over a game, `deep90`'s choices give up 2.2 ± 0.9% of the chance, `taught90`'s 3.6 ± 1.1% and `taught50`'s 6.6 ± 1.5%. The same network with no search gives up about 44 ± 6%.** 27 December, Turbo7. So looking still deeper with today's networks has perhaps 2 to 3% left, and larger gains need networks that play differently.

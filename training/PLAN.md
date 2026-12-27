@@ -8222,6 +8222,8 @@ Turbo7, asked by the coordinator. In [the searching training games](#perfect-ten
 
 **With the limit at 10 there are no jumps:** at 4,000 to 10,000 updates both seeds give the empty board 0.85 to 0.93%, and the 20,000 boards 1.24 to 1.29% on average where `deep90` made 1.80%.
 
+**Read 27 December, 11:29 UTC: [it passes](RESULTS.md#learning-from-what-the-search-works-out-2-more-perfect-tens-waiting-for-its-confirmation).** 1.300 ± 0.007% against 1.275 ± 0.008%, +0.026 ± 0.009, both seeds ahead. The confirmation started at 11:32.
+
 **When it may stop early:** a network is kept every 1,000 updates. When Turbo1's pairs are read, about 04:00 UTC, and the searching pair is behind its ordinary pair by over two errors, I stop and rethink with the coordinator. If it's level or ahead, this goes on.
 
 **What it can't say:** two sets of deals from one network, so the ± covers the luck of the deals and not how such runs vary.
@@ -8378,7 +8380,7 @@ For a session with none of my context. Paths are from `training/`; "the store" i
 |---|---|
 | How much our best player still gives up | [RESULTS](RESULTS.md#by-judges-of-its-own-line-our-best-player-gives-up-only-about-2-of-its-tens), [`tools/tenlost.py`](tools/tenlost.py) |
 | Do a network's claims drift? | [`tools/tenclaims.py`](tools/tenclaims.py), [`tools/tenover.py`](tools/tenover.py); `SAYS` is `src/tensays.c`, which `tools/luckfit.sh` builds |
-| Learning from what the search has worked out | [Plan](#perfect-tens-learning-from-what-the-search-has-worked-out-fixed-27-december-0145-utc-after-60-updates-to-time-it-and-before-any-training-that-counts), `KINDS=lesson tools/tenseek.sh`. Unread at this writing |
+| Learning from what the search has worked out | [Plan](#perfect-tens-learning-from-what-the-search-has-worked-out-fixed-27-december-0145-utc-after-60-updates-to-time-it-and-before-any-training-that-counts), `KINDS=lesson BELIEVE=10 tools/tenseek.sh`. [Passes its first reading](RESULTS.md#learning-from-what-the-search-works-out-2-more-perfect-tens-waiting-for-its-confirmation); the confirmation is being played |
 | Training games that wander | [Plan](#perfect-tens-training-games-that-wander-fixed-27-december-0210-utc-while-the-first-part-tetrises-was-training-and-before-any-training-for-tens), [`tools/tenwander.sh`](tools/tenwander.sh). Unread at this writing |
 
 ## Handover from Turbo5 (27 December)

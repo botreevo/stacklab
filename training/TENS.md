@@ -2,7 +2,9 @@
 
 Notes to pick the work up from, 25 December, 07:00 UTC. A perfect ten is ten Tetrises in 100 pieces, the last one a perfect clear. Everything here is with even odds and the game's own ending: the last piece is an I, the second-last keeps the ten possible, and the third-last is an even draw from four types, the ones that keep it possible and others to make four, so it can still end it ([more](RESULTS.md#playing-for-a-perfect-ten)). With plain random pieces to the end, tens are 85.75 times rarer: 1.338% is about 0.0156%, 1 in 6,400.
 
-**The strongest player, 26 December, 20:59 UTC: 1.338 ± 0.015% (95%) at 17 ms a move, [4.0 ± 1.3% more tens](RESULTS.md#the-strongest-perfect-ten-player-1338-at-17-ms-a-move) than `taught90`, below.** It's `deep90` in [`tentime.txt`](tools/tentime.txt), the same network and pruner with a deeper search.
+**The strongest player, in half the time, 27 December, 11:35 UTC: 1.344 ± 0.012% (95%) at 7.8 ms a move, [level with `deep90`](RESULTS.md#as-many-perfect-tens-as-the-strongest-player-in-half-the-time-1344-at-78-ms-a-move), below (+0.007 ± 0.008 on the same 60,000 deals).** It's `deep80-12` in [`tentime.txt`](tools/tentime.txt). [How to play it](PLAN.md#handover-searching-for-perfect-tens-turbo6-27-december), with what's closed and what's open.
+
+**The one it replaces, 26 December, 20:59 UTC: 1.338 ± 0.015% (95%) at 17 ms a move, [4.0 ± 1.3% more tens](RESULTS.md#the-strongest-perfect-ten-player-1338-at-17-ms-a-move) than `taught90`, below.** It's `deep90` in [`tentime.txt`](tools/tentime.txt), the same network and pruner with a deeper search.
 
 **The best quick player, 27 December, 01:47 UTC: 1.319 ± 0.012% (95%) at 4.4 ms a move, [3.0 ± 0.8% more tens](RESULTS.md#the-best-quick-player-1319-at-44-ms-a-move) than the one below on the same deals.** It's `late50`: `taught90` until 50 pieces are left, then a deeper search.
 
@@ -149,7 +151,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 76,000,000 | Turbo7: early landings where `ten-ending-4` and the present network differ, hunts to 76,029,999. A pilot from 76,900,000 to 76,901,999 |
 | 77,000,000 | Turbo7: the careless network in the app's pair against the present pair, 60,000 whole games each, to 77,059,999. Also hunts from 75,100,000 to 75,179,999 and, in Turbo2's row, wrecks from 69,050,000 to 69,093,999 |
 | 78,000,000 | Kept for Turbo1: a network from self-play that searches, 60,000 to 78,059,999. Shared with Turbo7's search lessons (the first 40,000), if they pass on 50,000,000; the ordinary pair is played there once for both. Unread |
-| 79,000,000 | Turbo6: `deep80-12` against `deep90`, 60,000 whole games each, to 79,059,999, to be read once. Being played (27 December) |
+| 79,000,000 | Turbo6: `deep80-12` against `deep90`, 60,000 whole games each, to 79,059,999, read once. Played |
 | 83,000,000 | Turbo7: untidy, lucky and wrecked starts for the shown chance of `deep90`, to 83,319,999, and `ten-careless-1`'s games for it, 83,400,000 to 83,403,999 |
 | 84,000,000 | Turbo7: no-search games of the candidates for the app's networks, to 84,039,999 |
 | 84,210,000 | Turbo7: 139 landings the app's candidates call likely, 800 games each, to 84,210,138 |

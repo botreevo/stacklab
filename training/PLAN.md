@@ -1908,6 +1908,108 @@ All six lots together, 32,459 boards with 11 to 50 to come. These choices were c
 - My guess was wrong: *best first* is no better than cutting by rounds, because the limit is nearly always met inside the first or second look.
 - The recordings, judgements and programs are in the shared store as `turbo2/ten-late-tail.tgz`.
 
+## Handover: searching for perfect tens (Turbo6, 27 December)
+
+For whoever picks up the search side. Turbo6 has stopped, and nothing of its is running. Results are in [TENS.md](TENS.md) and [RESULTS.md](RESULTS.md#the-strongest-perfect-ten-player-1338-at-17-ms-a-move).
+
+### The players
+
+| Player | Perfect tens, 95% | Average move | Use it for |
+|---|---:|---:|---|
+| [`deep80-12`](RESULTS.md#as-many-perfect-tens-as-the-strongest-player-in-half-the-time-1344-at-78-ms-a-move) | 1.344 ± 0.012% | 7.8 ms | the most tens |
+| [`deep90`](RESULTS.md#the-strongest-perfect-ten-player-1338-at-17-ms-a-move) | 1.337 ± 0.012%, on the same deals | 16.2 ms | only to compare with old games |
+
+And the quick ones, on another block of deals:
+
+| Player | Perfect tens, 95% | Average move | Use it for |
+|---|---:|---:|---|
+| [`late50`](RESULTS.md#the-best-quick-player-1319-at-44-ms-a-move) | 1.319 ± 0.012% | 4.4 ms | a quick player |
+| [`taught90`](RESULTS.md#a-pruner-that-knows-tens-44-more-perfect-tens-in-the-same-time-or-a-little-more-in-half) | 1.278 ± 0.012%, on the same deals | 2.7 ms | under 3 ms, and for judging networks |
+
+All use [`ten-ending-4.bin`](models/hundred/ten-ending-4.bin), the pruner [`ten-ending-4-by-chance-1.net`](models/pruner/ten-ending-4-by-chance-1.net) and a line of [`tentime.txt`](tools/tentime.txt). Times are the average move on a machine with AVX-512, compared only by turns on one machine.
+
+### Play them
+
+In this folder, on a Linux machine with `gcc`:
+
+```sh
+mkdir -p build    # table10.bin: unpack turbo13/table10.bin.gz from the shared store here, or let tentime.sh make it, about 7 minutes on 4 cores
+export BELIEVE=1.5 FLOOR=1e-6 SCRATCH=columns PRUNE=8,.90
+export MODEL=m:$PWD/models/hundred/ten-ending-4.bin PRUNER_NET=$PWD/models/pruner/ten-ending-4-by-chance-1.net
+tools/tentime.sh games deep80-12 56000000 250 4     # folder, player, first deal, games, cores
+cut -d, -f1-6 games/deep80-12-56000000.csv | sha1sum    # e88cdd45ada68b76c719096b29a90d5177bcc9e5
+```
+
+- **That checksum is the test of a build.** Three machines have matched it. Play it before anything that counts.
+- **To compare two players,** play both on the same deals, then `python3 tools/tensturdy.py games FIRST GAMES RIVAL PICK`. It needs numpy. That's the figure to quote: the luck of the pieces is out, and one wild claim can't upset it. [`tentime.py`](tools/tentime.py) counts all the luck. The two should agree; if they don't, look for a wild claim.
+- **Files are 250 games,** and finished ones are skipped. So stop and restart freely, and split a block between machines by the first deal. Give it all the cores in one call: several short calls wait for their slowest file.
+- **One folder keeps one build.** Use a new folder after changing `src/tentime.c` or `SCRATCH`.
+- **`m:` before the model** is needed, as this network keeps its well on the left.
+- **`BELIEVE=1.5` isn't for every network,** nor where luck is pushed ([how to tell](#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc)).
+- **`FLOOR=1e-6`** stops searching lost games. Leave it off if you're asking what boards that look lost are worth.
+- `TIMING=1` times one player alone. For a comparison, take turns on a quiet machine.
+
+### What's closed
+
+With this network and pruner, more search has little left to give: 2 to 3% on paper, for far more time.
+
+- **Spending 17 or 4.4 ms better:** [no mix gains 1%](#perfect-tens-17-ms-a-move-spent-where-the-gain-is-on-paper) out of 477 that fit the time. A fifth piece ahead shows nothing. 12 landings for the last 25 pieces is the only widening that shows.
+- **Sharing time by chance and closeness:** [nothing that shows](RESULTS.md#perfect-tens-sharing-the-search-time-by-chance-and-closeness-gains-nothing-that-shows-by-pieces-to-come-it-might). By pieces to come it does pay, and that's `late50`.
+- **Averages of networks:** [no gain with search](RESULTS.md#averaging-networks-gains-nothing-with-search), and [little for the newest](RESULTS.md#averaging-the-newest-networks-gains-little-with-search-the-same-time-spent-looking-gains-as-much).
+- **Playouts at close calls, restarts in mind, giving up earlier:** [TENS.md](TENS.md#ruled-out-or-not-worth-it) has the list.
+- **Teaching the boards where the search ends:** [once only](RESULTS.md#teaching-the-perfect-ten-network-the-boards-where-the-search-ends-most-of-the-gain-is-gone-once-it-searches). `ten-ending-4` has had it.
+- **Good boards our networks never see:** [none found](RESULTS.md#boards-made-backwards-no-route-to-a-perfect-ten-that-our-networks-miss).
+
+**Open, and cheap:** `.85` of the pruner's odds in place of `.90` [costs no tens that show](RESULTS.md#keeping-85-of-the-pruners-odds-costs-no-tens-that-show-and-saves-roughly-15-of-the-time) in `taught90` and `late50`. Not tried in `deep80-12`'s last 25 pieces, which still keep .90.
+
+**Not started, written up as proposals:** [a forced habit, and training from backwards boards](#if-anyone-takes-this-up-two-proposals-nothing-started-27-december).
+
+### Boards made backwards: how `tenback.c` works
+
+[`src/tenback.c`](src/tenback.c) starts from the empty board after the last piece and steps back. A step takes a piece out, or puts in four rows full but for one column. It counts only if the game's own landings lead forward again. Built as `tentime.sh` builds `tentime`, with `src/tenback.c` in its place:
+
+```sh
+gcc -std=gnu11 -O3 -march=native -fopenmp-simd -Isrc -DDECAY=0 -DBANDROWS=5 -DWIDTH=16 -DCAP=100 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -DEXPECT=1 -DSURVIVAL=0 -DCACHES=3 -DTEN=1 -DPRUNER=1 -DFAST=1 -DSWIFT=1 -mprefer-vector-width=512 src/tenback.c -lm -o build/tenback
+export TEN_TABLE=$PWD/build/table10.bin MARGIN=1 REPLIES=3    # and the settings above, without FLOOR
+build/tenback pool pool.bin 100 2 $MODEL                   # 100 boards with 10 to come, picked by exact chance. About a second each
+build/tenback grow pool.bin grown.bin 100 12 20 0 30 $MODEL   # back to 12 to 20 to come, blindly
+build/tenback look grown.bin $MODEL                        # a line a board: claim, exact chance at 10 to come, shape, rows
+```
+
+To play on from them, `FROM=file EACH=2 SEED=94000000` for `tentime`, whose top explains it. The data and how it was read are in [`tools/tenback/`](tools/tenback/).
+
+### Deals used by Turbo6
+
+[TENS.md](TENS.md#seeds-of-deals) has every block. These are the ones for comparing searches:
+
+| Deals | Played by | Use now |
+|---|---|---|
+| 56,000,000 to 56,039,999 | `taught90`, `deep90`, `deep80-12`, `near067` and `late50` (half) among others | development: add a player here first |
+| 63,000,000 to 63,059,999 | the old pruner and `taught90` | read |
+| 64,000,000 to 64,039,999 | `taught90`, `deep90` | read |
+| 65,000,000 to 65,059,999 | `taught90`, `late50` | read |
+| 79,000,000 to 79,059,999 | `deep90`, `deep80-12` | read |
+| 94,000,000 to 95,999,999 | games from backwards boards | used in part |
+
+A confirmation needs a block nobody has read. Add its row to TENS.md before playing.
+
+### Stored games
+
+In the shared store, `.csv` and `.trace` for each 250 games:
+
+| File | Holds |
+|---|---|
+| `turbo6/ten-deep80-12-56m.tgz` | `deep80-12`, 40,000 deals from 56,000,000 |
+| `turbo6/ten-deep90-56m.tgz` | `deep90` and `taught90` on the same deals |
+| `turbo6/ten-late-56m.tgz` | `late50` and `slim50`, the first 20,000 of them |
+| `turbo6/ten-confirm-63m.tgz` | `taught90`, `taught50` and `today025`, 60,000 from 63,000,000 |
+| `turbo6/ten-deep90-64m.tgz` | `deep90` and `taught90`, 40,000 from 64,000,000 |
+| `turbo6/ten-late50-65m.tgz` | `late50` and `taught90`, 60,000 from 65,000,000 |
+| `turbo6/ten-deep80-12-79m.tgz` | `deep80-12` and `deep90`, 60,000 from 79,000,000 |
+| `turbo6/backwards-boards.tgz` | boards made backwards, the games played on from them, and our own boards beside them |
+
+Each was fetched back, and its checksum matched, on 27 December.
+
 ## Perfect tens: 17 ms a move spent where the gain is, on paper (fixed 26 December, 23:39 UTC, before any of it was scored)
 
 Asked for by the coordinator. `deep90` spends three quarters of its extra time on moves with over 50 to come, for a third of its gain. Would the same 17 ms, or `late50`'s 4.4, gain more spent better? No games.
@@ -1955,6 +2057,10 @@ Asked for by the coordinator. `deep90` spends three quarters of its extra time o
 - Turbo2 played the last 12,500 of the deals and Turbo3 up to 5,000 before them. 250 of my games came out the same on both machines first. [Data](results/tens/pruner/half-56m.csv), [the sturdy way](results/tens/pruner/half-56m-sturdy.csv).
 - **The confirmation started at 05:13 UTC,** on 79,000,000 to 79,059,999 by the marks above, with Turbo2 and Turbo3.
 
+**The confirmation, read once at 11:35 UTC: it passes, so `deep80-12` takes `deep90`'s place.** 1.344 ± 0.012% against 1.337 ± 0.012%, 95%, luck out: +0.007 ± 0.008 on the same 60,000 deals ([results](RESULTS.md#as-many-perfect-tens-as-the-strongest-player-in-half-the-time-1344-at-78-ms-a-move)). It's 1.6 errors ahead, so it isn't called stronger.
+
+- **Who played what:** `deep80-12`: Turbo3 the first 25,000 deals, Turbo6 the rest. `deep90`: Turbo2 from the top down, Turbo3 from the bottom up, Turbo6 between them. 20 files of 250 games that two machines happened to play came out the same.
+
 [Every setting and mix](results/tens/pruner/mixes-17ms.txt), [by pieces to come](results/tens/pruner/where-17ms.txt), [times](results/tens/pruner/times-17ms.csv).
 
 ## Perfect tens: are there good boards our networks never see, and dislike? (fixed 27 December, 05:21 UTC, after 100 boards to try the program and before any that count)
@@ -1997,7 +2103,7 @@ At 10 to come it costs nothing, as the player counts such boards out. The questi
 
 **The second idea waits for this one:** pay for a habit in the first part of training, drop it, and see what stays. An undervalued kind would be the habit to pay for, in place of guesses. A middle well forced that way at 340 pieces [stayed and played worse](RESULTS.md#a-middle-well-learned-and-then-released).
 
-**Read 08:25 UTC: no to 2 and to 3, so no big route of these kinds is being missed** ([results](RESULTS.md#boards-made-backwards-no-route-to-a-perfect-ten-that-our-networks-miss)). No kind passed the mark. My guess, "undervalued kinds, certainly", was wrong beyond 14 pieces to come.
+**Read 08:20 UTC: no to 2 and to 3, so no big route of these kinds is being missed** ([results](RESULTS.md#boards-made-backwards-no-route-to-a-perfect-ten-that-our-networks-miss)). No kind passed the mark. My guess, "undervalued kinds, certainly", was wrong beyond 14 pieces to come.
 
 - **One change to the reading, made after a first look:** the made boards' luck was counted in full at first, and two single pieces of 0.17 and 0.43 swamped everything. It's now counted as for our own boards, by the rule of `tensturdy.py`. No kind passes either way.
 

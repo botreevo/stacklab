@@ -1,0 +1,3 @@
+setting,games,percent,se,plain_percent,plain_se,less_first,se,errors,pieces_all,se,pieces_dead,se,pieces_rule,se,given_up_percent,ms_in_the_games
+deep90,60000,1.336,0.006131,1.333,0.01385,0,0,0,7484,34.34,5265,22.1,4941,21.24,69.35,22.85
+deep80-12,60000,1.342,0.006156,1.34,0.01386,0.006035,0.004268,1.414,7450,34.17,5239,21.97,4919,21.09,69.33,12.54

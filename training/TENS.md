@@ -161,6 +161,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 90,000,000 | Kept for the next candidate for best player against `ten-ending-4`, 60,000 whole games each with `deep80-12-85`'s search and `BELIEVE=10`, to 90,059,999. Mark first, then read once. Not played |
 | 84,210,000 | Turbo7: 139 landings the app's candidates call likely, 800 games each, to 84,210,138 |
 | 94,000,000 | Turbo6: games played on from boards made backwards, to 95,999,999 |
+| 97,000,000 | Turbo3: boards for judging deeper lessons, 8,000 games with the training's search, to 97,007,999 |
 
 **The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.
 

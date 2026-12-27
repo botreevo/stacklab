@@ -8433,6 +8433,38 @@ Turbo1, asked by the coordinator. [Turbo7's lessons](#perfect-tens-learning-from
 - **Picking the best of four flatters its figure on 50,000,000,** so that figure isn't quoted for it and isn't pooled. The fresh deals played no part in the choice, and one network plays there, so the reading needs no correction. The size given is that block's alone.
 - **What I expect:** 1.5 to 2.5% ahead: less than the 2.8% seen, as a stronger search leaves less to gain.
 
+## Would a deeper lesson teach the perfect-ten network more? (fixed 27 December, 23:33 UTC, before any error was worked out)
+
+Turbo3, asked by the coordinator, target A. Turbo7's lesson values a board by looking one piece further than ordinary training does, and is worth [2.8 ± 0.7% more tens](RESULTS.md#learning-from-the-search-helps-our-best-network-too-28-more-perfect-tens-on-two-new-seeds) from `ten-ending-4`. **Do lessons that reach further teach more, in the same core-hours?**
+
+**What I expect: a third piece on is worth about a third of what the second was, too little to see.** Two reasons that agree:
+
+- *Values already judged:* the squared error of `d1`'s values among good landings is 12.6 squared % one piece on (the ordinary lesson), 7.3 two on (today's) and [5.8 three on](RESULTS.md#teaching-the-perfect-ten-network-the-boards-where-the-search-ends-most-of-the-gain-is-gone-once-it-searches). The third step is 0.28 of the second.
+- *Errors handed down:* a lesson ends in the network's own word some pieces on, whose error was taught by the word some pieces after that, and so on to the end of the game. Two pieces a step in place of one halves the number of hand-downs, and three in place of two takes a further sixth off: a third of the first gain.
+
+That would be about +0.010 points, where a reading on 20,000 deals has an error of 0.009, and three pieces on costs updates too.
+
+**Why my own deeper lessons failed, and what's different.** Those were fixed lessons for `d1`, worked out once from its own values, for the boards where the search ends. Here the lessons are for the boards of the training games and are worked out again after each update, so a gain is handed back through the whole game. That's why Turbo7's worked, and it would hold for a deeper lesson as well. But it doesn't make the third piece worth more than the second.
+
+**What may do better: a longer trace.** The trace adds a share of the next board's correction, so its lessons are already a mix of depths, for free: with .5 about two pieces on average, with .8 five. The games it runs along are now played by a search, and only what the lessons add travels along it. .875 was a little worse than .5 for tens, but in ordinary training, where the games were played without a search. So the check has both.
+
+**The check, before any training,** by [`src/tenlessons.c`](src/tenlessons.c):
+
+- **Boards:** one in 12 from 8,000 games of `ten-ending-4` with the training's search, 97,000,000 to 97,007,999, 14 or more pieces to come and a chance of 0.00001 or more. About 38,000.
+- **Lessons:** none, two pieces on (today's), three on, two on with .9 of the pruner's odds in place of .5, and two on with the 3 best replies looked at. Each with a trace of .5, .8 and .95, cut at the update's edge as in training. Today's is two on with .5.
+- **The truth:** each board is played on 8 times with other pieces by the stronger network of Turbo1's pair (seed 903, 26,000 updates) and the training's search, luck out. The *near judge* stops after 12 pieces at that network's value one piece on. The *full judge* goes to the end of the game. The near one is a descendant of today's lesson and may lean towards it; the full one has little of any network's opinion left, and is noisier.
+- **The error:** the lesson less the truth, squared, as a share of today's lesson for the board, each board counting by its chance. The playouts share nothing with the lessons, so their noise is the same for all and drops out of differences. Before that each lesson is scaled to the truth's average in four bands of pieces to come (14, 30, 50 and 75 on), as being too low everywhere changes no choice. Errors by games, resampled. The unscaled ones are given too.
+- **The pick** is the lesson with the least error by the near judge on the first 4,000 games. **It's judged on the other 4,000** and goes on to training if today's error less its own is
+  - at least half of what today's lesson took off the ordinary one's (none, .5), since a smaller gain than about 0.018 points couldn't be told on 20,000 deals,
+  - over two errors from nothing by the near judge, and of the same sign by the full one.
+- **Otherwise it stops there,** and I say what I'd do for target A instead.
+
+**If it goes on:** the picked lesson in place of today's and nothing else changed: `ten-ending-4` turned, seeds 903 and 904, `BELIEVE=10`, rate and average as before. As many updates as cost the same core time as Turbo1's 26,000, by the two programs' times an update by turns on this machine. Read by the one setting with `BELIEVE=10` on the 20,000 deals from 50,000,000, luck out, paired with Turbo1's stored lesson pair (1.309 ± 0.007%), once.
+
+- *Better* if the pair is over two errors ahead of Turbo1's pair, with both seeds ahead of that pair's mean. *Worse* if as far behind. Otherwise open, with its range.
+- A run stops if its average claim on the held-out boards passes 1.80% ([`tools/tenclaims.py`](tools/tenclaims.py)).
+- **Cost:** the check about 2 core-hours. The training 10 and the games 4 to 5, so about 7 hours on this machine.
+
 ## Proposal: the search's lessons for longer, and on the larger network (Turbo7, 27 December. Nothing here is started; Andrew decides)
 
 **Approved by the coordinator, 27 December, 17:55 UTC,** as part of Andrew's first target, more perfect tens; Andrew has been told and hasn't been asked about it by name. Turbo2 plays step 1. Turbo4 does step 3 and Turbo1 step 2, both once Turbo1's test on our best network is read.

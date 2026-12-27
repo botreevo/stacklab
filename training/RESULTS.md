@@ -927,6 +927,22 @@ With the luck left in, −0.012 ± 0.029. ([Table](results/tens/larger-ending.cs
 - **Teaching the ending didn't help here, and may have hurt:** −0.018 ± 0.008 points, 2.3 errors, though its error on late boards held out was the best yet, 0.0280. No mark was set for this. Part of it could be that seed 8 was picked for a high reading on these very deals, which the taught one doesn't share in full. The small rows-only pair gained +0.024 and −0.004 from the same lesson, so for rows only it's worth little on average.
 - **It's level in 0.81 of the time.** That isn't a win at equal time: `ten-ending-4` could be narrowed too, and hasn't been.
 
+#### Larger with columns, at 60,000 updates: ahead of both, by too little to call
+
+27 December, 03:05 UTC. Turbo4. The larger network with columns (80,632 weights, seeds 7 and 8) against ordinary columns (51,898) and Turbo3's larger rows only (82,238), all from random weights at 60,000 updates. [Marks fixed before training](PLAN.md#perfect-tens-from-random-weights-the-larger-network-with-columns-fixed-26-december-1113-utc-before-any-of-it-was-trained). 20,000 deals from 50,000,000 by [the one setting](PLAN.md#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc), no ending taught, luck out, left wells mirrored. ± is one standard error, for the luck of the deals.
+
+| | Seed 7 | Seed 8 | Mean | Larger columns less it | Errors |
+|---|---|---|---|---|---|
+| **Larger, columns** | 1.265 ± 0.010% | 1.242 ± 0.010% | **1.254 ± 0.007%** | | |
+| Larger, rows only | 1.240 ± 0.010% | 1.258 ± 0.010% | 1.249 ± 0.008% | +0.005 ± 0.009 | 0.5 |
+| Ordinary, columns | 1.249 ± 0.010% | 1.232 ± 0.010% | 1.241 ± 0.008% | +0.013 ± 0.009 | 1.5 |
+
+- **It goes on.** The mark for that was not being behind ordinary columns by over two errors.
+- **Size isn't shown to help columns yet:** 1.1 ± 0.7% more tens, both seeds ahead, 1.5 errors where the mark was two. The 95% interval runs from 0.4% fewer to 2.5% more.
+- **Columns aren't shown to help at this size:** level with rows only, one seed ahead and one behind.
+- **It costs more.** It took about 1.3 times the training time here, on different days, and its moves take longer. Both are timed properly for the next readings, at equal core-hours and at 140,000 updates.
+- Only two seeds, on deals used for many readings. [Figures](results/tens/larger-columns-60000.csv), by [`tensturdypair.py`](tools/tensturdypair.py). Turbo3 played the larger rows, and the first 250 games of each came out the same here.
+
 ### Perfect tens: letting the learning rate fall gains nothing that shows
 
 Read 26 December, 14:39 UTC. [Plan](PLAN.md). Turbo4's two rows-only networks from random weights, carried on two ways to 281,000 updates, about 20 core-hours: at the same rate as before (Turbo4's own), and with the rate falling in a straight line to a tenth, from 136,000 updates for seed 7 and 124,000 for seed 8. Today's full search, 20,000 deals from 50,000,000, luck out, no ending taught.

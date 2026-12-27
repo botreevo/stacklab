@@ -1918,6 +1918,32 @@ Asked for by the coordinator. `deep90` spends three quarters of its extra time o
 - **The judge is only as deep as the deepest of these,** four pieces ahead, though it ends in another network. So it can't see what looking still wider or deeper would add, and a "no" is about these searches.
 - **My guess:** 0.3% more at 17 ms, not enough, and .85 as good as .90 in 0.85 of the time.
 
+**Read on 27 December, 02:42 UTC: closed by the mark, but it points to `deep90`'s strength in half the time.** 64,849 boards, ± one standard error. Gains are % of the tens over `taught90`, on paper.
+
+| Mix | Gain | Less the player it's up against | Time by turns | 1 move in 100 over |
+|---|---:|---:|---:|---:|
+| `deep90` | 2.68 ± 0.27 | | 16.2 ms | 77 ms |
+| `g12-4`, then 12 landings from 50 to come: the most that fits its time | 3.31 | +0.63 ± 0.19 | not timed | |
+| `g12-4-80`: `g12-4` with .80 for .90 | 2.63 ± 0.31 | -0.05 ± 0.16 | 7.3 ms | 41 ms |
+| **`deep80-12`: that, then 12 landings from 25 to come** | **3.20** | **+0.52 ± 0.19** | **7.8 ms** | **50 ms** |
+| `late50` | 1.71 ± 0.21 | | 4.2 ms | 44 ms |
+| `near067-12`: `near067`, then 12 landings from 25: the most that fits its time | 2.26 | +0.54 ± 0.22 | 3.9 ms | 44 ms |
+
+- **No mix gains 1% more** than the player whose time it takes, out of 366 and 111 that fit. So a stronger player isn't there to be had by spending 17 ms better.
+- **The ± leaves out the picking.** Picked on three of the lots, the best mix gained 0.44 ± 0.15 and 0.78 ± 0.35 on the other three against `deep90`, and 0.33 ± 0.21 and 0.75 ± 0.38 against `late50`. `deep80-12` and `near067-12` were chosen after reading, the first for its time.
+- **Following 12 landings, not 8, is the only widening that shows.** At the end, with 25 or fewer to come, it costs next to nothing. A fifth piece ahead (`d90`) shows nothing over the same without it.
+- **.85 and .80 lose nothing that shows in the deep search:** -0.03 ± 0.06 and -0.04 ± 0.16 against `g12-4`, for 18% and 32% less time on these boards. In `taught90` they do lose a little on paper: 0.22 ± 0.06 and 0.30 ± 0.11. Turbo3's games are the better word on that.
+- **My guess was** 0.3% and .85 for free. The second held.
+- **What the games might show:** twice so far the games gave more than the boards, 4.0% against 2.3% to 2.9%, and 3.0% against 1.7% to 1.9%. So `deep80-12` should be level with `deep90` or up to 1% above it.
+
+**Games of `deep80-12` (fixed 27 December, 02:53 UTC, before any was played).** The coordinator said yes to these, and no to `near067-12`, whose lead 20,000 deals couldn't show. It's for time: as good as `deep90` at half of it.
+
+- **Development:** the 40,000 deals from 56,000,000 that `deep90` and `taught90` have played. It goes on if the 95% range of `deep80-12` less `deep90`, luck out the sturdy way, stays above -0.026 points, half of `deep90`'s lead over `taught90`. No wild claims, or they're looked into first.
+- **Confirmation, if it passes:** `deep80-12` and `deep90` on 79,000,000 to 79,059,999, read once, by the same mark. If it passes there too it's the player to use in `deep90`'s place. It's only called stronger if it leads by over two errors there.
+- **My guess:** +0.003 points, and it passes.
+
+[Every setting and mix](results/tens/pruner/mixes-17ms.txt), [by pieces to come](results/tens/pruner/where-17ms.txt), [times](results/tens/pruner/times-17ms.csv).
+
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
 By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and about 30% of today's time turns out to be free.** Nothing here has been played for score.
@@ -7253,6 +7279,16 @@ It was behind by 0.008 at 15 core-hours too. A gain of over about 0.011 points, 
 - **The mark was over two errors and it's 1.9.** Both seeds are up, seed 7 by 0.005 ± 0.008 and seed 8 by 0.017 ± 0.008.
 - **Each hour buys less:** 0.024 points for hours 10 to 20, about 0.011 for 20 to 30. That's 0.9% more tens for half as much training again.
 
+**Added 27 December, 02:30 UTC, before any of the games below were played.** All with [the one setting](#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc).
+
+- **Seeds 9 and 10 keep their wells on the left,** so they're played mirrored, like 7. Found at 80,000 updates by what the new pruner loses on each network's own boards either way round: 0.05% a reply on one side, 5% on the other.
+- **How much seeds differ** (asked by the coordinator, for Turbo7): the four columns seeds, 7 to 10, all at 140,000 updates, on both blocks. Given as each seed, the largest gap, and the spread between seeds with the luck of the deals taken out of it. Seeds 7 and 8 play the second block for this too.
+- **The ending on columns 8 at 214,000 updates, 30 core-hours,** against `ten-ending-4`. Same recipe, with the late boards as they are, since its well is on the right: `LATE=build/late FLAGS="-DCLOCK=100 -DEXPECT=1 -DSURVIVAL=0" tools/tenending.sh NET OUT`. Seed 8 and not 7 because the coordinator and I picked it, when the two were level at 30.
+  - **Its fit** on the held-out late boards has to be at most 0.0309, as before, or that's looked into first.
+  - **Deals:** 61,000,000 to 61,039,999, 40,000 whole games each, both played for this. Neither network was chosen there, though `ten-ending-4` was confirmed on them with the old pruner. Luck by `tensturdy.py`, read once when all are in.
+  - **The mark:** over two errors ahead, at no more than 1.05 times the time a move on 200 games from 59,500,000, by turns, twice. Then I ask for fresh deals. Otherwise `ten-ending-4` stays.
+  - **What I expect:** untaught, columns 8 at 30 leads columns 7 at 10, which `ten-ending-4` was taught from, by about 0.02 points with the old pruner. With an error near 0.009 it passes a little less often than not. The last candidate looked half as good on paper and came out level.
+
 ## One shared first layer: self-play for all three goals on top (fixed 26 December, 01:55 UTC, before any of this training)
 
 **Question:** the shared networks were only ever taught. If all three goals go on by playing their own games, does the shared layer hold them back, and do they reach today's best with search?
@@ -7671,6 +7707,7 @@ Turbo4, asked by the coordinator. Turbo3's larger rows-only network is [4.4 ± 0
 - **Every reading here switches to the pruner that knows tens** (26 December, 17:10 UTC, at 15,600 updates, no game played for any reading), at the coordinator's word after Turbo7's timing passed. In place of `today` and the old pruner: [the one setting](#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc). Deals, marks and the rest stay. (Until 18:30 UTC this said `taught90near3` with `FLOOR=1e-6`. Changed so that everyone's games pair, at 22,300 updates, still with no game played.)
   - **Both sides of every comparison are played with it.** The stored games of ordinary columns at 66,000 (1.184%) and larger rows at 60,000 (1.191%) were searched with the old pruner, so they aren't set against these. Those networks play again first.
   - If a rival hasn't been played with it yet, that comparison waits.
+- **Reading 1, 27 December, 03:05 UTC: [it goes on](RESULTS.md#larger-with-columns-at-60000-updates-ahead-of-both-by-too-little-to-call).** +0.013 ± 0.009 points over ordinary columns and +0.005 ± 0.009 over larger rows only, neither by two errors. Seeds 9 and 10 are being played and decide nothing.
 - **First checks** (26 December, 15:20 UTC, at 5,000 updates, no reading yet): all four seeds have left the ground, with points an update like ordinary columns' at 1,500, 3,000 and 5,000. The wells of seeds 7 and 10 are on the right, 8 and 9 on the left. The fast build plays the ordinary one's games (100 of 100). A rough time a move, with training on every core: about 1.13 times ordinary columns' (4.7 ms against 4.1, 40 games, three turns each, seeds 7 and 8; medians 1.17). These are early networks that play different games, so the ratio is only a guide.
 
 **Two seeds** can't say how the next would do, and these deals have been used for every reading. What wins is a candidate for fresh deals.
@@ -7786,6 +7823,17 @@ And both curves must be smooth, with tens rising from each level to the next. If
 - **Price above 0:** 0.19 / (1 + (level/15.7)^3).
 - **Purse above 0:** the level's own, 100 x (0.0425 x level)^2, times (1 + 1.186 / (1 + level/5.54)^2.3)^2.
 - **Below 0** the price is a constant near nothing, and the purse is still being set. At 0 the purse is empty from either side, so the deal goes smoothly to an even one.
+
+**The first check, 02:38 UTC,** on 2,000 new hunts a level from 1,250,000: push within 4% of the level's at all eight levels above 0, 96% at +5 and 97% at +7 the furthest off. The typical 1 in N was 87 at +10 and under the approved design's elsewhere.
+
+**The one adjustment, 03:07 UTC, before the second check.**
+
+- **Purse above 0:** (1 + 1.119 / (1 + level/5.75)^2.25)^2 times the level's own. The price stays.
+- **Below 0 there's no price, and [`small-1.bin`](results/luck/trained/small-1.bin) deals.** A price near nothing is all that spends the push there, and at -5 `full-1.bin` and two networks with more practice below 0 came out no likelier than the approved design at the same push: 1.02 mean ln each. `small-1.bin`, trained without a price, comes out 7% lower. Its purse is the level's own times (1.05 - 0.15 x level^4 / (level^4 + 100))^2.
+- **Two networks, no jump:** both purses go smoothly to nothing at 0, where the deal is even. But it's no longer one network for every level.
+- The second check is on 1,255,000 to 1,256,999, also at -3 and -10. After it nothing changes.
+
+**The second check, 03:17 UTC.** From -5 to +20 the push is within 3% of the level's, but for -3 at 95.4%. The typical 1 in N at +10 is 93 ± 2, as close to the approved design's 90 ± 2 as a tie gets, and well under it elsewhere. **At -10 the rule is no good:** it spends 27% too much on pieces 1 in 1,300. The purse curve was only fitted down to -5, so nothing here holds below that. Nothing is changed, and the count that matters starts now.
 
 ## Perfect tens: training games that search (fixed 26 December, 21:33 UTC, in the training's first minutes and before any game that counts)
 

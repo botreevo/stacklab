@@ -8385,6 +8385,13 @@ Turbo1, asked by the coordinator. [Turbo7's lessons](#perfect-tens-learning-from
 - It started before step 1 is read, as the cores were free. If step 1 says the gain comes early, that's no reason to stop it: it was measured from the other start.
 - **What I expect:** 0 to 1% more than at five hours, so most likely open.
 
+**A candidate for best player from these (fixed 27 December, before any ten-hour game is played).** One network plays `ten-ending-4` on 60,000 fresh deals, 85,000,000 to 85,059,999, both with `deep80-12`'s search, the same pruner and `BELIEVE=10`. Read once, when all are in, luck out, paired by deal.
+
+- **Which one goes:** first the age, five or ten hours, whose lessons pair makes more on 50,000,000, whether or not the lead is over two errors. Then the higher seed of that pair. Nothing else is looked at.
+- **It's a new best** if it's over three errors ahead, as asked of the earlier ones, at no more than 1.05 times the time a move on 200 games by turns. The error should be near 0.0075 points, so that takes about 1.7% more tens. Two to three errors ahead stays open.
+- **Picking the best of four flatters its figure on 50,000,000,** so that figure isn't quoted for it and isn't pooled. The fresh deals played no part in the choice, and one network plays there, so the reading needs no correction. The size given is that block's alone.
+- **What I expect:** 1.5 to 2.5% ahead: less than the 2.8% seen, as a stronger search leaves less to gain.
+
 ## Proposal: the search's lessons for longer, and on the larger network (Turbo7, 27 December. Nothing here is started; Andrew decides)
 
 **Approved by the coordinator, 27 December, 17:55 UTC,** as part of Andrew's first target, more perfect tens; Andrew has been told and hasn't been asked about it by name. Turbo2 plays step 1. Turbo4 does step 3 and Turbo1 step 2, both once Turbo1's test on our best network is read.

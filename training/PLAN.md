@@ -8071,6 +8071,18 @@ Asked by the coordinator, before any training on games of both kinds. If searche
 
 **What it can't say:** the player that decides what's true is itself descended from the start of all these networks, and it only sees landings the pruner keeps.
 
+**Read 27 December, 09:25 UTC, once: it fails, so games of both kinds aren't the fix.** Played on from, a turned-down landing makes 0.886 ± 0.008 as many tens as the favourite (1.39% against 1.57%, 7,487 pairs on 3,671 boards).
+
+| | says, turned down over favourite | less what was made |
+|---|---|---|
+| New searching pair, 10,000 updates | 0.883 | -0.004 ± 0.007 |
+| Ordinary pair | 0.867 | -0.020 ± 0.007 |
+
+- **The searching pair is right on average** about the landings a search turns down, both seeds alike. The ordinary pair is a little too hard on them, by almost three errors. That's the second way to fail fixed above.
+- **On single pairs they're equally good:** squared error of the gap, new less ordinary, -0.0008 ± 0.0018.
+- **Where they differ most,** the quarter of pairs in which the searching pair sees the smallest gap next to the ordinary one, the truth is halfway: 0.34 ± 0.03 made, 0.28 and 0.40 said. So the searching pair does see those gaps as too small, but no more than the ordinary pair sees them as too large.
+- **So if the new pair doesn't make more tens,** a blind spot for the landings a search turns down isn't the reason. It says nothing yet about whether the new pair does.
+
 ## Perfect tens: learning from what the search has worked out (fixed 27 December, 01:45 UTC, after 60 updates to time it and before any training that counts)
 
 Turbo7, asked by the coordinator. In [the searching training games](#perfect-tens-training-games-that-search-fixed-26-december-2133-utc-in-the-trainings-first-minutes-and-before-any-game-that-counts) only the moves come from the search. The lesson for a board is still the network's own word one landing on, though the search has just valued the same board a piece deeper. **Does a network that learns those deeper values make more tens with search?**

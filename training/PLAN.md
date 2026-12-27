@@ -1935,7 +1935,12 @@ Asked for by the coordinator. `deep90` spends three quarters of its extra time o
 - **.85 and .80 lose nothing that shows in the deep search:** -0.03 ± 0.06 and -0.04 ± 0.16 against `g12-4`, for 18% and 32% less time on these boards. In `taught90` they do lose a little on paper: 0.22 ± 0.06 and 0.30 ± 0.11. Turbo3's games are the better word on that.
 - **My guess was** 0.3% and .85 for free. The second held.
 - **What the games might show:** twice so far the games gave more than the boards, 4.0% against 2.3% to 2.9%, and 3.0% against 1.7% to 1.9%. So `deep80-12` should be level with `deep90` or up to 1% above it.
-- **Next, if the coordinator agrees:** development games of `deep80-12` and `near067-12` on deals the others have played. The reason would be time, not strength.
+
+**Games of `deep80-12` (fixed 27 December, 02:53 UTC, before any was played).** The coordinator said yes to these, and no to `near067-12`, whose lead 20,000 deals couldn't show. It's for time: as good as `deep90` at half of it.
+
+- **Development:** the 40,000 deals from 56,000,000 that `deep90` and `taught90` have played. It goes on if the 95% range of `deep80-12` less `deep90`, luck out the sturdy way, stays above -0.026 points, half of `deep90`'s lead over `taught90`. No wild claims, or they're looked into first.
+- **Confirmation, if it passes:** `deep80-12` and `deep90` on 79,000,000 to 79,059,999, read once, by the same mark. If it passes there too it's the player to use in `deep90`'s place. It's only called stronger if it leads by over two errors there.
+- **My guess:** +0.003 points, and it passes.
 
 [Every setting and mix](results/tens/pruner/mixes-17ms.txt), [by pieces to come](results/tens/pruner/where-17ms.txt), [times](results/tens/pruner/times-17ms.csv).
 

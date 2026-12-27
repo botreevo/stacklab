@@ -5530,7 +5530,7 @@ setsid nohup tools/lowratecause.sh /tmp/cause > /tmp/cause.log 2>&1 &
 
 - **Search as in those rows:** best 3 on every board, 90% of the pruner's odds, the same pruner (`larger-high-dial-3-by-losses-1`), `TIMES=10,20,10,10`. Built as it was trained, looking 100 ahead. Replays start and stages end at -8.5, -7, -5.5 and -3.5, as for the short network.
 - **The price** is the one that gives 60% over 2M pieces. **Two ahead** starts where its time is 0.97 to 1.03 of `high-dial-1`'s by turns on one core. Both are set by rate and time only, before any life. If the rate over all four seeds is over half a point off 60%, the price is put right and they're played again.
-- **Settings fixed 05:58 UTC, before any life:** a life worth 39,750 Tetrises (47.7 million points), two ahead above a log risk of -8.3, whole search above -6.5. A price of 50 million points gave 59.87% over 2M pieces, so it's moved 5% down by the slope of two short trials. Time a move: 1.02 of `high-dial-1`'s (± 0.02), 22 rounds by turns on one busy core ([times](results/every-rate/long-times-60.csv)). The error is as wide as the window, so this is about level time, not exactly level.
+- **Settings fixed 05:56 UTC, before any life:** a life worth 39,750 Tetrises (47.7 million points), two ahead above a log risk of -8.3, whole search above -6.5. A price of 50 million points gave 59.87% over 2M pieces, so it's moved 5% down by the slope of two short trials. Time a move: 1.02 of `high-dial-1`'s (± 0.02), 22 rounds by turns on one busy core ([times](results/every-rate/long-times-60.csv)). The error is as wide as the window, so this is about level time, not exactly level.
 - **It informs the next step and rescues nothing:** the network has already missed at 40%.
 - About 5 core-hours.
 

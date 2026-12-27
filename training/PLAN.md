@@ -8346,6 +8346,19 @@ Turbo7, asked by the coordinator. In [the searching training games](#perfect-ten
 
 **What I expect:** ahead by about 1%, so most likely open.
 
+## Perfect tens: does learning from the search help our best network too? (fixed 27 December, 12:05 UTC, in the training's first minutes and before any of its games)
+
+Turbo1, asked by the coordinator. [Turbo7's lessons](#perfect-tens-learning-from-what-the-search-has-worked-out-fixed-27-december-0145-utc-after-60-updates-to-time-it-and-before-any-training-that-counts) made 2% more tens than ordinary training, with two seeds from a network whose ending wasn't taught. **Does the gain repeat on two new seeds, and does it hold on top of the taught ending?**
+
+- **The start:** `ten-ending-4`, our best starting network, turned round exactly so that its well is on the right (`tools/tenturn.py IN OUT same`). It's the start used so far with its ending taught as well. The start used so far was a bare network too, without a training state, so nothing else changes.
+- **The runs:** `KINDS="plain lesson" SEEDS="903 904" BELIEVE=10` [`tools/tenseek.sh`](tools/tenseek.sh), five hours on one core each, all four side by side on one machine. States are kept, so both kinds can go on.
+- **Checked first:** built from today's code, both kinds repeat the runs already read (seed 901, 60 updates) number for number.
+- **The reading:** [the one setting](#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc) with `BELIEVE=10` for all, the 20,000 deals from 50,000,000, luck out, paired by deal, read once when all four have played. The networks are the last ones saved within five hours of training. The value of the empty board is looked at before any game.
+- **It repeats** if the lessons pair is over two errors ahead of the ordinary pair, with both its seeds ahead of the ordinary pair's mean. **It doesn't hold here** if it's level or behind and its 95% range leaves out Turbo7's +0.026. Otherwise it's open, and both pairs of seeds are given together.
+- **Against the start:** `ten-ending-4`'s own games there are stored. If the lessons pair is over two errors ahead of it, a player from it is a candidate for fresh deals. If both kinds are behind it, more self-play undoes part of what the taught ending gave, and the ending has to be taught again afterwards.
+- **What it can't say:** four networks from one start in all, and deals that have been used for many choices.
+- **What I expect:** the lessons ahead by 1 to 2%, and both kinds near the start.
+
 ## Perfect tens: training games that wander (fixed 27 December, 02:10 UTC, while the first part, Tetrises, was training and before any training for tens)
 
 Turbo7, agreed with the coordinator. By judges of its own line [our best player gives up only about 2%](RESULTS.md#by-judges-of-its-own-line-our-best-player-gives-up-only-about-2-of-its-tens), so more tens probably need a network that plays another way. Self-play always takes the landing it likes best, so it seldom learns what lies past the others. **Do training games that now and then take another good landing find a better way to play, or at least a different one?**

@@ -663,7 +663,7 @@ To play it: `deep90` in place of `taught90` in the commands of the next section.
 
 - **Both halves of the deals agree:** +0.035 ± 0.014 and +0.042 ± 0.013. The difference is measured deal by deal, so it isn't exactly the gap between the two rows.
 - **What it does:** it plays as `taught90` until 50 pieces are left. Then it follows the best 8 landings, not 5: three pieces ahead where they're within 12%, and four where they're within 4%.
-- **Its slowest moves are slower,** 46 ms for 1 in 100 against 11, all of them in the second half of a game.
+- **Its slowest moves are slower,** 46 ms for 1 in 100 against 11, and practically all of them come with 50 pieces or fewer left.
 - **`deep90` is still the strongest.** It led `taught90` by 0.051 ± 0.017 on its own fresh deals. The two haven't met on fresh deals, so "three quarters" is rough.
 - **No wild claims** in these 120,000 games, with `BELIEVE=1.5`. The largest luck of a single piece with over 11 to come was 0.008.
 

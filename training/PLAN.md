@@ -1942,6 +1942,19 @@ Asked for by the coordinator. `deep90` spends three quarters of its extra time o
 - **Confirmation, if it passes:** `deep80-12` and `deep90` on 79,000,000 to 79,059,999, read once, by the same mark. If it passes there too it's the player to use in `deep90`'s place. It's only called stronger if it leads by over two errors there.
 - **My guess:** +0.003 points, and it passes.
 
+**The development games, read 27 December, 05:12 UTC: it passes.** 40,000 deals, ± is 95%, no wild claims.
+
+| | Perfect tens, luck out | Less `deep90`, same deals |
+|---|---:|---:|
+| `taught90` | 1.276 ± 0.015% | |
+| `deep90` | 1.332 ± 0.015% | |
+| **`deep80-12`** | **1.340 ± 0.015%** | **+0.007 ± 0.011** |
+
+- **The mark** was a range that stays above -0.026. It starts at -0.003. Over `taught90` it's +0.064 ± 0.017.
+- **Whether it's stronger isn't shown:** 1.3 errors, all of it in the first 20,000 deals (+0.014 ± 0.015, then +0.001 ± 0.015).
+- Turbo2 played 10,000 of the deals and Turbo3 5,000. 250 of my games came out the same on both machines first. [Data](results/tens/pruner/half-56m.csv), [the sturdy way](results/tens/pruner/half-56m-sturdy.csv).
+- **The confirmation started at 05:13 UTC,** on 79,000,000 to 79,059,999 by the marks above, with Turbo2 and Turbo3.
+
 [Every setting and mix](results/tens/pruner/mixes-17ms.txt), [by pieces to come](results/tens/pruner/where-17ms.txt), [times](results/tens/pruner/times-17ms.csv).
 
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)

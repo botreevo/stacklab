@@ -5556,6 +5556,8 @@ setsid nohup tools/lowratecause.sh /tmp/cause > /tmp/cause.log 2>&1 &
 - **It informs the next step and rescues nothing:** the network has already missed at 40%.
 - About 5 core-hours.
 
+**The finished network passes at 60% (27 December, 10:35 UTC): 0.93M Tetrises a life (0.85–1.02M) against `high-dial-1`'s 0.78M (0.70–0.86M), 1.20 times (1.05–1.37)** where 0.9 was asked. Ahead on all four seeds: 1.02, 1.18, 1.18 and 1.44 times. Rates 60.04 and 60.10%, time a move 1.02 (± 0.02) of `high-dial-1`'s. [Lives](results/every-rate/long-lives-60.csv). It changes nothing at 40%, where it missed. For the long run below it means there's life to spare at 60%, if more low-rate games cost some of it.
+
 **The three short runs are done (27 December, 09:20 UTC): not settled, leaning towards the mix of games.** Lives without search, seeds 175 to 178 ([every life](results/every-rate/cause-lives.csv)):
 
 | Run | At 40%, Tetrises a life | Against `now` | Against the parent | At 60% | Against `now` |

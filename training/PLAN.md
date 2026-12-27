@@ -1889,6 +1889,25 @@ By Turbo2, asked by the coordinator. `late50` takes over 46 ms for 1 move in 100
 - **Read once on the other three lots.** Worth games if it keeps at least 75% of the gain there with at most half the slowest 1 in 100. Otherwise it's closed too.
 - **Then games:** 20,000 development deals from 56,000,000, where `taught90` and `late50` have played, and times by turns. Worth telling as the choice for a phone if it leads `taught90` there by over two errors.
 
+**Closed too (27 December, 02:12 UTC): `late25` misses on the tail.** On the other three lots (16,155 boards) it keeps 80 ± 4% of the gain, which passes, but its slowest 1 in 100 are 63% of `late50`'s, not half. No games. The tail is hard to pin down from so few slow boards: over all six lots it's 52%, and 42 to 63% when the boards are drawn again.
+
+All six lots together, 32,459 boards with 11 to 50 to come. These choices were compared after reading, so take them as a map and not as a result:
+
+| With 50 or fewer to come | Gain over `taught90` kept | Boards a move | Slowest 1 in 100, boards |
+|---|---:|---:|---:|
+| `taught90` | 0% | 1,600 | 5,900 |
+| Three ahead (`third12`) | 61 ± 5% | 3,900 | 10,400 |
+| Four ahead from 20, three before | 77 ± 4% | 4,300 | 11,600 |
+| Four ahead from 25, three before (`late25`) | 81 ± 3% | 4,700 | 19,800 |
+| Four ahead from 30, three before | 88 ± 3% | 5,200 | 26,700 |
+| Four ahead from 50, stopping when 2% ahead | 94 ± 3% | 7,000 | 31,300 |
+| `late50` | 100% | 8,100 | 37,400 |
+
+- **There's no free lunch in the tail:** the last fifth of the gain costs two thirds of the slowest moves' length.
+- **If someone wants a player with a short tail,** four ahead from 20 is the one to plan games for. It should have about three quarters of `late50`'s gain at under a third of its slowest moves.
+- My guess was wrong: *best first* is no better than cutting by rounds, because the limit is nearly always met inside the first or second look.
+- The recordings, judgements and programs are in the shared store as `turbo2/ten-late-tail.tgz`.
+
 ## Perfect tens: 17 ms a move spent where the gain is, on paper (fixed 26 December, 23:39 UTC, before any of it was scored)
 
 Asked for by the coordinator. `deep90` spends three quarters of its extra time on moves with over 50 to come, for a third of its gain. Would the same 17 ms, or `late50`'s 4.4, gain more spent better? No games.

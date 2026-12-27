@@ -8556,6 +8556,15 @@ By Turbo2, asked by the coordinator. Research for target B, nothing for the app.
 
 **If someone takes this up again,** the aim needs something that a hollow push can't satisfy. The unlikeliness of the pieces is one such measure, but a level is its push, so using it would be Andrew's decision.
 
+## Perfect tens: .85 in deep80-12's last 25 pieces (fixed 27 December, 17:21 UTC, before any timing or game)
+
+By Turbo2: the question Turbo6's handover left open. `deep80-12` looks at the next pieces' landings until .80 of the pruner's odds are covered, but .90 with 25 or fewer to come. **Does .85 there keep its tens and save time?** The new player is `deep80-12-85` in [`tentime.txt`](tools/tentime.txt), with `PRUNE=8,.85`.
+
+1. **Time first.** 250 development games each from 56,000,000, one at a time on a quiet machine, by turns, twice. If it saves under 5% of the average move and under 10% of the slowest move in 100, it isn't worth games, and stops here.
+2. **Then tens,** on the first 20,000 of the development deals from 56,000,000 that `deep80-12` has played, luck out the sturdy way. **It keeps the tens** if the 95% range of the difference stays above -0.026 points, the mark `deep80-12` itself had to meet. No confirmation on fresh deals unless someone wants the player.
+
+**What I expect:** 5 to 10% off the average, as only a quarter of the moves change, and no loss that shows.
+
 ## Handover from Turbo5 (27 December)
 
 For a session with none of my context. Paths are from `training/`. Nothing of mine is running, and nothing here is for the app: the approved design stays until Andrew says which rule it is.

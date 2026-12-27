@@ -5581,6 +5581,15 @@ setsid nohup tools/lowratecause.sh /tmp/cause > /tmp/cause.log 2>&1 &
 
 **Started 10:09 UTC.** The check came first: 700 updates killed at about 400 and given again made the same network to the last byte as 700 never stopped.
 
+**Trained 14:58 UTC, and step 1 passed, 15:30.** Without search, seeds 175 to 178 together, with the 95% range:
+
+| | Tetrises a life | Against | Ratio | Mark |
+|---|---|---|---|---|
+| 40% | 3,548,000 | the parent, 3,205,000 | **1.11** (0.97 to 1.27) | 0.9 |
+| 60% | 75,400 | the network it started from, 71,200 | **1.06** (0.97 to 1.16) | 0.9 |
+
+At 40% it lives 1.44 times (1.25 to 1.65) as long as the network it started from. Every seed is in [`every-rate-low-half-gate.csv`](results/every-rate-low-half-gate.csv). Step 2, 40% with search, is next: first the price, then the times, then lives on seeds 131 to 140.
+
 **The fix: half of all training games at 1 to 10 million Tetrises a life, half as before.** The same network, size and trainer. It's proposed ahead of a larger network because `half` already shows most of the gain, 60% keeps level, and it costs about a tenth as much to try: a larger network needs a new start, a new parent and more time a move.
 
 - **What I expect:** the finished network has 0.77 of the parent's life at 40% with search. Times 1.25 that's about 0.96, with a wide range (0.8 to 1.1). The mark needs a measured ratio of about 0.98, so **my guess is a little under an even chance**.

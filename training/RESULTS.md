@@ -9169,15 +9169,15 @@ Two things were wrong. The curves were fitted to a weaker player, which makes ab
 - **On hopeless landings called likely the new pair is worse than the app's:** 28 against 11, about 2.7 errors. By my rule of 26 December, 22:33 UTC, before Andrew's steer, that alone would have ruled it out. It's one landing in 300,000, on 25 boards. The app's pair makes the opposite error far more often: on roof-like boards it called 302 of 336 landings that make 1% or more a tenth of that or less, and the new pair none. ([800 games each](results/tens/app-new/wild-strong-800.csv).)
 - **Don't compare these tens with older no-search figures** (0.51% for `ten-ending-2`, 0.57% for `ten-ending-4`). This program counts out the last 9 or so pieces whenever that takes 20,000 boards or fewer, so every network plays them perfectly. `ten-ending-2` on the same 7,500 deals: 0.46 ± 0.06% exact from 3 to come, 0.58 ± 0.05% from 8, 0.72 ± 0.03% with the counting by the older program, 0.71 ± 0.03% by this one.
 
-**The test, read once. Five marks passed, three missed, one open:**
+**The test, read once. Five marks passed, four missed:**
 
 - **Missed: the empty board.** It shows 1.363%, and 1.338 ± 0.008% happened: 1.8% of itself too high, just over three errors. From the first piece on it's right.
 - **Missed: another habit.** 4,000 games led by `ten-careless-1` made 5% fewer tens than shown, 6% early on. The mark was 5%. I set it without allowing for their search, `taught90`, which alone makes 4% fewer than `deep90`.
 - **Missed: fine cells.** 3 of 54, 4 of 41, 3 of 43 and 2 of 39 were off by over three errors, where I allowed 1 in 20. All but three of those are boards that show about 0.0005% where next to nothing happened.
 - **Passed:** all eight ranges of pieces to come on strong, untidy, lucky and wrecked boards. Truer than the app's pair and curves on each, by 6 to 10 hundredths of a point per ten, errors under 1. Wrecked boards, against `ten-ending-2` and against the app's pair, both with curves fitted again. Sudden drops, 0.18 ± 0.01% of steps when the player changes sides against 0.23 ± 0.02%, and more said never shows less. Roof-like boards: 0.888% shown, 0.875 ± 0.011% happened.
-- **Open:** hopeless boards called likely, on boards not used for the choice.
+- **Missed: hopeless boards called likely.** My rule for the choice was "the best score [...] among those that call no more hopeless boards likely than the present pair by two errors". It calls 28 where the app's pair calls 11, on the boards of the choice. The ninth mark asked the same on fresh boards. Those are only being flagged, not played out.
 
-The coordinator's decision is to ship it with these misses, unless the open one comes out clearly worse than the app's pair.
+The coordinator's decision is to ship it with these misses: one landing in 300,000, against an error on 3.8% of strong boards. [The 28 landings](results/tens/app-new/hopeless-called-likely.csv), on 25 boards, are kept as a test and as training for the app's next network.
 
 **Would search have mended the roof-like boards?** Andrew asked. Only partly. What each says of the judge's best landing, before any curves, as a share of the judge's chance:
 

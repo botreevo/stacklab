@@ -8403,6 +8403,16 @@ Then a candidate for the best player, about 13 core-hours more. **All together a
 - **The two are seeds 7 and 10** (Turbo4, 27 December, 17:45 UTC, at about 129,000 of their 140,000 updates and before any game of theirs past 60,000). Their wells are on the right, so nothing has to be turned, and fixing them now means neither is picked by its score. The wells are looked at again at 140,000. It starts when the coordinator says so, after [the reading of the larger columns at 140,000](#perfect-tens-from-random-weights-the-larger-network-with-columns-fixed-26-december-1113-utc-before-any-of-it-was-trained) with seeds 7 and 8.
 - *Work first, about half an hour:* `tools/tenseek.sh` needs `$SHAPE` in its flags as in `tools/tenscratch.sh`. `tools/tenturn.py` only turns the usual shape, so take seeds whose well is on the right, or teach it the other one. Then `tests/tensearch.sh` with the same shape: training's search has to play `src/tentime.c`'s games move for move.
 - *Passes* if the lesson pair is over two errors ahead of the ordinary pair, both seeds ahead.
+- **That work is done** (Turbo2, 27 December, 17:52 UTC; no training counted). `tools/tenseek.sh` and `tests/tensearch.sh` take `$SHAPE`, and `tools/tenturn.py` turns the larger network with columns too.
+  - *Checked:* training's search plays `src/tentime.c`'s games move for move, 250 games a setting, with seed 7, with seed 8 turned and with `ten-ending-4` in the usual shape. Turned networks play the same 250 games as the original read in the mirror, all four seeds. Both kinds trained for a minute or two from seed 7, stopped and went on.
+  - *The well is on the right* in seeds 7 and 10, on the left in 8 and 9. So 7 and 10 need no turning.
+  - *To start it,* on four cores, with `turbo4/tens-columns-big-7-10-state-60000.tgz` from the store unpacked in `big/`. The same line again goes on after a stop:
+
+```sh
+export SHAPE="-DWIDTH=20 -DROWF=30 -DCOLF=20 -DHID=80"
+SEEDS=901 KINDS="plain lesson" tools/tenseek.sh runs/big-7 big/columns-7/model-60000.bin 7 &
+SEEDS=902 KINDS="plain lesson" tools/tenseek.sh runs/big-10 big/columns-10/model-60000.bin 7 & wait
+```
 
 **A candidate for the best player,** only from a step that passed: the better pair's mean decides the recipe, and the seed is picked on 50,000,000. Teach it the ending with [`tools/tenending.sh`](tools/tenending.sh), about an hour, then play the best player of the day and it on 60,000 fresh deals, a block free by then in [TENS.md](TENS.md), both with the same search. *New best* if it's over two errors ahead, luck out. The error there is about 0.0075 points, so it takes a lead of about 1.2%.
 

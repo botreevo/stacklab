@@ -1,0 +1,24 @@
+te
+low beside
+  all                                           9309 25.9% of boards. by network [92.4 92.4 92.  88.5 93.3 90.1] all six 84.4 five+ 88.6 none 3.4
+  no trick on offer                             8806 24.5% of boards. by network [91.9 92.  91.5 87.9 92.9 89.5] all six 83.5 five+ 88.0 none 3.5
+  and one of the two is some network's pick     5436 15.1% of boards. by network [93.7 93.5 92.7 87.5 94.7 89.6] all six 83.7 five+ 88.5 none 1.8
+     picks: rule's [70. 70. 69. 73. 70. 69.]  other [ 5.  5.  5. 11.  5.  9.]  median worth 0.56  rule's picked by 5+ of all pairs without a trick 36  other by 5+ 2
+tidy: wait
+  all                                           1861  5.2% of boards. by network [90.4 90.3 91.1 93.2 77.9 91. ] all six 70.6 five+ 88.5 none 2.7
+  no trick on offer                             1843  5.1% of boards. by network [91.  90.8 91.5 93.4 78.2 91.4] all six 71.1 five+ 89.1 none 2.6
+  and one of the two is some network's pick     1711  4.8% of boards. by network [91.5 91.2 91.9 93.6 78.  91.8] all six 71.2 five+ 89.6 none 2.5
+     picks: rule's [79. 78. 78. 77. 69. 79.]  other [ 7.  7.  7.  5. 20.  7.]  median worth 0.19  rule's picked by 5+ of all pairs without a trick 66  other by 5+ 3
+gap: clear above it
+  all                                           5379 14.9% of boards. by network [84.8 84.3 84.7 79.4 76.5 86.4] all six 70.0 five+ 76.1 none 8.7
+  no trick on offer                             5372 14.9% of boards. by network [84.8 84.2 84.7 79.4 76.5 86.4] all six 70.0 five+ 76.0 none 8.7
+  and one of the two is some network's pick     4854 13.5% of boards. by network [86.2 85.8 86.1 80.7 77.5 87.8] all six 71.3 five+ 77.5 none 7.6
+     picks: rule's [80. 80. 80. 75. 72. 82.]  other [11. 12. 11. 16. 18. 10.]  median worth 0.32  rule's picked by 5+ of all pairs without a trick 63  other by 5+ 7
+no deep slot
+  all                                          10015 27.8% of boards. by network [87.2 86.9 87.2 88.1 87.1 87.4] all six 83.1 five+ 85.6 none 9.0
+  no trick on offer                             9300 25.8% of boards. by network [89.2 88.9 89.2 90.1 89.1 89.4] all six 84.8 five+ 87.5 none 6.8
+  and one of the two is some network's pick     4890 13.6% of boards. by network [95.9 95.9 96.1 96.2 94.5 95.8] all six 92.5 five+ 94.8 none 2.2
+     picks: rule's [69. 69. 69. 80. 66. 73.]  other [2. 2. 2. 3. 3. 3.]  median worth 0.64  rule's picked by 5+ of all pairs without a trick 32  other by 5+ 1
+  off column 9, no trick on offer               7504 20.8% of boards. by network [96.3 96.3 96.3 95.5 95.3 95.7] all six 93.4 five+ 95.0 none 2.4
+  on column 9, no trick on offer                1796  5.0% of boards. by network [59.2 58.  59.3 67.5 62.8 63.1] all six 48.7 five+ 55.8 none 25.3
+  on column 9, and a pick                        624  1.7% of boards. by network [83.3 83.2 85.1 91.  79.2 88.1] all six 71.2 five+ 81.9 none 7.2

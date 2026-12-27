@@ -1,0 +1,9 @@
+network,seed,tens_percent,other_favourite_strong_percent,other_favourite_overhang_percent,games_with_roof_percent,games_with_overhang_percent,replays_followed_percent
+plain,7,1.2466,4.3,3.0,36.8,46.6,66.7
+plain,8,1.2377,11.1,18.3,33.7,44.7,73.3
+plain,9,1.2558,9.5,13.4,39.4,50.3,64.2
+plain,10,1.2114,10.9,27.6,28.2,39.0,59.9
+wander,7,1.2569,10.0,13.1,38.0,47.9,60.0
+wander,8,1.2406,11.0,15.3,40.1,49.7,72.9
+wander,9,1.2133,9.7,21.6,27.7,38.1,64.0
+wander,10,1.2479,10.8,12.6,38.9,49.3,70.0

@@ -1,0 +1,21 @@
+what,percent_points,se,errors
+wander-7,1.2569,0.0098,128.29
+wander-8,1.2406,0.0103,120.36
+wander-9,1.2133,0.0103,117.87
+wander-10,1.2479,0.0103,121.73
+plain-7,1.2466,0.0103,120.74
+plain-8,1.2377,0.0106,117.12
+plain-9,1.2558,0.0098,128.79
+plain-10,1.2114,0.0098,123.45
+mean of wander,1.2404,0.0060,206.49
+mean of plain,1.2383,0.0060,207.44
+wander less plain,0.0021,0.0065,0.32
+wander-7 less mean of plain,0.0193,0.0102,1.90
+wander-8 less mean of plain,0.0037,0.0105,0.35
+wander-9 less mean of plain,-0.0237,0.0105,-2.25
+wander-10 less mean of plain,0.0092,0.0105,0.88
+wander less plain with the seeds as the error,0.0018,0.0134,0.14
+wander-7 less plain-7,0.0095,0.0130,0.73
+wander-8 less plain-8,0.0030,0.0133,0.22
+wander-9 less plain-9,-0.0397,0.0129,-3.08
+wander-10 less plain-10,0.0360,0.0134,2.68

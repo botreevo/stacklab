@@ -2,7 +2,9 @@
 
 Notes to pick the work up from, 25 December, 07:00 UTC. A perfect ten is ten Tetrises in 100 pieces, the last one a perfect clear. Everything here is with even odds and the game's own ending: the last piece is an I, the second-last keeps the ten possible, and the third-last is an even draw from four types, the ones that keep it possible and others to make four, so it can still end it ([more](RESULTS.md#playing-for-a-perfect-ten)). With plain random pieces to the end, tens are 85.75 times rarer: 1.338% is about 0.0156%, 1 in 6,400.
 
-**The strongest player, 26 December, 20:59 UTC: 1.338 ± 0.015% (95%) at 17 ms a move, [4.0 ± 1.3% more tens](RESULTS.md#the-strongest-perfect-ten-player-1338-at-17-ms-a-move) than `taught90`, below.** It's `deep90` in [`tentime.txt`](tools/tentime.txt), the same network and pruner with a deeper search.
+**The strongest player, in half the time, 27 December, 11:35 UTC: 1.344 ± 0.012% (95%) at 7.8 ms a move, [level with `deep90`](RESULTS.md#as-many-perfect-tens-as-the-strongest-player-in-half-the-time-1344-at-78-ms-a-move), below (+0.007 ± 0.008 on the same 60,000 deals).** It's `deep80-12` in [`tentime.txt`](tools/tentime.txt). [How to play it](PLAN.md#handover-searching-for-perfect-tens-turbo6-27-december), with what's closed and what's open.
+
+**The one it replaces, 26 December, 20:59 UTC: 1.338 ± 0.015% (95%) at 17 ms a move, [4.0 ± 1.3% more tens](RESULTS.md#the-strongest-perfect-ten-player-1338-at-17-ms-a-move) than `taught90`, below.** It's `deep90` in [`tentime.txt`](tools/tentime.txt), the same network and pruner with a deeper search.
 
 **The best quick player, 27 December, 01:47 UTC: 1.319 ± 0.012% (95%) at 4.4 ms a move, [3.0 ± 0.8% more tens](RESULTS.md#the-best-quick-player-1319-at-44-ms-a-move) than the one below on the same deals.** It's `late50`: `taught90` until 50 pieces are left, then a deeper search.
 
@@ -72,6 +74,7 @@ Play the same deals and take the difference of `chance`, game by game.
 - **Teaching the network from full playouts:** [nothing gained](RESULTS.md#perfect-tens-teaching-it-from-playouts-gained-nothing).
 - **A wider search:** 3.4 ± 1.1% on positions against 5.4 ± 1.4% for the third piece, for the same time. Not tried together.
 - **Never giving a game up in training (`TENQUIT=0`),** going on from `d1`: [+0.003 ± 0.006 points with search](PLAN.md#perfect-tens-ordinary-training-that-never-gives-a-game-up-fixed-26-december-0005-utc-before-any-of-its-networks-has-played), four runs against four. [From random weights too](RESULTS.md#perfect-tens-from-random-weights-never-giving-up-isnt-why-theyre-better-and-starting-part-way-makes-them-worse) it makes no difference after the first 3,000 updates: +0.002 ± 0.009 with giving up. Before that a run can die of giving up.
+- **Training games whose moves are searched, by themselves:** [+0.007 ± 0.010 points with search](RESULTS.md#training-games-that-search-no-clear-gain-by-themselves) for equal computing, two seeds. Learning the search's deeper values as well is ahead, and being confirmed. Mixing in unsearched games isn't worth a run either.
 - **Starting half the training games part-way** (`TENFROM=1`): [2.9 ± 0.8% fewer tens](RESULTS.md#perfect-tens-from-random-weights-never-giving-up-isnt-why-theyre-better-and-starting-part-way-makes-them-worse) from random weights, two seeds.
 - **Looking for good boards the networks never see,** made backwards from finished tens: [none worth reaching](RESULTS.md#boards-made-backwards-no-route-to-a-perfect-ten-that-our-networks-miss).
 - **Playing with restarts in mind, and a better rule for giving up:** [both under 3% on paper](RESULTS.md#a-player-that-knows-it-may-start-again-little-to-gain-for-perfect-tens), so nothing was trained. The best rule is very flat: dropping hunts after 33 pieces or 58 costs the same a ten.
@@ -149,8 +152,8 @@ Play the same deals and take the difference of `chance`, game by game.
 | 75,000,000 | Turbo7: is `ten-ending-4` alone worse early on? Hunts at luck 0 without search, to 75,079,999 |
 | 76,000,000 | Turbo7: early landings where `ten-ending-4` and the present network differ, hunts to 76,029,999. A pilot from 76,900,000 to 76,901,999 |
 | 77,000,000 | Turbo7: the careless network in the app's pair against the present pair, 60,000 whole games each, to 77,059,999. Also hunts from 75,100,000 to 75,179,999 and, in Turbo2's row, wrecks from 69,050,000 to 69,093,999 |
-| 78,000,000 | Kept for Turbo1: a network from self-play that searches, 60,000 to 78,059,999. Shared with Turbo7's search lessons (the first 40,000), if they pass on 50,000,000; the ordinary pair is played there once for both. Unread |
-| 79,000,000 | Turbo6: `deep80-12` against `deep90`, 60,000 whole games each, to 79,059,999, to be read once. Being played (27 December) |
+| 78,000,000 | Turbo7: the confirmation of search lessons against ordinary training, 40,000 to 78,039,999, being played. 78,040,000 to 78,059,999 is unread and free: [Turbo1's searching pair](RESULTS.md#training-games-that-search-no-clear-gain-by-themselves) didn't pass and won't use it |
+| 79,000,000 | Turbo6: `deep80-12` against `deep90`, 60,000 whole games each, to 79,059,999, read once. Played |
 | 83,000,000 | Turbo7: untidy, lucky and wrecked starts for the shown chance of `deep90`, to 83,319,999, and `ten-careless-1`'s games for it, 83,400,000 to 83,403,999 |
 | 84,000,000 | Turbo7: no-search games of the candidates for the app's networks, to 84,039,999 |
 | 84,210,000 | Turbo7: 139 landings the app's candidates call likely, 800 games each, to 84,210,138 |

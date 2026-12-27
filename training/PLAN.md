@@ -1908,6 +1908,110 @@ All six lots together, 32,459 boards with 11 to 50 to come. These choices were c
 - My guess was wrong: *best first* is no better than cutting by rounds, because the limit is nearly always met inside the first or second look.
 - The recordings, judgements and programs are in the shared store as `turbo2/ten-late-tail.tgz`.
 
+## Handover: searching for perfect tens (Turbo6, 27 December)
+
+For whoever picks up the search side. Turbo6 has stopped, and nothing of its is running. Results are in [TENS.md](TENS.md) and [RESULTS.md](RESULTS.md#the-strongest-perfect-ten-player-1338-at-17-ms-a-move).
+
+### The players
+
+| Player | Perfect tens, 95% | Average move | Use it for |
+|---|---:|---:|---|
+| [`deep80-12`](RESULTS.md#as-many-perfect-tens-as-the-strongest-player-in-half-the-time-1344-at-78-ms-a-move) | 1.344 ± 0.012% | 7.8 ms | the most tens |
+| [`deep90`](RESULTS.md#the-strongest-perfect-ten-player-1338-at-17-ms-a-move) | 1.337 ± 0.012%, on the same deals | 16.2 ms | only to compare with old games |
+
+And the quick ones, on another block of deals:
+
+| Player | Perfect tens, 95% | Average move | Use it for |
+|---|---:|---:|---|
+| [`late50`](RESULTS.md#the-best-quick-player-1319-at-44-ms-a-move) | 1.319 ± 0.012% | 4.4 ms | a quick player |
+| [`taught90`](RESULTS.md#a-pruner-that-knows-tens-44-more-perfect-tens-in-the-same-time-or-a-little-more-in-half) | 1.278 ± 0.012%, on the same deals | 2.7 ms | under 3 ms, and for judging networks |
+
+All use [`ten-ending-4.bin`](models/hundred/ten-ending-4.bin), the pruner [`ten-ending-4-by-chance-1.net`](models/pruner/ten-ending-4-by-chance-1.net) and a line of [`tentime.txt`](tools/tentime.txt). Times are the average move on a machine with AVX-512, compared only by turns on one machine.
+
+### Play them
+
+In this folder, on a Linux machine with `gcc`:
+
+```sh
+mkdir -p build    # table10.bin: unpack turbo13/table10.bin.gz from the shared store here, or let tentime.sh make it, about 7 minutes on 4 cores
+export BELIEVE=1.5 FLOOR=1e-6 SCRATCH=columns PRUNE=8,.90
+export MODEL=m:$PWD/models/hundred/ten-ending-4.bin PRUNER_NET=$PWD/models/pruner/ten-ending-4-by-chance-1.net
+tools/tentime.sh games deep80-12 56000000 250 4     # folder, player, first deal, games, cores
+cut -d, -f1-6 games/deep80-12-56000000.csv | sha1sum    # e88cdd45ada68b76c719096b29a90d5177bcc9e5
+```
+
+- **That checksum is the test of a build.** Three machines have matched it. Play it before anything that counts.
+- **To compare two players,** play both on the same deals, then `python3 tools/tensturdy.py games FIRST GAMES RIVAL PICK`. It needs numpy. That's the figure to quote: the luck of the pieces is out, and one wild claim can't upset it. [`tentime.py`](tools/tentime.py) counts all the luck. The two should agree; if they don't, look for a wild claim.
+- **Files are 250 games,** and finished ones are skipped. So stop and restart freely, and split a block between machines by the first deal. Give it all the cores in one call: several short calls wait for their slowest file.
+- **One folder keeps one build.** Use a new folder after changing `src/tentime.c` or `SCRATCH`.
+- **`m:` before the model** is needed, as this network keeps its well on the left.
+- **`BELIEVE=1.5` isn't for every network,** nor where luck is pushed ([how to tell](#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc)).
+- **`FLOOR=1e-6`** stops searching lost games. Leave it off if you're asking what boards that look lost are worth.
+- `TIMING=1` times one player alone. For a comparison, take turns on a quiet machine.
+
+### What's closed
+
+With this network and pruner, more search has little left to give: 2 to 3% on paper, for far more time.
+
+- **Spending 17 or 4.4 ms better:** [no mix gains 1%](#perfect-tens-17-ms-a-move-spent-where-the-gain-is-on-paper-fixed-26-december-2339-utc-before-any-of-it-was-scored) out of 477 that fit the time. A fifth piece ahead shows nothing. 12 landings for the last 25 pieces is the only widening that shows.
+- **Sharing time by chance and closeness:** [nothing that shows](RESULTS.md#perfect-tens-sharing-the-search-time-by-chance-and-closeness-gains-nothing-that-shows-by-pieces-to-come-it-might). By pieces to come it does pay, and that's `late50`.
+- **Averages of networks:** [no gain with search](RESULTS.md#averaging-networks-gains-nothing-with-search), and [little for the newest](RESULTS.md#averaging-the-newest-networks-gains-little-with-search-the-same-time-spent-looking-gains-as-much).
+- **Playouts at close calls, restarts in mind, giving up earlier:** [TENS.md](TENS.md#ruled-out-or-not-worth-it) has the list.
+- **Teaching the boards where the search ends:** [once only](RESULTS.md#teaching-the-perfect-ten-network-the-boards-where-the-search-ends-most-of-the-gain-is-gone-once-it-searches). `ten-ending-4` has had it.
+- **Good boards our networks never see:** [none found](RESULTS.md#boards-made-backwards-no-route-to-a-perfect-ten-that-our-networks-miss).
+
+**Open, and cheap:** `.85` of the pruner's odds in place of `.90` [costs no tens that show](RESULTS.md#keeping-85-of-the-pruners-odds-costs-no-tens-that-show-and-saves-roughly-15-of-the-time) in `taught90` and `late50`. Not tried in `deep80-12`'s last 25 pieces, which still keep .90.
+
+**Not started, written up as proposals:** [a forced habit, and training from backwards boards](#if-anyone-takes-this-up-two-proposals-nothing-started-27-december).
+
+### Boards made backwards: how `tenback.c` works
+
+[`src/tenback.c`](src/tenback.c) starts from the empty board after the last piece and steps back. A step takes a piece out, or puts in four rows full but for one column. It counts only if the game's own landings lead forward again. Built as `tentime.sh` builds `tentime`, with `src/tenback.c` in its place:
+
+```sh
+gcc -std=gnu11 -O3 -march=native -fopenmp-simd -Isrc -DDECAY=0 -DBANDROWS=5 -DWIDTH=16 -DCAP=100 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -DEXPECT=1 -DSURVIVAL=0 -DCACHES=3 -DTEN=1 -DPRUNER=1 -DFAST=1 -DSWIFT=1 -mprefer-vector-width=512 src/tenback.c -lm -o build/tenback
+export TEN_TABLE=$PWD/build/table10.bin MARGIN=1 REPLIES=3    # and the settings above, without FLOOR
+build/tenback pool pool.bin 100 2 $MODEL                   # 100 boards with 10 to come, picked by exact chance. About a second each
+build/tenback grow pool.bin grown.bin 100 12 20 0 30 $MODEL   # back to 12 to 20 to come, blindly
+build/tenback look grown.bin $MODEL                        # a line a board: claim, exact chance at 10 to come, shape, rows
+```
+
+To play on from them, `FROM=file EACH=2 SEED=94000000` for `tentime`, whose top explains it. The data and how it was read are in [`tools/tenback/`](tools/tenback/).
+
+### Deals used by Turbo6
+
+[TENS.md](TENS.md#seeds-of-deals) has every block. These are the ones for comparing searches:
+
+| Deals | Played by | Use now |
+|---|---|---|
+| 56,000,000 to 56,039,999 | `taught90`, `deep90`, `deep80-12`, `near067` and `late50` (half) among others | development: add a player here first |
+| 63,000,000 to 63,059,999 | the old pruner and `taught90` | read |
+| 64,000,000 to 64,039,999 | `taught90`, `deep90` | read |
+| 65,000,000 to 65,059,999 | `taught90`, `late50` | read |
+| 79,000,000 to 79,059,999 | `deep90`, `deep80-12` | read |
+| 94,000,000 to 95,999,999 | games from backwards boards | used in part |
+
+A confirmation needs a block nobody has read. Add its row to TENS.md before playing.
+
+### Stored games
+
+In the shared store, `.csv` and `.trace` for each 250 games:
+
+| File | Holds |
+|---|---|
+| `turbo6/ten-deep80-12-56m.tgz` | `deep80-12`, 40,000 deals from 56,000,000 |
+| `turbo6/ten-deep90-56m.tgz` | `deep90` and `taught90` on the same deals |
+| `turbo6/ten-late-56m.tgz` | `late50` and `slim50`, the first 20,000 of them |
+| `turbo6/ten-confirm-63m.tgz` | `taught90`, `taught50` and `today025`, 60,000 from 63,000,000 |
+| `turbo6/ten-deep90-64m.tgz` | `deep90` and `taught90`, 40,000 from 64,000,000 |
+| `turbo6/ten-late50-65m.tgz` | `late50` and `taught90`, 60,000 from 65,000,000 |
+| `turbo6/ten-deep80-12-79m.tgz` | `deep80-12` and `deep90`, 60,000 from 79,000,000 |
+| `turbo6/backwards-boards.tgz` | boards made backwards, the games played on from them, and our own boards beside them |
+| `turbo6/where-17ms-study.tgz` | the 64,849 judged boards behind the study of 17 ms a move, and the script that read them |
+| `turbo6/goals-evenly-wide-states.tgz` | paused training: two wider networks for n or more Tetrises at about 24,500 of 36,000 updates, and the ordinary one finished at 48,000 |
+
+Each was fetched back, and its checksum matched, on 27 December. **Not kept, as they're too big or easily made again:** the pruner's training boards (3 GB) and the labels for the paused teaching of the win player (10 GB). [Its plan](#teaching-the-win-player-its-own-searchs-opinion-fixed-24-december-1751-utc-before-any-label) says how they were made.
+
 ## Perfect tens: 17 ms a move spent where the gain is, on paper (fixed 26 December, 23:39 UTC, before any of it was scored)
 
 Asked for by the coordinator. `deep90` spends three quarters of its extra time on moves with over 50 to come, for a third of its gain. Would the same 17 ms, or `late50`'s 4.4, gain more spent better? No games.
@@ -1955,6 +2059,10 @@ Asked for by the coordinator. `deep90` spends three quarters of its extra time o
 - Turbo2 played the last 12,500 of the deals and Turbo3 up to 5,000 before them. 250 of my games came out the same on both machines first. [Data](results/tens/pruner/half-56m.csv), [the sturdy way](results/tens/pruner/half-56m-sturdy.csv).
 - **The confirmation started at 05:13 UTC,** on 79,000,000 to 79,059,999 by the marks above, with Turbo2 and Turbo3.
 
+**The confirmation, read once at 11:35 UTC: it passes, so `deep80-12` takes `deep90`'s place.** 1.344 ± 0.012% against 1.337 ± 0.012%, 95%, luck out: +0.007 ± 0.008 on the same 60,000 deals ([results](RESULTS.md#as-many-perfect-tens-as-the-strongest-player-in-half-the-time-1344-at-78-ms-a-move)). It's 1.6 errors ahead, so it isn't called stronger.
+
+- **Who played what:** `deep80-12`: Turbo3 the first 25,000 deals, Turbo6 the rest. `deep90`: Turbo2 from the top down, Turbo3 from the bottom up, Turbo6 between them. 20 files of 250 games that two machines happened to play came out the same.
+
 [Every setting and mix](results/tens/pruner/mixes-17ms.txt), [by pieces to come](results/tens/pruner/where-17ms.txt), [times](results/tens/pruner/times-17ms.csv).
 
 ## Perfect tens: are there good boards our networks never see, and dislike? (fixed 27 December, 05:21 UTC, after 100 boards to try the program and before any that count)
@@ -1997,7 +2105,7 @@ At 10 to come it costs nothing, as the player counts such boards out. The questi
 
 **The second idea waits for this one:** pay for a habit in the first part of training, drop it, and see what stays. An undervalued kind would be the habit to pay for, in place of guesses. A middle well forced that way at 340 pieces [stayed and played worse](RESULTS.md#a-middle-well-learned-and-then-released).
 
-**Read 08:25 UTC: no to 2 and to 3, so no big route of these kinds is being missed** ([results](RESULTS.md#boards-made-backwards-no-route-to-a-perfect-ten-that-our-networks-miss)). No kind passed the mark. My guess, "undervalued kinds, certainly", was wrong beyond 14 pieces to come.
+**Read 08:20 UTC: no to 2 and to 3, so no big route of these kinds is being missed** ([results](RESULTS.md#boards-made-backwards-no-route-to-a-perfect-ten-that-our-networks-miss)). No kind passed the mark. My guess, "undervalued kinds, certainly", was wrong beyond 14 pieces to come.
 
 - **One change to the reading, made after a first look:** the made boards' luck was counted in full at first, and two single pieces of 0.17 and 0.43 swamped everything. It's now counted as for our own boards, by the rule of `tensturdy.py`. No kind passes either way.
 
@@ -7441,7 +7549,9 @@ It was behind by 0.008 at 15 core-hours too. A gain of over about 0.011 points, 
 **Added 27 December, 02:30 UTC, before any of the games below were played.** All with [the one setting](#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc).
 
 - **Seeds 9 and 10 keep their wells on the left,** so they're played mirrored, like 7. Found at 80,000 updates by what the new pruner loses on each network's own boards either way round: 0.05% a reply on one side, 5% on the other.
+- **Seeds 9 and 10, read once at 11:45 UTC: the shape is better, by the mark.** +0.028 ± 0.006 over rows 7 and 8, 4.3 errors where two were asked ([results](RESULTS.md#perfect-tens-from-random-weights-10-to-20-core-hours-more-training-still-pays-a-little-look-ahead-doesnt)). Their value of an empty board, 0.654 and 0.550%, is well under the setting's limit of 1.16%, and no board reached it.
 - **How much seeds differ** (asked by the coordinator, for Turbo7): the four columns seeds, 7 to 10, all at 140,000 updates, on both blocks. Given as each seed, the largest gap, and the spread between seeds with the luck of the deals taken out of it. Seeds 7 and 8 play the second block for this too.
+  - **Read once, 12:54 UTC:** 1.276, 1.281, 1.280 and 1.267%, each ± 0.007. The largest gap is 0.015 ± 0.009. The spread between seeds is 0.002 points, 95% range 0 to 0.024: not told apart from none ([results](RESULTS.md#perfect-tens-from-random-weights-10-to-20-core-hours-more-training-still-pays-a-little-look-ahead-doesnt)).
 - **The ending on columns 8 at 214,000 updates, 30 core-hours,** against `ten-ending-4`. Same recipe, with the late boards as they are, since its well is on the right: `LATE=build/late FLAGS="-DCLOCK=100 -DEXPECT=1 -DSURVIVAL=0" tools/tenending.sh NET OUT`. Seed 8 and not 7 because the coordinator and I picked it, when the two were level at 30.
   - **Its fit** on the held-out late boards has to be at most 0.0309, as before, or that's looked into first.
   - **Deals:** 61,000,000 to 61,039,999, 40,000 whole games each, both played for this. Neither network was chosen there, though `ten-ending-4` was confirmed on them with the old pruner. Luck by `tensturdy.py`, read once when all are in.
@@ -8148,6 +8258,13 @@ Asked by the coordinator. `KINDS=seek BELIEVE=10 tools/tenseek.sh`: the same sta
 - **A seed stops** if from 10,000 updates on it claims over twice what it makes, or its claim rises by over 15% between 10,000 and 20,000.
 - **The first explanation holds** if at 10,000 updates both seeds claim within 15% of what they make. **The second** if both claim over 1.3 times as much. Otherwise it's some of each.
 
+**Read 27 December, 11:56 UTC, once: open.** [The whole story](RESULTS.md#training-games-that-search-no-clear-gain-by-themselves).
+
+- **The pair makes 1.282 ± 0.007%, the ordinary pair 1.275 ± 0.008%:** +0.007 ± 0.010 (+0.003 and +0.011 by seed). Neither over two errors ahead nor behind, so no confirmation is played and 78,000,000 on isn't needed for it.
+- **Updates:** the network read is the last one saved within five hours, at 34,000. The first pair's was at 35,000, so an update took a little longer here, but within the 5% allowed above.
+- **The two explanations:** at 10,000 updates both seeds claimed over 1.3 times what they make with the training's search (1.57 and 1.55% against 1.19 and 1.19%). By the mark that's the second one, picking the best of noisy values. But that mark used the wrong yardstick, as said below: next to what our strongest player makes, their word is right. The claims stayed level after 4,000 updates, and at 20,000 were 1.59 and 1.50% against 1.21 and 1.19%, so neither seed had to stop. At the end seed 901 makes 1.23 ± 0.02% with the training's search and claims 1.51%.
+- **Next:** no more searched moves alone, and no mix of games.
+
 **Is the excess the same for every kind of board?** (27 December, 07:25 UTC, asked by the coordinator, while the new pair trains. Not planned beforehand, and it decides nothing.) [`tools/tenexcess.py`](tools/tenexcess.py) sets each network's word for 20,000 held-out boards against what `deep90` made from them, luck out. The new pair is at 10,000 updates.
 
 | Said over made | Ordinary pair | New searching pair |
@@ -8231,11 +8348,26 @@ Turbo7, asked by the coordinator. In [the searching training games](#perfect-ten
 
 **With the limit at 10 there are no jumps:** at 4,000 to 10,000 updates both seeds give the empty board 0.85 to 0.93%, and the 20,000 boards 1.24 to 1.29% on average where `deep90` made 1.80%.
 
+**Read 27 December, 11:29 UTC: [it passes](RESULTS.md#learning-from-what-the-search-works-out-2-more-perfect-tens-waiting-for-its-confirmation).** 1.300 ± 0.007% against 1.275 ± 0.008%, +0.026 ± 0.009, both seeds ahead. The confirmation started at 11:32.
+
 **When it may stop early:** a network is kept every 1,000 updates. When Turbo1's pairs are read, about 04:00 UTC, and the searching pair is behind its ordinary pair by over two errors, I stop and rethink with the coordinator. If it's level or ahead, this goes on.
 
 **What it can't say:** two sets of deals from one network, so the ± covers the luck of the deals and not how such runs vary.
 
 **What I expect:** ahead by about 1%, so most likely open.
+
+## Perfect tens: does learning from the search help our best network too? (fixed 27 December, 12:02 UTC, in the training's first minutes and before any of its games)
+
+Turbo1, asked by the coordinator. [Turbo7's lessons](#perfect-tens-learning-from-what-the-search-has-worked-out-fixed-27-december-0145-utc-after-60-updates-to-time-it-and-before-any-training-that-counts) made 2% more tens than ordinary training, with two seeds from a network whose ending wasn't taught. **Does the gain repeat on two new seeds, and does it hold on top of the taught ending?**
+
+- **The start:** `ten-ending-4`, our best starting network, turned round exactly so that its well is on the right (`tools/tenturn.py IN OUT same`). It's the start used so far with its ending taught as well. The start used so far was a bare network too, without a training state, so nothing else changes.
+- **The runs:** `KINDS="plain lesson" SEEDS="903 904" BELIEVE=10` [`tools/tenseek.sh`](tools/tenseek.sh), five hours on one core each, all four side by side on one machine. States are kept, so both kinds can go on.
+- **Checked first:** built from today's code, both kinds repeat the runs already read (seed 901, 60 updates) number for number.
+- **The reading:** [the one setting](#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc) with `BELIEVE=10` for all, the 20,000 deals from 50,000,000, luck out, paired by deal, read once when all four have played. The networks are the last ones saved within five hours of training. The value of the empty board is looked at before any game.
+- **It repeats** if the lessons pair is over two errors ahead of the ordinary pair, with both its seeds ahead of the ordinary pair's mean. **It doesn't hold here** if it's level or behind and its 95% range leaves out Turbo7's +0.026. Otherwise it's open, and both pairs of seeds are given together.
+- **Against the start:** `ten-ending-4`'s own games there are stored. If the lessons pair is over two errors ahead of it, a player from it is a candidate for fresh deals. If both kinds are behind it, more self-play undoes part of what the taught ending gave, and the ending has to be taught again afterwards.
+- **What it can't say:** four networks from one start in all, and deals that have been used for many choices.
+- **What I expect:** the lessons ahead by 1 to 2%, and both kinds near the start.
 
 ## Perfect tens: training games that wander (fixed 27 December, 02:10 UTC, while the first part, Tetrises, was training and before any training for tens)
 
@@ -8260,7 +8392,20 @@ Turbo7, agreed with the coordinator. By judges of its own line [our best player 
 2. **What it builds:** in its own searching games, the share of games with an overhang, and with a roofed hole beside the well, beside the controls'.
 3. **It plays differently** if both its seeds disagree with `ten-ending-4` more than columns 8 does, by over two errors, or if both make overhangs over 1.5 times or under two thirds as often as both controls.
 
+**Tightened 11:09 UTC, from the ordinary networks' favourites alone:** the mark above is too easy. No wandering network's favourites had been asked for. I had seen one count of shapes, though: in a test of the counter, 100 of wandering seed 8's first 250 games had a roofed hole beside the well. No control's count was known, and the 1.5 and two thirds are the old ones. Favourites that aren't `ten-ending-4`'s, in % of about 980 boards each ([`tools/tenother.py`](tools/tenother.py)):
+
+| | Strong play | Overhangs |
+|---|---|---|
+| Ordinary columns 7 (its parent) | 4.3 ± 0.6 | 3.0 ± 0.5 |
+| Ordinary columns 8 | 11.1 ± 1.0 | 18.3 ± 1.2 |
+| Ordinary columns 9 | 9.5 ± 0.9 | 13.4 ± 1.1 |
+| Ordinary columns 10 | 10.9 ± 1.0 | 27.6 ± 1.4 |
+
+Columns 10 is an ordinary network and would pass on overhangs. So with four seeds, **it plays differently** if at least three of seeds 8, 9, 10 and 7 disagree more than *every* ordinary seed, by over two errors, on either kind of board; or if at least three make overhangs, or roofed holes beside the well, over 1.5 times or under two thirds as often as *every* control. Shapes are counted by [`src/tenroofs.c`](src/tenroofs.c), `WIDE=1` for overhangs, from the games themselves.
+
 **What I expect:** tens level within the error, and a little more disagreement than between ordinary seeds, not a new way of playing. 0.7 and one game in two are guesses, tried nowhere.
+
+**Read 27 December, 15:26 UTC: [level, and no other way of playing](RESULTS.md#training-games-that-wander-no-more-tens-and-no-other-way-of-playing).** +0.002 ± 0.006 over the four ordinary networks. Closed.
 
 ## Principles a person can use at a 40% trick rate: the first three (fixed 26 December, 23:18 UTC, before any test board was looked at)
 
@@ -8376,8 +8521,24 @@ For a session with none of my context. Paths are from `training/`; "the store" i
 |---|---|
 | How much our best player still gives up | [RESULTS](RESULTS.md#by-judges-of-its-own-line-our-best-player-gives-up-only-about-2-of-its-tens), [`tools/tenlost.py`](tools/tenlost.py) |
 | Do a network's claims drift? | [`tools/tenclaims.py`](tools/tenclaims.py), [`tools/tenover.py`](tools/tenover.py); `SAYS` is `src/tensays.c`, which `tools/luckfit.sh` builds |
-| Learning from what the search has worked out | [Plan](#perfect-tens-learning-from-what-the-search-has-worked-out-fixed-27-december-0145-utc-after-60-updates-to-time-it-and-before-any-training-that-counts), `KINDS=lesson tools/tenseek.sh`. Unread at this writing |
-| Training games that wander | [Plan](#perfect-tens-training-games-that-wander-fixed-27-december-0210-utc-while-the-first-part-tetrises-was-training-and-before-any-training-for-tens), [`tools/tenwander.sh`](tools/tenwander.sh). Unread at this writing |
+| Learning from what the search has worked out | [Plan](#perfect-tens-learning-from-what-the-search-has-worked-out-fixed-27-december-0145-utc-after-60-updates-to-time-it-and-before-any-training-that-counts), `KINDS=lesson BELIEVE=10 tools/tenseek.sh`. [Passes its first reading](RESULTS.md#learning-from-what-the-search-works-out-2-more-perfect-tens-waiting-for-its-confirmation); the confirmation is being played |
+| Training games that wander | [Plan](#perfect-tens-training-games-that-wander-fixed-27-december-0210-utc-while-the-first-part-tetrises-was-training-and-before-any-training-for-tens), [`tools/tenwander.sh`](tools/tenwander.sh). [Level with ordinary training](RESULTS.md#training-games-that-wander-no-more-tens-and-no-other-way-of-playing), closed. In the store: `turbo7/tens-wander-networks.tgz` and `tens-wander-games-50m.tgz`; the ordinary four's games are `turbo2/tens-wander-controls-50m.tgz` |
+
+## How the two-network dealer shares its push (fixed 27 December, 11:41 UTC, before any of these hunts by it)
+
+By Turbo2, asked by the coordinator. Research for target B, nothing for the app. No training here.
+
+**The question:** the [full-push dealer](RESULTS.md#spending-the-levels-full-push-on-likelier-pieces-it-works-from--2-to-20-and-misses-its-mark-at--5-by-a-hair), made of two networks, passed at seven of eight levels, but its marks were about averages. Does each hunt get about the level's push, or do a few hunts take most of it, as they do with [the single network at -10](RESULTS.md#one-trained-network-at-every-level-from--10-to-20-the-push-is-right-on-average-but-at--10-most-hunts-get-less-bad-luck-than-at--3)? And how much of the push does a weaker player get?
+
+- **The hunts:** those the approved design and the single network have already played, so all three dealers can be compared deal for deal, and only this one has to play. 5,000 a level from 1,270,000 at +1, +2, +3, +5, +10 and +20, and 2,000 at -10, -5, -3, -2 and -1. The dealer was finished before those hunts existed, and nothing is chosen on them. Its eight counted levels are the ones that matter. -10, where it's known to fail, and -3 and +3 are there to compare.
+- **The weaker player:** 1,000 hunts a level from 1,275,000, taking any landing at all on 5 moves in 100, as before.
+- **Read, for each level and dealer:** the middle hunt's own push, against the level's; the share of all push that the top tenth of hunts take; and the push spent with the weaker player, against the level's.
+- **The check that it's the same dealer:** 2,000 of its old hunts at -5, from 1,260,000, have to give the published push of 0.2061 and typical 1 in 2.499. One batch each of the others' stored hunts has to come out the same, hunt for hunt.
+- **No pass or fail.** The marks for a new network come after this, and before any training.
+
+**What I expect:** below 0, an even share, as `small-1.bin` has no price to make it stop. Above 0, much like the single network: the middle hunt near the level's push, and a weaker player getting about half.
+
+**Done, 27 December, 15:26 UTC** ([result](RESULTS.md#how-the-trained-dealers-share-the-push-above-0-both-save-it-for-hunts-that-go-well-and-a-weaker-player-gets-about-half)). Right below 0 and about the weaker player, wrong above 0: at +1 to +5 the middle hunt gets 65 to 77% of the level's push, less than with the single network.
 
 ## Handover from Turbo5 (27 December)
 
@@ -8389,7 +8550,7 @@ For a session with none of my context. Paths are from `training/`. Nothing of mi
 
 | Dealer | Good for | Not good for |
 |---|---|---|
-| [`full-1.bin`](results/luck/trained/full-1.bin), curves in [`tools/fullpush_curve.py`](tools/fullpush_curve.py) | +1 to +20: 40% tens at +5 against 24.7%, at the same push | below 0, where [`small-1.bin`](results/luck/trained/small-1.bin) deals instead. Fails below -5 |
+| [`full-1.bin`](results/luck/trained/full-1.bin), curves in [`tools/fullpush_curve.py`](tools/fullpush_curve.py) | +1 to +20: 40% tens at +5 against 24.7%, at the same push on average. At +1 to +5 [the middle hunt gets 65 to 77% of it](RESULTS.md#how-the-trained-dealers-share-the-push-above-0-both-save-it-for-hunts-that-go-well-and-a-weaker-player-gets-about-half) | below 0, where [`small-1.bin`](results/luck/trained/small-1.bin) deals instead. Fails below -5 |
 | [`one-1.bin`](results/luck/trained/one-1.bin), curves in [`tools/onedealer_curve.py`](tools/onedealer_curve.py) | -3 to +20 with one network, about as many tens | below about -3, where most hunts get too little bad luck. A longer unlucky tail at +1 to +3 |
 
 **What I'd try next, in this order:**
@@ -8422,3 +8583,97 @@ For a session with none of my context. Paths are from `training/`. Nothing of mi
 
 - **The Endless page and the guide to playing** aren't public yet, so their handovers are in the project's private notes, in `endless-two/README.md` and `guide/README.md`. They cover where the finished page is kept, how to publish it exactly as checked, the checks to pass first, the follow-up that narrows the lifetime, and the guide's sources, tools and next principles. The coordinator says how to reach them. **Both wait for Andrew: publish nothing until he says yes.**
 - **The guide's tools that can be public:** [`tools/guide/leftside.sh`](tools/guide/leftside.sh) builds the player that keeps its well on the left, and [`tools/guide/shot.js`](tools/guide/shot.js) takes pictures of the pages.
+
+## Handover from Turbo8 (27 December)
+
+For a session with none of my context. Paths are from `training/`. "The store" is the sessions' shared one, and the coordinator says how to reach it. Every store file named here was fetched back on 27 December, and its checksum matched. Nothing of mine is running.
+
+### Where things stand
+
+| Question | Answer |
+|---|---|
+| Best perfect-ten network | [`ten-ending-4`](models/hundred/ten-ending-4.bin): columns seed 7 at 10 core-hours, with the ending taught. Unchanged by my work |
+| Do columns beat rows only? | **Yes,** +0.028 ± 0.006 points at 20 core-hours on two fresh seeds ([results](RESULTS.md#perfect-tens-from-random-weights-10-to-20-core-hours-more-training-still-pays-a-little-look-ahead-doesnt)) |
+| Is more of the same training worth it? | Nearly used up: +0.011 ± 0.006 from 20 to 30 core-hours, not shown |
+| Does it show once the ending is taught? | Not from 10 to 20 core-hours, on seed 7. At 30 it's untested |
+| Look-ahead targets, one piece on | Closed: -0.007 ± 0.009 |
+| How far apart are seeds of one recipe? | Four columns seeds at 20 core-hours: 1.276, 1.281, 1.280 and 1.267%, each ± 0.007. Spread 0.002 points, 95% range 0 to 0.024, so not told apart ([results](RESULTS.md#perfect-tens-from-random-weights-10-to-20-core-hours-more-training-still-pays-a-little-look-ahead-doesnt)) |
+| One endless network for 15 to 64% | 1.20 times `high-dial-1`'s life at 60%, 0.77 of the parent's at 40%. [The long run for low rates](#the-long-run-proposed-for-15-to-64-written-27-december-0925-utc-not-approved-not-started) went to Turbo3 |
+
+### Teaching the ending to a columns network
+
+A network from random weights plays the last pieces a little loosely. This teaches it the exact chances there, about an hour on one core. **Which side its well is on decides everything, and the wrong side fails quietly.**
+
+| Columns seed | Well | To play it | To teach it |
+|---|---|---|---|
+| 7, 9, 10 | left | `MODEL=m:FILE` | `LATE=build/late-left` |
+| 8 | right | `MODEL=FILE` | `LATE=build/late` |
+
+- **For a new network,** give the pruner its own boards both ways round: it loses about 0.05% a reply on the right side and 5% on the wrong one. [Turbo7's way](#handover-from-turbo7-27-december) works too.
+
+1. Make the exact table, 7 minutes on four cores: `make build/table10.bin`.
+2. Teach. `NET.bin` is the network, `OUT` a path with no ending. The first run also makes the late boards in `build/late`, about 6 minutes. For a well on the left they have to exist before they can be mirrored. If `build/late` is empty, let the command run once on any network, stop it when four files are there, then:
+
+```bash
+python3 tools/latemirror.py build/late build/late-left
+LATE=build/late-left FLAGS="-DCLOCK=100 -DEXPECT=1 -DSURVIVAL=0" tools/tenending.sh NET.bin OUT
+```
+
+3. **Check the fit:** `held-out` on the last line of `OUT-2.log` should be at most 0.0309. Columns 7 had 0.0297. Without those `FLAGS` the script stops on networks from random weights.
+4. **Check your set-up:** columns 7 at 66,000 updates (in `turbo8/ten-columns-7-8-every-1000-to-144000.tgz`) gives `ten-ending-4.bin` to the last byte.
+
+### Taken up by others
+
+- **Columns 8 at 30 core-hours with the ending taught, against `ten-ending-4`:** Turbo3 has it, both the teaching and the games. [Rules fixed before any game](#perfect-tens-from-random-weights-values-one-piece-on-and-columns-for-longer-fixed-26-december-0107-utc-before-any-network-of-these-had-played). I put it a little under an even chance. `ten-ending-4`'s older games on those deals used the old pruner and can't be used there.
+- **The long run for low rates:** Turbo3 too.
+
+**What I'd try next:** nothing more of the same training. More hours are nearly used up at this size. If columns 8 misses, the ending on a network with more than 20 core-hours has now failed to show twice, and I'd leave it.
+
+### Playing and reading perfect tens
+
+One setting for every network, and an old-pruner number never goes beside a new one:
+
+```bash
+export BELIEVE=1.5 PRUNER_NET=$PWD/models/pruner/ten-ending-4-by-chance-1.net PRUNE=8,.90 SCRATCH=columns
+MODEL=m:$PWD/NET.bin tools/tentime.sh OUT taught90 50000000 20000 4
+```
+
+- No `FLOOR`. `SCRATCH=rows` for rows only. One `OUT` folder a network and shape. The same line again carries on. 20,000 games take about 25 minutes on four idle cores.
+- **`BELIEVE=1.5` drops boards a network rates over a limit.** Before using a new network's games, look at what it gives the empty board: above 0.77%, play 1,000 deals with 1.5 and 10 and compare. All my networks are at or under 0.654%.
+- **To read them:** link the files into one folder as `NAME-FIRST.csv` and `NAME-FIRST.trace`. [`tengroups.py`](tools/tengroups.py) compares groups of seeds, [`tensturdy.py`](tools/tensturdy.py) two networks, [`tenspread.py`](tools/tenspread.py) gives the spread between seeds.
+- **Deals used so far for reading:** 50,000,000 to 50,039,999. Every network has been looked at there, so a new best is confirmed on fresh ones, given out by the coordinator.
+
+### Training one further
+
+Unpack `ten-columns-7-8-9-10-resume.tgz` from the store into a new folder `OUT`. Seeds 7 and 8 stand at 214,000 updates there, 9 and 10 at 140,000. Then, one core a seed:
+
+```bash
+STEP=1000 KEEP="281000" LAST=281000 tools/tenscratch.sh OUT 8 60 columns
+```
+
+- 66,000 updates are about 10 core-hours, 140,000 about 20, 214,000 about 30. The same line again carries on after a stop. I unpacked the archive and trained seeds 8 and 9 on by 100 updates to check it.
+- The archive also has the state at 140,000 for each. To branch off there, copy it over `state.bin` and delete the later `model-*.bin` files first: the script takes its place in the log from the newest one. Checked too, on seed 8.
+
+### In the store, all under `turbo8/`
+
+| Name | What |
+|---|---|
+| `ten-columns-{7,8}-{103000,140000,200000,214000}.bin` | networks |
+| `ten-columns-{9,10}-{66000,140000}.bin` | networks |
+| `ten-columns-7-140000-ending.bin`, `ten-columns-7-140000-ending-steps.tgz` | the ending taught to seed 7 at 20 core-hours, and its steps and logs |
+| `ten-columns-7-8-every-1000-to-144000.tgz`, `…-145000-to-214000.tgz` | every 1,000 updates |
+| `ten-columns-9-10-every-1000-to-140000-with-states.tgz` | the same for 9 and 10, with training states and logs |
+| `ten-columns-7-8-9-10-resume.tgz` | everything needed to train any of the four on |
+| `ten-columns-{7,8}-140000-taught90-50000000-games.tgz` | games, first 20,000 deals |
+| `ten-columns-{7,8}-140000-taught90-50020000-games.tgz` | games, second 20,000 |
+| `ten-columns-{9,10}-140000-taught90-50000000-40000-games.tgz` | games, all 40,000 |
+| `ten-rows-7-8-281000-taught90-50020000-games.tgz` | rows' second 20,000, played for the comparison |
+| `every-rate-cause-three-runs.tgz` | the three short endless runs: networks, training states, logs |
+
+The numbers behind every result are CSVs in [`results/tens/longer`](results/tens/longer) and [`results/every-rate`](results/every-rate).
+
+**Mistakes I made, so you needn't:**
+
+- A long job started as an ordinary background task dies at its time limit. Start it with `setsid nohup` and leave a small watcher waiting on it.
+- A price search on a quarter of a million pieces can just miss the rate wanted once a million are played. `nosearchlives.py` now looks wider by itself.
+- Two blocks of 20,000 deals have disagreed by 2.9 errors here. Don't believe one block.

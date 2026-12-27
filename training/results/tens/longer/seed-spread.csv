@@ -1,0 +1,37 @@
+deals,what,percent_points,se
+both,cols7h20,1.2759,0.0068
+both,cols8h20,1.2812,0.0070
+both,cols9h20,1.2795,0.0067
+both,cols10h20,1.2666,0.0068
+both,largest gap (cols8h20 less cols10h20),0.0146,0.0089
+both,spread seen between means,0.0065,
+both,spread the deals alone would give,0.0063,
+both,spread between seeds,0.0018,
+both,spread between seeds: low end of 95% range,0.0000,
+both,spread between seeds: high end of 95% range,0.0236,
+both,chi-square on 3 of no difference between seeds,3.2,
+both,chance of that or more,0.3526,
+first,cols7h20,1.2670,0.0096
+first,cols8h20,1.2674,0.0098
+first,cols9h20,1.2581,0.0094
+first,cols10h20,1.2570,0.0095
+first,largest gap (cols8h20 less cols10h20),0.0104,0.0124
+first,spread seen between means,0.0056,
+first,spread the deals alone would give,0.0088,
+first,spread between seeds,0.0000,
+first,spread between seeds: low end of 95% range,0.0000,
+first,spread between seeds: high end of 95% range,0.0190,
+first,chi-square on 3 of no difference between seeds,1.2,
+first,chance of that or more,0.7495,
+second,cols7h20,1.2846,0.0096
+second,cols8h20,1.2949,0.0101
+second,cols9h20,1.3007,0.0095
+second,cols10h20,1.2762,0.0098
+second,largest gap (cols9h20 less cols10h20),0.0246,0.0126
+second,spread seen between means,0.0109,
+second,spread the deals alone would give,0.0089,
+second,spread between seeds,0.0062,
+second,spread between seeds: low end of 95% range,0.0000,
+second,spread between seeds: high end of 95% range,0.0399,
+second,chi-square on 3 of no difference between seeds,4.5,
+second,chance of that or more,0.2136,

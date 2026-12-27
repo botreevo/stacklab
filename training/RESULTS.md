@@ -9591,8 +9591,8 @@ Played, 1,000 hunts each on deals 630,000 on:
 | +20 | 1.004 | 1.010 | 276 | 194 | 1,110 | 1,940 | 99.1% | 98.0% | -1.1 ± 0.2 |
 
 - **How:** above 0 the dealer ([`full-1.bin`](results/luck/trained/full-1.bin), 1,117 weights) pays a price for unlikely pieces and starts each hunt with a purse no hunt can overspend. The price falls smoothly as the level rises, 0.19 / (1 + (level/15.7)^3), and the purse is set so that hunts spend the level's push on average.
-- **+10 is a tie on the typical hunt,** 90.9 ± 1.5 against 90.8 ± 2.4, but the rare extremes are far rarer: 1 in 314 against 1 in 2,440 for one hunt in 20.
-- **The extremes are less likely at +1, +2, +20 and -5.** The marks were only about the typical hunt.
+- **+10 is a tie on the typical hunt,** 90.9 ± 1.5 against 90.8 ± 2.4, but the tail is much better: one hunt in 20 is past 1 in 314, against 1 in 2,440.
+- **It gets worse in the tail at +1, +2, +20 and -5:** there, the most unlikely hunt in 20 has less likely pieces than the approved design's. The marks were only about the typical hunt.
 - **Below 0 another network deals:** [`small-1.bin`](results/luck/trained/small-1.bin), with no price. Once a ten is out of reach nothing more is worth paying for, so a price leaves the push unspent there. Both purses go smoothly to nothing at 0, so there's no jump, but it isn't one network for every level.
 - **It doesn't work below -5.** At -10, in a check beforehand, it spent 27% too much on pieces 1 in 1,300. The purse curve was fitted only down to -5.
 - **The misses:** at -5 the push is 3.01% under. In the last check -3, which isn't one of the levels counted, was 4.6% under. The purse there could be raised, but that would need new hunts.

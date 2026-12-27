@@ -7699,6 +7699,33 @@ If it passes at some levels only, I list which. If no price passes, the curve of
 
 **Done, 27 December: no price passes, as expected.** At 0.1: 39.8 ± 0.6% at +5 and 87.2 ± 0.4% at +10, against 24.0 and 79.0%. But typical hunts at +10 are 1 in 139 against 90, and +20 is 2.7 ± 0.3 points behind. The levels below zero weren't played, because the job reached its time limit. [Results](RESULTS.md#a-trained-dealer-with-a-price-on-unlikely-luck-more-tens-at-2-to-10-but-no-price-beats-the-approved-design-everywhere).
 
+## A dealer that spends the level's full push on the least unlikely pieces (fixed 27 December, 01:35 UTC, before any hunt by it)
+
+By Turbo5, asked by the coordinator, with notes from Turbo7. Research for target B, nothing for the app.
+
+**The question:** a level is its push, 0.0425 x level, spent in full. At the push of the approved design, how much less unlikely can the pieces be, and how many more tens? The [priced dealer](#a-trained-dealer-with-a-price-on-unlikely-luck-fixed-26-december-2005-utc-before-any-hunt-by-it) left push unspent: 0.743 of 0.85 at +20 and 0.026 of 0.0425 at +1, at a price of 0.1. Push is the root of the mean square of x over all deals played, as in every table so far.
+
+- **Two dials, one of them solved for.** The dealer takes a purse, which no hunt can overspend, and a price on unlikely pieces. A purse alone (`small-1`) spends nearly all of it on very unlikely pieces. A price alone, with a purse too large to matter, spends whatever the price calls for on the likeliest ones. For each price there's a purse that makes hunts spend the level's push on average, up to the price where even a boundless purse spends too little.
+- **The rule to find:** a price that falls smoothly as the level rises, and the purse, rising smoothly, that spends the push at that price. Nothing else depends on the level, and at 0 there's nothing to spend.
+- **No new training to begin with.** [`priced-1.bin`](results/luck/trained/priced-1.bin) learned prices from 0.01 to 1 and purses up to about level 22's. If the rule wants larger ones, it trains again on them.
+
+**First look,** 500 of the usual development hunts a cell from 610,000 on: levels -5, -2, -1, +1, +2, +5, +10 and +20, a grid of prices and purses. That gives, at each level, the line of price and purse that spends the push, and along it the typical 1 in N and the tens. From it I choose one smooth price curve: the lowest price whose typical 1 in N is at or below the approved design's at every level. The purse curve follows.
+
+**Then a check of the curves** on 2,000 new hunts a level from 1,250,000 on, also at levels between those of the grid (-3, +3, +7, +14). The purse may be adjusted once, and is checked again on new hunts from 1,255,000.
+
+**The count that matters:** 5,000 new hunts a level from 1,260,000 on at +1, +2, +5, +10 and +20, and 2,000 at -1, -2 and -5, played once, with the approved design on the same hunts, the same player and the same simulator.
+
+**It passes** if, at every one of those levels:
+
+- the push is within 3% of 0.0425 x level, or within two errors of it;
+- the typical 1 in N is no higher than the approved design's. Within one error of the median counts as level.
+
+And both curves must be smooth, with tens rising from each level to the next. If a level fails, I name it.
+
+**Reported, and not a mark:** tens against the approved design's, paired by hunt; the 95th percentile of 1 in N and its mean ln; the best piece's odds in the strongest deal.
+
+**What I expect:** a pass, with more tens than the approved design up to +5 and about as many or a few points fewer at +10 and +20. A rule with no purse has already come close to this: [at the approved design's push](RESULTS.md#a-limit-on-how-unlikely-a-hunt-is-against-the-same-push) it made 30% at +5 and 69% at +10 with likelier pieces at every level.
+
 ## Perfect tens: training games that search (fixed 26 December, 21:33 UTC, in the training's first minutes and before any game that counts)
 
 Turbo1, asked by the coordinator. The networks learn from games played without search, which make about 0.8% tens, and are used in a search that makes 1.26%. So they mostly see the boards of a weaker player. **Does a network that trains on a searching player's boards make more tens with search?**

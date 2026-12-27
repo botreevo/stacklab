@@ -7671,6 +7671,9 @@ Turbo3, asked by the coordinator. The larger rows pair lost 0.003 ± 0.003 point
 - **What's answered, for each player:** the share of time saved, and the tens lost. *It counts as costing nothing that shows* if .85 is at most one error behind. Over one error behind, the loss is given beside what the same time buys elsewhere, and Turbo6 judges it.
 - **What I expect:** 10 to 15% of the time saved, for 0.003 points or so. An error should be about 0.004, as the same network makes nearly the same moves.
 - **More rounds of time, and a helper** (27 December, 01:45 UTC, after the three rounds of times and all of `taught85`'s games were read, before any of `late50`'s or `late50-85`'s games were). In the third round `taught85` was slower than `taught90` (4.69 ms against 4.32), after being 12% and 10% faster in the first two on the same deals and moves, so something else on the machine probably slowed it. Three more rounds of `taught90` and `taught85` are timed once the games are done and cores 0 and 1 are free. All six rounds count, the odd one included, and the median of the six ratios goes beside the average. Turbo2 plays all of `late50-85`, and `late50` from 50,015,000, on three spare cores. Turbo3 plays the rest of `late50`.
+- **Times with the floor too** (27 December, 03:51 UTC, after all the games and times above were read, before any of these times). `late50` took 14.7 ms here against [4.4 ms](RESULTS.md#the-best-quick-player-1319-at-44-ms-a-move) in Turbo6's times. Those have `FLOOR=1e-6`, which doesn't search lost games, and these don't. So the time saved here may be mostly time spent on lost games. All four are timed again with `FLOOR=1e-6`, three rounds by turns on the same 200 deals. That's the time the player anyone uses would save, so it's the one to go by. The tens stay as they are, without the floor.
+  - **Ten rounds, not three** (04:01 UTC, after ten of the twelve times). The same player took anything from 2.1 to 3.6 ms in different rounds on the same moves, so three can't settle 10%. The figure is each player's median over the ten rounds of its average move, the first three included, and the fastest round of each goes beside it.
+- **Answered (27 December, 04:32 UTC): it costs nothing that shows, for either player.** `taught85` less `taught90` is +0.004 ± 0.004 points, and `late50-85` less `late50` is +0.002 ± 0.005. It saves roughly 15% of the time, though the times are too noisy to say closer. [The result](RESULTS.md#keeping-85-of-the-pruners-odds-costs-no-tens-that-show-and-saves-roughly-15-of-the-time).
 
 ## Does the larger rows-only network keep getting better with twice the training? (fixed 26 December, 21:57 UTC, before any of this training)
 
@@ -7824,6 +7827,54 @@ And both curves must be smooth, with tens rising from each level to the next. If
 - **Purse above 0:** the level's own, 100 x (0.0425 x level)^2, times (1 + 1.186 / (1 + level/5.54)^2.3)^2.
 - **Below 0** the price is a constant near nothing, and the purse is still being set. At 0 the purse is empty from either side, so the deal goes smoothly to an even one.
 
+**The first check, 02:38 UTC,** on 2,000 new hunts a level from 1,250,000: push within 4% of the level's at all eight levels above 0, 96% at +5 and 97% at +7 the furthest off. The typical 1 in N was 87 at +10 and under the approved design's elsewhere.
+
+**The one adjustment, 03:07 UTC, before the second check.**
+
+- **Purse above 0:** (1 + 1.119 / (1 + level/5.75)^2.25)^2 times the level's own. The price stays.
+- **Below 0 there's no price, and [`small-1.bin`](results/luck/trained/small-1.bin) deals.** A price near nothing is all that spends the push there, and at -5 `full-1.bin` and two networks with more practice below 0 came out no likelier than the approved design at the same push: 1.02 mean ln each. `small-1.bin`, trained without a price, comes out 7% lower. Its purse is the level's own times (1.05 - 0.15 x level^4 / (level^4 + 100))^2.
+- **Two networks, no jump:** both purses go smoothly to nothing at 0, where the deal is even. But it's no longer one network for every level.
+- The second check is on 1,255,000 to 1,256,999, also at -3 and -10. After it nothing changes.
+
+**The second check, 03:17 UTC.** From -5 to +20 the push is within 3% of the level's, but for -3 at 95.4%. The typical 1 in N at +10 is 93 ± 2, as close to the approved design's 90 ± 2 as a tie gets, and well under it elsewhere. **At -10 the rule is no good:** it spends 27% too much on pieces 1 in 1,300. The purse curve was only fitted down to -5, so nothing here holds below that. Nothing is changed, and the count that matters starts now.
+
+**Done, 27 December, 03:53 UTC: it passes at seven of the eight levels.** At -5 the push is 96.99% of the level's, just outside the 3%. [Results](RESULTS.md#spending-the-levels-full-push-on-likelier-pieces-it-works-from--2-to-20-and-misses-its-mark-at--5-by-a-hair).
+
+## One network that deals at every level from -10 to +20 (fixed 27 December, 04:20 UTC, before any training)
+
+By Turbo5, asked by the coordinator. Research for target B, nothing for the app. [The full-push dealer](#a-dealer-that-spends-the-levels-full-push-on-the-least-unlikely-pieces-fixed-27-december-0135-utc-before-any-hunt-by-it) needed two networks and failed at -10. **Can one trained network spend the full push at every level from -10 to +20, on pieces no less likely than the approved design's?**
+
+**Why it failed below 0,** from 1,000 development hunts a cell. At -10 the approved design's typical hunt is 1 in 12. `small-1.bin` spending 97% of the push came to 1 in 64.
+
+- At -10 a hunt lasts about 45 deals, and by then the chance of a ten is nearly nothing.
+- `small-1.bin` pays no attention to how unlikely its pieces are, and a price fixed for the whole hunt soon outweighs what's left to lose. So one overpays and the other stops spending.
+
+**What changes: below 0 the price is a share of the chance the board still has.** Above 0 a hunt has a whole ten to gain, so the price stays as it is. Below 0 it has only its present chance to lose, so that's what the price is measured against. A deal with a price that high mostly holds back the best pieces, which is cheap in unlikeliness, where `small-1.bin` pushes the worst one.
+
+- **The rule:** the level sets a price and a starting purse, both smooth curves of the level. One network says what boards are worth on both sides of 0. At 0 the purse is empty and the deal is even.
+- **Training:** [`src/dealptrain.c`](src/dealptrain.c) on the 32,000 practice hunts there are, then again with 8,000 of its own at random levels and prices from 3,120,000 on. A third round if it isn't settled.
+- **Choosing the curves:** 1,000 development hunts a cell from 610,000 on. Where the typical hunt and the unlucky tail pull against each other, I choose the price that keeps both marks, and show the tradeoff at +1, +2 and +20.
+- **Checks:** 2,000 new hunts a level from 1,265,000 on. The curves may be adjusted once, then checked again from 1,267,000 on.
+
+**The count that matters:** new hunts from 1,270,000 on, played once, with the approved design on the same hunts, the same player and search. 5,000 at +1, +2, +3, +5, +10 and +20, and 2,000 at -10, -5, -3, -2 and -1.
+
+**It passes** if, at every one of those eleven levels:
+
+1. **Push:** within 3% of 0.0425 x level.
+2. **The typical hunt:** its 1 in N is no higher than the approved design's. Within one error of the difference counts as level.
+3. **The unlucky tail:** the 1 in N that one hunt in 20 is past is at most **1.25 times** the approved design's.
+4. **No jumps:** both curves are smooth, nothing switches at a level, and at -7, -0.5, +0.5 and +7 (2,000 hunts each) the push is within 3% too, or within two errors at +-0.5, where the level's push is tiny. On a set of boards, the odds are also worked out at levels 0.05 apart across the whole range, and I report the largest change from one to the next, at 0 and elsewhere.
+
+A level that misses is named, however small the miss.
+
+**Reported, and not a mark:** tens, paired by hunt; mean ln(1 in N); the best piece's odds in the strongest deal.
+
+**After the count, with nothing refitted:** 1,000 hunts a level by a clearly weaker player, who takes any landing at all on 5 moves in 100 (`SLIP=.05`), and the push really spent. It says how much the purse depends on the player, and nothing about people.
+
+**What I expect:** a pass on push and the typical hunt above 0. The tail at +2 is the likeliest miss above 0, and -10 is the hardest level.
+
+**When:** the network trained by 06:15 UTC, and the counted result by 09:15.
+
 ## Perfect tens: training games that search (fixed 26 December, 21:33 UTC, in the training's first minutes and before any game that counts)
 
 Turbo1, asked by the coordinator. The networks learn from games played without search, which make about 0.8% tens, and are used in a search that makes 1.26%. So they mostly see the boards of a weaker player. **Does a network that trains on a searching player's boards make more tens with search?**
@@ -7904,6 +7955,8 @@ Turbo7, agreed with the coordinator. By judges of its own line [our best player 
 - **What a board is worth stays what it's worth to a player who takes the best:** the trace stops at a wandering move, so its cost isn't blamed on the boards before it.
 - **How it differs from the [careless games](#a-perfect-ten-network-that-also-knows-bad-boards-fixed-26-december-1428-utc-before-any-of-its-training):** those slips were blind and mostly led to bad boards, to learn those. They were added to a finished network. These lead to boards worth playing on, from the start.
 - **The runs:** columns, seeds 7 and 8, by [`tools/tenscratch.sh`](tools/tenscratch.sh) from random weights to 66,000 updates, one core each. **Controls:** Turbo4's columns 7 and 8 at 66,000 updates, the same recipe and seeds without the change. If a run makes no live endings by 1,500 updates, it starts over with wandering from update 3,000 on, and that's said.
+
+- **Read 03:19 UTC: seed 7 is off the ground, seed 8 isn't.** Live endings in updates 1,401 to 1,500: 100 and 0. Seed 8 had one in all, in the first 200. The ordinary recipe got off the ground with both. So seed 8 started over at 03:19, ordinary for 3,000 updates and wandering after them ([`tools/tenwander.sh`](tools/tenwander.sh)), and wandering from the start can't be the recipe as it is. The same goes for seeds 9 and 10 if they die.
 
 **The reading,** once, by [the one setting](#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc), no ending taught, 20,000 deals from 50,000,000, luck out, paired by deal. The controls are played the same way where such games don't exist.
 

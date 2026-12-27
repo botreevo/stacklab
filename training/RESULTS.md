@@ -670,6 +670,23 @@ To play it: `deep90` in place of `taught90` in the commands of the next section.
 
 To play it: `late50` in place of `taught90` in the commands of the section on the pruner, below. Data: [these deals](results/tens/pruner/late-65m.csv), [the sturdy way](results/tens/pruner/late-65m-sturdy.csv), which gives the luck-out figures, [the 20,000 deals it was picked on](results/tens/pruner/late-56m-sturdy.csv), [times by turns](results/tens/pruner/times-where.csv). The times in the first file aren't by turns, so don't use them.
 
+### Keeping .85 of the pruner's odds costs no tens that show, and saves roughly 15% of the time
+
+27 December, 04:32 UTC, Turbo3 with Turbo2. The search drops the replies the pruner thinks least likely to be best, once it has kept a share of the odds: .90 until now. **With .85, `ten-ending-4` makes as many perfect tens as before, as far as 20,000 deals can show, both as `taught90` and as `late50`.** [The plan and the mark](PLAN.md#does-ten-ending-4-lose-anything-by-keeping-85-of-the-pruners-odds-fixed-27-december-0030-utc-before-any-of-its-games-or-times), at most one error behind, came first. These are development deals, from 50,000,000, paired. ± is one standard error.
+
+| `ten-ending-4` as | .90 kept | .85 kept | .85 less .90, points | Average move, median of ten rounds | Fastest round |
+|---|---:|---:|---:|---:|---:|
+| `taught90`, `taught85` | 1.274% | 1.278% | **+0.004 ± 0.004** | 3.27 to 2.43 ms, 26% less | 2.58 to 2.12 ms, 18% less |
+| `late50`, `late50-85` | 1.307% | 1.310% | **+0.002 ± 0.005** | 5.38 to 4.82 ms, 10% less | 4.22 to 3.63 ms, 14% less |
+
+- **So a loss of over about 0.005 points for `taught85`, or 0.007 for `late50-85`, is unlikely** (two errors below the figures). `late50`'s own lead over `taught90` is 0.032 ± 0.009 on these deals, and `late50-85`'s is 0.035 ± 0.009.
+- **The times are rough.** One player on the same moves took up to 1.7 times as long in one round as in another, most likely from other work on the machine. .85 was faster in 9 of 10 rounds for `taught85` and in 8 of 10 for `late50-85`. The fastest rounds are the least disturbed, and they match the times already known for .90, 2.7 and 4.4 ms.
+- **These times are with `FLOOR=1e-6`,** which doesn't search lost games. The tens were played without it. Without it `late50` takes 14.7 ms, and .85 saves 11% of that. `taught85` saved 10% over six rounds.
+- **The larger rows-only pair said the same:** [−0.003 ± 0.003 points for 14% less time](#at-equal-time-a-move-too-the-larger-network-makes-19-more-tens).
+- **Not confirmed on fresh deals.**
+
+To play it, `PRUNE=8,.85` with `taught85` or `late50-85` in the commands of the next section. Data: [tens](results/tens/share85.csv), [every round of times, floor and none](results/tens/share85-times.csv). In the first, `taught90` is `ten-ending-4` as played before.
+
 ### A pruner that knows tens: 4.4% more perfect tens in the same time, or a little more in half
 
 26 December, 12:34 UTC, Turbo6 with Turbo2 and Turbo7. [The plan](PLAN.md#perfect-tens-a-pruner-taught-on-the-new-lines-landings-fixed-26-december-0802-utc-before-any-training-or-game) and the marks came first, and the 60,000 deals from 63,000,000 were read once.
@@ -9573,6 +9590,33 @@ Played, 1,000 hunts each on deals 630,000 on:
 - **A perfect ten need not be that unlikely.** About 1 hunt in 100 makes one with fair pieces, so in principle a dealer could make one nearly every time with luck of about 1 in 100. If the budget counted luck in that way instead of as push, the best rule would be another one.
 
 [Figures](results/luck/budget/table2.csv), [on paper](results/luck/budget/paper2.csv), [V, helping](results/luck/budget/solve.table.gz) and [hurting](results/luck/budget/hurt.table.gz), [`tools/safeluck.py`](tools/safeluck.py).
+
+#### Spending the level's full push on likelier pieces: it works from -2 to +20, and misses its mark at -5 by a hair
+
+**At the same push as the approved design, a trained dealer makes 40.0% perfect tens at +5 against 24.7%, with a typical hunt 1 in 1.0 against 1 in 4.3.** 27 December. At +1 and +2 it makes 2.0 and 2.6 times the tens. At +10 and +20 it makes 2.0 and 1.1 points fewer. By the [marks set beforehand](PLAN.md#a-dealer-that-spends-the-levels-full-push-on-the-least-unlikely-pieces-fixed-27-december-0135-utc-before-any-hunt-by-it) it passes at seven of eight levels. At -5 the push is 96.99% of the level's, and the mark was 97%.
+
+5,000 hunts a level above 0 and 2,000 below, unused before and played once, the same for both dealers, the same player and search. Push is as a share of 0.0425 x level.
+
+| Level | Push: approved | Full push | Typical 1 in N: approved | Full push | One hunt in 20 is past: approved | Full push | Tens: approved | Full push | Full push less approved |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| -5 | 0.995 | **0.970** | 3.10 | 2.50 | 14 | 19 | 0% | 0% | |
+| -2 | 0.990 | 0.972 | 1.34 | 1.24 | 2.8 | 2.4 | 0.03% | 0.07% | +0.04 ± 0.04 |
+| -1 | 0.989 | 0.989 | 1.10 | 1.10 | 1.6 | 1.5 | 0.15% | 0.31% | +0.16 ± 0.08 |
+| +1 | 1.004 | 1.001 | 1.02 | 0.90 | 2.2 | 3.6 | 2.41% | 4.86% | +2.4 ± 0.3 |
+| +2 | 1.000 | 1.010 | 1.13 | 0.82 | 5.8 | 15 | 4.75% | 12.5% | +7.7 ± 0.5 |
+| +5 | 0.991 | 0.980 | 4.3 | 0.99 | 162 | 87 | 24.7% | 40.0% | +15.3 ± 0.8 |
+| +10 | 1.002 | 1.001 | 90.8 | 90.9 | 2,440 | 314 | 79.8% | 77.8% | -2.0 ± 0.7 |
+| +20 | 1.004 | 1.010 | 276 | 194 | 1,110 | 1,940 | 99.1% | 98.0% | -1.1 ± 0.2 |
+
+- **How:** above 0 the dealer ([`full-1.bin`](results/luck/trained/full-1.bin), 1,117 weights) pays a price for unlikely pieces and starts each hunt with a purse no hunt can overspend. The price falls smoothly as the level rises, 0.19 / (1 + (level/15.7)^3), and the purse is set so that hunts spend the level's push on average.
+- **+10 is a tie on the typical hunt,** 90.9 ± 1.5 against 90.8 ± 2.4, but the tail is much better: one hunt in 20 is past 1 in 314, against 1 in 2,440.
+- **It gets worse in the tail at +1, +2, +20 and -5:** there, the most unlikely hunt in 20 has less likely pieces than the approved design's. The marks were only about the typical hunt.
+- **Below 0 another network deals:** [`small-1.bin`](results/luck/trained/small-1.bin), with no price. Once a ten is out of reach nothing more is worth paying for, so a price leaves the push unspent there. Both purses go smoothly to nothing at 0, so there's no jump, but it isn't one network for every level.
+- **It doesn't work below -5.** At -10, in a check beforehand, it spent 27% too much on pieces 1 in 1,300. The purse curve was fitted only down to -5.
+- **The misses:** at -5 the push is 3.01% under. In the last check -3, which isn't one of the levels counted, was 4.6% under. The purse there could be raised, but that would need new hunts.
+- **The purse is fitted to this player.** With a weaker one the push would come out different, and that wasn't measured.
+
+[Every figure](results/luck/trained/full-push-test.csv). Curves: [`tools/fullpush_curve.py`](tools/fullpush_curve.py). Played by [`tools/pushluck.sh`](tools/pushluck.sh), read by [`tools/fullpush_read.py`](tools/fullpush_read.py). Research only: the app's rule doesn't change.
 
 #### A trained dealer with a price on unlikely luck: more tens at +2 to +10, but no price beats the approved design everywhere
 

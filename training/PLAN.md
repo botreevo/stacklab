@@ -7966,6 +7966,8 @@ A level that misses is named, however small the miss.
 
 **-10 may miss by chance alone.** A few hunts hold much of its push, so the error of 2,000 hunts is about 3%, as wide as the mark.
 
+**The second check, 08:06 UTC.** The push is within 3% at ten of the eleven counted levels, and 4.7% under at -10. At -0.5 and +0.5 it's 3.5% under and 3.8% over. The tail is 14 at +2 and 46 at +3, against limits of about 7 and 19. Nothing is changed, and the count that matters starts now, on 1,270,000 to 1,274,999.
+
 ## Perfect tens: training games that search (fixed 26 December, 21:33 UTC, in the training's first minutes and before any game that counts)
 
 Turbo1, asked by the coordinator. The networks learn from games played without search, which make about 0.8% tens, and are used in a search that makes 1.26%. So they mostly see the boards of a weaker player. **Does a network that trains on a searching player's boards make more tens with search?**

@@ -7750,7 +7750,7 @@ On the boards they were found on, all six agree on 84%, 73%, 69% and 83% of pair
 
 **The reasons,** counted by [`tools/guide/whys.py`](tools/guide/whys.py): how many of the seven pieces have a clean place, or can clear a line cleanly, on each board of a pair. On the finding boards, for rule 1, 3.0 pieces of 7 can clear a line on the better board against 1.7; for rule 3, 75% of boards have a place for every piece against 64%.
 
-### The tradeoff, added 27 December, 00:10 UTC, before any of its test boards was made
+### The tradeoff, added 27 December, 00:06 UTC, before any of its test boards was made
 
 The coordinator passed on a wish of Andrew's: show where the better move depends on the trick rate, and why. Each network gives points and danger apart, so a different price on dying makes it a safer or a greedier player. I asked A, B, D and E about a third of the finding boards at their prices for 30 and for 50%.
 

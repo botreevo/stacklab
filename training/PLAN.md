@@ -5702,6 +5702,15 @@ At 40% it lives 1.44 times (1.25 to 1.65) as long as the network it started from
 
 **Step 2 passed, 19:20 UTC.** 40% with search, seeds 131 to 140, read once: 43.6M Tetrises a life against the parent's 37.6M, **1.16 times (1.03 to 1.31)**, where the whole range had to be above 0.87. The rate over all seeds was 39.94%. [Every seed](results/every-rate-low-half-lives-40.csv). The guess beforehand was a little under an even chance of passing. Step 3, 60 and 64%, is next.
 
+**Settings for 60 and 64%, fixed 19:41 UTC before any life there,** each 20 rounds by turns against `high-dial-1`:
+
+| | Price | `DEEP` | Rate over 2M pieces | Time a move, of the reference's |
+|---|---|---|---|---|
+| 60% | 47,700,000 | -8.3 | 59.88% | 0.999 ± 0.026 |
+| 64% | 6,800,000 | -7.5 | 64.14% | 1.019 ± 0.028 |
+
+At 64%, 8,200,000 with -7 gave 63.65%, and 6,800,000 with -7 gave 63.95% but took only 0.88 ± 0.05 of the time (4 rounds), so it looks two ahead more often.
+
 **The fix: half of all training games at 1 to 10 million Tetrises a life, half as before.** The same network, size and trainer. It's proposed ahead of a larger network because `half` already shows most of the gain, 60% keeps level, and it costs about a tenth as much to try: a larger network needs a new start, a new parent and more time a move.
 
 - **What I expect:** the finished network has 0.77 of the parent's life at 40% with search. Times 1.25 that's about 0.96, with a wide range (0.8 to 1.1). The mark needs a measured ratio of about 0.98, so **my guess is a little under an even chance**.

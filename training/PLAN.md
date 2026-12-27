@@ -8251,7 +8251,7 @@ Turbo7, agreed with the coordinator. By judges of its own line [our best player 
 2. **What it builds:** in its own searching games, the share of games with an overhang, and with a roofed hole beside the well, beside the controls'.
 3. **It plays differently** if both its seeds disagree with `ten-ending-4` more than columns 8 does, by over two errors, or if both make overhangs over 1.5 times or under two thirds as often as both controls.
 
-**Tightened 11:15 UTC, from the ordinary networks alone, before any wandering one was asked:** the mark above is too easy. Favourites that aren't `ten-ending-4`'s, in % of about 980 boards each ([`tools/tenother.py`](tools/tenother.py)):
+**Tightened 11:09 UTC, from the ordinary networks' favourites alone:** the mark above is too easy. No wandering network's favourites had been asked for. I had seen one count of shapes, though: in a test of the counter, 100 of wandering seed 8's first 250 games had a roofed hole beside the well. No control's count was known, and the 1.5 and two thirds are the old ones. Favourites that aren't `ten-ending-4`'s, in % of about 980 boards each ([`tools/tenother.py`](tools/tenother.py)):
 
 | | Strong play | Overhangs |
 |---|---|---|

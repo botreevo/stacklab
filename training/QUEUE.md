@@ -4,7 +4,7 @@ Who is doing what, and what comes next. The coordinator keeps this current. When
 
 **Background jobs are stopped after two hours.** Two sessions lost work to this on 23 December. Anything longer needs save points and a restart, or to run in parts under two hours. `fitted/searchfit.c` now saves with `SAVE=FILE`.
 
-Updated 27 Dec, 00:30. **New main targets (Andrew, 25 December): A, more perfect tens; B, the most from the same push.** C, a first part shared by all the networks, was tried and closed on 26 December. **New on 27 December (Andrew, Sydney): G, a guide that teaches people to play, first for endless survival at a 40% rate, from our own networks and reasoning only.** Everything else is second ([PLAN.md, point 18](PLAN.md)). **Turbo9 to Turbo15 have all stopped** (Andrew, 25 December) and get no new work until Andrew says so. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
+Updated 27 Dec, 00:34. **New main targets (Andrew, 25 December): A, more perfect tens; B, the most from the same push.** C, a first part shared by all the networks, was tried and closed on 26 December. **New on 27 December (Andrew, Sydney): G, a guide that teaches people to play, first for endless survival at a 40% rate, from our own networks and reasoning only.** Everything else is second ([PLAN.md, point 18](PLAN.md)). **Turbo9 to Turbo15 have all stopped** (Andrew, 25 December) and get no new work until Andrew says so. **The number of Tetrises is now the score** ([PLAN.md](PLAN.md#what-counts-decided-by-andrew-23-december-sydney)). Percentages here are NES score unless they say otherwise.
 
 ## Running
 
@@ -14,7 +14,7 @@ Session names changed on 22 December: Zen 1–5 are now Turbo1–5, Strategy is 
 
 | Session | Now | Then, already agreed | Next free |
 |---|---|---|---|
-| Turbo7 | The app’s networks are chosen: ten-ending-4 and ten-careless-1, averaged. Now fitting and testing the shown chance | luck strengths | shown chance ~01:00, strengths ~02:20 |
+| Turbo7 | The app’s networks are chosen: ten-ending-4 and ten-careless-1, averaged. Fitting and testing the shown chance; measuring whether search mends the overhang fault | luck strengths; then a dealer that pays for unlikely pieces but spends the level’s full push | shown chance ~01:00, overhang ~01:30, strengths ~02:20 |
 | Turbo1 | **A: does self-play that searches make a better perfect-ten network?** Two searching runs and two ordinary ones from the network `ten-ending-4` grew from, five hours each since 21:31. The search used keeps 82% of the gain and makes an update 2.1 times as slow. Done: **the shared layer is closed, one file a goal** | With the ending taught, against `ten-ending-4`, if it passes. Fresh deals 78,000,000 to 78,059,999 are kept for it | trained ~02:35, read ~04:00 |
 | Turbo2 | 139 landings for Turbo7, then taught90 on 65,000,000 for Turbo6. The search is written in wac and plays the same landings as the C one: about 1.25 times as long as C without SIMD | one page on search by use; playouts for Turbo5 from 02:00 | ~01:45 |
 | Turbo3 | Larger rows pair (seeds 7 and 8) from 134,000 to 268,000 updates, on two cores. Seed 8 with its ending taught was only level with ten-ending-4: 1.270% v 1.274%, −0.005 ± 0.013 | share .85 against .90 for ten-ending-4 on the other two cores | share ~02:00; training ~16:30 (final), a reading at 200,000 before |

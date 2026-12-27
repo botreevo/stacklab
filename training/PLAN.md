@@ -8650,7 +8650,7 @@ By Turbo2, asked by the coordinator. Research for target B, nothing for the app.
 
 **If someone takes this up again,** the aim needs something that a hollow push can't satisfy. The unlikeliness of the pieces is one such measure, but a level is its push, so using it would be Andrew's decision.
 
-## The level's push for every hunt (fixed 27 December, 21:20 UTC, after 125 hunts a rule at -10, +5 and +20 to try the program, before the rest)
+## The level's push for every hunt (fixed 27 December, 21:10 UTC, after 125 hunts a rule at -10, +5 and +20 to try the program, before the rest)
 
 By Turbo2, asked by the coordinator. Andrew wants every hunt to get its level's push: none more than the average hunt, and none less because it ended early. The approved design only gets the average right. A hunt at +5 gets anything from 63 to 137% of the level's push in the middle 90% of hunts. Research; the app changes only if Andrew says so.
 
@@ -8662,7 +8662,7 @@ By Turbo2, asked by the coordinator. Andrew wants every hunt to get its level's 
 | **2. A purse** | s² = left / (v + V + 3 deals more). The purse starts at 98 deals' worth. v is what this deal costs at strength 1, and V what v usually adds up to in the hunt's later deals, by pieces to come and the best piece's chance. A hunt likely to end soon has a small V, so it spends | None, K 10 and 20, or C 10 and 20% |
 
 - **Why a share as well:** 10 deals' worth is little after 98 deals and a lot after 20. A share is the same promise wherever a hunt ends. With C 20% no hunt can be past 110% of its level's push.
-- **V** is made from the approved design's development hunts by [`tools/latersum.py`](tools/latersum.py), one table for all levels and players.
+- **V** is made from the approved design's development hunts at +2, +5, +10 and +20 by [`tools/latersum.py`](tools/latersum.py), [one table](results/luck/even/later.csv) for all levels and players.
 - **One K or C, one table and one formula for all levels,** so nothing can jump between levels. Rule 1 also needs the approved table of strengths, which is a smooth curve.
 - **Played:** +2, +5, +7, +10, +20, -2, -5 and -10, the third from last lucky too. The usual searching player, `ten-ending-2` with 1.5 ms, and the weaker one, any landing at all on 5 moves in 100.
 

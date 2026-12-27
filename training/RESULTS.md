@@ -9270,6 +9270,26 @@ Turbo7, 27 December. Training games choose their moves by a search, and the netw
 
 [The figures](results/tens/search-lessons/first-20000.csv). To train one: `KINDS=lesson BELIEVE=10` [`tools/tenseek.sh`](tools/tenseek.sh).
 
+#### Training games that search: no clear gain by themselves
+
+**Letting a search choose the moves in training makes 1.282 ± 0.007% perfect tens, ordinary training 1.275 ± 0.008%, for equal computing. That's +0.007 ± 0.010 points: open, and small at best (95%: 0.9% fewer to 2.1% more tens).** Turbo1, 27 December, read once at 11:56 UTC ([plan](PLAN.md#the-searching-pair-again-with-the-limit-at-10-fixed-27-december-0504-utc-before-its-training)). Every network trained five more core-hours from the same start. All were read by [the one setting](PLAN.md#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc) with `BELIEVE=10`, on 20,000 deals from 50,000,000, luck out, ± one standard error:
+
+| | Updates | Seed 901 | Seed 902 | Pair | Less ordinary |
+|---|---:|---:|---:|---:|---:|
+| Ordinary training | 74,000 and 76,000 | 1.278 | 1.272 | 1.275 ± 0.008% | |
+| Searched moves | 34,000 each | 1.282 | 1.283 | **1.282 ± 0.007%** | **+0.007 ± 0.010** |
+| Searched moves, and [learning the search's deeper values](#learning-from-what-the-search-works-out-2-more-perfect-tens-waiting-for-its-confirmation) (Turbo7) | 34,000 each | 1.296 | 1.306 | 1.301 ± 0.007% | +0.025 ± 0.009 |
+| Searched moves, with a limit that threw good boards away | 35,000 each | 1.203 | 1.242 | 1.223 ± 0.007% | -0.053 ± 0.010 |
+
+- **The deeper values look like the part that helps.** Turbo7's pair is +0.018 ± 0.008 ahead of the searched moves alone, 1.4 ± 0.6% more tens, 2.3 errors, both seeds ahead. The errors count the luck of the deals, not that of training, and there are two seeds of each. Turbo7's trained on another machine, so equal by updates and not by the clock.
+- **The searched pair learns as much from fewer updates.** It made fewer than half as many updates in its five hours, because the search takes time.
+- **The first pair was hampered.** `BELIEVE=1.5` counts a board as worthless if the network values it far above what older networks did. Networks trained on searched games value boards about twice as high, and rightly: over 20,000 held-out boards their word is 0.99 of what our strongest player makes, the ordinary networks' 0.51. So the rule threw their good boards away, in training and in play. With it, one such network made 0.15%. Check the limit before judging any network whose values have moved.
+- **Their values don't run away.** The empty board is said to be worth 1.5% from 5,000 updates to the end. No breakdowns.
+- **They aren't blind to landings a search turns down,** which was my best guess at why the first pair was behind. [Played on from 7,487 of them](PLAN.md#do-the-searching-networks-misjudge-the-landings-a-search-turns-down-fixed-27-december-0730-utc-before-any-of-its-games-but-100-to-time-them-whose-results-werent-compared), a turned-down landing makes 0.886 ± 0.008 of what the favourite does. They say 0.883, the ordinary networks 0.867. So training on searched and unsearched games mixed isn't worth a run.
+- **More exact values didn't make more tens.** They judge boards better than the ordinary networks, yet play level with them under the same search.
+
+[The figures](results/tens/seek/first-20000.csv), [the empty board by update](results/tens/seek/empty-board-claims.csv), [said against made](results/tens/seek/word-against-made.txt). To train one: `KINDS=seek BELIEVE=10` [`tools/tenseek.sh`](tools/tenseek.sh). Networks, states and games are in the shared store as `turbo1/tens-seek10-*.tgz`.
+
 #### By judges of its own line, our best player gives up only about 2% of its tens
 
 **Added up over a game, `deep90`'s choices give up 2.2 ± 0.9% of the chance, `taught90`'s 3.6 ± 1.1% and `taught50`'s 6.6 ± 1.5%. The same network with no search gives up about 44 ± 6%.** 27 December, Turbo7. So looking still deeper with today's networks has perhaps 2 to 3% left, and larger gains need networks that play differently.

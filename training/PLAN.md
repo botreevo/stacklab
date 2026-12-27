@@ -8248,6 +8248,13 @@ Asked by the coordinator. `KINDS=seek BELIEVE=10 tools/tenseek.sh`: the same sta
 - **A seed stops** if from 10,000 updates on it claims over twice what it makes, or its claim rises by over 15% between 10,000 and 20,000.
 - **The first explanation holds** if at 10,000 updates both seeds claim within 15% of what they make. **The second** if both claim over 1.3 times as much. Otherwise it's some of each.
 
+**Read 27 December, 11:56 UTC, once: open.** [The whole story](RESULTS.md#training-games-that-search-no-clear-gain-by-themselves).
+
+- **The pair makes 1.282 ± 0.007%, the ordinary pair 1.275 ± 0.008%:** +0.007 ± 0.010 (+0.003 and +0.011 by seed). Neither over two errors ahead nor behind, so no confirmation is played and 78,000,000 on isn't needed for it.
+- **Updates:** the network read is the last one saved within five hours, at 34,000. The first pair's was at 35,000, so an update took a little longer here, but within the 5% allowed above.
+- **The two explanations:** at 10,000 updates both seeds claimed over 1.3 times what they make with the training's search (1.57 and 1.55% against 1.19 and 1.19%). By the mark that's the second one, picking the best of noisy values. But that mark used the wrong yardstick, as said below: next to what our strongest player makes, their word is right. The claims stayed level after 4,000 updates, and at 20,000 were 1.59 and 1.50% against 1.21 and 1.19%, so neither seed had to stop.
+- **Next:** no more searched moves alone, and no mix of games.
+
 **Is the excess the same for every kind of board?** (27 December, 07:25 UTC, asked by the coordinator, while the new pair trains. Not planned beforehand, and it decides nothing.) [`tools/tenexcess.py`](tools/tenexcess.py) sets each network's word for 20,000 held-out boards against what `deep90` made from them, luck out. The new pair is at 10,000 updates.
 
 | Said over made | Ordinary pair | New searching pair |

@@ -2007,8 +2007,10 @@ In the shared store, `.csv` and `.trace` for each 250 games:
 | `turbo6/ten-late50-65m.tgz` | `late50` and `taught90`, 60,000 from 65,000,000 |
 | `turbo6/ten-deep80-12-79m.tgz` | `deep80-12` and `deep90`, 60,000 from 79,000,000 |
 | `turbo6/backwards-boards.tgz` | boards made backwards, the games played on from them, and our own boards beside them |
+| `turbo6/where-17ms-study.tgz` | the 64,849 judged boards behind the study of 17 ms a move, and the script that read them |
+| `turbo6/goals-evenly-wide-states.tgz` | paused training: two wider networks for n or more Tetrises at about 24,500 of 36,000 updates, and the ordinary one finished at 48,000 |
 
-Each was fetched back, and its checksum matched, on 27 December.
+Each was fetched back, and its checksum matched, on 27 December. **Not kept, as they're too big or easily made again:** the pruner's training boards (3 GB) and the labels for the paused teaching of the win player (10 GB). [Its plan](#teaching-the-win-player-its-own-searchs-opinion-fixed-24-december-1751-utc-before-any-label) says how they were made.
 
 ## Perfect tens: 17 ms a move spent where the gain is, on paper (fixed 26 December, 23:39 UTC, before any of it was scored)
 

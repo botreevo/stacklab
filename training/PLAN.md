@@ -5720,6 +5720,17 @@ At 64%, 8,200,000 with -7 gave 63.65%, and 6,800,000 with -7 gave 63.95% but too
 
 At 60% the rate is a quarter of a point lower than the reference's, which is worth about 4% of a life and not 44%. Every seed: [60%](results/every-rate-low-half-lives-60.csv), [64%](results/every-rate-low-half-lives-64.csv). Step 4, 20 and 30%, is next.
 
+**Settings for 20 and 30%, fixed 22:03 UTC before any life there,** each 20 rounds by turns against the parent:
+
+| | Price | `DEEP` | Rate over 2M pieces | Time a move, of the parent's |
+|---|---|---|---|---|
+| 30% | 24,850,000,000 | -12.5 | 29.97% | 0.983 ± 0.018 |
+| 20% | 60,000,000,000 | -16 | 20.18% | 1.017 ± 0.022 |
+
+- **Prices tried first:** 30%: 18,200,000,000 gave 32.67%, 25,800,000,000 29.68%. 20%: 46,000,000,000 gave 23.74%, 68,000,000,000 18.01%.
+- **At 20% looking two ahead hardly costs time,** so `DEEP` went a long way down. Over 20 rounds each, -13.6 took 0.966 ± 0.030 of the time, -14 0.960 ± 0.020 and -14.5 0.963 ± 0.023, all just under the 0.97 allowed. -12.8 had taken 0.864 ± 0.029 over 12, and -13.2 0.92 ± 0.03 over 4.
+- **One hiccup:** the first look at the rate with -13.6 lost one of its four streams in the summing and said 14.9%. The same streams again gave 19.89%. The cause wasn't found, so the lives are checked for all their pieces.
+
 **The fix: half of all training games at 1 to 10 million Tetrises a life, half as before.** The same network, size and trainer. It's proposed ahead of a larger network because `half` already shows most of the gain, 60% keeps level, and it costs about a tenth as much to try: a larger network needs a new start, a new parent and more time a move.
 
 - **What I expect:** the finished network has 0.77 of the parent's life at 40% with search. Times 1.25 that's about 0.96, with a wide range (0.8 to 1.1). The mark needs a measured ratio of about 0.98, so **my guess is a little under an even chance**.

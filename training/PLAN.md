@@ -7992,6 +7992,10 @@ A level that misses is named, however small the miss.
 
 **The second check, 08:06 UTC.** The push is within 3% at ten of the eleven counted levels, and 4.7% under at -10. At -0.5 and +0.5 it's 3.5% under and 3.8% over. The tail is 14 at +2 and 46 at +3, against limits of about 7 and 19. Nothing is changed, and the count that matters starts now, on 1,270,000 to 1,274,999.
 
+**Done, 27 December, 09:20 UTC: it doesn't pass** ([result](RESULTS.md#one-trained-network-at-every-level-from--10-to-20-the-push-is-right-on-average-but-at--10-most-hunts-get-less-bad-luck-than-at--3)). The push is within 2.5% at all eleven levels and the typical hunt is no less likely at any of them, but the tail misses at +1, +2 and +3, and the push misses at -0.5 and +0.5. At -10 a tenth of the hunts take 83% of the push and the middle one gets less than at -3, which no mark here looked for. No further round.
+
+*The reading:* `tools/onedealer_read.py` first stopped on older development files of the same names in the work folder. It now reads only the counted hunts, 1,270,000 to 1,274,999.
+
 ## Perfect tens: training games that search (fixed 26 December, 21:33 UTC, in the training's first minutes and before any game that counts)
 
 Turbo1, asked by the coordinator. The networks learn from games played without search, which make about 0.8% tens, and are used in a search that makes 1.26%. So they mostly see the boards of a weaker player. **Does a network that trains on a searching player's boards make more tens with search?**
@@ -8292,3 +8296,47 @@ For a session with none of my context. Paths are from `training/`; "the store" i
 | Do a network's claims drift? | [`tools/tenclaims.py`](tools/tenclaims.py), [`tools/tenover.py`](tools/tenover.py); `SAYS` is `src/tensays.c`, which `tools/luckfit.sh` builds |
 | Learning from what the search has worked out | [Plan](#perfect-tens-learning-from-what-the-search-has-worked-out-fixed-27-december-0145-utc-after-60-updates-to-time-it-and-before-any-training-that-counts), `KINDS=lesson tools/tenseek.sh`. Unread at this writing |
 | Training games that wander | [Plan](#perfect-tens-training-games-that-wander-fixed-27-december-0210-utc-while-the-first-part-tetrises-was-training-and-before-any-training-for-tens), [`tools/tenwander.sh`](tools/tenwander.sh). Unread at this writing |
+
+## Handover from Turbo5 (27 December)
+
+For a session with none of my context. Paths are from `training/`. Nothing of mine is running, and nothing here is for the app: the approved design stays until Andrew says which rule it is.
+
+### Luck
+
+**Where it stands.** A level is its push, 0.0425 x level, and nothing else. Two trained dealers do better than the approved design over part of the range:
+
+| Dealer | Good for | Not good for |
+|---|---|---|
+| [`full-1.bin`](results/luck/trained/full-1.bin), curves in [`tools/fullpush_curve.py`](tools/fullpush_curve.py) | +1 to +20: 40% tens at +5 against 24.7%, at the same push | below 0, where [`small-1.bin`](results/luck/trained/small-1.bin) deals instead. Fails below -5 |
+| [`one-1.bin`](results/luck/trained/one-1.bin), curves in [`tools/onedealer_curve.py`](tools/onedealer_curve.py) | -3 to +20 with one network, about as many tens | below about -3, where most hunts get too little bad luck. A longer unlucky tail at +1 to +3 |
+
+**What I'd try next, in this order:**
+
+1. **A mark for the middle hunt's own push,** before anything else: it should be near the level's, and grow with the level. Without it a dealer can meet the average by putting nearly everything on one hunt in ten, and mine did. [`tools/onedealer_more.py`](tools/onedealer_more.py) works it out.
+2. **Another aim below 0.** I think the trouble is that a hunt's chance of a ten is soon almost nothing, so there's little left for bad luck to take, and the purse stays full. I haven't tested that. Something that still matters then, such as Tetrises or how long the board lasts, may give the dealer a reason to go on.
+3. **A lower price at +1,** 0.015 to 0.03 instead of 0.04. On development hunts it keeps the typical hunt and the tail.
+4. **The tail at +2 and +3** needs something new, or a decision that it may be longer. Ask first which matters more.
+5. **The purse follows the player.** With a weak one, `one-1.bin` spends only 37 to 60% of the push at -10 and from +1 up. Before a dealer like this could go to people, it needs a way to spend the level's push whoever plays.
+
+**Closed, so you needn't:**
+
+- *Prices and shares at +2 and +3:* [every one tried](results/luck/trained/one-dealer-prices.csv). None keeps both the typical hunt and the tail.
+- *A price fixed for the whole hunt below 0:* it stops the spending as the chance falls.
+- *Changing the rule from one range of levels to another:* Andrew has ruled it out, as he wants no jump.
+- *More training on the same aim:* `one-1.bin` took seven rounds, and the later ones moved the trouble from one level to another.
+
+**Traps:** the chance below 0 falls to a billionth, so sums must be scaled by it (`unit` in [`src/dealp.h`](src/dealp.h)). A low limit on large misses (`CUT=5`) makes the dealer hoard its push, so use `CUT=50 BELOW=.3`. Too much practice below 0 spoils +20.
+
+**To do it again:**
+
+- *Train:* [`src/dealptrain.c`](src/dealptrain.c), whose first lines say how to build it and what each setting does. The last round was `STAKES=1 LEAST=1e-4 PURSE=11 ENDS=.15 CUT=50 BELOW=.3 DOWN=.5 FROM=n6.bin LR=.002 dealptrain n7.bin 80000 6 +FILE...`, about 10 minutes.
+- *Practice hunts:* `KEEPS=1` with [`tools/pushluck.sh`](tools/pushluck.sh) makes them. The ones I trained on, every round's network and log, and the counted hunts are in the store of the project's private notes, under `luck/`. Its README says what each is.
+- *Play and read:* `tools/pushluck.sh WORK LIST 4`, with lines from `line()` in `tools/onedealer_curve.py`, then `python3 tools/onedealer_read.py WORK OUT.csv`. The whole count took 57 minutes on 4 cores.
+- *Jumps:* [`src/dealsweep.c`](src/dealsweep.c).
+
+**Deals used, so don't count on them again:** 610,000–610,999 for development. 1,240,000 on, 1,250,000–1,256,999, 1,260,000–1,268,999 and 1,270,000–1,275,999 for checks and counts. Practice: 3,000,000–3,057,999, 3,060,000 on, 3,070,000–3,093,999, 3,100,000 on, 3,110,000 on, 3,120,000–3,127,999 and 3,130,000–3,137,999. **Start new counts at 1,280,000 and new practice at 3,140,000.**
+
+### The rest
+
+- **The Endless page and the guide to playing** aren't public yet, so their handovers are in the project's private notes, in `endless-two/README.md` and `guide/README.md`. They cover where the finished page is kept, how to publish it exactly as checked, the checks to pass first, the follow-up that narrows the lifetime, and the guide's sources, tools and next principles. The coordinator says how to reach them. **Both wait for Andrew: publish nothing until he says yes.**
+- **The guide's tools that can be public:** [`tools/guide/leftside.sh`](tools/guide/leftside.sh) builds the player that keeps its well on the left, and [`tools/guide/shot.js`](tools/guide/shot.js) takes pictures of the pages.

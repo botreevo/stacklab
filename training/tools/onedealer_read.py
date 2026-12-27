@@ -1,8 +1,8 @@
-"""Reads the one dealer's count: python3 tools/onedealer_read.py WORK OUT.csv    WORK holds V (approved design) and O (one dealer) files made by tools/pushluck.sh on the same hunts"""
+"""Reads the one dealer's count: python3 tools/onedealer_read.py WORK OUT.csv    WORK holds V (approved design) and O (one dealer) files made by tools/pushluck.sh on the same hunts, 1,270,000 to 1,274,999; older files there are left out"""
 import csv,sys,glob
 import numpy as np
 D=sys.argv[1]+"/"
-def load(n): return np.vstack([np.loadtxt(f,delimiter=',',ndmin=2) for f in sorted(glob.glob(D+n+'_[0-9]*.csv'))])
+def load(n): return np.vstack([np.loadtxt(f,delimiter=',',ndmin=2) for f in sorted(glob.glob(D+n+'_127[0-4]*.csv'))])
 def parts(a): return 100*a[:,12],a[:,5]+a[:,13],a[:,4]+a[:,11],a[:,3]+a[:,10] # tens, ln(1 in N), push spent, deals
 rng=np.random.default_rng(1);out=[]
 for L in(-10,-7,-5,-3,-2,-1,-.5,.5,1,2,3,5,7,10,20):

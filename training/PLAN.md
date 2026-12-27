@@ -7840,6 +7840,41 @@ And both curves must be smooth, with tens rising from each level to the next. If
 
 **Done, 27 December, 03:53 UTC: it passes at seven of the eight levels.** At -5 the push is 96.99% of the level's, just outside the 3%. [Results](RESULTS.md#spending-the-levels-full-push-on-likelier-pieces-it-works-from--2-to-20-and-misses-its-mark-at--5-by-a-hair).
 
+## One network that deals at every level from -10 to +20 (fixed 27 December, 04:20 UTC, before any training)
+
+By Turbo5, asked by the coordinator. Research for target B, nothing for the app. [The full-push dealer](#a-dealer-that-spends-the-levels-full-push-on-the-least-unlikely-pieces-fixed-27-december-0135-utc-before-any-hunt-by-it) needed two networks and failed at -10. **Can one trained network spend the full push at every level from -10 to +20, on pieces no less likely than the approved design's?**
+
+**Why it failed below 0,** from 1,000 development hunts a cell. At -10 the approved design's typical hunt is 1 in 12. `small-1.bin` spending 97% of the push came to 1 in 64.
+
+- At -10 a hunt lasts about 45 deals, and by then the chance of a ten is nearly nothing.
+- `small-1.bin` pays no attention to how unlikely its pieces are, and a price fixed for the whole hunt soon outweighs what's left to lose. So one overpays and the other stops spending.
+
+**What changes: below 0 the price is a share of the chance the board still has.** Above 0 a hunt has a whole ten to gain, so the price stays as it is. Below 0 it has only its present chance to lose, so that's what the price is measured against. A deal with a price that high mostly holds back the best pieces, which is cheap in unlikeliness, where `small-1.bin` pushes the worst one.
+
+- **The rule:** the level sets a price and a starting purse, both smooth curves of the level. One network says what boards are worth on both sides of 0. At 0 the purse is empty and the deal is even.
+- **Training:** [`src/dealptrain.c`](src/dealptrain.c) on the 32,000 practice hunts there are, then again with 8,000 of its own at random levels and prices from 3,120,000 on. A third round if it isn't settled.
+- **Choosing the curves:** 1,000 development hunts a cell from 610,000 on. Where the typical hunt and the unlucky tail pull against each other, I choose the price that keeps both marks, and show the tradeoff at +1, +2 and +20.
+- **Checks:** 2,000 new hunts a level from 1,265,000 on. The curves may be adjusted once, then checked again from 1,267,000 on.
+
+**The count that matters:** new hunts from 1,270,000 on, played once, with the approved design on the same hunts, the same player and search. 5,000 at +1, +2, +3, +5, +10 and +20, and 2,000 at -10, -5, -3, -2 and -1.
+
+**It passes** if, at every one of those eleven levels:
+
+1. **Push:** within 3% of 0.0425 x level.
+2. **The typical hunt:** its 1 in N is no higher than the approved design's. Within one error of the difference counts as level.
+3. **The unlucky tail:** the 1 in N that one hunt in 20 is past is at most **1.25 times** the approved design's.
+4. **No jumps:** both curves are smooth, nothing switches at a level, and at -7, -0.5, +0.5 and +7 (2,000 hunts each) the push is within 3% too, or within two errors at +-0.5, where the level's push is tiny. On a set of boards, the odds are also worked out at levels 0.05 apart across the whole range, and I report the largest change from one to the next, at 0 and elsewhere.
+
+A level that misses is named, however small the miss.
+
+**Reported, and not a mark:** tens, paired by hunt; mean ln(1 in N); the best piece's odds in the strongest deal.
+
+**After the count, with nothing refitted:** 1,000 hunts a level by a clearly weaker player, who takes any landing at all on 5 moves in 100 (`SLIP=.05`), and the push really spent. It says how much the purse depends on the player, and nothing about people.
+
+**What I expect:** a pass on push and the typical hunt above 0. The tail at +2 is the likeliest miss above 0, and -10 is the hardest level.
+
+**When:** the network trained by 06:15 UTC, and the counted result by 09:15.
+
 ## Perfect tens: training games that search (fixed 26 December, 21:33 UTC, in the training's first minutes and before any game that counts)
 
 Turbo1, asked by the coordinator. The networks learn from games played without search, which make about 0.8% tens, and are used in a search that makes 1.26%. So they mostly see the boards of a weaker player. **Does a network that trains on a searching player's boards make more tens with search?**

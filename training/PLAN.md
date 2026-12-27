@@ -8014,6 +8014,16 @@ The rule's limit there is 1.16%. So the search throws the searching networks' go
 - **It hampered the training too.** The training search had the same rule, and both searching networks passed the limit by about update 2,000 of 35,000. So this can't clear or condemn searched training done properly. That needs the searching pair again with 10.
 - **For any other reading at 1.5:** see [the rule for that](#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc).
 
+**Read 27 December, 07:23 UTC (the first half at 05:50): the hampered pair hurts, even with the limit at 10.** Perfect tens on the 20,000 deals, luck out, ± one standard error:
+
+| | Seed 901 | Seed 902 | Pair |
+|---|---:|---:|---:|
+| Ordinary, 74,000 and 76,000 updates | 1.278 | 1.272 | 1.275 ± 0.008% |
+| Searching, 35,000 updates each | 1.203 | 1.242 | 1.223 ± 0.007% |
+| Searching less ordinary | -0.075 ± 0.014 | -0.030 ± 0.014 | **-0.053 ± 0.010** |
+
+No run broke down. This says nothing about searched training with a search that works, which the next pair is for.
+
 ### The searching pair again, with the limit at 10 (fixed 27 December, 05:04 UTC, before its training)
 
 Asked by the coordinator. `KINDS=seek BELIEVE=10 tools/tenseek.sh`: the same start, deals 901 and 902, five hours, one core each. Nothing else changes, and the ordinary pair above stays its control. It starts when the first 10,000 deals of the corrected reading are in.

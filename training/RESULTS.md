@@ -9165,6 +9165,27 @@ With Zen #38: [every level](results/luck/app-levels.csv), [every game](results/l
 
 [Levels -4 to 6, and 10](results/luck/dealt-100-pieces.csv). [`tools/luckdealt.sh`](tools/luckdealt.sh), [`src/dealtbest.c`](src/dealtbest.c) for whole games, not run.
 
+#### By judges of its own line, our best player gives up only about 2% of its tens
+
+**Added up over a game, `deep90`'s choices give up 2.2 ± 0.9% of the chance, `taught90`'s 3.6 ± 1.1% and `taught50`'s 6.6 ± 1.5%. The same network with no search gives up about 44 ± 6%.** 27 December, Turbo7. So looking still deeper with today's networks has perhaps 2 to 3% left, and larger gains need networks that play differently.
+
+**The judge shares their habits.** It's a search four pieces deep that ends in another network of the same line. It says what deeper search would change, not what's true. A mistake that all of these networks make doesn't show here. The networks from random weights made 5% more tens than the line before, and [judges of that line couldn't see why](#why-do-the-networks-from-random-weights-make-more-perfect-tens-not-from-truer-values-among-good-landings).
+
+| Pieces to come | Boards | No search | `taught50` | `taught90` | `deep90` |
+|---|---:|---:|---:|---:|---:|
+| 81 to 100 | 295 | 0.35% | 0.077% | 0.043% | 0.015% |
+| 61 to 80 | 313 | 0.46% | 0.062% | 0.037% | 0.015% |
+| 46 to 60 | 163 | 0.57% | 0.084% | 0.041% | 0.017% |
+| 31 to 45 | 121 | 0.44% | 0.057% | 0.012% | 0.022% |
+| 21 to 30 | 63 | 0.77% | 0.019% | 0.019% | 0.000% |
+| 12 to 20 | 41 | 0.52% | 0.169% | 0.112% | 0.112% |
+
+Chance given up a move, on 996 boards from strong play, with the app's next pair at the end of each search. Each stretch rests on few boards: [the errors](results/tens/app-new/lost-by-pieces.csv) are a third to all of the figure. Below 12 to come isn't counted. The landings compared are those that some network or player had among its best.
+
+- **Teaching the ending further back wouldn't show.** From 12 to 20 to come `taught90` gives up about 1.0 ± 0.9% in all, so that plan was dropped before any training.
+- With as many boards with overhangs beside them it's 3.2, 6.0, 7.9 and 57%.
+- The boards were judged for another question, and this reading of them wasn't planned beforehand. By [`tools/tenlost.py`](tools/tenlost.py); the judged landings are in the shared store as `turbo7/overhang-search-judged.tgz`.
+
 #### The app's chance goes by `ten-ending-4` and the careless network, and shows what our best player makes
 
 **The app's next pair, `ten-ending-4` and `ten-careless-1` averaged, tells landings apart better than any other choice and shows what happens to within 1%.** 27 December, Turbo7. Over 40,000 held-out games of `deep90` it shows 1.818% on average, and 1.818% happened. The pair the app has shows 1.550%. The files are in [`app-luck/ten-deep90`](app-luck/ten-deep90/README.md).

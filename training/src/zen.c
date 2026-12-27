@@ -562,8 +562,16 @@ static Board tenMet(int*left){
 #ifndef CLUMSY
 #define CLUMSY 0
 #endif
+// CLUMSYNEAR=x makes them games that wander instead: a slip is a landing with at least x of the best one's chance, any of those but the best, and the rate is .01 to CLUMSYMOST (.4, or .1 here). The boards it leads to
+// are ones worth playing on that the network's own games pass by. Such games are given up no sooner than others.
+#ifndef CLUMSYNEAR
+#define CLUMSYNEAR 0
+#endif
+#ifndef CLUMSYMOST
+#define CLUMSYMOST (CLUMSYNEAR>0?.1f:.4f)
+#endif
 #ifndef CLUMSYQUIT
-#define CLUMSYQUIT 2e-6f
+#define CLUMSYQUIT (CLUMSYNEAR>0?TENQUIT:2e-6f)
 #endif
 #ifndef KINDDEALS
 #define KINDDEALS 0
@@ -572,9 +580,9 @@ static Board tenMet(int*left){
 _Static_assert(!KINDDEALS,"CLUMSY needs even deals");
 static float slipRate[Streams];
 static Board slipped(const Board*b,int piece,Board good){
- Board a[MAXC];float u[MAXC],top=0,least=uniform(&donors)<.5?.1f:0;int n=choices(b,piece,a),left=b->horizon-1,to=-1,seen=0;float k;
- for(int i=0;i<n;i++){u[i]=a[i].finished||(tenKnown(a+i,left,&k)&&!k)?-1:forecast(a[i],left,NULL);if(u[i]>top)top=u[i];}
- for(int i=0;i<n;i++)if(u[i]>=0&&u[i]>=least*top&&uniform(&donors)*++seen<1)to=i;
+ Board a[MAXC];float u[MAXC],top=0,least=CLUMSYNEAR>0?CLUMSYNEAR:uniform(&donors)<.5?.1f:0;int n=choices(b,piece,a),left=b->horizon-1,to=-1,seen=0,best=-1;float k;
+ for(int i=0;i<n;i++){u[i]=a[i].finished||(tenKnown(a+i,left,&k)&&!k)?-1:forecast(a[i],left,NULL);if(u[i]>top)top=u[i],best=i;}
+ for(int i=0;i<n;i++)if(u[i]>=0&&u[i]>=least*top&&!(CLUMSYNEAR>0&&(i==best||top<=0))&&uniform(&donors)*++seen<1)to=i;
  return to<0?good:a[to];
 }
 #endif
@@ -808,7 +816,7 @@ static void collect(void){
    kindPower[j]=EVENDEALS?0:uniform(&donors);
 #endif
 #if CLUMSY
-   slipRate[j]=100*uniform(&donors)<CLUMSY?.01f*powf(40,uniform(&donors)):0;
+   slipRate[j]=100*uniform(&donors)<CLUMSY?.01f*powf(100*CLUMSYMOST,uniform(&donors)):0;
 #endif
   }
 #if CLUMSY

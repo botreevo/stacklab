@@ -7813,6 +7813,28 @@ Turbo7, asked by the coordinator. In [the searching training games](#perfect-ten
 
 **What I expect:** ahead by about 1%, so most likely open.
 
+## Perfect tens: training games that wander (fixed 27 December, 02:10 UTC, while the first part, Tetrises, was training and before any training for tens)
+
+Turbo7, agreed with the coordinator. By judges of its own line [our best player gives up only about 2%](RESULTS.md#by-judges-of-its-own-line-our-best-player-gives-up-only-about-2-of-its-tens), so more tens probably need a network that plays another way. Self-play always takes the landing it likes best, so it seldom learns what lies past the others. **Do training games that now and then take another good landing find a better way to play, or at least a different one?**
+
+- **The change,** `CLUMSY=50 CLUMSYNEAR=.7` in [`src/zen.c`](src/zen.c): half of the training games wander. Each has its own rate, from 1 to 10 in a hundred moves, as likely in each doubling. A wandering move is any landing but the best that keeps at least 70% of the best one's chance by the network's word, all alike.
+- **What a board is worth stays what it's worth to a player who takes the best:** the trace stops at a wandering move, so its cost isn't blamed on the boards before it.
+- **How it differs from the [careless games](#a-perfect-ten-network-that-also-knows-bad-boards-fixed-26-december-1428-utc-before-any-of-its-training):** those slips were blind and mostly led to bad boards, to learn those. They were added to a finished network. These lead to boards worth playing on, from the start.
+- **The runs:** columns, seeds 7 and 8, by [`tools/tenscratch.sh`](tools/tenscratch.sh) from random weights to 66,000 updates, one core each. **Controls:** Turbo4's columns 7 and 8 at 66,000 updates, the same recipe and seeds without the change. If a run makes no live endings by 1,500 updates, it starts over with wandering from update 3,000 on, and that's said.
+
+**The reading,** once, by [the one setting](#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc), no ending taught, 20,000 deals from 50,000,000, luck out, paired by deal. The controls are played the same way where such games don't exist.
+
+- **More tens** if the pair's mean is over two errors ahead of the controls' mean and both seeds are ahead of their own control. The error should be about 0.008 points for the luck of the deals. **Seeds differ by about 0.013 points,** as much as the gain I'd hope for, so a pass gets two more seeds before it's a claim.
+- **Fewer** if it's behind by as much. In between it's open, and I give the range.
+
+**Does it play another way?** Said either way, as two networks that are level but different could be combined. The controls give the measure, as two ordinary seeds differ too:
+
+1. **Disagreement:** on the 1,000 boards from strong play and the 1,000 overhangs [judged before](RESULTS.md#the-apps-chance-goes-by-ten-ending-4-and-the-careless-network-and-shows-what-our-best-player-makes), how often its favourite landing without search isn't `ten-ending-4`'s, for each kind and by pieces to come. Columns 7 is `ten-ending-4`'s own parent, so the fair measure is columns 8.
+2. **What it builds:** in its own searching games, the share of games with an overhang, and with a roofed hole beside the well, beside the controls'.
+3. **It plays differently** if both its seeds disagree with `ten-ending-4` more than columns 8 does, by over two errors, or if both make overhangs over 1.5 times or under two thirds as often as both controls.
+
+**What I expect:** tens level within the error, and a little more disagreement than between ordinary seeds, not a new way of playing. 0.7 and one game in two are guesses, tried nowhere.
+
 ## Principles a person can use at a 40% trick rate: the first three (fixed 26 December, 23:18 UTC, before any test board was looked at)
 
 Turbo5, asked by the coordinator. Six strong networks for endless play at a 40% trick rate, each from its own random start and its own games. Where they all prefer the same kind of landing, is there a reason a person could use?

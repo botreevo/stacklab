@@ -1957,6 +1957,45 @@ Asked for by the coordinator. `deep90` spends three quarters of its extra time o
 
 [Every setting and mix](results/tens/pruner/mixes-17ms.txt), [by pieces to come](results/tens/pruner/where-17ms.txt), [times](results/tens/pruner/times-17ms.csv).
 
+## Perfect tens: are there good boards our networks never see, and dislike? (fixed 27 December, 05:21 UTC, after 100 boards to try the program and before any that count)
+
+Turbo6, asked by the coordinator. Deeper search has 2 to 3% left with today's networks, so more has to come from playing another way. Two ideas, and this is the first. All training boards come from a network's own play, wandering games included, so a way of playing that it undervalues stays unvisited. **So make boards from the other end,** and see whether they're worth more than the network says.
+
+**The boards** ([`src/tenback.c`](src/tenback.c)): from the empty board after the last piece, backwards. A step takes a piece out, or puts in four rows full but for one column, and counts only if the game's own landings lead forward again. So every board has a finish. To 10 to come, steps are picked by the exact chance, and no network is asked. From there to 12 to 40 to come in three ways: blindly, or one of six ways back in proportion to `ten-ending-4`'s chance or its square root. Each has its lower edge column on the right, as the player keeps it.
+
+**What the trial showed, not counted:** of 100 such boards with 10 to come, 53 were the empty one, which the network has right. Of the other 47 it gives 41 under 0.0001%, next to nothing, and for 34 of those the exact plain chance is 0.15 to 0.35% (12.25 times that with the game's ending). Nearly all are of one kind: **four rows ready for a Tetris lying over a hollow.** The I comes to rest on something below, the four rows go, and the hollow is open again:
+
+```
+#########.
+#########.
+#########.
+#########.
+.........#
+..........
+.........#
+........##
+```
+
+At 10 to come it costs nothing, as the player counts such boards out. The question is what that blindness costs earlier.
+
+**1. Is the network wrong, against its own boards?** Claims are off everywhere, and boards picked for a low claim beat it by luck. So the comparison is with our own boards at the same pieces to come and the same claim: those of `deep80-12`'s 40,000 games from 56,000,000, whose ends are known.
+
+- *With 10 to come:* 3,000 reverse-made boards, the empty one left out, exact chance against claim, beside ours.
+- *With 12 to 40 to come:* 12,000 boards, a third each way, each played on four times by `deep80-12` without its floor (which gives up where the network sees nothing), luck out. What it makes is a floor on what the board is worth, as the player is as blind as its network.
+- **Kinds are found on one half and counted on the other:** a small tree on what can be seen (covered cells, overhangs, a ready Tetris over a hollow, where the well is, a second well, height, roughness), on made over claimed against ours. Overhangs, and ready Tetrises over a hollow, are kinds of their own whatever the tree says. A kind is **undervalued** if, on the half that didn't find it, with 300 boards or more, it makes over 1.25 times what our boards make at equal claims, by over three errors.
+
+**2. Can we get there?** On 40,000 boards of our own games with 11 or more to come, a random piece each: how often some landing makes an undervalued kind, what the network thinks that loses, and what's left of the loss once the claim is put right by the kind's measured factor. **It matters if** putting it right would change landings worth 1% of the tens or more, added up over a game as for the search settings.
+
+**3. If it can't be reached in one landing,** is the kind as good as our own boards with as many to come? One that makes at least what our middle board does is a way of playing to try to teach, though this can't say how much it would gain.
+
+- **If 2 or 3 says yes:** training with such boards among the starts, about 10 core-hours a network, two seeds and two controls, planned on its own. Starting half the games part-way made 2.9% fewer tens before, but those were boards of the networks' own kind.
+- **If neither does,** no big route of these kinds is being missed. Boards further back than 40 aren't covered, and a kind that only the blind steps could make is covered thinly.
+- **Seeds:** 94,000,000 to 97,999,999 for the games played on. Boards share their pieces three or four at a time, across the kinds.
+- **When:** after the fresh games of `deep80-12`, about 5 core-hours.
+- **My guess:** undervalued kinds, certainly. Under 1% by single landings, as our own boards rarely come near them. Whether 3 says yes I don't know.
+
+**The second idea waits for this one:** pay for a habit in the first part of training, drop it, and see what stays. An undervalued kind would be the habit to pay for, in place of guesses. A middle well forced that way at 340 pieces [stayed and played worse](RESULTS.md#a-middle-well-learned-and-then-released).
+
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
 By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and about 30% of today's time turns out to be free.** Nothing here has been played for score.

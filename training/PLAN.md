@@ -8694,6 +8694,12 @@ Tens are only information. So are, for each: the middle 90% of hunts, how unlike
 1. **Development hunts,** 610,000 to 610,499, every rule. From each of the two families, the rule that meets the marks with the least unlikely pieces goes on: the least mean ln(1 in N) against the approved design's, averaged over levels and players. If none in a family meets them, none goes on.
 2. **New hunts,** 1,280,000 to 1,281,999 with the usual player and 1,285,000 to 1,285,999 with the weaker one, for those and the approved design. Read once.
 
+**Made stricter 22:37 UTC, before any of the 500 development hunts were played:**
+
+- **All three marks are requirements, and count the same.** A rule that misses any of them, at any level or for any of the three players, doesn't go on, however many tens it makes. Andrew's specification is that a hunt which ends early gets its share too.
+- **The purse with no limit is only there to compare with.** It can't be its family's pick. The purse with a K or C limit can.
+- The same push on each move still goes to the new hunts whatever it scores.
+
 **Already seen,** on 125 development hunts: all the limits hold. The purse alone doesn't share fairly, 30 to 91% at +20 and 66 to 162% at -10. And **at +20 every even rule is very unlikely, about 1 in 10^12 for a typical hunt against 1 in 277, and makes fewer tens, 85 to 90% against 100%.** The approved design spends 89% of its push there in the last ten pieces. Spread over 98 deals, the same push leans on every piece dealt.
 
 **The other question, no pass or fail:** why does our weaker player get less than the level's push from the approved design (73 to 83%), when another weaker player, who picks landings with odds in proportion to (chance / best chance)^(1/0.3) and doesn't search, is said to get about 1.5 times it? 250 development hunts at +7, +10 and +20 for each: that player (`CARELESS=.3`), ours, ours without search, and no slips at all with and without search.

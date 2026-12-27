@@ -4361,6 +4361,37 @@ From SWIFT=2 (16 bits). [Every move](results/endless-danger-ceiling.csv), [every
 
 [Every life](results/real-lives/steady50-lives.csv), [times](results/real-lives/steady50-times.csv), [training log](results/real-lives/steady50-log.csv). Rules fixed beforehand in [PLAN.md](PLAN.md#is-a-network-trained-for-50-much-better-there-than-the-40-one-at-another-price-fixed-24-december-2004-utc-before-any-of-its-training).
 
+##### One network for every rate from 15 to 64%, with more low-rate games: it passes everywhere
+
+**One network now lives at least as long as our best at every rate tested, and clearly longer at 40 and 60%.** It's the network of the section below, trained for 50,000 more updates with half its games at 1 to 10 million Tetrises a life. Same size, trainer and, within 3%, time a move. [Marks and order fixed beforehand](PLAN.md#the-long-run-proposed-for-15-to-64-written-27-december-0925-utc-approved-run-and-passed), each step read once, 27 December, 23:25 UTC.
+
+| Tetris rate | Tetrises a life | Against | Its life | Ratio (95%) | Mark |
+|---|---|---|---|---|---|
+| 20% | 138M | `steady40-61-long`, the parent | 59M | 2.36 (1.30–4.26) | with 30% |
+| 30% | 88M | the parent | 87M | 1.01 (0.73–1.40) | with 20% |
+| 20 and 30% pooled | | the parent | | **1.23 (0.93–1.63)** | at least 0.87, reaching 1 |
+| 40% | 43.6M | the parent | 37.6M | **1.16 (1.03–1.31)** | whole range above 0.87 |
+| 60% | 1.11M | `high-dial-1` | 0.78M | **1.44 (1.26–1.64)** | at least 0.9, reaching 1 |
+| 64% | 223,800 | `high-dial-1` | 207,300 | **1.08 (0.97–1.20)** | at least 0.9, reaching 1 |
+
+- **More low-rate games fixed 40%.** The network it started from had 0.77 of the parent's life there with search, and this one has 1.16. Without search it lives 1.44 times (1.25–1.65) as long at 40% as that start, and 1.06 times (0.97–1.16) at 60%. It also had 50,000 more updates, so the mix doesn't get all the credit. The guess beforehand was a little under an even chance of passing at 40%.
+- **20% is a rough number.** The parent's stored lives there rest on 12 to 16 deaths a seed, and this network's errors are about 50% a seed. It says "not worse", not "2.4 times".
+- **15 and 50% weren't played.** It does reach 15%: 11.75% Tetrises at a life worth 75M Tetrises and 20.18% at 50M.
+- **One training seed,** so the ranges are replay luck and not how such trainings vary. The references are older players' stored lives on the same replay seeds, except the parent's at 30%, played beside it.
+- **At 60% it plays a quarter of a point below the reference's rate,** worth about 4% of a life.
+
+Settings, in Tetrises a life, with the log risk above which it looks two ahead. Every board is searched one ahead (`DIAL=1 LOOK=.99 LOW=30. HIGH=1e8`):
+
+| Rate | A life is worth | Two ahead above | Whole search above | Pruner | Time a move |
+|---|---|---|---|---|---|
+| 20% | 50.0M | -16 | -12 | `endless-steady40-54-by-losses-1` | 1.017 ± 0.022 |
+| 30% | 20.7M | -12.5 | -10 | the same | 0.983 ± 0.018 |
+| 40% | 5.71M | -11.7 | -10 | the same | 0.992 ± 0.022 |
+| 60% | 39,750 | -8.3 | -6.5 | `larger-high-dial-3-by-losses-1` | 0.999 ± 0.026 |
+| 64% | 5,667 | -7.5 | -5.7 | the same | 1.019 ± 0.028 |
+
+Network: `models/tetris-s24-36-24-96-every-rate-low-half.bin`. [Every life, time and the training log](results/every-rate/low-half/), by [`lowratelong.sh`](tools/lowratelong.sh).
+
 ##### One network for every rate from 15 to 64%: short at 40%
 
 **It misses its mark. One network trained at every price makes 29.1M Tetrises a life at a 40% rate (27.0–31.4M), against 37.7M for the network trained for 40% alone: 0.77 times (0.69–0.87).** The [mark set beforehand](PLAN.md#one-endless-network-for-every-tetris-rate-from-15-to-64) was a whole 95% range above 0.87. Same time a move (0.984), same pruner, replay seeds 131 to 140 for both, rates 39.98 and 39.97%.

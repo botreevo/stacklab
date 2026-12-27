@@ -5683,7 +5683,7 @@ setsid nohup tools/lowratecause.sh /tmp/cause > /tmp/cause.log 2>&1 &
 - **All three started by losing play,** as every restart here has: `now` is worse than what it started from, at 60% by more. 1,250 updates of falling rate are too few to win it back; the long run's 12,500 did.
 - One training seed each. The first price search for `only` just missed 40% and stopped. The tool now looks a little wider when that happens, which changes none of the other rows.
 
-### The long run proposed for 15 to 64% (written 27 December, 09:25 UTC; not approved, not started)
+### The long run proposed for 15 to 64% (written 27 December, 09:25 UTC; approved, run and passed)
 
 **Approved by the coordinator, 27 December, 09:54 UTC, and run by Turbo3.** Every mark and the order stay as written below. Two cores, not four (`CORES=2`), so about 5 hours to train. First a short run is killed and given again on this machine, and has to make the same network as one never stopped. If the run misses at 40%, Turbo3 proposes what a larger network would cost and doesn't start it.
 
@@ -5696,11 +5696,11 @@ setsid nohup tools/lowratecause.sh /tmp/cause > /tmp/cause.log 2>&1 &
 | 40% | 3,548,000 | the parent, 3,205,000 | **1.11** (0.97 to 1.27) | 0.9 |
 | 60% | 75,400 | the network it started from, 71,200 | **1.06** (0.97 to 1.16) | 0.9 |
 
-At 40% it lives 1.44 times (1.25 to 1.65) as long as the network it started from. Every seed is in [`every-rate-low-half-gate.csv`](results/every-rate-low-half-gate.csv). Step 2, 40% with search, is next: first the price, then the times, then lives on seeds 131 to 140.
+At 40% it lives 1.44 times (1.25 to 1.65) as long as the network it started from. Every seed is in [`gate.csv`](results/every-rate/low-half/gate.csv). Step 2, 40% with search, is next: first the price, then the times, then lives on seeds 131 to 140.
 
 **Settings for 40%, fixed 15:58 UTC before any life:** price 6,850,000,000 with `DEEP` -11.7. It plays at 40.01% over 2M pieces (streams from 7,200,031), and takes 0.992 ± 0.022 of the parent's time a move over 20 rounds by turns, 125.9 and 127.0 µs. Tried before it: 5,436,000,000 gave 41.31%, 6,370,000,000 40.55% and 7,150,000,000 39.67%.
 
-**Step 2 passed, 19:20 UTC.** 40% with search, seeds 131 to 140, read once: 43.6M Tetrises a life against the parent's 37.6M, **1.16 times (1.03 to 1.31)**, where the whole range had to be above 0.87. The rate over all seeds was 39.94%. [Every seed](results/every-rate-low-half-lives-40.csv). The guess beforehand was a little under an even chance of passing. Step 3, 60 and 64%, is next.
+**Step 2 passed, 19:20 UTC.** 40% with search, seeds 131 to 140, read once: 43.6M Tetrises a life against the parent's 37.6M, **1.16 times (1.03 to 1.31)**, where the whole range had to be above 0.87. The rate over all seeds was 39.94%. [Every seed](results/every-rate/low-half/lives-40.csv). The guess beforehand was a little under an even chance of passing. Step 3, 60 and 64%, is next.
 
 **Settings for 60 and 64%, fixed 19:41 UTC before any life there,** each 20 rounds by turns against `high-dial-1`:
 
@@ -5718,7 +5718,7 @@ At 64%, 8,200,000 with -7 gave 63.65%, and 6,800,000 with -7 gave 63.95% but too
 | 60% | 1,114,000 | 776,000 | **1.44** (1.26 to 1.64) | 59.83%, 60.10% |
 | 64% | 223,800 | 207,300 | **1.08** (0.97 to 1.20) | 64.02%, 64.03% |
 
-At 60% the rate is a quarter of a point lower than the reference's, which is worth about 4% of a life and not 44%. Every seed: [60%](results/every-rate-low-half-lives-60.csv), [64%](results/every-rate-low-half-lives-64.csv). Step 4, 20 and 30%, is next.
+At 60% the rate is a quarter of a point lower than the reference's, which is worth about 4% of a life and not 44%. Every seed: [60%](results/every-rate/low-half/lives-60.csv), [64%](results/every-rate/low-half/lives-64.csv). Step 4, 20 and 30%, is next.
 
 **Settings for 20 and 30%, fixed 22:03 UTC before any life there,** each 20 rounds by turns against the parent:
 
@@ -5730,6 +5730,16 @@ At 60% the rate is a quarter of a point lower than the reference's, which is wor
 - **Prices tried first:** 30%: 18,200,000,000 gave 32.67%, 25,800,000,000 29.68%. 20%: 46,000,000,000 gave 23.74%, 68,000,000,000 18.01%.
 - **At 20% looking two ahead hardly costs time,** so `DEEP` went a long way down. Over 20 rounds each, -13.6 took 0.966 ± 0.030 of the time, -14 0.960 ± 0.020 and -14.5 0.963 ± 0.023, all just under the 0.97 allowed. -12.8 had taken 0.864 ± 0.029 over 12, and -13.2 0.92 ± 0.03 over 4.
 - **One hiccup:** the first look at the rate with -13.6 lost one of its four streams in the summing and said 14.9%. The same streams again gave 19.89%. The cause wasn't found, so the lives are checked for all their pieces.
+
+**Step 4 passed, 23:25 UTC, so the network passes everything.** Seeds 171 to 174, read once, against the parent:
+
+| | Tetrises a life | Parent | Ratio (95%) |
+|---|---|---|---|
+| 30% | 88M | 87M | 1.01 (0.73 to 1.40) |
+| 20% | 138M | 59M | 2.36 (1.30 to 4.26) |
+| **Pooled** | | | **1.23 (0.93 to 1.63)** |
+
+The mark was at least 0.87 with the range reaching 1. Every seed has its 2M pieces. [Result](RESULTS.md#one-network-for-every-rate-from-15-to-64-with-more-low-rate-games-it-passes-everywhere).
 
 **The fix: half of all training games at 1 to 10 million Tetrises a life, half as before.** The same network, size and trainer. It's proposed ahead of a larger network because `half` already shows most of the gain, 60% keeps level, and it costs about a tenth as much to try: a larger network needs a new start, a new parent and more time a move.
 

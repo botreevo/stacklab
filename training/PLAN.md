@@ -1942,7 +1942,60 @@ Asked for by the coordinator. `deep90` spends three quarters of its extra time o
 - **Confirmation, if it passes:** `deep80-12` and `deep90` on 79,000,000 to 79,059,999, read once, by the same mark. If it passes there too it's the player to use in `deep90`'s place. It's only called stronger if it leads by over two errors there.
 - **My guess:** +0.003 points, and it passes.
 
+**The development games, read 27 December, 05:12 UTC: it passes.** 40,000 deals, ± is 95%, no wild claims.
+
+| | Perfect tens, luck out | Less `deep90`, same deals |
+|---|---:|---:|
+| `taught90` | 1.276 ± 0.015% | |
+| `deep90` | 1.332 ± 0.015% | |
+| **`deep80-12`** | **1.340 ± 0.015%** | **+0.007 ± 0.011** |
+
+- **The mark** was a range that stays above -0.026. It starts at -0.003. Over `taught90` it's +0.064 ± 0.017.
+- **Whether it's stronger isn't shown:** 1.3 errors, all of it in the first 20,000 deals (+0.014 ± 0.015, then +0.001 ± 0.015).
+- Turbo2 played the last 12,500 of the deals and Turbo3 up to 5,000 before them. 250 of my games came out the same on both machines first. [Data](results/tens/pruner/half-56m.csv), [the sturdy way](results/tens/pruner/half-56m-sturdy.csv).
+- **The confirmation started at 05:13 UTC,** on 79,000,000 to 79,059,999 by the marks above, with Turbo2 and Turbo3.
+
 [Every setting and mix](results/tens/pruner/mixes-17ms.txt), [by pieces to come](results/tens/pruner/where-17ms.txt), [times](results/tens/pruner/times-17ms.csv).
+
+## Perfect tens: are there good boards our networks never see, and dislike? (fixed 27 December, 05:21 UTC, after 100 boards to try the program and before any that count)
+
+Turbo6, asked by the coordinator. Deeper search has 2 to 3% left with today's networks, so more has to come from playing another way. Two ideas, and this is the first. All training boards come from a network's own play, wandering games included, so a way of playing that it undervalues stays unvisited. **So make boards from the other end,** and see whether they're worth more than the network says.
+
+**The boards** ([`src/tenback.c`](src/tenback.c)): from the empty board after the last piece, backwards. A step takes a piece out, or puts in four rows full but for one column, and counts only if the game's own landings lead forward again. So every board has a finish. To 10 to come, steps are picked by the exact chance, and no network is asked. From there to 12 to 40 to come in three ways: blindly, or one of six ways back in proportion to `ten-ending-4`'s chance or its square root. Each has its lower edge column on the right, as the player keeps it.
+
+**What the trial showed, not counted:** of 100 such boards with 10 to come, 53 were the empty one, which the network has right. Of the other 47 it gives 41 under 0.0001%, next to nothing, and for 34 of those the exact plain chance is 0.15 to 0.35% (12.25 times that with the game's ending). Nearly all are of one kind: **four rows ready for a Tetris lying over a hollow.** The I comes to rest on something below, the four rows go, and the hollow is open again:
+
+```
+#########.
+#########.
+#########.
+#########.
+.........#
+..........
+.........#
+........##
+```
+
+At 10 to come it costs nothing, as the player counts such boards out. The question is what that blindness costs earlier.
+
+**1. Is the network wrong, against its own boards?** Claims are off everywhere, and boards picked for a low claim beat it by luck. So the comparison is with our own boards at the same pieces to come and the same claim: those of `deep80-12`'s 40,000 games from 56,000,000, whose ends are known.
+
+- *With 10 to come:* 3,000 reverse-made boards, the empty one left out, exact chance against claim, beside ours.
+- *With 12 to 40 to come:* 6,000 boards, a third each way, each played on twice by `deep80-12` without its floor (which gives up where the network sees nothing), luck out. What it makes is a floor on what the board is worth, as the player is as blind as its network.
+- **Kinds are found on one half and counted on the other:** a small tree on what can be seen (covered cells, overhangs, a ready Tetris over a hollow, where the well is, a second well, height, roughness), on made over claimed against ours. Overhangs, and ready Tetrises over a hollow, are kinds of their own whatever the tree says. A kind is **undervalued** if, on the half that didn't find it, with 300 boards or more, it makes over 1.25 times what our boards make at equal claims, by over three errors.
+
+**2. Can we get there?** On 40,000 boards of our own games with 11 or more to come, a random piece each: how often some landing makes an undervalued kind, what the network thinks that loses, and what's left of the loss once the claim is put right by the kind's measured factor. **It matters if** putting it right would change landings worth 1% of the tens or more, added up over a game as for the search settings.
+
+**3. If it can't be reached in one landing,** is the kind as good as our own boards with as many to come? One that makes at least what our middle board does is a way of playing to try to teach, though this can't say how much it would gain.
+
+- **If 2 or 3 says yes:** training with such boards among the starts, about 10 core-hours a network, two seeds and two controls, planned on its own. Starting half the games part-way made 2.9% fewer tens before, but those were boards of the networks' own kind.
+- **If neither does,** no big route of these kinds is being missed. Boards further back than 40 aren't covered, and a kind that only the blind steps could make is covered thinly.
+- **Seeds:** 94,000,000 to 95,999,999 for the games played on. Boards share their pieces three at a time, one of each way.
+- **Changed at 05:29 UTC, before any board that counts,** after 75 trial boards on the timing deals: without the floor a game takes over a second, four times what I had allowed. So 6,000 boards twice, not 12,000 four times. The blind ones go back only to 20 to come, as those from further back hardly ever make a ten.
+- **When:** after the fresh games of `deep80-12`, about 5 core-hours.
+- **My guess:** undervalued kinds, certainly. Under 1% by single landings, as our own boards rarely come near them. Whether 3 says yes I don't know.
+
+**The second idea waits for this one:** pay for a habit in the first part of training, drop it, and see what stays. An undervalued kind would be the habit to pay for, in place of guesses. A middle well forced that way at 340 pieces [stayed and played worse](RESULTS.md#a-middle-well-learned-and-then-released).
 
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
@@ -5465,6 +5518,22 @@ setsid nohup tools/lowratecause.sh /tmp/cause > /tmp/cause.log 2>&1 &
 
   It builds, trains all three, then writes every life to `/tmp/cause/lives.txt`, the start and the parent included. Rerunning it carries on with the training. I've checked that its three runs start out exactly as they did by hand, and that measuring works on the finished network.
 
+**Taken up by Turbo8 (27 December, 05:45 UTC, before any of the three runs and before any life at 60%; asked by the coordinator, and Andrew has said yes to it).** The runs, seeds and marks stay as above. Added to the reading:
+
+- **Pooled as before:** four seeds by inverse variance in logs, the ratio's 95% range from the replays alone.
+- **If `half` beats `now` at 40% but keeps under 0.9 of its life at 60%:** the mix is a cause, and the two ends also trade against each other. Then more low-rate games alone aren't the fix, and size is the next thing to test.
+- **If `half` and `only` both beat it,** the rule for `half` decides. `only` then says how much is left to win at 40%.
+- **How much of the gap it explains:** the parent has 1.6 times the finished network's life at 40% without search. So each run is also set beside the parent. A cause that wins 1.25 times leaves some of the gap unexplained, and I say so.
+- **Two cores, not four:** `CORES=2`, new in the script, trains the same networks. Forty updates of each run came out the same to the last byte.
+
+**The finished network at 60%, with search:** replay seeds 171 to 174 against the [stored lives of `high-dial-1`](results/two-networks/H60.csv), 0.78M pooled. The mark is the one above for 60%: at least 0.9, and the 95% range reaches 1.
+
+- **Search as in those rows:** best 3 on every board, 90% of the pruner's odds, the same pruner (`larger-high-dial-3-by-losses-1`), `TIMES=10,20,10,10`. Built as it was trained, looking 100 ahead. Replays start and stages end at -8.5, -7, -5.5 and -3.5, as for the short network.
+- **The price** is the one that gives 60% over 2M pieces. **Two ahead** starts where its time is 0.97 to 1.03 of `high-dial-1`'s by turns on one core. Both are set by rate and time only, before any life. If the rate over all four seeds is over half a point off 60%, the price is put right and they're played again.
+- **Settings fixed 05:56 UTC, before any life:** a life worth 39,750 Tetrises (47.7 million points), two ahead above a log risk of -8.3, whole search above -6.5. A price of 50 million points gave 59.87% over 2M pieces, so it's moved 5% down by the slope of two short trials. Time a move: 1.02 of `high-dial-1`'s (± 0.02), 22 rounds by turns on one busy core ([times](results/every-rate/long-times-60.csv)). The error is as wide as the window, so this is about level time, not exactly level.
+- **It informs the next step and rescues nothing:** the network has already missed at 40%.
+- About 5 core-hours.
+
 ## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)
 
 Andrew's decision: train the perfect-ten network all the way to the end, even where the game is solved, so that the app can use it alone. It was never taught boards with one Tetris to make and ten pieces or fewer to come, because a table of exact chances covered those. Playing without the table it makes 0.40% of its tens at luck 0, against 0.544% with it.
@@ -7704,7 +7773,10 @@ Turbo4, asked by the coordinator. Turbo3's larger rows-only network is [4.4 ± 0
    - **Size helps columns** if it leads ordinary columns by over two errors, both seeds ahead. **The columns help at this size** if it leads larger rows by the same mark.
 2. **Equal core-hours:** its last network before the hours ordinary columns took to 66,000 updates, against those (1.184%), and against larger rows at the same hours. Hours are counted by the ratio of the two's times side by side on this machine.
    - *Made exact 13:16 UTC, with the four in their first hour of training and nothing read, after Turbo3 found its own equal point was 67,000 and not 75,000:* the ratio is timed over 1,000 updates or more of each, side by side, once for Tetrises and once for tens, and both parts count. The equal point is written here before its games.
+   - **The equal point is 44,000 updates** (27 December, 06:15 UTC, no game at 44,000 or 66,000 played by the setting used here). Two of each size, side by side: an update of tens takes the larger 0.554 s against 0.395 (1.40 times), and one of Tetrises 0.414 against 0.254 (1.63 times) ([times](results/tens/larger-columns-time.csv)). The ordinary one's 9,600 of Tetrises and 66,000 of tens cost 7.91 core-hours at those speeds. The larger one has done 44,265 of tens by then, so 44,000 is its last network saved before.
+   - **Played after training ends,** so as not to hold it up. The larger rows at the same hours aren't played: nobody has timed them beside these, and Turbo3 has read their size at equal hours.
 3. **The full length,** 140,000 updates, against ordinary columns there (Turbo8) and Turbo3's at 134,000.
+   - **Added with it: equal core-hours at the full length.** At those speeds 140,000 updates of the larger one cost 22.6 core-hours, the same as 200,300 of the ordinary one. So it's also played against ordinary columns 7 and 8 at 200,000, by the marks of reading 1: size helps at equal training time if it leads by over two errors with both seeds ahead. This says more than 44,000 against 66,000, as larger networks have only paid when trained long.
 - **It has to win at equal time a move in the end.** It looks at fewer boards then, so after reading 3 the search is narrowed until a move takes at most 1.05 times the ordinary one's, on the same games by turns, before any game that counts. A rough time is measured at the start.
 - **If Turbo8's columns fail their own reading** at 20 core-hours, I ask the coordinator before going past 60,000.
 - **Leaves the ground?** If a seed makes no tens by 1,500 updates I say so, and it counts as zero.

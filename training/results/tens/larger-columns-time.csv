@@ -1,0 +1,9 @@
+part,shape,seed,from,to,seconds_an_update
+tens,ordinary,7,66020,68396,0.3941
+tens,ordinary,8,66020,68397,0.3953
+tens,larger,7,68020,69694,0.5542
+tens,larger,8,68020,69691,0.5534
+tetrises,ordinary,7,21,2794,0.2524
+tetrises,ordinary,8,21,2794,0.2545
+tetrises,larger,7,21,1680,0.4141
+tetrises,larger,8,21,1680,0.4128

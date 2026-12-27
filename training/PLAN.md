@@ -8810,7 +8810,7 @@ For a session with none of my context. Paths are from `training/`. "The store" i
 | Does it show once the ending is taught? | Not from 10 to 20 core-hours, on seed 7. At 30 it's untested |
 | Look-ahead targets, one piece on | Closed: -0.007 ± 0.009 |
 | How far apart are seeds of one recipe? | Four columns seeds at 20 core-hours: 1.276, 1.281, 1.280 and 1.267%, each ± 0.007. Spread 0.002 points, 95% range 0 to 0.024, so not told apart ([results](RESULTS.md#perfect-tens-from-random-weights-10-to-20-core-hours-more-training-still-pays-a-little-look-ahead-doesnt)) |
-| One endless network for 15 to 64% | 1.20 times `high-dial-1`'s life at 60%, 0.77 of the parent's at 40%. [The long run for low rates](#the-long-run-proposed-for-15-to-64-written-27-december-0925-utc-not-approved-not-started) went to Turbo3 |
+| One endless network for 15 to 64% | Done: `every-rate-low-half`, Turbo3's later run, replaced the first long run's numbers (1.20 times `high-dial-1`'s life at 60%, 0.77 of the parent's at 40%). It lives 1.16 times the parent's life at 40%, 1.44 and 1.08 times `high-dial-1`'s at 60 and 64%, and 1.23 (0.93 to 1.63) times the parent's at 20 and 30% together. [Result](RESULTS.md#one-network-for-every-rate-from-15-to-64-with-more-low-rate-games-it-passes-everywhere) |
 
 ### Teaching the ending to a columns network
 

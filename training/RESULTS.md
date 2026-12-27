@@ -875,6 +875,23 @@ With the luck left in, +0.029 ± 0.020. With all of the luck counted, as in `ten
 - **The larger pair is still rising:** 1.248% at 60,000 updates, 1.275% at 134,000, +0.026 ± 0.009.
 - **The larger seed 8 is the better one,** at 1.286 ± 0.010%. It's being taught the last pieces, to play against `ten-ending-4`. It was picked on these deals, which flatters it.
 
+#### At equal time a move too, the larger network makes 1.9% more tens
+
+26 December, 23:38 UTC. The larger pair's search was narrowed until it took no longer than the small pair's. [The rule and the mark](PLAN.md) came first, and the setting was picked by time alone: a share of .85 of the pruner's odds kept, in place of .90. Same 20,000 deals from 50,000,000.
+
+| | Small, 281,000 updates | Larger, 134,000, narrowed | Larger less small, points |
+|---|---|---|---|
+| Seed 7 | 1.245% | 1.261% | +0.017 ± 0.012 |
+| Seed 8 | 1.249% | 1.283% | +0.032 ± 0.013 |
+| **Mean of two** | **1.247%** | **1.272%** | **+0.024 ± 0.009** (+1.9 ± 0.7%) |
+| Average move | 2.83 ms | 2.70 ms | |
+
+With the luck left in, +0.024 ± 0.020. ([Table](results/tens/larger-new-pruner.csv), [times](results/tens/larger-shares-times.csv).)
+
+- **The mark is met:** 2.7 errors, both seeds ahead, in 0.95 of the time. At about equal training time and equal time a move, half as large again is better for rows only.
+- **Narrowing costs next to nothing:** .85 against .90 for the same networks is −0.003 ± 0.003 points, for 14% less time.
+- **Still two seeds on one block of deals,** the same ones as the readings above. How another seed would do isn't known.
+
 ### Perfect tens: letting the learning rate fall gains nothing that shows
 
 Read 26 December, 14:39 UTC. [Plan](PLAN.md). Turbo4's two rows-only networks from random weights, carried on two ways to 281,000 updates, about 20 core-hours: at the same rate as before (Turbo4's own), and with the rate falling in a straight line to a tenth, from 136,000 updates for seed 7 and 124,000 for seed 8. Today's full search, 20,000 deals from 50,000,000, luck out, no ending taught.
@@ -9394,6 +9411,38 @@ Played, 1,000 hunts each on deals 630,000 on:
 - **A perfect ten need not be that unlikely.** About 1 hunt in 100 makes one with fair pieces, so in principle a dealer could make one nearly every time with luck of about 1 in 100. If the budget counted luck in that way instead of as push, the best rule would be another one.
 
 [Figures](results/luck/budget/table2.csv), [on paper](results/luck/budget/paper2.csv), [V, helping](results/luck/budget/solve.table.gz) and [hurting](results/luck/budget/hurt.table.gz), [`tools/safeluck.py`](tools/safeluck.py).
+
+#### A trained dealer with a price on unlikely luck: more tens at +2 to +10, but no price beats the approved design everywhere
+
+**One small trained network deals the luck at every level, and pays a price for unlikely pieces. At a price of 0.1 it makes 39.8% perfect tens at +5, where the approved design makes 24.0%, with a typical hunt about as likely (1 in 4.7 against 1 in 4.2).** At +10 it makes 87.2% against 79.0%, but a typical hunt is less likely, 1 in 139 against 1 in 90. At +20 it makes 2.7 points fewer. By the [marks set beforehand](PLAN.md#a-trained-dealer-with-a-price-on-unlikely-luck-fixed-26-december-2005-utc-before-any-hunt-by-it), no price passes.
+
+5,000 hunts a level, the same deals for every rule, the same player and search ([small-1's](#turbo5s-small-trained-dealer-on-10000-hunts-a-level)). Each cell is perfect tens, then 1 in N for a typical hunt.
+
+| Level | Approved design | Price 0.13 | Price 0.1 | Price 0.05 | No price (small-1) |
+|---:|---:|---:|---:|---:|---:|
+| +1 | 2.3%, 1 in 1.0 | 2.6%, 0.9 | 2.7%, 0.9 | 2.7%, 0.9 (4,000 hunts) | 2.8%, 1.0 (2,500 hunts) |
+| +2 | 4.9%, 1.2 | 6.5%, 0.9 | 6.1%, 0.9 | 7.1%, 0.9 | 7.1%, 1.2 |
+| +5 | 24.0%, 4.2 | 37.3%, 2.3 | **39.8%, 4.7** | 42.3%, 10 | 42.7%, 17 |
+| +10 | 79.0%, 90 | 81.0%, 107 | 87.2%, 139 | 92.7%, 248 | 96.4%, 34,600 |
+| +20 | 99.2%, 280 | 92.2%, 155 | 96.5%, 191 | 97.8%, 194 | 99.7%, 12.7 million |
+
+| Price 0.1 less the approved design | Tens, points | 1 in N, one hunt in 20 is past | Push |
+|---:|---:|---:|---:|
+| +1 | +0.3 ± 0.2 | 1.8 against 2.2 | 0.026 against 0.042 |
+| +2 | +1.2 ± 0.3 | 5.3 against 5.8 | 0.058 against 0.085 |
+| +5 | +15.9 ± 0.8 | 165 against 191 | 0.188 against 0.211 |
+| +10 | +8.2 ± 0.7 | 624 against 2,801 | 0.405 against 0.428 |
+| +20 | −2.7 ± 0.3 | 1,319 against 1,132 | 0.743 against 0.847 |
+
+- **Where each price fails.** 0.13 comes nearest at +10, but a typical hunt there is still 1 in 107 against 90, and at +20 it loses 6.9 points. 0.1 fails on the typical hunt at +10 and on tens at +20. 0.05 makes more tens still at +10, with typical hunts of 1 in 10 at +5 and 1 in 248 at +10. Up to +5, 0.1 and 0.13 pass every mark; at +5 the gap in 0.1's typical hunt, 4.7 ± 0.5 against 4.2 ± 0.2, is within the error.
+- **A price makes the rare extremes rarer at +10.** One hunt in 20 with the approved design is past 1 in 2,801 there. At 0.1 it's 1 in 624, though the middle hunt is less likely.
+- **Without a price the network finds the cheapest push and the least likely pieces:** 1 in 34,600 at +10.
+- **The best piece's odds** in a hunt's strongest deal, typically: 0.43 at +5 and 0.49 at +10 with 0.1, against 0.40 and 0.52.
+- **The push is under the level's allowance for every price.** The purse is a limit and the price stops the dealer spending all of it, most of all at +20. So +20 gives less than the approved design partly because it pushes less.
+- **Not run:** 35 of the 278 batches, as the job reached its time limit. They're half of small-1's and a fifth of price 0.05's at +1, and everything below zero (2,000 hunts each at −1, −2 and −5 for price 0.1 and small-1, and at −5 for the approved design). So there's no result here for hindering. The marks needed none of them.
+- **One network tested,** the best of three on the [development hunts](PLAN.md#a-trained-dealer-with-a-price-on-unlikely-luck-fixed-26-december-2005-utc-before-any-hunt-by-it), which said much the same as the test.
+
+[Every figure](results/luck/trained/priced-test.csv). Network [`priced-1.bin`](results/luck/trained/priced-1.bin), 1,117 weights, trained by [`src/dealptrain.c`](src/dealptrain.c) and played by [`tools/pushluck.sh`](tools/pushluck.sh). Research only: the app's rule doesn't change.
 
 #### Turbo5's small trained dealer on 10,000 hunts a level
 

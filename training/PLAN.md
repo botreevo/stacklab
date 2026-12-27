@@ -1855,6 +1855,29 @@ Asked for by the coordinator. `deep90` takes 17 ms a move where `taught90` takes
 
 [Every setting, and by pieces to come](results/tens/pruner/where.txt), [times](results/tens/pruner/times-where.csv), [the reader](tools/tenwhere.py).
 
+**The development games (23:29 UTC): `late50` goes on.** 20,000 deals from 56,000,000, all three read together, ± one standard error, no wild claims.
+
+| Less `taught90`, same deals | Points | Errors | Time by turns |
+|---|---:|---:|---:|
+| `near067` | +0.018 ± 0.004 | 4.3 | 3.8 ms |
+| `slim50` | +0.046 ± 0.009 | 5.1 | 4.6 ms |
+| **`late50`** | **+0.052 ± 0.009** | **6.0** | **4.4 ms** |
+| `deep90` | +0.071 ± 0.012 | 5.8 | 17.1 ms |
+
+- **`late50` has 73% of `deep90`'s lead on these deals** and beats `near067` by 0.034 ± 0.009. Against `slim50` it's a toss-up, 0.005 ± 0.005, so the rule's better one is only just that.
+- **These first 20,000 deals were kind to depth:** `deep90` led by 0.044 on the next 20,000 and by 0.051 on the 40,000 fresh ones. So expect about 0.035 to 0.04 from the confirmation.
+- [Data](results/tens/pruner/late-56m.csv), [the sturdy way](results/tens/pruner/late-56m-sturdy.csv). `late50` against `taught90` on 65,000,000 to 65,059,999 is running, `taught90`'s side by Turbo2.
+
+## Perfect tens: 17 ms a move spent where the gain is, on paper (fixed 26 December, 23:39 UTC, before any of it was scored)
+
+Asked for by the coordinator. `deep90` spends three quarters of its extra time on moves with over 50 to come, for a third of its gain. Would the same 17 ms, or `late50`'s 4.4, gain more spent better? No games.
+
+- **What can be traded:** when the deeper search starts (25, 35 or 50 to come), what the moves before that get (`taught90` or `g12-4`), how wide the late search is, and the share of the pruner's odds kept: .90, .85 or .80. Turbo3 found .85 costs a rows pair 0.003 ± 0.003 points and saves 14% of the time. [Twelve settings](results/tens/pruner/settings-17ms.txt), `g90` being `g12-4`.
+- **Boards:** the 65,000 of my six lots from 64,920,000, judged as before. They've been read for the first fifteen settings, so this is for finding a candidate.
+- **Worth a plan for games** if a mix within `deep90`'s time gains at least 1% more of the tens than `deep90` on the same boards, by over two errors, or one within `late50`'s time the same over `late50`. If not, it's closed: the search has little left at these times.
+- **The judge is only as deep as the deepest of these,** four pieces ahead, though it ends in another network. So it can't see what looking still wider or deeper would add, and a "no" is about these searches.
+- **My guess:** 0.3% more at 17 ms, not enough, and .85 as good as .90 in 0.85 of the time.
+
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
 By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and about 30% of today's time turns out to be free.** Nothing here has been played for score.
@@ -7473,10 +7496,12 @@ Turbo3, asked by the coordinator, from Turbo4's [recipe](tools/tenscratch.sh) an
 - **What follows the new-pruner reading, fixed 26 December, 20:29 UTC, with the 134,000 games being played and none read.** Only if the larger pair at 134,000 leads the small pair at 281,000 by over two errors with both seeds ahead. If it doesn't, neither is done without asking the coordinator. Everything here is by [the one setting](#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc).
   1. **Equal time a move.** The larger pair's search is narrowed until its average move takes no longer than the small pair's. Only one thing changes: the share of the pruner's odds kept, .90 everywhere in the search, goes down in steps of .05. It's picked by time alone, on 200 deals from 59,500,000, three rounds by turns with nothing else running: the largest share at no more than 1.02 times. Then 20,000 deals from 50,000,000 for each seed, against small at 281,000 with .90. *The mark:* over two errors ahead, both seeds ahead. Level or behind means the size pays only for training, not for playing.
      - *Picked by time, 22:57 UTC, before any of its games: .85.* Average ms a move, three rounds, mean of the two seeds: small 2.83 at .90; larger 3.14 at .90 (1.11 times), **2.70 at .85 (0.95)**, 2.41 at .80, 2.25 at .75 ([times](results/tens/larger-shares-times.csv)).
+     - *Read 23:38 UTC: [it's ahead at equal time a move](RESULTS.md#at-equal-time-a-move-too-the-larger-network-makes-19-more-tens),* +0.024 ± 0.009 points, 2.7 errors, both seeds ahead.
   2. **A candidate against `ten-ending-4`** (the coordinator's ask). The larger seed with more tens in the new-pruner reading is taught the last pieces by [`tenending.sh`](tools/tenending.sh) with the usual settings, seeds and late boards, turned left for right if it's seed 8. Its fit on the late boards held out is reported. The limit of 0.0309 came from networks with columns, and a rows-only one missed it before, so a miss is reported and the games decide.
      - *Its search stays at .90:* untaught, larger seed 8 takes 3.12 ms a move there and `ten-ending-4` 4.03, so 0.77 times. That's checked again with its ending taught.
      - *Development:* 20,000 deals from 50,000,000 against `ten-ending-4`, both with .90. `ten-ending-4` is played here too: its stored games there have another setting (181 of the first 250 differ). The candidate was picked on these deals, which flatters it, so nothing is claimed from them.
      - *Time:* both by turns as above. If the candidate takes over 1.02 times as long, its share goes down as in 1, before its games.
+     - *The ending is taught (23:22 UTC):* error on the late boards held out 0.0280 at the last step, inside 0.0309. The network is the average of three from the last third. Its well is still on the left.
      - *The mark to go on:* over two errors ahead at equal time. Then the coordinator is asked for fresh deals and sets the final mark. Otherwise `ten-ending-4` stays.
      - *The confirmation, set by the coordinator* (added 21:49 UTC, before the ending is taught): if the lead on development is over two errors, 60,000 whole games a side from 79,000,000 to 79,059,999, read once when all are in, both at the settings fixed by time on development. Luck by `tensturdy.py`. *The mark:* over two errors ahead, and no wild claims. A lead of one to two errors on development goes to the coordinator, and under one it stops.
   - **What I expect:** 1 about level. 2 has a fair chance of a small lead: rows only is quicker a move than columns, so the larger one may need no narrowing there. But teaching the ending gave the small rows-only pair only 0.010 ± 0.007 points ([figures](results/tens/from-scratch-ending-pairs.csv)).
@@ -7659,6 +7684,8 @@ If it passes at some levels only, I list which. If no price passes, the curve of
 
 **What I expect:** a pass at +5 and +10 with 35 to 40% and 82 to 86%. At +1 and +2 the push is what binds, so there the price should hardly matter.
 
+**Done, 27 December: no price passes, as expected.** At 0.1: 39.8 ± 0.6% at +5 and 87.2 ± 0.4% at +10, against 24.0 and 79.0%. But typical hunts at +10 are 1 in 139 against 90, and +20 is 2.7 ± 0.3 points behind. The levels below zero weren't played, because the job reached its time limit. [Results](RESULTS.md#a-trained-dealer-with-a-price-on-unlikely-luck-more-tens-at-2-to-10-but-no-price-beats-the-approved-design-everywhere).
+
 ## Perfect tens: training games that search (fixed 26 December, 21:33 UTC, in the training's first minutes and before any game that counts)
 
 Turbo1, asked by the coordinator. The networks learn from games played without search, which make about 0.8% tens, and are used in a search that makes 1.26%. So they mostly see the boards of a weaker player. **Does a network that trains on a searching player's boards make more tens with search?**
@@ -7724,3 +7751,20 @@ On the boards they were found on, all six agree on 84%, 73%, 69% and 83% of pair
 **The playouts** ([`src/guideask.c`](src/guideask.c), `roll`): 400 test pairs a rule at random, agreed on or not. From both boards, 128 playouts of 100 pieces, the same pieces for both, by A, E and F, each as itself and with 30% of moves by the simple player (a careless hand, so that topping out is common enough to count). Read: tricks in 100 pieces, tricks counting .99 as much for each later piece plus what the end is worth to the networks that weren't playing, and the share topped out. Errors are over pairs.
 
 **The reasons,** counted by [`tools/guide/whys.py`](tools/guide/whys.py): how many of the seven pieces have a clean place, or can clear a line cleanly, on each board of a pair. On the finding boards, for rule 1, 3.0 pieces of 7 can clear a line on the better board against 1.7; for rule 3, 75% of boards have a place for every piece against 64%.
+
+### The tradeoff, added 27 December, 00:06 UTC, before any of its test boards was made
+
+The coordinator passed on a wish of Andrew's: show where the better move depends on the trick rate, and why. Each network gives points and danger apart, so a different price on dying makes it a safer or a greedier player. I asked A, B, D and E about a third of the finding boards at their prices for 30 and for 50%.
+
+- Between 30 and 50% a network changes its pick on 16 to 17% of boards. Most of those are close calls that the others don't share.
+- Best burn against best wait: at least three of the four go from burning at 30% to waiting at 50% on 213 boards, and the other way on 39.
+
+**The rule** ([`tools/guide/tradeoff.py`](tools/guide/tradeoff.py)): nothing covered, four or more rows ready, no trick on offer, a column at least 10 high. The smoothest landing that clears two or three lines, against the smoothest that clears nothing and stays off column 9, where waiting leaves the stack at least 2 rougher. On 66 such finding boards the four burn 67, 65, 56 and 89% of the time at 30%, and wait 76, 76, 79 and 55% at 50%. I chose the limits (10, 4, 2) from a small table of others, so expect less on new boards.
+
+**The reason to test:** burning costs part of a trick at any rate. What it buys is safety, worth more to a player who prices it higher.
+
+**Test:** new boards from all six networks (seed 7001), one in 20 pieces, at the same four levels of care. C joins at both rates. F joins at 30 and 40% only, as it can't play at 50% (it tops out near 49).
+
+**It holds** if, on average over the networks, they burn on at least 60% at 30% and wait on at least 60% at 50%, every network burns more at 30% than at 50% by over two errors, and pairs that go the expected way in all but one network outnumber the reverse by at least five to one. **Worth telling** if playing on from 400 pairs, by A, D and E at both prices, shows burning costs tricks and lowers the danger, each by over two errors. Danger is topping out in 100 pieces, plus what the networks that didn't play say of the final board.
+
+**Also added:** the vote of E doesn't count on rules about the open column, because E was taught to keep one. And a network that keeps its open column on the left (the start with seed 93, set aside earlier for no fault, now trained on) judges the mirrored boards of rule 1.

@@ -32,6 +32,10 @@ static int wells(int*e,int*by,int*at,int m,int h){
  return 0;}
 // the exact chance with n to come and m Tetrises to make, the last piece an I and the others even. Once more than `most` boards are tried, over is set and it means nothing
 static double low(const uint16_t*r,int n,int m){
+
+#ifdef TEN_SOLVES
+ if(m==1&&!over){uint16_t b[20]={0};for(int y=0;y<4;y++)b[19-y]=r[y];return tenSolves(b,n);}
+#endif
  if(over||m>n)return 0;if(m==1){uint64_t k=(uint64_t)n<<40;for(int y=0;y<4;y++)k|=(uint64_t)r[y]<<(10*y);assert(n<=10);for(uint64_t at=tenHash(k)&tenMask;tenKeys[at];at=(at+1)&tenMask)if(tenKeys[at]==k)return tenValues[at];return 0;}
  {int e[12],by[12],at[12];for(int y=0;y<4*m;y++)e[y]=~r[y]&1023,by[y]=1<<y|(y?1<<(y-1):0)|(y<4*m-1?1<<(y+1):0),at[y]=y;if(!wells(e,by,at,m,4*m))return 0;}
  uint64_t a=(uint64_t)n<<60,c=0;for(int i=0;i<6;i++)a|=(uint64_t)r[i]<<10*i,c|=(uint64_t)r[i+6]<<10*i;

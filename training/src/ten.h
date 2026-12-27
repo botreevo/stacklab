@@ -29,6 +29,9 @@ static void tenSetup(void){
  }
  fclose(f);
 }
+#ifdef TEN_SOLVES
+static float tenSolves(const uint16_t*rows,int n);
+#endif
 // Whether the chance is known without a network, and what it is.
 static int tenKnown(const Board *b,int n,float *v){
  *v=0;if(b->finished)return 1;
@@ -36,6 +39,9 @@ static int tenKnown(const Board *b,int n,float *v){
  int m=(cells+4*n)/40;assert((cells+4*n)%40==0);
  if(h>4*m||m>n)return 1;
  if(m!=1||n>tenDepth)return 0;
+#ifdef TEN_SOLVES // without the table: src/tenphone.c works them out
+ *v=tenSolves(b->rows,n);return 1;
+#endif
  uint64_t k=(uint64_t)n<<40;for(int y=0;y<h;y++)k|=(uint64_t)b->rows[19-y]<<(10*y);
  for(uint64_t at=tenHash(k)&tenMask;tenKeys[at];at=(at+1)&tenMask)if(tenKeys[at]==k){*v=tenValues[at];break;}
  return 1;

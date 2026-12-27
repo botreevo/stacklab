@@ -1,0 +1,9 @@
+te 36000 boards
+low beside             pairs   9309 = 25.9% of boards. agree by network [92.4 92.4 92.  88.5 93.3 90.1] all six 84.4 ± 0.4  five or more 88.6  none 3.4  worth, median 1.13
+                         all six, by board kind (tidy, 3% slips, 10% slips, 30% simple): [84, 85, 85, 84]  share of boards [24, 24, 25, 30]  by maker [83, 84, 82, 85, 86, 86]
+tidy: wait             pairs   1861 =  5.2% of boards. agree by network [90.4 90.3 91.1 93.2 77.9 91. ] all six 70.6 ± 1.1  five or more 88.5  none 2.7  worth, median 0.19
+                         all six, by board kind (tidy, 3% slips, 10% slips, 30% simple): [72, 70, 68, 70]  share of boards [7, 5, 2, 8]  by maker [72, 72, 73, 65, 70, 69]
+gap: clear above it    pairs   5379 = 14.9% of boards. agree by network [84.8 84.3 84.7 79.4 76.5 86.4] all six 70.0 ± 0.6  five or more 76.1  none 8.7  worth, median 0.31
+                         all six, by board kind (tidy, 3% slips, 10% slips, 30% simple): [58, 70, 79, 64]  share of boards [11, 17, 21, 11]  by maker [76, 77, 79, 69, 56, 76]
+no deep slot           pairs  10015 = 27.8% of boards. agree by network [87.2 86.9 87.2 88.1 87.1 87.4] all six 83.1 ± 0.4  five or more 85.6  none 9.0  worth, median 0.72
+                         all six, by board kind (tidy, 3% slips, 10% slips, 30% simple): [79, 82, 86, 85]  share of boards [26, 28, 29, 28]  by maker [84, 83, 83, 82, 83, 84]

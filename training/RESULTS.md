@@ -9207,6 +9207,12 @@ These are [Turbo7's 3,951 boards and judge](#the-apps-chance-goes-by-ten-ending-
 
 **It's cheap enough for a phone.** Every landing of a piece, each one piece further, takes 62 ms typically and 142 ms for 1 piece in 100 without SIMD, on a server about as fast as a Pixel 8 Pro. With `ten-ending-4` alone it takes 29 and 66 ms. [Times for eleven searches](results/tens/search-on-a-phone/times-2.3GHz.csv), in [C](src/tenphone.c) and in [wac](wac/search.wac), which plays the same landings. The one-piece search is `nextPair` in the wac file.
 
+**A warning needs six landings, not all of them.** Compare the landing with the five the networks like best, and the verdict is the one from comparing it with every landing: 3 of 46,315 landings differed on 2,000 pieces of real games by our players, and 2 of 92,489 on Turbo7's boards. That looks at 980 boards typically and 1,322 at most, against 2,860 and 8,692 for every landing.
+
+**Grades gain as much as warnings.** With bands at 25, 50, 75 and 90% of the best landing's chance, the search puts 88.5% of landings from strong play in the judge's band, against 80.6% without it. [All four cuts](results/tens/search-on-a-phone/grades.csv).
+
+**The pruner in 8 bits a weight costs nothing we can see:** 1.251% perfect tens with the small search `taught50`, against 1.241% in full, +0.010 ± 0.011 on the same 20,000 deals. In 6 bits it lost 12% of them, on the first 10,000.
+
 #### The careless network can take `ten-ending-4`'s place in the app's pair: truer on careless wrecks, level in perfect tens
 
 **On data nobody had read, [`ten-careless-1`](#training-with-careless-games-in-it-cures-most-of-the-hopeless-boards-called-likely-at-no-cost-in-perfect-tens) averaged with `ten-ending-2` passed all three [marks set beforehand](PLAN.md#the-careless-network-in-the-apps-pair-on-data-nobody-has-read-fixed-26-december-1941-utc-before-any-of-it-was-played) against the present pair, `ten-ending-4` with `ten-ending-2`.** 26 December, Turbo7. Andrew decides whether the app gets it. Its luck strengths come next.

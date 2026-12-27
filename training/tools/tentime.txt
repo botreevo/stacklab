@@ -36,6 +36,10 @@ g6-6 8 2 .90,3,.90,1 .06 .90,2,.90,1,4,.90,1.5 .06 .90,1,.90,1,2,.90,1,4,.90,1.5
 late50 0:g12-4,51:taught90
 slim50 0:slim12,51:taught90
 near50 0:g6-6,51:taught90
+# taught90 and late50 with .85 of the pruner's odds kept, for PRUNE=8,.85 (PLAN.md, "keeping .85 of the pruner's odds")
+taught85 5 1.5 .85,3,.85,1 .025 .85,3,.85,1,3,.85,1
+g12-4-85 8 2 .85,3,.85,1 .12 .85,2,.85,1,4,.85,1.5 .04 .85,1,.85,1,2,.85,1,4,.85,1.5
+late50-85 0:g12-4-85,51:taught85
 # Smaller ones, to see what a phone could do with less: one more piece looked at instead of two
 one50 3 1 .50,1,.50,1
 one90 5 1.5 .90,3,.90,1

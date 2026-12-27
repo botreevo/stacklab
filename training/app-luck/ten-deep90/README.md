@@ -1,6 +1,32 @@
 # The app's chance of a perfect ten: ten-ending-4 and ten-careless-1, averaged
 
-**Not for merging until the strengths are in.** The two networks and how they're combined are settled. The curves for the shown chance and luck's strengths are still being fitted: `ten-luck.js` here still has the curves of [`../ten-both`](../ten-both/README.md), and must not be used for the shown chance yet.
+**Not for merging until the strengths are in.** The networks and the curves are done. Luck's strengths for them are being fitted, and those of `../ten-both` don't fit these networks.
+
+## Whose chance it is
+
+The chance that **`deep90`**, our best player, makes a perfect ten from here. It makes 1.338 ± 0.008% from an empty board (40,000 games not used for the fit, the luck of the deals taken out). `../ten-both` showed the chances of a weaker player that makes about 1.1%.
+
+**The empty board shows 1.363%** (1.102% before). That's 1.8% of itself too high, a little over three errors. After the first piece it's right: 1.339% shown, 1.338% happened.
+
+| Pieces to come | Happened, strong games | Shows | `../ten-both` shows |
+|---|---:|---:|---:|
+| 81 to 100 | 1.339 ± 0.008% | 1.331% | 1.081% |
+| 61 to 80 | 1.408 ± 0.008% | 1.411% | 1.160% |
+| 41 to 60 | 1.862 ± 0.010% | 1.861% | 1.582% |
+| 31 to 40 | 2.444 ± 0.012% | 2.460% | 2.132% |
+| 21 to 30 | 2.959 ± 0.014% | 2.955% | 2.641% |
+| 16 to 20 | 3.457 ± 0.015% | 3.451% | 3.168% |
+| 12 to 15 | 3.784 ± 0.015% | 3.793% | 3.555% |
+| 9 to 11 | 4.640 ± 0.016% | 4.626% | 4.387% |
+| **Overhang boards** | **0.875 ± 0.011%** | **0.888%** | **0.045%** |
+
+40,000 strong games, 2.7 million boards. On untidy boards (8,800 games), lucky ones (5,000) and wrecked ones (10,000) every range is within 3% or two errors. [All of it](../../results/tens/app-new/shown/shown.csv).
+
+- **When the player differs, so does the chance.** In 4,000 games led by `ten-careless-1` with a smaller search, 5% fewer tens happened than are shown. That player is weaker: its search alone costs 4%.
+- **Boards that are all but lost** show about 0.0005% where 0.00002% happened. Both are nothing on the screen.
+- **Sudden drops** to under a fifth in one step: 0.01% of steps in plain play, 0.18 ± 0.01% when the player changes sides (0.23 before), 0.51 ± 0.02% in careless play (0.53).
+
+**To fit them to another player:** `tools/tenrefit.sh`. It makes the games it needs and takes about 6 core-hours; its `says` line names the networks, and must be changed to these two.
 
 ## What changes against `../ten-both`
 
@@ -26,3 +52,14 @@ Both take the pieces to come on the clock's old scale of 340. Made by `tools/ten
 | `ten-ending-2` alone | 0.700% | 7.4% | 25% | 20% | 16% |
 
 Chance given up: 3,951 boards, a quarter each from strong play, overhangs, untidy play and wrecks, judged by a search four pieces deep that ends in another network's values. A mistake is a landing under 75% of the best.
+
+## What to change in the code
+
+1. **The second network's file.** `makeTenLuck(ten-ending-4's bytes, pruner, ten-careless-1's bytes)`. The claims are averaged, so their order doesn't matter.
+2. **`far` and `near`** of `curves.json`, on the same grid as before. Only the rows from 9 to come are new. Those for 3 to 8, which nothing uses, are the old ones.
+3. **The cap stays.** On 3.6 million boards the averaged claim never came over 0.73 of it.
+4. **Luck's strengths,** still to come. Luck goes by the claims without the curves, so these curves don't change it.
+
+`node check.js` holds `ten-luck.js` to `boards.json`: 161 boards, 24 of them overhangs from held-out games. The fields are [`../ten-both`](../ten-both/README.md)'s, but `raw` is `ten-ending-4`'s own output, `raw2` `ten-careless-1`'s, and `shown_before` what `../ten-both` shows.
+
+[`held-out-boards.csv`](../../results/tens/app-new/held-out-boards.csv) has 20,000 boards from games not used for the fit, 4,000 a kind, with what came of each. `made` less 1.25 x `luck` has the same mean as `made` and far less noise.

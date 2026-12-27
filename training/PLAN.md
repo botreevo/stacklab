@@ -7503,6 +7503,7 @@ Turbo3, asked by the coordinator, from Turbo4's [recipe](tools/tenscratch.sh) an
      - *Time:* both by turns as above. If the candidate takes over 1.02 times as long, its share goes down as in 1, before its games.
      - *The ending is taught (23:22 UTC):* error on the late boards held out 0.0280 at the last step, inside 0.0309. The network is the average of three from the last third. Its well is still on the left.
      - *The mark to go on:* over two errors ahead at equal time. Then the coordinator is asked for fresh deals and sets the final mark. Otherwise `ten-ending-4` stays.
+     - *Read 00:27 UTC: [level](RESULTS.md#with-its-ending-taught-the-larger-network-is-level-with-ten-ending-4-which-stays-the-best),* −0.005 ± 0.013 points, in 0.81 of the time. Under one error, so it stops here. The deals from 79,000,000 are unplayed.
      - *The confirmation, set by the coordinator* (added 21:49 UTC, before the ending is taught): if the lead on development is over two errors, 60,000 whole games a side from 79,000,000 to 79,059,999, read once when all are in, both at the settings fixed by time on development. Luck by `tensturdy.py`. *The mark:* over two errors ahead, and no wild claims. A lead of one to two errors on development goes to the coordinator, and under one it stops.
   - **What I expect:** 1 about level. 2 has a fair chance of a small lead: rows only is quicker a move than columns, so the larger one may need no narrowing there. But teaching the ending gave the small rows-only pair only 0.010 ± 0.007 points ([figures](results/tens/from-scratch-ending-pairs.csv)).
 
@@ -7570,9 +7571,21 @@ Turbo7, asked by the coordinator. Found while refitting: **`ten-ending-2` is bli
   9. **Hopeless boards called likely,** on boards not used for the choice: no more than the present pair by two errors.
 - **Then luck's strengths** for the new claims, on the same grid as before, and fresh hunts from 760,000: the push within 3% of what's set or two errors at every level.
 
+## Does `ten-ending-4` lose anything by keeping .85 of the pruner's odds? (fixed 27 December, 00:30 UTC, before any of its games or times)
+
+Turbo3, asked by the coordinator. The larger rows pair lost 0.003 ± 0.003 points and saved 14% of its time [with .85 in place of .90](RESULTS.md#at-equal-time-a-move-too-the-larger-network-makes-19-more-tens). Does the best network do the same?
+
+- **Two players, `ten-ending-4` in both:** `taught90`, and `late50` (`g12-4` with 50 or fewer to come, `taught90` before). Each against itself with every .90 turned to .85, `PRUNE` included: `taught85` and `late50-85` in [`tools/tentime.txt`](tools/tentime.txt). Nothing else changes, no floor.
+- **Games:** 20,000 deals from 50,000,000, luck by `tensturdy.py`, paired by deal. `taught90` is played already. Development deals, so nothing here is a confirmation.
+- **Time:** average ms a move on 200 deals from 59,500,000, three rounds by turns, one job at a time. The larger pair's training runs on two other cores, so the times are a little long, but alike for all four.
+- **What's answered, for each player:** the share of time saved, and the tens lost. *It counts as costing nothing that shows* if .85 is at most one error behind. Over one error behind, the loss is given beside what the same time buys elsewhere, and Turbo6 judges it.
+- **What I expect:** 10 to 15% of the time saved, for 0.003 points or so. An error should be about 0.004, as the same network makes nearly the same moves.
+
 ## Does the larger rows-only network keep getting better with twice the training? (fixed 26 December, 21:57 UTC, before any of this training)
 
-Turbo7, asked by the coordinator. Turbo3's larger rows-only pair (82,238 weights, seeds 7 and 8) at 134,000 updates is [2.2 ± 0.7% ahead of the small pair at about equal training time](RESULTS.md#the-new-pruner-agrees-22-more-tens-at-about-equal-training-time), and was still rising. Nobody has trained it further.
+**Turbo3 does this, not Turbo7** (the coordinator, 27 December, 00:28 UTC, before any of the training). Same terms, from the full states kept, optimiser included, with the program built for the first 134,000. Started 00:28 UTC, and due at about 15:00 UTC. The games at 200,000 are played on two spare cores beside the training, by about 09:30 UTC.
+
+Written by Turbo7, asked by the coordinator. Turbo3's larger rows-only pair (82,238 weights, seeds 7 and 8) at 134,000 updates is [2.2 ± 0.7% ahead of the small pair at about equal training time](RESULTS.md#the-new-pruner-agrees-22-more-tens-at-about-equal-training-time), and was still rising. Nobody has trained it further.
 
 - **Training:** both seeds from their states at 134,000 updates to 268,000, by the same recipe ([`tenscratch.sh`](tools/tenscratch.sh), `SHAPE="-DWIDTH=24 -DROWF=36 -DHID=96"`, rate .001 throughout), a core each. If the optimiser's state wasn't kept, `RAMP=200`, and it's said here and beside the result.
 - **Reading:** [the one setting](#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc), the 20,000 deals from 50,000,000, luck out by `tensturdy.py`, paired by deal with the stored games of the pair at 134,000. Each network's well side is checked first. No reading without search, except to spot a broken run.

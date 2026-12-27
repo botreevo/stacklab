@@ -1,0 +1,6 @@
+what,percent_points,se,ci95,errors
+ten-ending-4,1.2735,0.0106,0.0207,120.30
+larger rows 8 at 134000 with the ending taught,1.2696,0.0096,0.0188,132.64
+taught less ten-ending-4,-0.0047,0.0131,0.0257,-0.36
+larger rows 8 at 134000 untaught,1.2856,0.0096,0.0188,133.75
+taught less untaught,-0.0182,0.0080,0.0157,-2.28

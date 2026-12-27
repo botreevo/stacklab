@@ -1918,6 +1918,27 @@ Asked for by the coordinator. `deep90` spends three quarters of its extra time o
 - **The judge is only as deep as the deepest of these,** four pieces ahead, though it ends in another network. So it can't see what looking still wider or deeper would add, and a "no" is about these searches.
 - **My guess:** 0.3% more at 17 ms, not enough, and .85 as good as .90 in 0.85 of the time.
 
+**Read on 27 December, 02:42 UTC: closed by the mark, but it points to `deep90`'s strength in half the time.** 64,849 boards, ± one standard error. Gains are % of the tens over `taught90`, on paper.
+
+| Mix | Gain | Less the player it's up against | Time by turns | 1 move in 100 over |
+|---|---:|---:|---:|---:|
+| `deep90` | 2.68 ± 0.27 | | 16.2 ms | 77 ms |
+| `g12-4`, then 12 landings from 50 to come: the most that fits its time | 3.31 | +0.63 ± 0.19 | not timed | |
+| `g12-4-80`: `g12-4` with .80 for .90 | 2.63 ± 0.31 | -0.05 ± 0.16 | 7.3 ms | 41 ms |
+| **`deep80-12`: that, then 12 landings from 25 to come** | **3.20** | **+0.52 ± 0.19** | **7.8 ms** | **50 ms** |
+| `late50` | 1.71 ± 0.21 | | 4.2 ms | 44 ms |
+| `near067-12`: `near067`, then 12 landings from 25: the most that fits its time | 2.26 | +0.54 ± 0.22 | 3.9 ms | 44 ms |
+
+- **No mix gains 1% more** than the player whose time it takes, out of 366 and 111 that fit. So a stronger player isn't there to be had by spending 17 ms better.
+- **The ± leaves out the picking.** Picked on three of the lots, the best mix gained 0.44 ± 0.15 and 0.78 ± 0.35 on the other three against `deep90`, and 0.33 ± 0.21 and 0.75 ± 0.38 against `late50`. `deep80-12` and `near067-12` were chosen after reading, the first for its time.
+- **Following 12 landings, not 8, is the only widening that shows.** At the end, with 25 or fewer to come, it costs next to nothing. A fifth piece ahead (`d90`) shows nothing over the same without it.
+- **.85 and .80 lose nothing that shows in the deep search:** -0.03 ± 0.06 and -0.04 ± 0.16 against `g12-4`, for 18% and 32% less time on these boards. In `taught90` they do lose a little on paper: 0.22 ± 0.06 and 0.30 ± 0.11. Turbo3's games are the better word on that.
+- **My guess was** 0.3% and .85 for free. The second held.
+- **What the games might show:** twice so far the games gave more than the boards, 4.0% against 2.3% to 2.9%, and 3.0% against 1.7% to 1.9%. So `deep80-12` should be level with `deep90` or up to 1% above it.
+- **Next, if the coordinator agrees:** development games of `deep80-12` and `near067-12` on deals the others have played. The reason would be time, not strength.
+
+[Every setting and mix](results/tens/pruner/mixes-17ms.txt), [by pieces to come](results/tens/pruner/where-17ms.txt), [times](results/tens/pruner/times-17ms.csv).
+
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
 By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and about 30% of today's time turns out to be free.** Nothing here has been played for score.

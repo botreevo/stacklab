@@ -8396,6 +8396,8 @@ Columns 10 is an ordinary network and would pass on overhangs. So with four seed
 
 **What I expect:** tens level within the error, and a little more disagreement than between ordinary seeds, not a new way of playing. 0.7 and one game in two are guesses, tried nowhere.
 
+**Read 27 December, 15:26 UTC: [level, and no other way of playing](RESULTS.md#training-games-that-wander-no-more-tens-and-no-other-way-of-playing).** +0.002 ± 0.006 over the four ordinary networks. Closed.
+
 ## Principles a person can use at a 40% trick rate: the first three (fixed 26 December, 23:18 UTC, before any test board was looked at)
 
 Turbo5, asked by the coordinator. Six strong networks for endless play at a 40% trick rate, each from its own random start and its own games. Where they all prefer the same kind of landing, is there a reason a person could use?
@@ -8511,7 +8513,7 @@ For a session with none of my context. Paths are from `training/`; "the store" i
 | How much our best player still gives up | [RESULTS](RESULTS.md#by-judges-of-its-own-line-our-best-player-gives-up-only-about-2-of-its-tens), [`tools/tenlost.py`](tools/tenlost.py) |
 | Do a network's claims drift? | [`tools/tenclaims.py`](tools/tenclaims.py), [`tools/tenover.py`](tools/tenover.py); `SAYS` is `src/tensays.c`, which `tools/luckfit.sh` builds |
 | Learning from what the search has worked out | [Plan](#perfect-tens-learning-from-what-the-search-has-worked-out-fixed-27-december-0145-utc-after-60-updates-to-time-it-and-before-any-training-that-counts), `KINDS=lesson BELIEVE=10 tools/tenseek.sh`. [Passes its first reading](RESULTS.md#learning-from-what-the-search-works-out-2-more-perfect-tens-waiting-for-its-confirmation); the confirmation is being played |
-| Training games that wander | [Plan](#perfect-tens-training-games-that-wander-fixed-27-december-0210-utc-while-the-first-part-tetrises-was-training-and-before-any-training-for-tens), [`tools/tenwander.sh`](tools/tenwander.sh). Unread at this writing |
+| Training games that wander | [Plan](#perfect-tens-training-games-that-wander-fixed-27-december-0210-utc-while-the-first-part-tetrises-was-training-and-before-any-training-for-tens), [`tools/tenwander.sh`](tools/tenwander.sh). [Level with ordinary training](RESULTS.md#training-games-that-wander-no-more-tens-and-no-other-way-of-playing), closed. In the store: `turbo7/tens-wander-networks.tgz` and `tens-wander-games-50m.tgz`; the ordinary four's games are `turbo2/tens-wander-controls-50m.tgz` |
 
 ## How the two-network dealer shares its push (fixed 27 December, 11:41 UTC, before any of these hunts by it)
 

@@ -9294,6 +9294,25 @@ Turbo7, 27 December. Training games choose their moves by a search, and the netw
 
 [The figures](results/tens/seek/first-20000.csv), [the empty board by update](results/tens/seek/empty-board-claims.csv), [said against made](results/tens/seek/word-against-made.txt). To train one: `KINDS=seek BELIEVE=10` [`tools/tenseek.sh`](tools/tenseek.sh). Networks, states and games are in the shared store as `turbo1/tens-seek10-*.tgz`.
 
+#### Training games that wander: no more tens, and no other way of playing
+
+Turbo7, with Turbo2, 27 December. In half of the training games the network now and then took another good landing, not its favourite, from the start of training ([plan](PLAN.md#perfect-tens-training-games-that-wander-fixed-27-december-0210-utc-while-the-first-part-tetrises-was-training-and-before-any-training-for-tens)). Four seeds from random weights to 66,000 updates, against the four ordinary networks of the same seeds. Read once at 15:26 UTC, 20,000 deals from 50,000,000, the one setting with `BELIEVE=10`, luck out:
+
+| Perfect tens | Seed 7 | Seed 8 | Seed 9 | Seed 10 | Mean |
+|---|---:|---:|---:|---:|---:|
+| Wandering | 1.257 | 1.241 | 1.213 | 1.248 | 1.240 ± 0.006% |
+| Ordinary | 1.247 | 1.238 | 1.256 | 1.211 | 1.238 ± 0.006% |
+| Difference, ± 0.013 a seed | +0.010 | +0.003 | -0.040 | +0.036 | **+0.002 ± 0.006** |
+
+- **Level.** By the luck of the deals the difference lies between -0.011 and +0.015 points (95%). Seeds of one recipe differ by about 0.016 points here (one standard deviation), and with that counted it's ±0.013, so a gain or loss of up to about 2% isn't ruled out.
+- **It isn't another way of playing either.** Its favourite landing differs from `ten-ending-4`'s on 9.7 to 11.0% of strong boards and 12.6 to 21.6% of overhangs. For the ordinary seeds 8 to 10 that's 9.5 to 11.1% and 13.4 to 27.6%. Overhangs come up in 38 to 50% of its games and in 39 to 50% of the ordinary ones, roofed holes beside the well in 28 to 40% and 28 to 39%.
+- **One seed in two didn't get off the ground** when it wandered from the first update. Seed 8 had 3,000 ordinary updates first.
+- **So this is closed.** Wandering of this size costs nothing and gives nothing that shows.
+
+**A lead, found by looking afterwards:** across these eight networks, those that meet more roofed holes beside the well in their games make more tens (correlation 0.92). The two weakest, wandering 9 and ordinary 10, meet them in 28% of games and the others in 34 to 40%. It was looked for after the tens were known, and may only mean that a better network dares more. The count could pick among young seeds only if it holds for networks not yet looked at.
+
+[Tens](results/tens/wander/tens.csv), [favourites](results/tens/wander/favourites.csv), [what they build](results/tens/wander/style.csv), counted by [`src/tenroofs.c`](src/tenroofs.c) in every game it could follow until it lost its way (60 to 73% to the end). Read by [`tools/tengroups.py`](tools/tengroups.py) and [`tools/tenother.py`](tools/tenother.py).
+
 #### By judges of its own line, our best player gives up only about 2% of its tens
 
 **Added up over a game, `deep90`'s choices give up 2.2 ± 0.9% of the chance, `taught90`'s 3.6 ± 1.1% and `taught50`'s 6.6 ± 1.5%. The same network with no search gives up about 44 ± 6%.** 27 December, Turbo7. So looking still deeper with today's networks has perhaps 2 to 3% left, and larger gains need networks that play differently.

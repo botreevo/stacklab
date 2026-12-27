@@ -9265,7 +9265,7 @@ Turbo7, 27 December. Training games choose their moves by a search, and the netw
 
 - **It passes the mark:** 2.8 errors ahead where it had to be two, and both seeds are ahead of the ordinary pair's mean. That's 2.1 ± 0.7% more tens. With each network's luck taken out alone it's +0.025 ± 0.009, so that choice doesn't matter.
 - **It isn't confirmed yet.** The error counts the luck of the deals, not that of training, and there are only two seeds. Both networks and the ordinary pair now play 40,000 fresh deals.
-- **What the lessons do alone isn't known yet.** Turbo1's first searching pair, without them, made 1.223%, but its training was hampered by the limit on claims. Its new pair is the fair comparison.
+- **Most of it comes from the lessons.** With searched moves alone and the same number of updates, [Turbo1's new pair](#training-games-that-search-no-clear-gain-by-themselves) makes 1.282 ± 0.007%. The learning pair is 0.018 ± 0.008 ahead of it, 2.3 errors, +0.014 and +0.022 by seed (± 0.011).
 - **No drift.** At 34,000 updates the networks' claims on 20,000 held-out boards average 1.31 and 1.26%, where `deep90` made 1.80%, and they give the empty board 0.97 and 0.87%, less than they make from it with search.
 
 [The figures](results/tens/search-lessons/first-20000.csv). To train one: `KINDS=lesson BELIEVE=10` [`tools/tenseek.sh`](tools/tenseek.sh).

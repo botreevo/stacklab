@@ -1868,6 +1868,20 @@ Asked for by the coordinator. `deep90` takes 17 ms a move where `taught90` takes
 - **These first 20,000 deals were kind to depth:** `deep90` led by 0.044 on the next 20,000 and by 0.051 on the 40,000 fresh ones. So expect about 0.035 to 0.04 from the confirmation.
 - [Data](results/tens/pruner/late-56m.csv), [the sturdy way](results/tens/pruner/late-56m-sturdy.csv). **Confirmed on 27 December, 01:47 UTC:** on 65,000,000 to 65,059,999 `late50` led `taught90` by 0.038 ± 0.005, 7.8 errors, as expected here. [The result](RESULTS.md#the-best-quick-player-1319-at-44-ms-a-move).
 
+## Perfect tens: `late50` without its slowest moves (fixed 27 December, 02:00 UTC, before any of it was scored)
+
+By Turbo2, asked by the coordinator. `late50` takes over 46 ms for 1 move in 100, `taught90` 11 ms. Can a limit on boards keep its gain and shorten that? Limits count boards and not time, so games repeat exactly on every machine.
+
+- **Where:** only with 50 or fewer to come, where nearly all the slow moves are. `late50` looks there in three rounds: 8 landings two pieces ahead, those within 12% three ahead, those within 4% four ahead.
+- **Three ways to cut,** each with limits from 1,000 to 32,000 boards a move:
+  1. *By rounds:* a move that reaches the limit plays the best of the last round it finished.
+  2. *Best first:* the four-ahead round takes the landings in order of the round before. When the limit is reached, it plays the best of those it finished, or the round before's choice if that's fewer than two. Values of different depths are never compared.
+  3. *Best first, and stop when ahead:* as 2, and a landing is left out if, moved by as much as the leader's value moved from three ahead to four, it's still over 1, 2 or 3% behind.
+- **Boards:** the 33,000 with 11 to 50 to come of my six lots (64,935,000 to 64,949,999). They've been read for 27 settings, so they're for picking only. Every landing that reaches the four-ahead round is judged as before, by a search four pieces ahead ending in columns 8. All the ways are then worked out from one recording.
+- **Picked on three lots, read on the other three.** The pick is the way that keeps most of `late50`'s gain among those with a 1-in-100 of at most half `late50`'s, in boards.
+- **Worth games** if it keeps at least 95% of `late50`'s gain over its three-ahead choice on the other three lots. Then 20,000 development games from 56,000,000, beside `late50`'s there, and its times by turns. If nothing keeps 95%, it's closed.
+- **My guess:** *best first* keeps 97% at half the tail, and stopping early saves average time more than tail.
+
 ## Perfect tens: 17 ms a move spent where the gain is, on paper (fixed 26 December, 23:39 UTC, before any of it was scored)
 
 Asked for by the coordinator. `deep90` spends three quarters of its extra time on moves with over 50 to come, for a third of its gain. Would the same 17 ms, or `late50`'s 4.4, gain more spent better? No games.

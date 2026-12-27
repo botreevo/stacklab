@@ -5577,6 +5577,8 @@ setsid nohup tools/lowratecause.sh /tmp/cause > /tmp/cause.log 2>&1 &
 
 **Approved by the coordinator, 27 December, 09:54 UTC, and run by Turbo3.** Every mark and the order stay as written below. Two cores, not four (`CORES=2`), so about 5 hours to train. First a short run is killed and given again on this machine, and has to make the same network as one never stopped. If the run misses at 40%, Turbo3 proposes what a larger network would cost and doesn't start it.
 
+**Started 10:09 UTC.** The check came first: 700 updates killed at about 400 and given again made the same network to the last byte as 700 never stopped.
+
 **The fix: half of all training games at 1 to 10 million Tetrises a life, half as before.** The same network, size and trainer. It's proposed ahead of a larger network because `half` already shows most of the gain, 60% keeps level, and it costs about a tenth as much to try: a larger network needs a new start, a new parent and more time a move.
 
 - **What I expect:** the finished network has 0.77 of the parent's life at 40% with search. Times 1.25 that's about 0.96, with a wide range (0.8 to 1.1). The mark needs a measured ratio of about 0.98, so **my guess is a little under an even chance**.

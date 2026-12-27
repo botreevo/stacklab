@@ -8385,7 +8385,7 @@ Turbo1, asked by the coordinator. [Turbo7's lessons](#perfect-tens-learning-from
 - It started before step 1 is read, as the cores were free. If step 1 says the gain comes early, that's no reason to stop it: it was measured from the other start.
 - **What I expect:** 0 to 1% more than at five hours, so most likely open.
 
-**A candidate for best player from these (fixed 27 December, before any ten-hour game is played).** One network plays `ten-ending-4` on 60,000 fresh deals, 85,000,000 to 85,059,999, both with `deep80-12`'s search, the same pruner and `BELIEVE=10`. Read once, when all are in, luck out, paired by deal.
+**A candidate for best player from these (fixed 27 December, before any ten-hour game is played).** One network plays `ten-ending-4` on 60,000 fresh deals, 90,000,000 to 90,059,999, both with `deep80-12`'s search, the same pruner and `BELIEVE=10`. Read once, when all are in, luck out, paired by deal.
 
 - **Which one goes:** first the age, five or ten hours, whose lessons pair makes more on 50,000,000, whether or not the lead is over two errors. Then the higher seed of that pair. Nothing else is looked at.
 - **It's a new best** if it's over three errors ahead, as asked of the earlier ones, at no more than 1.05 times the time a move on 200 games by turns. The error should be near 0.0075 points, so that takes about 1.7% more tens. Two to three errors ahead stays open.

@@ -8739,6 +8739,8 @@ What a hunt that ends early gets is no longer a mark, but it's reported, apart f
 
 **Answered 21:13 UTC: the kind of mistake does it, not the search** ([result](RESULTS.md#why-one-weaker-player-gets-too-little-push-and-another-too-much-the-kind-of-mistake)).
 
+**Stopped 23:30 UTC, before any of the 500 development hunts or the new hunts were played.** Andrew's view of luck moved on while this waited for the machine, and the best solve is now the only rule being worked on, so comparing the others would measure something already out of date. The trials above, 125 hunts a rule, are all there is. None of the marks was read on more than that. What comes next is the best solve in a table small enough for the app.
+
 ## Perfect tens: .85 in deep80-12's last 25 pieces (fixed 27 December, 17:21 UTC, before any timing or game)
 
 By Turbo2: the question Turbo6's handover left open. `deep80-12` looks at the next pieces' landings until .80 of the pruner's odds are covered, but .90 with 25 or fewer to come. **Does .85 there keep its tens and save time?** The new player is `deep80-12-85` in [`tentime.txt`](tools/tentime.txt), with `PRUNE=8,.85`.

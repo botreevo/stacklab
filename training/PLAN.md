@@ -5518,6 +5518,21 @@ setsid nohup tools/lowratecause.sh /tmp/cause > /tmp/cause.log 2>&1 &
 
   It builds, trains all three, then writes every life to `/tmp/cause/lives.txt`, the start and the parent included. Rerunning it carries on with the training. I've checked that its three runs start out exactly as they did by hand, and that measuring works on the finished network.
 
+**Taken up by Turbo8 (27 December, 05:45 UTC, before any of the three runs and before any life at 60%; asked by the coordinator, and Andrew has said yes to it).** The runs, seeds and marks stay as above. Added to the reading:
+
+- **Pooled as before:** four seeds by inverse variance in logs, the ratio's 95% range from the replays alone.
+- **If `half` beats `now` at 40% but keeps under 0.9 of its life at 60%:** the mix is a cause, and the two ends also trade against each other. Then more low-rate games alone aren't the fix, and size is the next thing to test.
+- **If `half` and `only` both beat it,** the rule for `half` decides. `only` then says how much is left to win at 40%.
+- **How much of the gap it explains:** the parent has 1.6 times the finished network's life at 40% without search. So each run is also set beside the parent. A cause that wins 1.25 times leaves some of the gap unexplained, and I say so.
+- **Two cores, not four:** `CORES=2`, new in the script, trains the same networks. Forty updates of each run came out the same to the last byte.
+
+**The finished network at 60%, with search:** replay seeds 171 to 174 against the [stored lives of `high-dial-1`](results/two-networks/H60.csv), 0.78M pooled. The mark is the one above for 60%: at least 0.9, and the 95% range reaches 1.
+
+- **Search as in those rows:** best 3 on every board, 90% of the pruner's odds, the same pruner (`larger-high-dial-3-by-losses-1`), `TIMES=10,20,10,10`. Built as it was trained, looking 100 ahead. Replays start and stages end at -8.5, -7, -5.5 and -3.5, as for the short network.
+- **The price** is the one that gives 60% over 2M pieces. **Two ahead** starts where its time is 0.97 to 1.03 of `high-dial-1`'s by turns on one core. Both are set by rate and time only, before any life. If the rate over all four seeds is over half a point off 60%, the price is put right and they're played again.
+- **It informs the next step and rescues nothing:** the network has already missed at 40%.
+- About 5 core-hours.
+
 ## One network for perfect tens, to the last piece (fixed 24 December, 06:39 UTC, before any network was played)
 
 Andrew's decision: train the perfect-ten network all the way to the end, even where the game is solved, so that the app can use it alone. It was never taught boards with one Tetris to make and ten pieces or fewer to come, because a table of exact chances covered those. Playing without the table it makes 0.40% of its tens at luck 0, against 0.544% with it.

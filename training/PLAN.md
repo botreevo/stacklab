@@ -8377,6 +8377,8 @@ Turbo1, asked by the coordinator. [Turbo7's lessons](#perfect-tens-learning-from
 
 ## Proposal: the search's lessons for longer, and on the larger network (Turbo7, 27 December. Nothing here is started; Andrew decides)
 
+**Approved by the coordinator, 27 December, 17:55 UTC,** as part of Andrew's first target, more perfect tens; Andrew has been told and hasn't been asked about it by name. Turbo2 plays step 1. Turbo4 does step 3 and Turbo1 step 2, both once Turbo1's test on our best network is read.
+
 [Learning from what the search works out](RESULTS.md#learning-from-what-the-search-works-out-2-more-perfect-tens-confirmed-on-fresh-deals) is worth 2.3 ± 0.5% more tens on fresh deals, two seeds, at five core-hours. Turbo1's own plan already asks whether that repeats on two new seeds and [on top of the taught ending](#perfect-tens-does-learning-from-the-search-help-our-best-network-too-fixed-27-december-1202-utc-in-the-trainings-first-minutes-and-before-any-of-its-games). **If that says no, do none of this.** If it repeats, three steps, in this order. Each can stop the ones after it. Core-hours are by this machine: 20,000 games by the one setting take about 2.
 
 | | Question | Training | Games | On four cores |

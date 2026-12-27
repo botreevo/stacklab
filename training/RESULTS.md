@@ -647,9 +647,27 @@ From networks of about 10 core-hours, three ways to go on, two seeds each, judge
 - **The boards promised half as much,** 2.3%. They're good for picking a setting, and poor at saying what it will gain.
 - **No wild claims** in these 80,000 games, with `BELIEVE=1.5`. The largest luck of a single piece with over 11 to come was a plain 0.009.
 - **The machines agree:** Turbo5 played 15,000 of the deals. 250 stored games of each player came out the same on its machine first.
-- **Next:** [most of this gain at 5 ms](PLAN.md#perfect-tens-most-of-the-deep-searchs-gain-at-5-ms-a-move-written-26-december-2000-utc-before-deep90s-confirmation-was-read).
+- **Since then:** [about three quarters of this gain at 4.4 ms](#the-best-quick-player-1319-at-44-ms-a-move).
 
 To play it: `deep90` in place of `taught90` in the commands of the next section. Data: [these deals](results/tens/pruner/deep-64m.csv), [the sturdy way](results/tens/pruner/deep-64m-sturdy.csv), which gives the luck-out figures, [the first 40,000](results/tens/pruner/deep-56m-sturdy.csv), [times](results/tens/pruner/times-deep.csv).
+
+### The best quick player: 1.319%, at 4.4 ms a move
+
+27 December, 01:47 UTC, Turbo6 with Turbo2. **Searching deeper only for the last 50 pieces gives 3.0 ± 0.8% more perfect tens for 1.7 times the time.** That's about three quarters of what [the strongest player](#the-strongest-perfect-ten-player-1338-at-17-ms-a-move) gains, in a quarter of its time. [The plan](PLAN.md#perfect-tens-most-of-the-deep-searchs-gain-at-5-ms-a-move-written-26-december-2000-utc-before-deep90s-confirmation-was-read) and the mark, a lead of over two errors, came first, and the 60,000 fresh deals from 65,000,000 were read once. ± is 95%.
+
+| Same network and pruner | Perfect tens, luck out | Luck left in | Average move | Median move | 1 in 100 over | Pieces for each, with restarts |
+|---|---:|---:|---:|---:|---:|---:|
+| `taught90` | 1.278 ± 0.012% | 1.279 ± 0.027% | 2.7 ms | 1.5 ms | 11 ms | 5,090 ± 44 |
+| **`late50`** | **1.319 ± 0.012%** | 1.297 ± 0.027% | 4.4 ms | 1.6 ms | 46 ms | **4,936 ± 42** |
+| Difference, same deals | **+0.038 ± 0.010 (7.8 errors)** | | | | | -154 |
+
+- **Both halves of the deals agree:** +0.035 ± 0.014 and +0.042 ± 0.013. The difference is measured deal by deal, so it isn't exactly the gap between the two rows.
+- **What it does:** it plays as `taught90` until 50 pieces are left. Then it follows the best 8 landings, not 5: three pieces ahead where they're within 12%, and four where they're within 4%.
+- **Its slowest moves are slower,** 46 ms for 1 in 100 against 11, and practically all of them come with 50 pieces or fewer left.
+- **`deep90` is still the strongest.** It led `taught90` by 0.051 ± 0.017 on its own fresh deals. The two haven't met on fresh deals, so "three quarters" is rough.
+- **No wild claims** in these 120,000 games, with `BELIEVE=1.5`. The largest luck of a single piece with over 11 to come was 0.008.
+
+To play it: `late50` in place of `taught90` in the commands of the section on the pruner, below. Data: [these deals](results/tens/pruner/late-65m.csv), [the sturdy way](results/tens/pruner/late-65m-sturdy.csv), which gives the luck-out figures, [the 20,000 deals it was picked on](results/tens/pruner/late-56m-sturdy.csv), [times by turns](results/tens/pruner/times-where.csv). The times in the first file aren't by turns, so don't use them.
 
 ### A pruner that knows tens: 4.4% more perfect tens in the same time, or a little more in half
 

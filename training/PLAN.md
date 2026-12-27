@@ -1866,7 +1866,21 @@ Asked for by the coordinator. `deep90` takes 17 ms a move where `taught90` takes
 
 - **`late50` has 73% of `deep90`'s lead on these deals** and beats `near067` by 0.034 ± 0.009. Against `slim50` it's a toss-up, 0.005 ± 0.005, so the rule's better one is only just that.
 - **These first 20,000 deals were kind to depth:** `deep90` led by 0.044 on the next 20,000 and by 0.051 on the 40,000 fresh ones. So expect about 0.035 to 0.04 from the confirmation.
-- [Data](results/tens/pruner/late-56m.csv), [the sturdy way](results/tens/pruner/late-56m-sturdy.csv). `late50` against `taught90` on 65,000,000 to 65,059,999 is running, `taught90`'s side by Turbo2.
+- [Data](results/tens/pruner/late-56m.csv), [the sturdy way](results/tens/pruner/late-56m-sturdy.csv). **Confirmed on 27 December, 01:47 UTC:** on 65,000,000 to 65,059,999 `late50` led `taught90` by 0.038 ± 0.005, 7.8 errors, as expected here. [The result](RESULTS.md#the-best-quick-player-1319-at-44-ms-a-move).
+
+## Perfect tens: `late50` without its slowest moves (fixed 27 December, 02:00 UTC, before any of it was scored)
+
+By Turbo2, asked by the coordinator. `late50` takes over 46 ms for 1 move in 100, `taught90` 11 ms. Can a limit on boards keep its gain and shorten that? Limits count boards and not time, so games repeat exactly on every machine.
+
+- **Where:** only with 50 or fewer to come, where nearly all the slow moves are. `late50` looks there in three rounds: 8 landings two pieces ahead, those within 12% three ahead, those within 4% four ahead.
+- **Three ways to cut,** each with limits from 1,000 to 32,000 boards a move:
+  1. *By rounds:* a move that reaches the limit plays the best of the last round it finished.
+  2. *Best first:* the four-ahead round takes the landings in order of the round before. When the limit is reached, it plays the best of those it finished, or the round before's choice if that's fewer than two. Values of different depths are never compared.
+  3. *Best first, and stop when ahead:* as 2, and a landing is left out if, moved by as much as the leader's value moved from three ahead to four, it's still over 1, 2 or 3% behind.
+- **Boards:** the 33,000 with 11 to 50 to come of my six lots (64,935,000 to 64,949,999). They've been read for 27 settings, so they're for picking only. Every landing that reaches the four-ahead round is judged as before, by a search four pieces ahead ending in columns 8. All the ways are then worked out from one recording.
+- **Picked on three lots, read on the other three.** The pick is the way that keeps most of `late50`'s gain among those with a 1-in-100 of at most half `late50`'s, in boards.
+- **Worth games** if it keeps at least 95% of `late50`'s gain over its three-ahead choice on the other three lots. Then 20,000 development games from 56,000,000, beside `late50`'s there, and its times by turns. If nothing keeps 95%, it's closed.
+- **My guess:** *best first* keeps 97% at half the tail, and stopping early saves average time more than tail.
 
 ## Perfect tens: 17 ms a move spent where the gain is, on paper (fixed 26 December, 23:39 UTC, before any of it was scored)
 
@@ -7580,6 +7594,7 @@ Turbo3, asked by the coordinator. The larger rows pair lost 0.003 ± 0.003 point
 - **Time:** average ms a move on 200 deals from 59,500,000, three rounds by turns, one job at a time. The larger pair's training runs on two other cores, so the times are a little long, but alike for all four.
 - **What's answered, for each player:** the share of time saved, and the tens lost. *It counts as costing nothing that shows* if .85 is at most one error behind. Over one error behind, the loss is given beside what the same time buys elsewhere, and Turbo6 judges it.
 - **What I expect:** 10 to 15% of the time saved, for 0.003 points or so. An error should be about 0.004, as the same network makes nearly the same moves.
+- **More rounds of time, and a helper** (27 December, 01:45 UTC, after the three rounds of times and all of `taught85`'s games were read, before any of `late50`'s or `late50-85`'s games were). In the third round `taught85` was slower than `taught90` (4.69 ms against 4.32), after being 12% and 10% faster in the first two on the same deals and moves, so something else on the machine probably slowed it. Three more rounds of `taught90` and `taught85` are timed once the games are done and cores 0 and 1 are free. All six rounds count, the odd one included, and the median of the six ratios goes beside the average. Turbo2 plays all of `late50-85`, and `late50` from 50,015,000, on three spare cores. Turbo3 plays the rest of `late50`.
 
 ## Does the larger rows-only network keep getting better with twice the training? (fixed 26 December, 21:57 UTC, before any of this training)
 

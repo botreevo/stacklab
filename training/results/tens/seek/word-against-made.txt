@@ -1,0 +1,59 @@
+turned 457
+{'start': np.float64(0.885), 'plain1': np.float64(0.924), 'plain2': np.float64(0.905), 'hamp1': np.float64(1.901), 'hamp2': np.float64(1.93), 'new1': np.float64(1.766), 'new2': np.float64(1.777)} made 1.7985081325277839 well col height R/L 0.68725 7.7855
+share said/made: start plain1 plain2 hamp1 hamp2 new1 new2
+strong                  4000 made 1.82% +-2%  0.47 0.49 0.48 1.09 1.10 0.99 1.00  new/plain 2.07
+untidy                 16000 made 1.79% +-1%  0.50 0.52 0.51 1.05 1.07 0.98 0.99  new/plain 1.91
+9-29 to come            3508 made 3.61% +-2%  0.58 0.60 0.59 0.91 0.92 0.88 0.89  new/plain 1.48
+30-49 to come           4032 made 2.12% +-2%  0.49 0.51 0.50 1.02 1.04 0.97 0.98  new/plain 1.93
+50-69 to come           5147 made 1.41% +-2%  0.44 0.46 0.45 1.13 1.14 1.02 1.03  new/plain 2.27
+70-100 to come          7313 made 1.03% +-2%  0.40 0.42 0.42 1.29 1.30 1.12 1.13  new/plain 2.70
+covered 0-0            13720 made 2.41% +-1%  0.50 0.52 0.51 1.06 1.07 0.98 0.99  new/plain 1.91
+covered 1-1             1474 made 1.06% +-4%  0.41 0.43 0.43 1.02 1.04 0.96 0.97  new/plain 2.27
+covered 2-3              772 made 0.47% +-8%  0.38 0.39 0.38 1.02 1.05 0.97 0.98  new/plain 2.50
+covered 4-98            4034 made 0.25% +-6%  0.45 0.48 0.47 1.12 1.15 1.02 1.04  new/plain 2.18
+rough 0-5               3956 made 2.44% +-2%  0.52 0.54 0.53 1.06 1.09 0.97 0.97  new/plain 1.83
+rough 6-8               5791 made 2.39% +-1%  0.50 0.52 0.51 1.06 1.07 0.98 0.98  new/plain 1.89
+rough 9-12              5048 made 1.78% +-2%  0.47 0.50 0.49 1.06 1.07 0.99 1.00  new/plain 2.03
+rough 13-98             5205 made 0.67% +-3%  0.43 0.45 0.44 1.05 1.07 1.00 1.01  new/plain 2.25
+height 0-4              1438 made 2.33% +-3%  0.46 0.48 0.47 1.12 1.14 1.03 1.02  new/plain 2.15
+height 5-7              4357 made 2.91% +-2%  0.52 0.54 0.53 1.06 1.08 0.99 0.99  new/plain 1.86
+height 8-10             5191 made 2.45% +-1%  0.49 0.51 0.50 1.05 1.06 0.97 0.98  new/plain 1.91
+height 11-20            9014 made 0.80% +-2%  0.46 0.49 0.48 1.05 1.06 0.97 0.99  new/plain 2.04
+overhang flag           1686 made 0.50% +-6%  0.46 0.49 0.47 1.10 1.12 1.01 1.02  new/plain 2.10
+new quarter 1 said new/plain 1.56 made/plain 1.73 +- 0.02 made/new 1.11
+new quarter 2 said new/plain 2.12 made/plain 2.12 +- 0.03 made/new 1.00
+new quarter 3 said new/plain 2.49 made/plain 2.33 +- 0.04 made/new 0.94
+new quarter 4 said new/plain 2.88 made/plain 2.46 +- 0.05 made/new 0.85
+hamp quarter 1 said new/plain 1.61 made/plain 1.71 +- 0.02 made/new 1.06
+hamp quarter 2 said new/plain 2.27 made/plain 2.12 +- 0.03 made/new 0.93
+hamp quarter 3 said new/plain 2.78 made/plain 2.32 +- 0.04 made/new 0.83
+hamp quarter 4 said new/plain 3.29 made/plain 2.48 +- 0.05 made/new 0.75
+start corr with made 0.7610 resid mse x1e6 239.490
+plain1 corr with made 0.7619 resid mse x1e6 241.184
+plain2 corr with made 0.7641 resid mse x1e6 239.355
+hamp1 corr with made 0.7662 resid mse x1e6 241.762
+hamp2 corr with made 0.7671 resid mse x1e6 240.839
+new1 corr with made 0.7712 resid mse x1e6 239.265
+new2 corr with made 0.7716 resid mse x1e6 238.837
+12758 games
+error of new1 less plain1: -1.089e-04 +- 3.2e-05 (-3.4 errors)
+error of new2 less plain2: -7.071e-05 +- 2.4e-05 (-2.9 errors)
+error of hamp1 less plain1: -1.034e-04 +- 3.0e-05 (-3.4 errors)
+error of hamp2 less plain2: -6.551e-05 +- 2.9e-05 (-2.3 errors)
+error of new1 less start: -1.015e-04 +- 2.4e-05 (-4.2 errors)
+error of new2 less start: -1.046e-04 +- 2.4e-05 (-4.3 errors)
+error of plain1 less start: 7.323e-06 +- 3.1e-05 (0.2 errors)
+error of plain2 less start: -3.394e-05 +- 2.0e-05 (-1.7 errors)
+new 1 said new/plain 0.94 made/plain 0.95+-0.02 made/new 1.01
+new 2 said new/plain 0.98 made/plain 0.99+-0.02 made/new 1.00
+new 3 said new/plain 1.02 made/plain 1.02+-0.02 made/new 1.00
+new 4 said new/plain 1.13 made/plain 1.10+-0.02 made/new 0.98
+hamp 1 said new/plain 0.94 made/plain 0.95+-0.02 made/hamp 1.01
+hamp 2 said new/plain 0.98 made/plain 0.99+-0.02 made/hamp 1.01
+hamp 3 said new/plain 1.02 made/plain 1.03+-0.02 made/hamp 1.01
+hamp 4 said new/plain 1.12 made/plain 1.09+-0.02 made/hamp 0.97
+by level of the word, same pieces to come: made/said
+plain 1.03 1.07 1.12 1.03 0.99 0.95 0.91
+new 0.80 0.90 0.97 1.01 1.00 1.00 0.93
+hamp 0.81 0.89 1.00 1.01 1.00 1.01 0.87
+start 1.07 1.11 1.12 1.04 0.99 0.95 0.84

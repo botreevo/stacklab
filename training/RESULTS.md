@@ -9573,6 +9573,33 @@ Played, 1,000 hunts each on deals 630,000 on:
 
 [Figures](results/luck/budget/table2.csv), [on paper](results/luck/budget/paper2.csv), [V, helping](results/luck/budget/solve.table.gz) and [hurting](results/luck/budget/hurt.table.gz), [`tools/safeluck.py`](tools/safeluck.py).
 
+#### Spending the level's full push on likelier pieces: it works from -2 to +20, and misses its mark at -5 by a hair
+
+**At the same push as the approved design, a trained dealer makes 40.0% perfect tens at +5 against 24.7%, with a typical hunt 1 in 1.0 against 1 in 4.3.** 27 December. At +1 and +2 it makes 2.0 and 2.6 times the tens. At +10 and +20 it makes 2.0 and 1.1 points fewer. By the [marks set beforehand](PLAN.md#a-dealer-that-spends-the-levels-full-push-on-the-least-unlikely-pieces-fixed-27-december-0135-utc-before-any-hunt-by-it) it passes at seven of eight levels. At -5 the push is 96.99% of the level's, and the mark was 97%.
+
+5,000 hunts a level above 0 and 2,000 below, unused before and played once, the same for both dealers, the same player and search. Push is as a share of 0.0425 x level.
+
+| Level | Push: approved | Full push | Typical 1 in N: approved | Full push | One hunt in 20 is past: approved | Full push | Tens: approved | Full push | Full push less approved |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| -5 | 0.995 | **0.970** | 3.10 | 2.50 | 14 | 19 | 0% | 0% | |
+| -2 | 0.990 | 0.972 | 1.34 | 1.24 | 2.8 | 2.4 | 0.03% | 0.07% | +0.04 ± 0.04 |
+| -1 | 0.989 | 0.989 | 1.10 | 1.10 | 1.6 | 1.5 | 0.15% | 0.31% | +0.16 ± 0.08 |
+| +1 | 1.004 | 1.001 | 1.02 | 0.90 | 2.2 | 3.6 | 2.41% | 4.86% | +2.4 ± 0.3 |
+| +2 | 1.000 | 1.010 | 1.13 | 0.82 | 5.8 | 15 | 4.75% | 12.5% | +7.7 ± 0.5 |
+| +5 | 0.991 | 0.980 | 4.3 | 0.99 | 162 | 87 | 24.7% | 40.0% | +15.3 ± 0.8 |
+| +10 | 1.002 | 1.001 | 90.8 | 90.9 | 2,440 | 314 | 79.8% | 77.8% | -2.0 ± 0.7 |
+| +20 | 1.004 | 1.010 | 276 | 194 | 1,110 | 1,940 | 99.1% | 98.0% | -1.1 ± 0.2 |
+
+- **How:** above 0 the dealer ([`full-1.bin`](results/luck/trained/full-1.bin), 1,117 weights) pays a price for unlikely pieces and starts each hunt with a purse no hunt can overspend. The price falls smoothly as the level rises, 0.19 / (1 + (level/15.7)^3), and the purse is set so that hunts spend the level's push on average.
+- **+10 is a tie on the typical hunt,** 90.9 ± 1.5 against 90.8 ± 2.4, but the rare extremes are far rarer: 1 in 314 against 1 in 2,440 for one hunt in 20.
+- **The extremes are less likely at +1, +2, +20 and -5.** The marks were only about the typical hunt.
+- **Below 0 another network deals:** [`small-1.bin`](results/luck/trained/small-1.bin), with no price. Once a ten is out of reach nothing more is worth paying for, so a price leaves the push unspent there. Both purses go smoothly to nothing at 0, so there's no jump, but it isn't one network for every level.
+- **It doesn't work below -5.** At -10, in a check beforehand, it spent 27% too much on pieces 1 in 1,300. The purse curve was fitted only down to -5.
+- **The misses:** at -5 the push is 3.01% under. In the last check -3, which isn't one of the levels counted, was 4.6% under. The purse there could be raised, but that would need new hunts.
+- **The purse is fitted to this player.** With a weaker one the push would come out different, and that wasn't measured.
+
+[Every figure](results/luck/trained/full-push-test.csv). Curves: [`tools/fullpush_curve.py`](tools/fullpush_curve.py). Played by [`tools/pushluck.sh`](tools/pushluck.sh), read by [`tools/fullpush_read.py`](tools/fullpush_read.py). Research only: the app's rule doesn't change.
+
 #### A trained dealer with a price on unlikely luck: more tens at +2 to +10, but no price beats the approved design everywhere
 
 **One small trained network deals the luck at every level, and pays a price for unlikely pieces. At a price of 0.1 it makes 39.8% perfect tens at +5, where the approved design makes 24.0%, with a typical hunt about as likely (1 in 4.7 against 1 in 4.2).** At +10 it makes 87.2% against 79.0%, but a typical hunt is less likely, 1 in 139 against 1 in 90. At +20 it makes 2.7 points fewer. By the [marks set beforehand](PLAN.md#a-trained-dealer-with-a-price-on-unlikely-luck-fixed-26-december-2005-utc-before-any-hunt-by-it), no price passes.

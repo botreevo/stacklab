@@ -7779,6 +7779,7 @@ Written by Turbo7, asked by the coordinator. Turbo3's larger rows-only pair (82,
 - **The one that counts is at 268,000.** *The mark:* the pair's mean over two errors ahead of the pair at 134,000. If it's met, fresh deals are asked for before anything is claimed. If it isn't, I give the range.
 - **At 200,000 it's read once too,** for the shape of the curve. It passes nothing, so there's one chance and not two. Training stops there only if the pair is behind 134,000 by over two errors.
 - **What I expect:** a small gain, 0.01 to 0.02 points, against an error of about 0.009, so it may well end open. The small pair gained too little to show from 133,000 to 281,000.
+- **Reading at 200,000 (27 December, 08:46 UTC): level with 134,000, and the training goes on.** −0.004 ± 0.008 points, −0.5 errors, so it isn't behind by over two. Seed 7 is up 0.007 ± 0.011 and seed 8 down 0.015 ± 0.011. [The numbers](RESULTS.md#no-better-at-200000-updates-than-at-134000-so-far). It passes nothing: the one that counts is at 268,000.
 
 ## Perfect tens from random weights: the larger network with columns (fixed 26 December, 11:13 UTC, before any of it was trained)
 

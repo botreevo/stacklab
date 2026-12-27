@@ -959,6 +959,22 @@ With the luck left in, −0.012 ± 0.029. ([Table](results/tens/larger-ending.cs
 - **Teaching the ending didn't help here, and may have hurt:** −0.018 ± 0.008 points, 2.3 errors, though its error on late boards held out was the best yet, 0.0280. No mark was set for this. Part of it could be that seed 8 was picked for a high reading on these very deals, which the taught one doesn't share in full. The small rows-only pair gained +0.024 and −0.004 from the same lesson, so for rows only it's worth little on average.
 - **It's level in 0.81 of the time.** That isn't a win at equal time: `ten-ending-4` could be narrowed too, and hasn't been.
 
+#### No better at 200,000 updates than at 134,000, so far
+
+27 December, 08:46 UTC. The larger rows-only pair is being [trained on to 268,000 updates](PLAN.md#does-the-larger-rows-only-network-keep-getting-better-with-twice-the-training-fixed-26-december-2157-utc-before-any-of-this-training). This is the one reading on the way, for the shape of the curve, and it passes nothing. Same 20,000 deals from 50,000,000, by [the one setting](PLAN.md#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc), luck out.
+
+| | 60,000 updates | 134,000 | 200,000 | 200,000 less 134,000, points |
+|---|---|---|---|---|
+| Seed 7 | 1.240% | 1.264% | 1.270% | +0.007 ± 0.011 |
+| Seed 8 | 1.258% | 1.286% | 1.272% | −0.015 ± 0.011 |
+| **Mean of two** | **1.248%** | **1.275%** | **1.271%** | **−0.004 ± 0.008** |
+
+With the luck left in, −0.001 ± 0.017. ([Table](results/tens/larger-new-pruner.csv).)
+
+- **Half as much training again gave nothing that shows.** Two errors either way leaves room for anything from 0.020 points worse to 0.012 better.
+- **Seed 8's lead at 134,000 was probably part luck.** It was the best of the readings on these deals, and it's now level with seed 7.
+- **The training goes on:** the reading that counts is at 268,000 updates.
+
 #### Larger with columns, at 60,000 updates: ahead of both, by too little to call
 
 27 December, 03:05 UTC. Turbo4. The larger network with columns (80,632 weights, seeds 7 and 8) against ordinary columns (51,898) and Turbo3's larger rows only (82,238), all from random weights at 60,000 updates. [Marks fixed before training](PLAN.md#perfect-tens-from-random-weights-the-larger-network-with-columns-fixed-26-december-1113-utc-before-any-of-it-was-trained). 20,000 deals from 50,000,000 by [the one setting](PLAN.md#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc), no ending taught, luck out, left wells mirrored. ± is one standard error, for the luck of the deals.

@@ -857,3 +857,15 @@ export f32 nextPair(Tens t, Tens o, i32 i, i32 n) {
   }
   return sum / 7.0;
 }
+
+// A landing's value by the two networks averaged, with no search
+export f32 plainPair(Tens t, Tens o, i32 i, i32 n) {
+  Board b = t.landed[i];
+  const f32 sure = known(t, b, n);
+  if (sure >= 0.0) { return PAY * sure; }
+  f32 z = (raw(t, b, n) + raw(o, b, n)) / 2.0;
+  if (z < -8.0) { z = -8.0; }
+  if (z > 10.0) { z = 10.0; }
+  const f32 v = PAY * expf(t, z - 10.0);
+  return v > t.believed[n] ? 0.0 : v;
+}

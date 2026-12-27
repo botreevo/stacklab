@@ -1997,6 +1997,28 @@ At 10 to come it costs nothing, as the player counts such boards out. The questi
 
 **The second idea waits for this one:** pay for a habit in the first part of training, drop it, and see what stays. An undervalued kind would be the habit to pay for, in place of guesses. A middle well forced that way at 340 pieces [stayed and played worse](RESULTS.md#a-middle-well-learned-and-then-released).
 
+**Read 08:25 UTC: no to 2 and to 3, so no big route of these kinds is being missed** ([results](RESULTS.md#boards-made-backwards-no-route-to-a-perfect-ten-that-our-networks-miss)). No kind passed the mark. My guess, "undervalued kinds, certainly", was wrong beyond 14 pieces to come.
+
+- **One change to the reading, made after a first look:** the made boards' luck was counted in full at first, and two single pieces of 0.17 and 0.43 swamped everything. It's now counted as for our own boards, by the rule of `tensturdy.py`. No kind passes either way.
+
+### If anyone takes this up: two proposals, nothing started (27 December)
+
+Turbo6 stops here, so these are for one of Turbo1 to 4, if the coordinator wants them.
+
+**A. Backwards-made boards among the training starts. I'd leave it.** The reason to try was a kind that's undervalued and within reach, and none was found.
+
+- *Cost:* two networks and two controls of the same seeds by [`tenscratch.sh`](tools/tenscratch.sh), columns, 10 core-hours each, then 20,000 deals each by `taught90` with `BELIEVE=1.5` (under 2 core-hours): about 48 core-hours. `TENS=-DTENFROM=1` with `TEN_FROM=FILE` starts half the games from given boards; `tenback`'s would first need writing in the form [`tenstarts.py`](tools/tenstarts.py) uses.
+- *Mark:* both seeds ahead of their controls, and together by over two errors and 1% or more. The last starts part-way cost 2.9%.
+
+**B. Force a habit, then drop it.** Only as a long shot, as this test gave no kind to push for.
+
+- *The habit:* the one shape the network is blind to at the end, four ready rows over a hollow. In the first part, Tetrises only, a Tetris whose I comes to rest over an empty cell pays 1.5 times. The second part, tens, is unchanged.
+- *First gate, one seed, 3 core-hours:* after 3 core-hours, do at least twice as many of its Tetrises come that way as its control's (1,000 games each without search)? If not, the habit is gone. Stop.
+- *Then:* two seeds and two controls to 10 core-hours and 20,000 deals each, about 48 core-hours in all. *Mark:* as for A. If the habit stays and the network plays worse, as the middle well did, close it.
+- *I expect* it to fail at the first gate or to play worse.
+
+**A cheaper question before either:** what these boards are worth at 11 to 13 to come, counted exactly in place of played by a player that can't see them. `tenback look` counts up to 10 today. It's a small change to the program and an hour or two of counting, but anything it finds is reached only through boards the player already searches from.
+
 ## Perfect tens: where better search can still come from (on paper, 25 December, 21:55 UTC)
 
 By Turbo7, asked by the coordinator. **Mostly from more search in the same time, and about 30% of today's time turns out to be free.** Nothing here has been played for score.

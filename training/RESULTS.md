@@ -671,6 +671,20 @@ To play it: `deep90` in place of `taught90` in the commands of the next section.
 
 To play it: `late50` in place of `taught90` in the commands of the section on the pruner, below. Data: [these deals](results/tens/pruner/late-65m.csv), [the sturdy way](results/tens/pruner/late-65m-sturdy.csv), which gives the luck-out figures, [the 20,000 deals it was picked on](results/tens/pruner/late-56m-sturdy.csv), [times by turns](results/tens/pruner/times-where.csv). The times in the first file aren't by turns, so don't use them.
 
+### Boards made backwards: no route to a perfect ten that our networks miss
+
+27 December, 08:25 UTC, Turbo6. **We built boards backwards from finished perfect tens, to look for good ones our networks never see and wrongly dislike. The best network is blind to one shape at the very end, where the player counts exactly anyway. Further back we found nothing it undervalues.** [The plan and its marks](PLAN.md#perfect-tens-are-there-good-boards-our-networks-never-see-and-dislike-fixed-27-december-0521-utc-after-100-boards-to-try-the-program-and-before-any-that-count) came first. All chances here are plain, without the ending's 12.25 times.
+
+- **With 10 pieces to come, `ten-ending-4` misses one shape almost completely:** four rows ready for a Tetris, lying over a hollow. The 2,859 such boards have a true chance of 0.20% on average, against 0.35% for the boards our player really has there. The network gives nine in ten of them under 0.0001%. It costs next to nothing at that point, because the player nearly always counts instead of asking the network.
+- **With 12 to 40 to come, made boards are poor.** 6,000 of them, played on twice each by `deep80-12`, made tens 0.0007% of the time. Our own boards at the same distance make 0.28%.
+- **No kind passed the mark,** which was 1.25 times what our own boards make at the same claim, by over three errors. Together the counted half made 0.9 times. Those with 12 to 14 to come made 4 times (3.5 errors), but that slice wasn't one of the kinds fixed beforehand, and it's still 1% of what our own boards make.
+- **In our own games the shape is, if anything, a little overrated.** On 3,854 boards that had it, from 1,113 games, it made 0.85 ± 0.03 times what other boards with the same claim made. Overhangs made 1.02 ± 0.02 times.
+- **Little would change even if it were underrated.** Only 0.18% of our boards have a landing that makes the shape while the network's choice doesn't. If the shape were worth twice its claim there, putting that right would gain 0.9% more tens on paper.
+
+**What this can't rule out:** the steps back are close to random, so most made boards are poor in themselves, and a rare good route could be hidden among them. The player that played them on is as blind as its network, so for 15 or more to come its results are a floor.
+
+Program: [`src/tenback.c`](src/tenback.c). Reading: [`tools/tenback/`](tools/tenback/). Output: [the made boards](results/tens/backwards/read.txt), [our own](results/tens/backwards/ours.txt). The boards and games are in the shared store as `turbo6/backwards-boards.tgz`.
+
 ### Keeping .85 of the pruner's odds costs no tens that show, and saves roughly 15% of the time
 
 27 December, 04:32 UTC, Turbo3 with Turbo2. The search drops the replies the pruner thinks least likely to be best, once it has kept a share of the odds: .90 until now. **With .85, `ten-ending-4` makes as many perfect tens as before, as far as 20,000 deals can show, both as `taught90` and as `late50`.** [The plan and the mark](PLAN.md#does-ten-ending-4-lose-anything-by-keeping-85-of-the-pruners-odds-fixed-27-december-0030-utc-before-any-of-its-games-or-times), at most one error behind, came first. These are development deals, from 50,000,000, paired. ± is one standard error.

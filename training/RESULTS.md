@@ -9157,16 +9157,16 @@ Two things were wrong. The curves were fitted to a weaker player, which makes ab
 
 **The choice** went by how well the networks tell landings apart, as Andrew asked, and by the truth of the shown chance second.
 
-| Networks | Tens with no search, 40,000 deals | Chance given up by the favourite landing | Mistakes missed | False alarms | Hopeless landings called likely, of 8.3 million |
+| Networks | Tens with no search, 40,000 deals | Chance given up by the favourite landing | Mistakes missed | False alarms | Hopeless landings called likely, of 8.3 million, 24 games each (800 each) |
 |---|---:|---:|---:|---:|---:|
-| **`ten-ending-4` + `ten-careless-1`** | **0.784 ± 0.005%** | **0.89 ± 0.07%** | 6.1% | 8.8% | 21 |
+| **`ten-ending-4` + `ten-careless-1`** | **0.784 ± 0.005%** | **0.89 ± 0.07%** | 6.1% | 8.8% | 21 (**28**) |
 | `ten-ending-4` | 0.763% | 0.92% | 6.3% | 9.4% | 117 |
-| `ten-careless-1` | 0.761% | 1.00% | 6.6% | 8.6% | 28 |
-| `ten-ending-2` + `ten-ending-4`, the app's | 0.741% | 1.77% | 8.9% | 11.4% | 10 |
-| `ten-ending-2` | 0.700% | 7.4% | 20% | 16% | 24 |
+| `ten-careless-1` | 0.761% | 1.00% | 6.6% | 8.6% | 28 (35) |
+| `ten-ending-2` + `ten-ending-4`, the app's | 0.741% | 1.77% | 8.9% | 11.4% | 10 (**11**) |
+| `ten-ending-2` | 0.700% | 7.4% | 20% | 16% | 24 (25) |
 
 - **Chance given up** is on 3,951 boards, a quarter each from strong play, roof-like boards, untidy play and wrecks, so it's far harder than real play. The judge is a search four pieces deep that ends in the values of a network that isn't a candidate. [A second one](results/tens/app-new/apart-columns-8.csv) agrees. A mistake is a landing under 75% of the best.
-- **The hopeless count** rests on 24 games a landing and is noisy. 800 a landing are being played.
+- **On hopeless landings called likely the new pair is worse than the app's:** 28 against 11, about 2.7 errors. By my rule of 26 December, 22:33 UTC, before Andrew's steer, that alone would have ruled it out. It's one landing in 300,000, on 25 boards. The app's pair makes the opposite error far more often: on roof-like boards it called 302 of 336 landings that make 1% or more a tenth of that or less, and the new pair none. ([800 games each](results/tens/app-new/wild-strong-800.csv).)
 - **Don't compare these tens with older no-search figures** (0.51% for `ten-ending-2`, 0.57% for `ten-ending-4`). This program counts out the last 9 or so pieces whenever that takes 20,000 boards or fewer, so every network plays them perfectly. `ten-ending-2` on the same 7,500 deals: 0.46 ± 0.06% exact from 3 to come, 0.58 ± 0.05% from 8, 0.72 ± 0.03% with the counting by the older program, 0.71 ± 0.03% by this one.
 
 **The test, read once. Five marks passed, three missed, one open:**

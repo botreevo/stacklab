@@ -7960,6 +7960,12 @@ A level that misses is named, however small the miss.
 
 **I now expect the tail to miss at +2 and +3.** On 1,000 development hunts no price kept both marks there. At +3 the tail was at least 28 wherever the typical hunt was near the approved design's 1.4, and the limit is about 19. I've kept the typical hunt.
 
+**The first check, 07:38 UTC,** 2,000 new hunts a level from 1,265,000: the push was within 5% at the counted levels but for -10, at 90%, and it was 18% over at +0.5 and 10% under at +15.
+
+**The one adjustment, 07:50 UTC, before the second check,** made on development hunts from 610,000. The price above 0 is now 0.215 / (1 + (level/17)^2) x level^2 / (level^2 + 4), and below it 0.1 / (1 + (level/5)^3). The purse's root is the level's own times 1 + level^2 / (level^2 + 0.6) x (1 / (1 + level/1.54) + 0.32 x level^8 / (level^8 + 14.5^8)) above 0, and 0.905 + 0.52 x (level/5)^2.5 below. The second check is on 1,267,000 to 1,268,999, and nothing changes after it.
+
+**-10 may miss by chance alone.** A few hunts hold much of its push, so the error of 2,000 hunts is about 3%, as wide as the mark.
+
 ## Perfect tens: training games that search (fixed 26 December, 21:33 UTC, in the training's first minutes and before any game that counts)
 
 Turbo1, asked by the coordinator. The networks learn from games played without search, which make about 0.8% tens, and are used in a search that makes 1.26%. So they mostly see the boards of a weaker player. **Does a network that trains on a searching player's boards make more tens with search?**

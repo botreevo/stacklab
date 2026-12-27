@@ -9439,7 +9439,7 @@ Played, 1,000 hunts each on deals 630,000 on:
 - **Without a price the network finds the cheapest push and the least likely pieces:** 1 in 34,600 at +10.
 - **The best piece's odds** in a hunt's strongest deal, typically: 0.43 at +5 and 0.49 at +10 with 0.1, against 0.40 and 0.52.
 - **The push is under the level's allowance for every price.** The purse is a limit and the price stops the dealer spending all of it, most of all at +20. So +20 gives less than the approved design partly because it pushes less.
-- **Not run:** 35 of the 278 batches, as the job reached its time limit. They're half of small-1's and a fifth of price 0.05's at +1, and everything below zero (−1, −2 and −5, 2,000 hunts each for three rules). So there's no result here for hindering. The marks needed none of them.
+- **Not run:** 35 of the 278 batches, as the job reached its time limit. They're half of small-1's and a fifth of price 0.05's at +1, and everything below zero (2,000 hunts each at −1, −2 and −5 for price 0.1 and small-1, and at −5 for the approved design). So there's no result here for hindering. The marks needed none of them.
 - **One network tested,** the best of three on the [development hunts](PLAN.md#a-trained-dealer-with-a-price-on-unlikely-luck-fixed-26-december-2005-utc-before-any-hunt-by-it), which said much the same as the test.
 
 [Every figure](results/luck/trained/priced-test.csv). Network [`priced-1.bin`](results/luck/trained/priced-1.bin), 1,117 weights, trained by [`src/dealptrain.c`](src/dealptrain.c) and played by [`tools/pushluck.sh`](tools/pushluck.sh). Research only: the app's rule doesn't change.

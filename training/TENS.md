@@ -2,9 +2,11 @@
 
 Notes to pick the work up from, 25 December, 07:00 UTC. A perfect ten is ten Tetrises in 100 pieces, the last one a perfect clear. Everything here is with even odds and the game's own ending: the last piece is an I, the second-last keeps the ten possible, and the third-last is an even draw from four types, the ones that keep it possible and others to make four, so it can still end it ([more](RESULTS.md#playing-for-a-perfect-ten)). With plain random pieces to the end, tens are 85.75 times rarer: 1.338% is about 0.0156%, 1 in 6,400.
 
-**The strongest player, 26 December, 20:59 UTC: 1.338 ± 0.015% (95%) at 17 ms a move, [4.0 ± 1.3% more tens](RESULTS.md#the-strongest-perfect-ten-player-1338-at-17-ms-a-move) than the quick one below.** It's `deep90` in [`tentime.txt`](tools/tentime.txt), the same network and pruner with a deeper search.
+**The strongest player, 26 December, 20:59 UTC: 1.338 ± 0.015% (95%) at 17 ms a move, [4.0 ± 1.3% more tens](RESULTS.md#the-strongest-perfect-ten-player-1338-at-17-ms-a-move) than `taught90`, below.** It's `deep90` in [`tentime.txt`](tools/tentime.txt), the same network and pruner with a deeper search.
 
-**The best quick player, 26 December, 12:34 UTC: 1.272 ± 0.012% (95%) at 2.65 ms a move, [4.4 ± 1.2% more tens](RESULTS.md#a-pruner-that-knows-tens-44-more-perfect-tens-in-the-same-time-or-a-little-more-in-half) than the one below on the same deals.** It's the same network with a pruner taught on its own chances, `taught90` in [`tentime.txt`](tools/tentime.txt). **`taught50` takes half the time** and is at least as good as the one below. Both need `BELIEVE=1.5`.
+**The best quick player, 27 December, 01:47 UTC: 1.319 ± 0.012% (95%) at 4.4 ms a move, [3.0 ± 0.8% more tens](RESULTS.md#the-best-quick-player-1319-at-44-ms-a-move) than the one below on the same deals.** It's `late50`: `taught90` until 50 pieces are left, then a deeper search.
+
+**The best under 3 ms, 26 December, 12:34 UTC: 1.272 ± 0.012% (95%) at 2.65 ms a move, [4.4 ± 1.2% more tens](RESULTS.md#a-pruner-that-knows-tens-44-more-perfect-tens-in-the-same-time-or-a-little-more-in-half) than the one below on the same deals.** It's the same network with a pruner taught on its own chances, `taught90` in [`tentime.txt`](tools/tentime.txt). **`taught50` takes half the time** and is at least as good as the one below. Both need `BELIEVE=1.5`.
 
 **The one before it, 26 December, 05:10 UTC: 1.216 ± 0.014% (95%) at 2.6 ms a move, [6.7 ± 1.6% more tens](RESULTS.md#the-best-perfect-ten-player-now-comes-from-random-weights-67-more-tens) than `ten-ending-3` with the same kind of search.** The network is [`ten-ending-4.bin`](models/hundred/ten-ending-4.bin), trained from random weights. It needs its own build and a mirrored board, as its results section says. **With the wider search, `fourth40`, it was the strongest until 20:59 UTC: [1.272 ± 0.015%](RESULTS.md#the-strongest-perfect-ten-player-1272-at-22-ms-a-move) at 22 ms a move** (12:05 UTC). The two paragraphs that follow are about the network before it.
 
@@ -135,7 +137,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 64,900,000 | Turbo6: timing, 200 games |
 | 64,910,000 | Turbo6: boards for picking that player's search, 10,000 |
 | 64,920,000 | Turbo6: boards for where a deeper search gains, 30,000 |
-| 65,000,000 | Turbo6: kept for the confirmation of a search that goes deeper only where it pays, 60,000 whole games each, to 65,059,999 |
+| 65,000,000 | Turbo6: `late50` against `taught90`, 60,000 whole games each, to 65,059,999, read once. Played |
 | 66,000,000 | Turbo2: the app's network against the new one, choosing landings without a search, 100,000 deals, to 66,099,999. Read once |
 | 67,000,000 | Turbo2: the shared network for four goals against `ten-ending-4`, 40,000 whole games each, to 67,039,999. Read once |
 | 68,000,000 | Turbo2: which way round the app should ask its new network, to 69,099,999 |

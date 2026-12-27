@@ -1866,7 +1866,7 @@ Asked for by the coordinator. `deep90` takes 17 ms a move where `taught90` takes
 
 - **`late50` has 73% of `deep90`'s lead on these deals** and beats `near067` by 0.034 ± 0.009. Against `slim50` it's a toss-up, 0.005 ± 0.005, so the rule's better one is only just that.
 - **These first 20,000 deals were kind to depth:** `deep90` led by 0.044 on the next 20,000 and by 0.051 on the 40,000 fresh ones. So expect about 0.035 to 0.04 from the confirmation.
-- [Data](results/tens/pruner/late-56m.csv), [the sturdy way](results/tens/pruner/late-56m-sturdy.csv). `late50` against `taught90` on 65,000,000 to 65,059,999 is running, `taught90`'s side by Turbo2.
+- [Data](results/tens/pruner/late-56m.csv), [the sturdy way](results/tens/pruner/late-56m-sturdy.csv). **Confirmed on 27 December, 01:47 UTC:** on 65,000,000 to 65,059,999 `late50` led `taught90` by 0.038 ± 0.005, 7.8 errors, as expected here. [The result](RESULTS.md#the-best-quick-player-1319-at-44-ms-a-move).
 
 ## Perfect tens: 17 ms a move spent where the gain is, on paper (fixed 26 December, 23:39 UTC, before any of it was scored)
 

@@ -9147,6 +9147,49 @@ With Zen #38: [every level](results/luck/app-levels.csv), [every game](results/l
 
 [Levels -4 to 6, and 10](results/luck/dealt-100-pieces.csv). [`tools/luckdealt.sh`](tools/luckdealt.sh), [`src/dealtbest.c`](src/dealtbest.c) for whole games, not run.
 
+#### The app's chance goes by `ten-ending-4` and the careless network, and shows what our best player makes
+
+**The app's next pair, `ten-ending-4` and `ten-careless-1` averaged, tells landings apart better than any other choice and shows what happens to within 1%.** 27 December, Turbo7. Over 40,000 held-out games of `deep90` it shows 1.818% on average, and 1.818% happened. The pair the app has shows 1.550%. The files are in [`app-luck/ten-deep90`](app-luck/ten-deep90/README.md).
+
+![Shown against happened, and chance given up](results/tens/app-new/shown/shown.avif)
+
+Two things were wrong. The curves were fitted to a weaker player, which makes about 1.1%. And `ten-ending-2` is blind to roof-like boards, where the outer two columns are open together under an overhang: it says 0.0003% where 1.2% happens. The strong player builds them in a third of its games.
+
+**The choice** went by how well the networks tell landings apart, as Andrew asked, and by the truth of the shown chance second.
+
+| Networks | Tens with no search, 40,000 deals | Chance given up by the favourite landing | Mistakes missed | False alarms | Hopeless landings called likely, of 8.3 million |
+|---|---:|---:|---:|---:|---:|
+| **`ten-ending-4` + `ten-careless-1`** | **0.784 ± 0.005%** | **0.89 ± 0.07%** | 6.1% | 8.8% | 21 |
+| `ten-ending-4` | 0.763% | 0.92% | 6.3% | 9.4% | 117 |
+| `ten-careless-1` | 0.761% | 1.00% | 6.6% | 8.6% | 28 |
+| `ten-ending-2` + `ten-ending-4`, the app's | 0.741% | 1.77% | 8.9% | 11.4% | 10 |
+| `ten-ending-2` | 0.700% | 7.4% | 20% | 16% | 24 |
+
+- **Chance given up** is on 3,951 boards, a quarter each from strong play, roof-like boards, untidy play and wrecks, so it's far harder than real play. The judge is a search four pieces deep that ends in the values of a network that isn't a candidate. [A second one](results/tens/app-new/apart-columns-8.csv) agrees. A mistake is a landing under 75% of the best.
+- **The hopeless count** rests on 24 games a landing and is noisy. 800 a landing are being played.
+- **Don't compare these tens with older no-search figures** (0.51% for `ten-ending-2`, 0.57% for `ten-ending-4`). This program counts out the last 9 or so pieces whenever that takes 20,000 boards or fewer, so every network plays them perfectly. `ten-ending-2` on the same 7,500 deals: 0.46 ± 0.06% exact from 3 to come, 0.58 ± 0.05% from 8, 0.72 ± 0.03% with the counting by the older program, 0.71 ± 0.03% by this one.
+
+**The test, read once. Five marks passed, three missed, one open:**
+
+- **Missed: the empty board.** It shows 1.363%, and 1.338 ± 0.008% happened: 1.8% of itself too high, just over three errors. From the first piece on it's right.
+- **Missed: another habit.** 4,000 games led by `ten-careless-1` made 5% fewer tens than shown, 6% early on. The mark was 5%. I set it without allowing for their search, `taught90`, which alone makes 4% fewer than `deep90`.
+- **Missed: fine cells.** 3 of 54, 4 of 41, 3 of 43 and 2 of 39 were off by over three errors, where I allowed 1 in 20. All but three of those are boards that show about 0.0005% where next to nothing happened.
+- **Passed:** all eight ranges of pieces to come on strong, untidy, lucky and wrecked boards. Truer than the app's pair and curves on each, by 6 to 10 hundredths of a point per ten, errors under 1. Wrecked boards, against `ten-ending-2` and against the app's pair, both with curves fitted again. Sudden drops, 0.18 ± 0.01% of steps when the player changes sides against 0.23 ± 0.02%, and more said never shows less. Roof-like boards: 0.888% shown, 0.875 ± 0.011% happened.
+- **Open:** hopeless boards called likely, on boards not used for the choice.
+
+The coordinator's decision is to ship it with these misses, unless the open one comes out clearly worse than the app's pair.
+
+**Would search have mended the roof-like boards?** Andrew asked. Only partly. What each says of the judge's best landing, before any curves, as a share of the judge's chance:
+
+| Networks | Search | Roof-like: said | Given up | Strong: said | Given up |
+|---|---|---:|---:|---:|---:|
+| The app's pair | none | 0.13 | 4.4 ± 0.3% | 0.81 | 0.57 ± 0.08% |
+| | `taught90` | 0.49 | 2.8 ± 0.3% | 0.83 | 0.11 ± 0.03% |
+| The new pair | none | 0.86 | 1.2 ± 0.1% | 0.89 | 0.55 ± 0.07% |
+| | `taught90` | 0.90 | 0.22 ± 0.06% | 0.92 | 0.08 ± 0.03% |
+
+[All of them](results/tens/app-new/overhang-search.csv), with `taught50` and `deep90`.
+
 #### The careless network can take `ten-ending-4`'s place in the app's pair: truer on careless wrecks, level in perfect tens
 
 **On data nobody had read, [`ten-careless-1`](#training-with-careless-games-in-it-cures-most-of-the-hopeless-boards-called-likely-at-no-cost-in-perfect-tens) averaged with `ten-ending-2` passed all three [marks set beforehand](PLAN.md#the-careless-network-in-the-apps-pair-on-data-nobody-has-read-fixed-26-december-1941-utc-before-any-of-it-was-played) against the present pair, `ten-ending-4` with `ten-ending-2`.** 26 December, Turbo7. Andrew decides whether the app gets it. Its luck strengths come next.

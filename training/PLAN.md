@@ -8650,6 +8650,39 @@ By Turbo2, asked by the coordinator. Research for target B, nothing for the app.
 
 **If someone takes this up again,** the aim needs something that a hollow push can't satisfy. The unlikeliness of the pieces is one such measure, but a level is its push, so using it would be Andrew's decision.
 
+## The level's push for every hunt (fixed 27 December, 21:20 UTC, after 125 hunts a rule at -10, +5 and +20 to try the program, before the rest)
+
+By Turbo2, asked by the coordinator. Andrew wants every hunt to get its level's push: none more than the average hunt, and none less because it ended early. The approved design only gets the average right. A hunt at +5 gets anything from 63 to 137% of the level's push in the middle 90% of hunts. Research; the app changes only if Andrew says so.
+
+**The worths stay the approved ones:** ln of the chance of a ten, none less than a thousandth of the best piece's. What changes is the strength, which is now set at each deal ([`src/evenpush.h`](src/evenpush.h)). A deal's push is the mean square of x, and a level gives (0.0425 L)² of it a deal.
+
+| | The strength | The limit |
+|---|---|---|
+| **1. The level's own strength, limited** | The approved one | What a hunt has spent stays within K deals' worth of what its level gives by then: K 5, 10, 20 and 40. Or within a share C of it: 10 and 20% |
+| **2. A purse** | s² = left / (v + V + 3 deals more). The purse starts at 98 deals' worth. v is what this deal costs at strength 1, and V what v usually adds up to in the hunt's later deals, by pieces to come and the best piece's chance. A hunt likely to end soon has a small V, so it spends | None, K 10 and 20, or C 10 and 20% |
+
+- **Why a share as well:** 10 deals' worth is little after 98 deals and a lot after 20. A share is the same promise wherever a hunt ends. With C 20% no hunt can be past 110% of its level's push.
+- **V** is made from the approved design's development hunts by [`tools/latersum.py`](tools/latersum.py), one table for all levels and players.
+- **One K or C, one table and one formula for all levels,** so nothing can jump between levels. Rule 1 also needs the approved table of strengths, which is a smooth curve.
+- **Played:** +2, +5, +7, +10, +20, -2, -5 and -10, the third from last lucky too. The usual searching player, `ten-ending-2` with 1.5 ms, and the weaker one, any landing at all on 5 moves in 100.
+
+**Marks,** at every level, for both players. A hunt's push is the root of what it spent a deal, against its level's:
+
+1. **No hunt over 110%.** This is the main one.
+2. **Hunts that end within 50 deals get 95 to 110%,** all of them taken together, where there are 20 or more.
+3. **All hunts together get 95 to 105%,** and 19 hunts in 20 get at least 90%.
+
+Tens are only information. So are, for each: the middle 90% of hunts, how unlikely the pieces are (the typical hunt and one in 20), the largest push in a single deal, and two ways to spend push for nothing. *Hollow:* one piece held back is over 80% of a deal's push. *Idle:* the worst piece's chance is within 5% of the best one's.
+
+**Two steps:**
+
+1. **Development hunts,** 610,000 to 610,499, every rule. From each of the two families, the rule that meets the marks with the least unlikely pieces goes on: the least mean ln(1 in N) against the approved design's, averaged over levels and players. If none in a family meets them, none goes on.
+2. **New hunts,** 1,280,000 to 1,281,999 with the usual player and 1,285,000 to 1,285,999 with the weaker one, for those and the approved design. Read once.
+
+**Already seen,** on 125 development hunts: all the limits hold. The purse alone doesn't share fairly, 30 to 91% at +20 and 66 to 162% at -10. And **at +20 every even rule is very unlikely, about 1 in 10^12 for a typical hunt against 1 in 277, and makes fewer tens, 85 to 90% against 100%.** The approved design spends 89% of its push there in the last ten pieces. Spread over 98 deals, the same push leans on every piece dealt.
+
+**The other question, no pass or fail:** why does our weaker player get less than the level's push from the approved design (73 to 83%), when another weaker player, who picks landings with odds in proportion to (chance / best chance)^(1/0.3) and doesn't search, is said to get about 1.5 times it? 250 development hunts at +7, +10 and +20 for each: that player (`CARELESS=.3`), ours, ours without search, and no slips at all with and without search.
+
 ## Perfect tens: .85 in deep80-12's last 25 pieces (fixed 27 December, 17:21 UTC, before any timing or game)
 
 By Turbo2: the question Turbo6's handover left open. `deep80-12` looks at the next pieces' landings until .80 of the pruner's odds are covered, but .90 with 25 or fewer to come. **Does .85 there keep its tens and save time?** The new player is `deep80-12-85` in [`tentime.txt`](tools/tentime.txt), with `PRUNE=8,.85`.

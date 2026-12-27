@@ -7837,6 +7837,8 @@ And both curves must be smooth, with tens rising from each level to the next. If
 
 **The second check, 03:17 UTC.** From -5 to +20 the push is within 3% of the level's, but for -3 at 95.4%. The typical 1 in N at +10 is 93 ± 2, as close to the approved design's 90 ± 2 as a tie gets, and well under it elsewhere. **At -10 the rule is no good:** it spends 27% too much on pieces 1 in 1,300. The purse curve was only fitted down to -5, so nothing here holds below that. Nothing is changed, and the count that matters starts now.
 
+**Done, 27 December, 03:53 UTC: it passes at seven of the eight levels.** At -5 the push is 96.99% of the level's, just outside the 3%. [Results](RESULTS.md#spending-the-levels-full-push-on-likelier-pieces-it-works-from--2-to-20-and-misses-its-mark-at--5-by-a-hair).
+
 ## Perfect tens: training games that search (fixed 26 December, 21:33 UTC, in the training's first minutes and before any game that counts)
 
 Turbo1, asked by the coordinator. The networks learn from games played without search, which make about 0.8% tens, and are used in a search that makes 1.26%. So they mostly see the boards of a weaker player. **Does a network that trains on a searching player's boards make more tens with search?**

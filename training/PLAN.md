@@ -9385,6 +9385,18 @@ A lesson's playout goes *H* pieces by the network alone, luck out, and ends in t
 - **Kept back:** lots 56 to 59 of these as well, and all of the player's games from 98,000,000. On those I give, for `ten-candidate-1` and each pupil and for both ways round, how often such a landing is rated at 80% of the best or more, and what it's worth of what the network says. The same boards for all, by [`tools/tenrightplay.c`](tools/tenrightplay.c).
 - **It doesn't stop the games,** like the other check of the column.
 
+**The fits, read 28 December, 21:41 UTC: no games, by the marks.** All four pupils ended about 10% further from the playouts than `ten-candidate-1` on the ordinary boards kept out, where 13.3% nearer was needed: -10.1 ± 2.4 and -10.2 ± 2.5 at the rate of .0008, -10.1 ± 1.4 and -10.9 ± 1.8 at .0004 (± one standard error). The column's gaps they learned to 93%, and landings with a block there rated at 80% or more of the best went from 343 of 2,800 boards to none, those that close both outer columns from 206 to none, and mirrored from 276 to 136 and 122.
+
+### Did the column's lessons drown the others? (fixed 28 December, 21:50 UTC, before either of these fits)
+
+- **Why ask:** `d1` learned 17% from ordinary lessons of this kind alone. Here the pupils lost up to half in the first sixth of the fit and then slowly won most of it back. A column position's gaps are cut at .2 of the mean, where the ordinary ones are about .03, so a seventh or so of the positions gave most of the push.
+- **This is a second try, thought of after seeing the first fail,** and the kept-out boards have now been read for four pupils. Two more pairs on them can flatter the best by a standard error or so.
+- **Two pairs of fits,** seeds 1 and 2, rate .0004, the same files, once through, else the same: *A*, the column's positions left out (`COLUMNS=0`); *B*, all of them, with the column's at a tenth of their weight (`COLUMNS=.1`).
+- **The same mark:** a pair's mean has to be 13.3% or more for games. If both pass, B plays unless it's behind A by over two errors, as it should also have the column cured.
+- **If A fails too,** the column isn't the reason, and played-out lessons of this kind don't better this network's ordinary choices. Then it's closed.
+- **Cost:** about 4.5 core-hours, 17 in all by then of the 30. Read about 23:00 UTC.
+- **What I expect:** A learns 5 to 15%, B a little less, so more likely than not no games.
+
 ## Where does the new best perfect-ten player still lose the most tens? (fixed 28 December, 15:11 UTC, before any board that counts; 80 were judged to try the program and size it)
 
 **Read on 28 December: [no stretch stands out, and a wider search isn't shown to help](RESULTS.md#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them).** The model's figure below broke on a few landings that were far worse than they looked. Those showed a blind spot for boards with a block in the right-hand column.

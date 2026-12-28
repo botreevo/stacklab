@@ -7382,11 +7382,12 @@ With the app's search and both rules (never topping out by choice, both ways rou
 - **The end alone (`ENDS=1`),** as that line asked: only the 1,024 weights of the new inputs learn, at .001, 8,000 updates, seeds 1 and 2. With 30 or more to go it plays exactly as the untrained dial, so long play can't get worse. What it can gain at ten is limited.
 - **Both kinds take the same tests by the same marks.** Of those that pass, the one with the fewest priced pieces at 100 goes. **If none passes,** the answer without more training is two networks: the dial until ten are left and today's race network after, for about 104 KB more to download. Those two together play the race to 100 in the test as well.
 
-**One network goes to the fresh tests, and they're smaller (05:02 UTC, before any of the four is trained).** A race to 100 takes about 1.4 s of one core, so the tests as first written, for four networks, would take over 14 core-hours.
+**One network goes to the fresh tests, and they're smaller (05:00 UTC, before any of the four is trained).** A race to 100 takes about 1.4 s of one core, so the tests as first written, for four networks, would take over 14 core-hours.
 
 - **The pick, on development deals:** 1,000 races to 100 from 9,000,000, 3,000 to 10 from 9,500,000 and 3,000 careless boards with 1 to 10 to go, seed 92. Of the four networks that at ten and on careless boards are behind today's by under 1.0 and 1.5 pieces, the one with the fewest priced pieces at 100. If none is, the one least behind at ten.
 - **The fresh tests:** 2,000 races to 100, not 4,000, and 2,000 careless boards with 11 to 100 to go; 4,000 races to 30; ten and careless 1 to 10 stay at 20,000. Two thousand put the error at about 5 pieces, and three errors is 1%.
 - **The players at 100:** the pick, the untrained dial, and the dial until ten are left with today's race network after.
+- **Beside each other at 3, 10, 30 and 100** (added 06:45 UTC, before the pick): the pick and the pair that needs no training, the dial until ten are left and today's race network after, which at 3 and 10 is today's network alone. Pieces, top-outs and download for both, from empty and careless boards. For it, 20,000 more races to 3 from empty, and 1,000 careless boards each with 30 and 100 to go. These have no marks. With 3 and with 10 to go on a careless board, the games are the 20,000's own, 2,000 each.
 
 **The marks at 100 change too, for a reason the untrained players showed.** With restarts alone, 9.6% topped out and 2% cost the same number of pieces (1,465 and 1,466). Counted as the networks are trained, with one more race for a top-out, they're 1,605 and about 1,500, and in a match a top-out is worse still. So:
 

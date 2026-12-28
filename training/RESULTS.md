@@ -4393,6 +4393,22 @@ Settings, in Tetrises a life, with the log risk above which it looks two ahead. 
 Network: `models/tetris-s24-36-24-96-every-rate-low-half.bin`. [Every life, time and the training log](results/every-rate/low-half/), by [`lowratelong.sh`](tools/lowratelong.sh).
 
 
+##### Trained further, the app's small endless network lives 1.44 times as long
+
+**With the app's search, at 40%, it makes 12.4M Tetrises a life where the app's present one makes 8.6M: 1.44 times (1.25 to 1.67). It passes [the mark](PLAN.md#training-the-apps-small-endless-network-on), 1.2 times with the whole range above 1.** Turbo3, 28 December, read once at 06:44 UTC. The app's network itself, 80,000 more updates at 40%, the same size and the same search. Replay seeds 171 to 178 for both:
+
+| | Updates | Tetris rate | Seeds, millions of Tetrises a life | Together | Time a move |
+|---|---:|---:|---|---:|---:|
+| `steady40-61-further` | 99,500 | 40.40% | 15.2, 9.5, 11.5, 16.2, 15.5, 10.1, 12.3, 13.3 | **12.4M** | 283 µs |
+| The app's, `steady40-61-short` | 19,500 | 40.33% | 10.9, 10.6, 8.3, 8.9, 8.5, 7.2, 8.8, 6.7 | 8.6M | 282 µs |
+
+- **I expected 1.5.**
+- **The large network is still well ahead:** 2.19 times this one (1.74 to 2.76) on seeds 171 to 174.
+- **One run from one start,** and only its last network was judged.
+- **It isn't in the app.** That's Andrew's to decide. The files are [ready beside the present ones](app/README.md#the-endless-player-trained-further), with the third output, the Tetrises to come in 100 pieces, fitted anew: 2.774 forecast and 2.788 ± 0.012 came, on 90,729 boards it wasn't fitted on.
+
+[Every life, the price, the forecast and the training log](results/app-players/further/).
+
 ##### With the app's own search the large endless network lives 2.8 times as long as the app's
 
 **With the app's search, at 40%, the network for every rate makes 27.0M Tetrises a life and the app's Endless network 9.6M: 2.80 times (2.25 to 3.50).** Turbo3, 28 December, read once at 03:57 UTC by [marks fixed beforehand](PLAN.md#a-small-endless-network-for-the-app-is-there-anything-to-gain-fixed-28-december-0016-utc-before-any-of-its-games). The best three landings, one piece ahead, every reply, no pruner, replay seeds 171 to 174 for both:
@@ -9398,6 +9414,22 @@ The ordinary pair had all five core-hours: 1.275 ± 0.008%.
 - **No drift:** the average claim on the held-out boards rose from 0.93 to 0.96% to about 1.3% within 4,000 updates and stayed there, where `deep90` made 1.80%.
 - **What it can't say:** one run of each kind from two starts, on deals used for many choices. The ± is the luck of the deals, not of training.
 - [The figures](results/tens/seek/larger-columns-7-10.csv), by [`tensturdypair.py`](tools/tensturdypair.py). Networks and states: `turbo4/tens-columns-big-7-10-lessons-7h.tgz` in the shared store.
+
+#### Averaging the two lessons networks into one gains nothing
+
+**The mean of the weights of Turbo1's two lessons networks, seeds 903 and 904, makes 1.301 ± 0.009% perfect tens where the two make 1.309 ± 0.007%: -0.009 ± 0.007 points, 1.2 errors behind (95%: -0.023 to +0.005).** Turbo4, 28 December, read once at 06:48 UTC by [marks fixed beforehand](PLAN.md#two-follow-ups-to-the-lessons-an-average-of-two-networks-and-the-larger-one-with-its-ending-fixed-28-december-0505-utc-before-any-game-of-either). The one setting with `BELIEVE=10`, 20,000 deals from 50,000,000, luck out, ± one standard error:
+
+| | Perfect tens | The average less it |
+|---|---:|---:|
+| Seed 903 | 1.315 ± 0.009% | -0.015 ± 0.009 |
+| Seed 904 | 1.303 ± 0.008% | -0.003 ± 0.009 |
+| The two, mean | 1.309 ± 0.007% | **-0.009 ± 0.007** |
+| The average | 1.301 ± 0.009% | |
+
+- **By the marks it neither helps nor hurts.** Any gain over the pair is at most about 0.005 points, 0.4% more tens. So there's no reason to make one.
+- **It's a sound network:** nothing broke, and on the held-out boards its claims lay between the two. There it had scored a little worse than either, which the games lean towards too.
+- **What it can't say:** one pair of networks, on deals used for many choices.
+- [The figures](results/tens/seek/average-903-904.csv). The network and its games: `turbo4/tens-average-903-904.tgz` in the shared store.
 
 #### Learning from the search helps our best network too: 2.8% more perfect tens, on two new seeds
 

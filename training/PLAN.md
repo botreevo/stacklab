@@ -8591,6 +8591,8 @@ Fixed 28 December, 08:29 UTC, before any of these moves were played. **Changed a
 - **What I expect:** both pass. The two read nearly the same F on ordinary boards.
 - **Cost:** about 2 core-hours.
 
+**Read 28 December, 08:45 UTC: [both pass](app/README.md#the-endless-player-trained-further).** What came was 0.96 ± 0.06 of what F said. At the app's four limits the new network's share is 1.015 to 1.024 times the present one's, so the limits stay. 15% of moves change grade.
+
 ## Would a deeper lesson teach the perfect-ten network more? (fixed 27 December, 23:33 UTC, before any error was worked out)
 
 Turbo3, asked by the coordinator, target A. Turbo7's lesson values a board by looking one piece further than ordinary training does, and is worth [2.8 ± 0.7% more tens](RESULTS.md#learning-from-the-search-helps-our-best-network-too-28-more-perfect-tens-on-two-new-seeds) from `ten-ending-4`. **Do lessons that reach further teach more, in the same core-hours?**

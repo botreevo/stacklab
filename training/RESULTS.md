@@ -4406,6 +4406,7 @@ Network: `models/tetris-s24-36-24-96-every-rate-low-half.bin`. [Every life, time
 - **The large network is still well ahead:** 2.19 times this one (1.74 to 2.76) on seeds 171 to 174.
 - **One run from one start,** and only its last network was judged.
 - **It isn't in the app.** That's Andrew's to decide. The files are [ready beside the present ones](app/README.md#the-endless-player-trained-further), with the third output, the Tetrises to come in 100 pieces, fitted anew: 2.774 forecast and 2.788 ± 0.012 came, on 90,729 boards it wasn't fitted on.
+- **Move reviews hold up with it:** [a move still costs what the forecast says](app/README.md#the-endless-player-trained-further), 0.96 ± 0.06 of it by playing on, and the app's grade limits can stay. 15% of careless players' moves get another grade.
 
 [Every life, the price, the forecast and the training log](results/app-players/further/).
 

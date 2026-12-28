@@ -316,7 +316,27 @@ The shape, the names, the three outputs and the way to use them don't change. Tw
 
 **F is as true as before.** On 90,729 boards from other games it said 2.774 and 2.788 ± 0.012 came; today's said 2.713 where 2.710 ± 0.010 came, on boards of its own. It reads 0.05 to 0.08 low on stacks of 1 to 6 rows, two to three errors, where today's was level. Both are fitted on 340,000 boards. [By height, covered cells and more](../results/app-players/further/forecast.csv).
 
-Not measured again for this one: how well F prices careless players' moves, and boards with the well on the left. The grade limits were set for today's network, so check them if you change it.
+**The app's grade limits can stay: 0.015, 0.04, 0.09 and 0.24 tricks.** On 64,000 moves of careless players, half led by each network and every board valued both ways round, the two call nearly the same share worse than each limit:
+
+| Tricks lost, at least | Endless player now | Trained further, same limit | Limit that would match exactly |
+|---:|---:|---:|---:|
+| 0.015 | 23.6% | 24.2% | 0.020 |
+| 0.04 | 20.9% | 21.4% | 0.044 |
+| 0.09 | 15.3% | 15.6% | 0.092 |
+| 0.24 | 5.3% | 5.4% | 0.242 |
+
+[More limits](../results/app-players/further/grade-limits.csv), to turn any old one into a new one. **Single moves do change grade:** 15% of all of them, and 6% by more than one grade. Of those that aren't Excellent by both, only 45% keep theirs. The two networks often like different landings by a little. So a game reviewed again will show other marks here and there, with about as many of each.
+
+**F still prices a move truly.** The careless players' moves that weren't the best were played on from both landings, 100 pieces, 6 times each: 3.51 ± 0.21 tricks came for each 100 moves where F said 3.65, 0.96 ± 0.06 of it (today's: 1.06 ± 0.05, on its own moves). It's true at every size too:
+
+| F said | Moves | Said, average | Came |
+|---|---:|---:|---:|
+| 0.015–0.04 | 981 | 0.028 | 0.034 ± 0.020 |
+| 0.04–0.09 | 1,942 | 0.065 | 0.062 ± 0.014 |
+| 0.09–0.24 | 3,263 | 0.149 | 0.154 ± 0.012 |
+| 0.24 and up | 1,464 | 0.358 | 0.374 ± 0.018 |
+
+These are made-up careless players, not people. [Every move played on](../results/app-players/further/move-costs.csv.gz), and by player [here](../results/app-players/further/move-costs.txt). The 64,000 moves and both reviews of them are in our store, `turbo3/endless-further-reviews.csv.xz`. By `endlessapp careless` and `review`, read by [`appreview.py`](../tools/appreview.py).
 
 ## The 10,000-piece player
 

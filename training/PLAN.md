@@ -9462,6 +9462,8 @@ Turbo2. The last of [the pairs' marks](#should-a-lessons-network-take-ten-ending
 - **If it passes,** the pair goes to the coordinator with its curves, and luck's strengths and the small budget table are next. **Time:** about 3 core-hours.
 - [`tools/tenfooled.sh`](tools/tenfooled.sh), [`tools/tenfooled.py`](tools/tenfooled.py), and `WILD` in [`src/tenrival.c`](src/tenrival.c).
 
+- **Read, 28 December, 17:06 UTC: [it fails](RESULTS.md#the-retaught-pair-is-fooled-more-often-than-todays-so-it-doesnt-go-in-the-app-yet).** 404 hopeless ones against 252, and more drops in careless play.
+
 ## The retaught network or `ten-candidate-1` in the app's pair? (fixed 28 December, 14:52 UTC, before any of its games)
 
 Turbo2, asked by the coordinator. [The retaught pair](RESULTS.md#where-the-two-pairs-like-different-landings-the-retaught-networks-make-more-tens) goes on to the app's tests, but the pair with `ten-candidate-1`, the network it was taught on from, made more tens with no search from the empty board: 0.824% against 0.802%, by 3.0 errors. Those games were read for another question, so fresh ones decide.
@@ -9471,6 +9473,8 @@ Turbo2, asked by the coordinator. [The retaught pair](RESULTS.md#where-the-two-p
 - **What decides** is the average of the three differences, each kind counting the same. Over two errors either way, that pair is the better. Within two errors, it's the retaught one, as its values with 9 and 10 to come are right and it has passed more tests.
 - **If `ten-candidate-1` wins,** it still has to pass [the test the retaught pair is in now](#is-the-retaught-pair-fooled-more-often-than-todays-fixed-28-december-1445-utc-before-any-count-of-its-test) before I'd recommend it.
 - **What I expect:** a smaller gap than 0.022, as it was noticed because it was large. The error of the average should be about 0.003. **Time:** about 5 core-hours, beside the training.
+
+- **Added 17:10 UTC, before any of these games were read or any count for `ten-candidate-1`:** the retaught pair has now failed the fooled test, so winning here can't put it in the app. `ten-candidate-1`'s pair takes the same test next, whichever wins: same boards, same hunts, same marks against today's pair, with `ten-ending-4` and `ten-candidate-1` playing the boards on. If it fails too, the app keeps today's pair, unless [the search's lessons for `ten-careless-1`](#the-searchs-lessons-for-the-careless-network-fixed-28-december-1028-utc-before-any-of-its-training) change the other half. **Time:** about 4 core-hours.
 
 ## How much further can exact endings go? (fixed 28 December, 17:03 UTC, before any scored game with either change)
 

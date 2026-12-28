@@ -9721,6 +9721,31 @@ Chance given up a move, on 996 boards from strong play, with the app's next pair
 
 [Everything by range, cell and kind of board](results/tens/app-new/refit-candidate).
 
+#### The retaught pair is fooled more often than today's, so it doesn't go in the app yet
+
+Turbo2, 28 December. Turbo4's retaught network had passed every other mark for `ten-ending-4`'s place in the app's pair. This was [the last one](PLAN.md#is-the-retaught-pair-fooled-more-often-than-todays-fixed-28-december-1445-utc-before-any-count-of-its-test), read once, and it fails.
+
+| | landings or moves | today's pair | retaught pair | difference |
+|---|---|---|---|---|
+| **Hopeless boards called likely,** all kinds | 5.8 million | 252 | **404** | +152 ± 15 |
+| strong | 1.50 million | 38 | 62 | +24 ± 7 |
+| untidy | 1.41 million | 59 | 91 | +32 ± 6 |
+| lucky | 1.43 million | 110 | 180 | +70 ± 10 |
+| wrecked | 1.45 million | 45 | 71 | +26 ± 6 |
+| **Sudden drops,** plain play | 131,000 | 0.013% | 0.022% | +0.009 ± .005 |
+| player changes sides | 128,000 | 0.159% | 0.134% | −0.025 ± .016 |
+| careless play | 114,000 | 0.442% | **0.673%** | +0.231 ± .033 |
+
+- **The marks** were no more hopeless ones, all kinds together, and no more drops in any way of playing, by over two errors. The hopeless ones are over by 10 errors and careless play's drops by 7.
+- **It's still rare:** about 70 landings in a million, against 43.
+- **The claims are small.** Counting only hopeless ones shown at 2% or more it's 74 against 29, at 3% or more 14 against 7, and neither pair has one at 5%.
+- **Mostly the same boards, shown higher.** 245 of today's pair's 252 are among the retaught pair's 404. In the ones I looked at that only the retaught pair was counted for, today's pair showed a little under the 1% where counting starts. So this looks like a network that says more about boards it was already wrong about, not a new kind of mistake.
+- **Who plays them on doesn't matter much:** 439 against 279 when only `ten-ending-4` plays them, 372 against 233 when only the retaught network does.
+- **Careless play's drops could be partly right,** as a careless move can really ruin a board, and a pair that sees it sooner drops sooner. I haven't tested that.
+- **What it leaves:** the retaught pair makes about 1.5% more tens where the two disagree and its shown chances are truer on the whole, but it's wrong a little more often on hopeless boards. The mark was fixed beforehand, so the app keeps today's pair for now. Everything below the first bullet was looked at afterwards.
+
+Counts: [`fooled.csv`](results/tens/app-new/pairs/fooled.csv), and every board played on: [`fooled-boards.csv`](results/tens/app-new/pairs/fooled-boards.csv).
+
 #### Where the two pairs like different landings, the retaught network's make more tens
 
 **Turbo4's retaught network in `ten-ending-4`'s place passes the four marks that send it on to the app's other tests. Where its pair and today's like different landings, its landings make more tens: 2.3 errors more over strong, untidy and wrecked boards together, and behind on none.** Turbo2, 28 December, read once at 14:28 UTC by [marks fixed beforehand](PLAN.md#which-pairs-favourite-landings-make-more-tens-played-on-from-boards-where-they-differ-fixed-28-december-1047-utc-before-any-result-but-the-size-of-a-pilots-errors). Both pairs have `ten-careless-1` as the other network. No judge is involved: both landings are played on with the same pieces.

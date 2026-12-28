@@ -8816,6 +8816,8 @@ By Turbo2, asked by the coordinator. The best solve is now the one rule for luck
 
 **Second check, fixed 01:03 UTC before any of its hunts:** the same marks, on new hunts, 1,282,000 to 1,283,999, at 0, +1, +2, +5, +7, +10, +15 and +20, the full table beside it. No levels below 0 and no searching player this time.
 
+**Done 01:10 UTC: every mark met** ([result](results/luck/budget/small/README.md#the-final-check-every-mark-met)).
+
 ## Perfect tens: .85 in deep80-12's last 25 pieces (fixed 27 December, 17:21 UTC, before any timing or game)
 
 By Turbo2: the question Turbo6's handover left open. `deep80-12` looks at the next pieces' landings until .80 of the pruner's odds are covered, but .90 with 25 or fewer to come. **Does .85 there keep its tens and save time?** The new player is `deep80-12-85` in [`tentime.txt`](tools/tentime.txt), with `PRUNE=8,.85`.

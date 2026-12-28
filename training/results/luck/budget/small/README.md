@@ -38,22 +38,27 @@ Then deal by odds e^x. All in 64-bit numbers.
 
 **The third from last.** Of the four types that can still come, w lead to a ten. If w is 1 to 3, spend all that's left: y = root(budget / (w/4 (1 - w/4))), negative below level 0, and a type that leads to a ten comes with odds w / (w + (4 - w) e^-y). Otherwise nothing is left to choose.
 
-## Where it stands
+## The final check: every mark met
 
-Development hunts by the app's kind of player, one piece ahead with no search: 2,000 a level above 0 and 1,000 below. The final check, on new hunts, is still to come.
+New hunts by the app's kind of player, one piece ahead with no search, 2,000 a level, the same for both tables. The marks were [fixed first](../../../../PLAN.md#the-best-solve-in-a-small-table-fixed-28-december-0033-utc-before-any-of-the-new-hunts).
 
-| Level | Tens | Push used by hunts that reach the end | By all |
-|---:|---:|---:|---:|
-| +5 | 34.1 ± 1.0% | 97% | 90% |
-| +7 | 66.4 ± 1.0% | 96% | 94% |
-| +10 | 94.5 ± 0.4% | 94% | 94% |
-| +12 | 97.6 ± 0.3% | 90% | 90% |
-| +15 | 99.3 ± 0.2% | 78% | 79% |
-| +17 | 99.8 ± 0.1% | 74% | 74% |
-| +20 | 99.7 ± 0.1% | 68% | 68% |
-| -1 | 0.08 ± 0.05% | | 56% |
-| -2 | 0.01 ± 0.01% | | 51% |
-| -5 | 0 | | 44% |
-| -10 | 0 | | 66% |
+| Level | Tens, small table | Tens, full table | Small less full | Budget used by hunts that reach the end | By all | Typical luck, 1 in |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 0.29 ± 0.09% | | | none | none | 1 |
+| +1 | 2.0 ± 0.3% | 1.9% | +0.2 ± 0.2 | 99% | 82% | 1.03 |
+| +2 | 4.5 ± 0.4% | 4.4% | +0.1 ± 0.3 | 99% | 81% | 1.3 |
+| +5 | 35.6 ± 1.0% | 35.8% | -0.3 ± 1.2 | 98% | 90% | 16 |
+| +7 | 66.2 ± 1.0% | 65.4% | +0.9 ± 1.2 | 97% | 94% | 430 |
+| +10 | 94.7 ± 0.4% | 93.3% | +1.5 ± 0.6 | 94% | 94% | 73,000 |
+| +15 | 99.7 ± 0.1% | 99.5% | +0.2 ± 0.2 | 79% | 79% | 10 million |
+| +20 | 99.5 ± 0.2% | 93.1% | +6.3 ± 0.6 | 70% | 70% | 23 million |
 
-+5 and +7 were played with step 3's constant at 0.00003, which makes no difference that shows below +15. No hunt went over its budget.
+- **No hunt goes over its budget,** and at 0 every deal is exactly fair.
+- **+20 is mended.** The full table loses 7 hunts in 100 there, more than at +15. It thinks nearly any position can still be saved with that much push left, so it leans too late once the chance is sliding. The network overrates the piece it likes best on such boards. The small table's high levels are fitted mostly on hunts played there, which show it.
+- **At +15 and +20 some push is left** because the ten is already safe.
+- **No jump between levels** while there's hope. With the level in steps of 0.01, on 13,356 boards, no piece's odds move by more than 0.036 in a step. On boards where the ten is as good as gone (best q under 0.00001, 334 more) they can jump, by up to 0.6.
+- **A first check** met every mark but that one, on 9 boards of 13,380. The solver's steps were too large to settle there. They're smaller now, and the table above is the second check, on hunts of its own. The searching player played the first: 41.2 ± 1.4% at +5, 95.8 ± 0.5% at +10 and 99.9 ± 0.1% at +20, 1,000 hunts each.
+
+**Below 0** isn't needed for this hunt, and wasn't part of the marks. From the first check, 2,000 hunts each: tens at -1 are 0.11 ± 0.05%, at -2 0.05 ± 0.03%, and none at -5 and -10. Hunts spend 56, 52, 44 and 66% of the budget, and none goes over. They end after 58, 54, 45 and 32 deals. The full table spends only 10% at -10.
+
+[First check](check-1.csv) and its [jumps](jumps-1.txt), [second](check-2.csv) and its [jumps](jumps-2.txt), [`tools/smallfinal.py`](../../../../tools/smallfinal.py), [`tools/smallcheck.c`](../../../../tools/smallcheck.c). The tables are made by [`tools/smallbudget.c`](../../../../tools/smallbudget.c).

@@ -9837,6 +9837,10 @@ Played, 1,000 hunts each on deals 630,000 on:
 
 [Figures](results/luck/budget/table2.csv), [on paper](results/luck/budget/paper2.csv), [V, helping](results/luck/budget/solve.table.gz) and [hurting](results/luck/budget/hurt.table.gz), [`tools/safeluck.py`](tools/safeluck.py).
 
+#### The best solve in 16 KB: as many tens as the full table to +15, and +20 mended
+
+**A small table now deals the best solve, light enough for the app: no hunt goes over its level's push, and it makes as many tens as the full table or more at every level.** At +20 it makes 99.5 ± 0.2% where the full table makes 93.1%, on the same 2,000 new hunts by a player with no search. All six marks were met, the one about jumps between levels only after a change to the solver and a second check on new hunts. [The rule in plain words, the tables, examples and all figures](results/luck/budget/small/README.md).
+
 #### One trained network at every level from -10 to +20: the push is right on average, but at -10 most hunts get less bad luck than at -3
 
 **One network now spends the level's push at all eleven counted levels, within 2.5%, but it misses the mark for the unlucky tail at three of them, and from -5 down it gives most hunts too little.** 27 December. By the [marks set beforehand](PLAN.md#one-network-that-deals-at-every-level-from--10-to-20-fixed-27-december-0410-utc-before-any-training) it doesn't pass.

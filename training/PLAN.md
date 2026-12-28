@@ -8652,6 +8652,8 @@ That would be about +0.010 points, where a reading on 20,000 deals has an error 
 
 ## The search's lessons from 12,000 updates on, not only at the end: does a perfect-ten network end up higher? (fixed 28 December, 09:01 UTC, before any of this training)
 
+**Read 28 December, 13:28 UTC, reading 1: [stopped, 4.6 errors behind](RESULTS.md#the-searchs-lessons-from-early-on-4-fewer-perfect-tens-for-the-same-core-hours-so-stopped).** 1.201 ± 0.007% against 1.250 ± 0.008% for ordinary training at the same cost. Reading 2 isn't played.
+
 Turbo3, asked by the coordinator, target A. Our best recipe trains the ordinary way from random weights for 66,000 updates, then gives five core-hours of [lessons from the search](RESULTS.md#learning-from-what-the-search-works-out-2-more-perfect-tens-confirmed-on-fresh-deals). The gain is about the same from every start and levels off within 10,000 to 20,000 updates. **Is that the most lessons can do, or does a network that has them nearly from the start end up higher for the same core-hours?**
 
 - **Shape:** ordinary columns, 51,898 weights. It has the best stored runs by far: Turbo4's and Turbo8's seeds 7 to 10, a network every 1,000 updates, with their games by the one setting at 66,000 and 140,000. **No control needs training or playing.**

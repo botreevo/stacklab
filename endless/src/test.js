@@ -119,7 +119,7 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
   await to(40);await p.evaluate(()=>{$('dial').value=STRENGTHS.indexOf(.99);$('dial').oninput()});await p.evaluate(()=>restart());await p.waitForFunction(()=>!busy&&!game.pieces);await p.tap('#flat');await p.waitForFunction(()=>(done['40|0.99']||none).games>=2,null,{timeout:60000});await stop();s=await stored(p);assert.deepEqual(Object.keys(s.done),['40|0.99']);
   await p.evaluate(()=>{$('dial').value=0;$('dial').oninput()});await p.tap('#flat');await p.waitForTimeout(300);await stop();if(await p.evaluate(()=>flat))await p.tap('#flat');await stop();await p.fill('#speed','12');await p.tap('#play');await p.waitForFunction(()=>playing&&turn&&turn.phase>.35&&turn.phase<.6,null,{polling:20});await shot(p,'target-phone');await stop();
   await p.setViewportSize({width:320,height:568});await p.waitForTimeout(200);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await shot(p,'target-small');assert.deepEqual(p.errors,[]);console.log('target ok')};
- // What the preview shows is what is then played, whichever player it is, thinking or not.
+ // What the preview shows is what is then played, whichever player it is, thinking or not. The last 500 pieces are all S and Z, so that games end.
  const preview=async()=>{
   const p=await open({viewport:{width:1280,height:720},colorScheme:'light'});
   let ended=0;
@@ -127,7 +127,7 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
    if(i)await p.evaluate(()=>{$('target').value=20;$('target').oninput()});
    await p.click('#pick');await p.waitForFunction(()=>plans);
    const r=await p.evaluate(async()=>{busy=true;let wrong=0,thought=0,ends=0,lines=0;for(let n=0;n<1500;n++){if(over){await newGame()}
-     const k=n%3?4+n%2:Math.floor(Math.random()*7),was=JSON.stringify(plans[k]),r=await ask({pick:k,peek:true});r.moves=unpack(r.moves);r.picked=true;r.strength=game.pieces?game.strength:strength;wrong+=was!==JSON.stringify(r.moves[0]);thought+=r.moves[0].deep;ends+=r.over;lines+=r.moves[0].lines>0;commit(r)}busy=false;if(over)await newGame();draw();return{wrong,thought,ends,lines}});
+     const k=n%3||n>=1000?4+n%2:Math.floor(Math.random()*7),was=JSON.stringify(plans[k]),r=await ask({pick:k,peek:true});r.moves=unpack(r.moves);r.picked=true;r.strength=game.pieces?game.strength:strength;wrong+=was!==JSON.stringify(r.moves[0]);thought+=r.moves[0].deep;ends+=r.over;lines+=r.moves[0].lines>0;commit(r)}busy=false;if(over)await newGame();draw();return{wrong,thought,ends,lines}});
    console.log((i?20:40)+'%, 1500 previews:',JSON.stringify(r));assert.equal(r.wrong,0);ended+=r.ends;
    // through the mouse and the keyboard
    for(let n=0;n<25;n++){const k=n*3%7,b=`#picker button:nth-child(${k+1})`;await p.hover(b);const plan=await p.waitForFunction(()=>shownPlan()&&JSON.stringify(shownPlan())).then(x=>x.jsonValue());
@@ -145,9 +145,9 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
    console.log(width,height,on?'picking':'',JSON.stringify(r));await shot(p,`layout-${width}${on?'-pick':''}`);
    assert(!r.side&&!r.over);for(const[k,v]of Object.entries(r.low))if(k!=='#estimate'||!on)assert(v<=height,k+' is off the screen')}
   assert.deepEqual(p.errors,[]);console.log('layout ok')};
- // The second network's files are fetched when the slider first goes there, and once. The game goes on meanwhile, and a failure leaves the slider where it was.
+ // What the second player needs and the first doesn't have is fetched when the slider first goes there, and once. The game goes on meanwhile, and a failure leaves the slider where it was.
  const fetch=async()=>{
-  const p=await open({viewport:{width:390,height:844},colorScheme:'light',isMobile:true,hasTouch:true}),asked=[],to=v=>p.evaluate(v=>{$('target').value=v;$('target').oninput()},v),stop=async()=>{if(await p.evaluate(()=>playing))await p.tap('#play');await p.waitForFunction(()=>!busy)},second=[config.networks[1].network,config.networks[1].pruner];
+  const p=await open({viewport:{width:390,height:844},colorScheme:'light',isMobile:true,hasTouch:true}),asked=[],to=v=>p.evaluate(v=>{$('target').value=v;$('target').oninput()},v),stop=async()=>{if(await p.evaluate(()=>playing))await p.tap('#play');await p.waitForFunction(()=>!busy)},second=[config.networks[1].network,config.networks[1].pruner].filter(f=>f!==config.networks[0].network);
   p.on('request',r=>asked.push(r.url().split('/').pop()));const got=()=>asked.filter(f=>second.includes(f)).length;
   await p.fill('#speed','60');await p.tap('#play');for(const t of[15,hand,40])await to(t);await p.waitForTimeout(300);assert.equal(got(),0);
   // it can't be had: the old rate stays, and it says so
@@ -155,8 +155,8 @@ const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.jso
   await to(hand+1);await p.waitForFunction(()=>$('problem').textContent);assert.deepEqual(await p.evaluate(()=>[target,$('target').value,$('targetOut').textContent]),[40,'40','40%']);console.log(await p.textContent('#problem'));p.errors.length=0;asked.length=0;
   // slow: it goes on at the old rate, and across several more rates the files are still fetched once
   mode='slow';const n0=await count(p);await to(60);await to(62);await to(58);await p.waitForTimeout(700);assert.equal(await p.evaluate(()=>target),40);assert(await count(p)>n0+5);console.log(await p.textContent('#estimate'));await shot(p,'fetching');
-  await p.waitForFunction(()=>target===58);assert.equal(got(),2);assert.equal(await p.textContent('#problem'),'');assert((await p.textContent('#estimate')).startsWith('About'));
-  await to(hand+1);assert.equal(await p.textContent('#targetOut'),(config.networks[1].plays?.[hand+1]??hand+1)+'%');await to(58);await stop();const was=await standing(p);await p.tap('#play');await p.waitForTimeout(800);await stop();let s=await stored(p);use(58);assert.equal(s.board,takeUp(was,s.game.pieces-was.pieces),'not the second network’s own moves');
+  await p.waitForFunction(()=>target===58);assert.equal(got(),second.length);assert.equal(await p.textContent('#problem'),'');assert((await p.textContent('#estimate')).startsWith('About'));
+  await to(hand+1);assert.equal(await p.textContent('#targetOut'),(config.networks[1].plays?.[hand+1]??hand+1)+'%');await to(58);await stop();const was=await standing(p);await p.tap('#play');await p.waitForTimeout(800);await stop();let s=await stored(p);use(58);assert.equal(s.board,takeUp(was,s.game.pieces-was.pieces),'not the second player’s own moves');
   // back before it's here: it stays, and nothing is said
   await p.unroute(()=>true).catch(()=>{});await reload(p);assert.deepEqual(await p.evaluate(()=>[target,game.pieces]),[58,s.game.pieces]);assert.equal(await p.evaluate(()=>!!known[0]),false);
   await to(40);await p.waitForFunction(()=>target===40);await to(64);await p.waitForFunction(()=>target===64);assert.deepEqual(p.errors,[]);

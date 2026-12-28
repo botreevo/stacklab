@@ -27,18 +27,18 @@ const worker=new Worker('worker.js');let answer=null,refuse=null;
 worker.onmessage=({data})=>{const[a,r]=[answer,refuse];answer=refuse=null;if(data.error)r(new Error(data.error));else a(data)};
 worker.onerror=e=>{const r=refuse;answer=refuse=null;if(r)r(new Error(e.message||'The player could not start'))};
 const post=m=>new Promise((a,r)=>{answer=a;refuse=r;worker.postMessage(m)});
-// The slider's rate decides which network plays, the price of dying it is told, and how it thinks. Answers say which rate they were played for.
+// The slider's rate decides which of the players in player.json plays, the price of dying it is told, and how it thinks. Answers say which rate they were played for.
 const netAt=t=>config.networks.findIndex(n=>t<=n.rates[1]);
 const playerAt=t=>{const net=netAt(t),n=config.networks[net],[price,twoAbove,allAbove]=n.settings[t-n.rates[0]];return{net,price,twoAbove,allAbove}};
 // What a stop on the slider is called: its rate, unless the network can only come near that (plays in player.json).
 const named=t=>(config.networks[netAt(t)].plays?.[t]??t)+'%';
-// A network's files are fetched when the slider first asks for it, while the game goes on, and go to the player with the first question for it.
-const files=[],known=[],coming=[];
+// A player's files are fetched when the slider first asks for it, while the game goes on, and go to it with the first question for it. Players may share a file, which is fetched once.
+const files=[],known=[],coming=[],kept={};
 function fetchNet(k){
  if(known[k]||files[k])return;
  return coming[k]||(coming[k]=getNet(k).finally(()=>{coming[k]=null}))}
 async function getNet(k){
- const n=config.networks[k],get=async f=>{const r=await fetch(f);if(!r.ok)throw new Error(f+' is missing');return r.arrayBuffer()},[network,pruner]=await Promise.all([n.network,n.pruner].map(get));files[k]={network,pruner}}
+ const n=config.networks[k],get=async f=>{if(kept[f])return kept[f];const r=await fetch(f);if(!r.ok)throw new Error(f+' is missing');return kept[f]=await r.arrayBuffer()},[network,pruner]=await Promise.all([n.network,n.pruner].map(get));files[k]={network,pruner}}
 const ask=async m=>{const t=target,at=playerAt(t),give=known[at.net]?null:files[at.net],r=await post({...m,...at,...give&&{files:give}});if(give){known[at.net]=true;files[at.net]=null}r.target=t;return r};
 function unpack(buffer){const v=new DataView(buffer),out=[];for(let i=0;i<v.byteLength;i+=12){const f=v.getInt32(i+4,true);out.push({slot:v.getInt8(i),row:v.getInt8(i+1),col:v.getInt8(i+2),lines:v.getInt8(i+3),deep:f&1,over:!!(f&2),risk:Math.max(-7,v.getFloat32(i+8,true)/Math.LN10)})}return out}
 // Takes in pieces that have now been shown. Only these are ever saved, so a reload replays the one it interrupted.
@@ -156,12 +156,12 @@ async function setTarget(){
   waiting=true;if(missed&&$('problem').textContent===missed)tell('');if(game)draw();let failed;
   try{await fetchNet(k)}catch(e){failed=e}
   if(+$('target').value!==t)return; // the slider has moved on, and its later place is being seen to
-  if(failed){tell(missed=`The network for ${named(t)} could not be fetched: ${failed.message}`);$('target').value=target;$('targetOut').textContent=named(target);waiting=false;if(game)draw();return}}
+  if(failed){tell(missed=`What the player needs for ${named(t)} could not be fetched: ${failed.message}`);$('target').value=target;$('targetOut').textContent=named(target);waiting=false;if(game)draw();return}}
  waiting=false;target=t;plans=null;if(game&&picking)replan();
  if(game)draw()}
 // How long a game lasts, at the speed it is being played.
 function sayEstimate(){
- if(waiting)return text('estimate','Fetching the network that plays at this rate. The game goes on at '+named(target)+' until it’s here.');
+ if(waiting)return text('estimate','Fetching what the player needs at this rate. The game goes on at '+named(target)+' until it’s here.');
  const e=estimate(target),pace=flat?rateNow:speed;
  text('estimate',`${strength?'With ordinary pieces, about':'About'} ${million(+e[0].toPrecision(2))} tricks a game${pace?`, which takes ${lasts(e[3]/pace)} on this speed`:''}. That’s an estimate${measured(target)?'':', read between rates that were measured'}.`)}
 async function deal(){
@@ -219,13 +219,13 @@ addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=
 addEventListener('visibilitychange',()=>{if(document.hidden)save()});addEventListener('pagehide',save);addEventListener('resize',()=>draw());
 // ---------------------------------------------------------------- starting
 function describe(){
- const c=config.checked,[a,b]=config.networks,say=t=>{const e=estimate(t);return`${million(+e[0].toPrecision(2))} at ${named(t)} (${million(+e[1].toPrecision(2))} to ${million(+e[2].toPrecision(2))})`};
- const p=[`<b>The players</b> are two small networks that never know which piece comes next. One plays up to a ${a.rates[1]}% trick rate, and the other, taught for quicker games, above it. Whichever is playing takes its ${config.keep} best landings on every move and works out how well it could play all seven pieces that might follow each. When the board is risky it thinks one piece deeper. Beside each is another network that picks which replies are worth thinking about, or it would take several times as long. A game ends when the stack is above the red line once lines have cleared.`,
-  `<b>The trick rate</b> is the share of its lines that a network clears four at a time. Both were taught with only tricks worth anything. The slider picks what losing costs: the more it is, the more often they take the safe landing. It is a long-run average, so a few hundred pieces will wander from it.`,
+ const c=config.checked,[a]=config.networks,say=t=>{const e=estimate(t);return`${million(+e[0].toPrecision(2))} at ${named(t)} (${million(+e[1].toPrecision(2))} to ${million(+e[2].toPrecision(2))})`};
+ const p=[`<b>The player</b> is one small network that never knows which piece comes next. It was taught at every trick rate at once, and is told what losing costs. On every move it takes its ${config.keep} best landings and works out how well it could play all seven pieces that might follow each. When the board is risky it thinks one piece deeper. Beside it is another network that picks which replies are worth thinking about, or it would take several times as long: one up to ${a.rates[1]}% and another above. A game ends when the stack is above the red line once lines have cleared.`,
+  `<b>The trick rate</b> is the share of its lines that the network clears four at a time. It was taught with only tricks worth anything. The slider picks what losing costs: the more it is, the more often it takes the safe landing. It is a long-run average, so a few hundred pieces will wander from it.`,
   `<b>Tricks a game are estimates.</b> Games this long are too rare to count, so they come from replaying risky moments many times: ${[20,40,60].map(say).join(', ')}. The ranges are 95%, and count how well this way of estimating did against real games.`,
-  `<b>Unkind pieces</b> come from another network, taught only to survive, which ranks the seven pieces for each board. None is ever ruled out. The players weren’t taught for them, so they fall short of their trick rate.`,
+  `<b>Unkind pieces</b> come from another network, taught only to survive, which ranks the seven pieces for each board. None is ever ruled out. The player wasn’t taught for them, so it falls short of its trick rate.`,
   `<b>Picking the pieces.</b> Hover over a piece, or tap it once, to see where the network would put it. It never learns that you looked.`,
-  `<b>Checked.</b> Over ${million(c.ratePieces)} pieces each the players made ${c.rates.map(([t,r])=>`${r}% when asked for ${t}%`).join(', ')}. This page makes exactly the same moves as the same code built to run outside a browser.`,
+  `<b>Checked.</b> Over ${million(c.ratePieces)} pieces each the player made ${c.rates.map(([t,r])=>`${r}% when asked for ${t}%`).join(', ')}. This page makes exactly the same moves as the same code built to run outside a browser.`,
   `<b>Your device</b> does all the work. It stops while the tab is hidden, and flat out it uses one processor core and more battery.`,
   `<b>Keys.</b> Space plays and pauses, → places one piece, ↑ and ↓ change the speed, F goes flat out. When you pick, press a piece’s letter: I O J L S Z T.`];
  $('notes').innerHTML=p.map(x=>`<p>${x}</p>`).join('')}

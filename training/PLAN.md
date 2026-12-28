@@ -8796,6 +8796,20 @@ What a hunt that ends early gets is no longer a mark, but it's reported, apart f
 
 **Stopped 23:30 UTC, before any of the 500 development hunts or the new hunts were played.** Andrew's view of luck moved on while this waited for the machine, and the best solve is now the only rule being worked on, so comparing the others would measure something already out of date. The trials above, 125 hunts a rule, are all there is. None of the marks was read on more than that. What comes next is the best solve in a table small enough for the app.
 
+## The best solve in a small table (fixed 28 December, 00:33 UTC, before any of the new hunts)
+
+By Turbo2, asked by the coordinator. The best solve is now the one rule for luck in the hunt that's being worked on, and its table has to be small enough for the app and right on both sides of 0. [The small tables, the rule in plain words and examples](results/luck/budget/small/README.md). They're a refit, not only a smaller copy: [`tools/smallbudget.c`](tools/smallbudget.c), on 3,140,000 to 3,141,999, 3,150,000 to 3,151,999, and hunts of its own on the first of those and 3,160,000 to 3,161,999. 3,170,000 to 3,171,999 was for choosing.
+
+**The final check,** read once, on the files as they are now. New hunts from 1,280,000, the same for every level, by the app's kind of player (`ten-ending-2`, one piece ahead, no search): 2,000 each at -10, -5, -2, -1, +1, +2, +5, +7, +10, +15 and +20. The full table plays the same hunts above 0. The searching player plays 1,000 each at -5, +5, +10 and +20, for information.
+
+**Marks:**
+
+1. **No hunt over its budget.**
+2. **Tens rise with the level:** no level has fewer than a lower one by more than two errors.
+3. **As good as the full table:** at no level above 0 are the tens fewer by more than two errors and also by more than 2 points.
+4. **Hunts that reach the end use the budget:** 90% of it or more, all of them together, from +1 to +10. At +15 and +20 they may use less, if at least 98% make their ten.
+5. **No jump between levels:** with the level in steps of 0.01 from -10 to +20, on one in 100 of the boards of these hunts, no piece's odds move by more than 0.05 in a step. Boards whose best q is under 0.00001 don't count, as their ten is gone, but are reported.
+
 ## Perfect tens: .85 in deep80-12's last 25 pieces (fixed 27 December, 17:21 UTC, before any timing or game)
 
 By Turbo2: the question Turbo6's handover left open. `deep80-12` looks at the next pieces' landings until .80 of the pruner's odds are covered, but .90 with 25 or fewer to come. **Does .85 there keep its tens and save time?** The new player is `deep80-12-85` in [`tentime.txt`](tools/tentime.txt), with `PRUNE=8,.85`.

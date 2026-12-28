@@ -96,12 +96,12 @@ static void keep(const Board *b,int g,int t,int k,int span){
  int spot=spotOf(k,span);Cache c;Board x=*b;if(both&&worth(says(flipped(x),spot),spot)>worth(says(x,spot),spot))x=flipped(x);x.horizon=spot;float y=forward(&x,&s.target,&slow,&c),l=logit(&s.target,&c);int h[4]={g,t,k,span};fwrite(h,4,4,dump);fwrite(c.sum,4,D,dump);fwrite(&y,4,1,dump);fwrite(&l,4,1,dump);
 }
 static void play1(int span,long first,int games){
- int marks=getenv("MARKS")!=0,stop=getenv("STOP")?atoi(getenv("STOP")):0;FILE *handed=getenv("HAND")?fopen(getenv("HAND"),"w"):0;int endless=getenv("ENDLESS")?atoi(getenv("ENDLESS")):0;
+ int marks=getenv("MARKS")!=0,stop=getenv("STOP")?atoi(getenv("STOP")):0;FILE *handed=getenv("HAND")?fopen(getenv("HAND"),"w"):0;int endless=getenv("ENDLESS")?atoi(getenv("ENDLESS")):0,most=getenv("PIECES")?atoi(getenv("PIECES")):2000000; // PIECES=n: a game of n pieces at most
  for(int g=0;g<games;g++){
   Pieces p={(unsigned)(first+g)*2654435761u+1};Board b={0};int k=span,t=0,other=0,cells=0,dead=0;careless=0;
   if(endless){int outs=0,made=0;for(;t<endless;t++){Board a;best(&b,nextPiece(&p),span,span,&a);if(a.finished){outs++;b=(Board){0};continue;}if(a.tetrises)made++;else other+=a.linesCleared;b=a;}printf("%ld,%d,%d,%d,%d\n",first+g,t,outs,made,other);continue;}
   if(from){b=from[(first+g)%starts].b;k=from[(first+g)%starts].go;}int began=k,high=maxHeight(&b),mark[3]={0};
-  while(k>stop&&!dead&&t<2000000){Board a;int piece=nextPiece(&p);if(partner&&((first+g+t)&1)){unsigned r=(p.state^(p.state>>15))*2246822519u;partners(&b,piece,(r^(r>>13))>>4,&a);}else best(&b,piece,k,span,&a);t++;dead=a.finished;
+  while(k>stop&&!dead&&t<most){Board a;int piece=nextPiece(&p);if(partner&&((first+g+t)&1)){unsigned r=(p.state^(p.state>>15))*2246822519u;partners(&b,piece,(r^(r>>13))>>4,&a);}else best(&b,piece,k,span,&a);t++;dead=a.finished;
    if(odd&&dead){Board z[MAXC];Pair w[MAXC];float u[MAXC];int n=landings(&b,piece,k,span,z,w,u);for(int j=0;j<n;j++)if(!z[j].finished){careless++;break;}}
    if(a.tetrises){k--;for(int j=0;j<3;j++)if(began-k==(int[]){10,25,50}[j])mark[j]=t;}else other+=a.linesCleared;b=a;if(dump&&k&&!dead&&(first+g+t)%every==0)keep(&b,first+g,t,k,span);}
   for(int y=0;y<20;y++)cells+=__builtin_popcount(b.rows[y]);

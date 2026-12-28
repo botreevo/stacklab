@@ -7481,6 +7481,11 @@ The search test was moved ahead of seed 2's training, being the cheaper of the t
 
 The race means are over all of each player's races and the differences over the deals both played. The 10,000 pieces count what was made before a top-out.
 
+**Read 22:31 UTC, points 2 and 3: it loses both of the app's short settings.** 95% ranges.
+
+- **Race to ten,** 4,000 deals: 4.8 ± 1.0 pieces slower than today's race network, 3.3%. It takes 150.5 pieces, with a top-out starting the race over, and today's 146.0 over its 20,000 races. It tops out in 0.5% of races against 0.7%. The race price was doubled, the best of the four on other deals, but all four were within 0.5 of a piece there.
+- **Matches by the app's rule,** 2,048 each: it wins 44.0 ± 2.2% told 30 and 44.5 ± 2.2% told 30 but charged 6.9. After 100 pieces it's 0.14 ± 0.06 of a Tetris behind, 6.25 to 6.39. [All of it](results/races/every-small/matches.txt), where ± is one error.
+
 - **Judged with the app's search,** the best three one piece ahead, every reply, no pruner. The seed with the longer life at 40% without search is the one judged, and the other is played at 40% only.
   - *Endless at 40%:* replay seeds 171 to 178 against the start's [stored lives](results/app-players/further/lives-new.csv), at a rate within 0.3 of a point. **Under 0.8 of the life is a failure.** 20, 30 and 60% on 171 to 174, 60% against the 10,000-piece player and the others for the record.
   - *10,000 pieces:* Tetrises made in 400 races, against the 10,000-piece player as the app has it, on the same deals. The price from three, on other deals.

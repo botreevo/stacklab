@@ -178,6 +178,18 @@ What's worth keeping for next time:
   | 6,000 | 99.95% | 99.2% | +167 ± 3 |
 
   Pieces are for the races all four finished. By the rule set beforehand the pick is 6,000: over all 3,000 it finishes 0.23 ± 0.10 points more than 2,000 and 0.50 ± 0.14 more than 644. That narrowly passes two errors, and it costs 11% more pieces than the restart price, so 644 as packaged is the practical choice for playing alone.
+- **Beside a weaker partner it's the other way round: the cheaper the top-out, the better.** Every other piece is a partner's, landed at random among the landings within 400 points of the best, and a top-out ends the game. 1,000 games to 100 for each price, the same deals, 28 December, 14:42 UTC ([every reading](results/races/prices-partner.csv)):
+
+  | Told a top-out costs | Past 10 | Past 25 | Past 50 | Past 100 | Tetrises made | Pieces a top-out |
+  |---|---:|---:|---:|---:|---:|---:|
+  | **75 Tetrises** | **85%** | **66%** | **44%** | **17%** | **48.3** | 4,080 |
+  | 150 | 83% | 62% | 40% | 15% | 44.5 | 4,050 |
+  | 300 | 81% | 61% | 36% | 13% | 42.9 | 4,160 |
+  | 644, as packaged | 79% | 54% | 29% | 8% | 36.7 | 3,800 |
+  | 2,000 | 72% | 47% | 21% | 3% | 30.0 | 3,640 |
+  | 6,000 | 68% | 37% | 14% | 3% | 24.7 | 3,690 |
+
+  Told 75 it makes 11.6 ± 1.4 Tetrises more a game than told 644. **Care doesn't buy survival here:** the partner ends the game after about the same number of pieces whatever the player is told, so what counts is how many Tetrises are made by then. 75 is the lowest price played, so the best may be lower still. The partner was made from a network, not from people.
 - **How the training went:** its picking games had the network level at ten (-0.3 ± 0.6) and 6 ± 9 pieces ahead at 100. A second seed was no better. Training only the new inputs for the Tetrises to go, at rate .001, ruined the play.
 - **The first design was worse:** one number, pieces to go, for everything. The network got slower at 100 as it learned (1,615 and 1,655 pieces), as a top-out of a long race is a cost ten times the size of anything else it learns.
 - **A limit:** the careless boards were made by a network and not by people.

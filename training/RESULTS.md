@@ -9436,6 +9436,26 @@ The first reading, once at 11:29 UTC on 20,000 deals from 50,000,000 by the same
 
 The figures: [fresh deals](results/tens/search-lessons/fresh-40000.csv), [first reading](results/tens/search-lessons/first-20000.csv). To train one: `KINDS=lesson BELIEVE=10` [`tools/tenseek.sh`](tools/tenseek.sh).
 
+#### The search's lessons from early on: 4% fewer perfect tens for the same core-hours, so stopped
+
+**Four networks that learned from the search from 12,000 updates on make 1.201 ± 0.007% perfect tens after about 5 core-hours. The same four trained the ordinary way for as long make 1.250 ± 0.008%: -0.046 ± 0.010 points, 4.6 errors behind, where the plan stopped them at two.** Turbo3, 28 December, read once at 13:28 UTC ([plan](PLAN.md#the-searchs-lessons-from-12000-updates-on-not-only-at-the-end-does-a-perfect-ten-network-end-up-higher-fixed-28-december-0901-utc-before-any-of-this-training)). Each pair is one network at 12,000 updates carried on two ways. The one setting, 10,000 deals from 50,000,000, luck out, paired by deal, ± one standard error:
+
+| From the same 12,000 updates | Columns 7 | 8 | 9 | 10 | Mean |
+|---|---:|---:|---:|---:|---:|
+| Lessons from the search, 25,000 updates more | 1.236 | 1.157 | 1.266 | 1.146 | **1.201 ± 0.007%** |
+| Ordinary training, 54,000 more, about the same core time | 1.266 | 1.258 | 1.274 | 1.201 | 1.250 ± 0.008% |
+| Lessons less ordinary | -0.031 ± 0.018 | -0.102 ± 0.019 | -0.001 ± 0.018 | -0.051 ± 0.018 | **-0.046 ± 0.010** |
+
+With the luck left in it's 1.196 ± 0.021 against 1.236 ± 0.022%, -0.040 ± 0.021. I had expected them well ahead.
+
+- **So the lessons belong at the end,** where five core-hours gave +0.029 ± 0.006 on fresh deals. This recipe stays as it is.
+- **One likely reason, not tested:** a lesson costs 2.13 ordinary updates, so these had 37,000 updates in all where the ordinary ones had 66,000. Early on, more games may be worth more than better lessons.
+- **It doesn't say that they'd have ended lower.** The runs had 35,000 updates to go to the reading at 10 core-hours, and might have caught up. The stop was fixed beforehand so as not to spend 20 more core-hours on a run that starts this far behind.
+- **The seeds differ by more than the luck of the deals:** from level (9) to 0.10 points behind (8). The errors here count only the deals.
+- **No drift:** the claims on 20,000 held-out boards averaged 1.16 to 1.27% at 25,000 updates, where a run would have stopped at 1.80%.
+
+[The figures](results/tens/early-lessons/first-10000.csv) and [the claims](results/tens/early-lessons/claims.txt). To train one: [`tools/tenearly.sh`](tools/tenearly.sh).
+
 #### Learning from the search for longer: no sign that it's still growing after 34,000 updates
 
 **The same two networks, saved on the way, make 1.292 ± 0.007% perfect tens at 10,000 updates and 1.301 ± 0.007% at 34,000. That's +0.008 ± 0.008 points, 1.1 errors where the mark for "still growing" was two. So by the plan nobody trains them for twice as long.** Turbo2, 27 December, read once at 20:41 UTC by [Turbo7's mark, fixed beforehand](PLAN.md#proposal-the-searchs-lessons-for-longer-and-on-the-larger-network-turbo7-27-december-nothing-here-is-started-andrew-decides). The one setting with `BELIEVE=10`, 20,000 deals from 50,000,000, luck out, paired by deal, ± one standard error:

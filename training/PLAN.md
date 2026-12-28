@@ -8652,6 +8652,8 @@ That would be about +0.010 points, where a reading on 20,000 deals has an error 
 
 ## The search's lessons from 12,000 updates on, not only at the end: does a perfect-ten network end up higher? (fixed 28 December, 09:01 UTC, before any of this training)
 
+**Read 28 December, 13:28 UTC, reading 1: [stopped, 4.6 errors behind](RESULTS.md#the-searchs-lessons-from-early-on-4-fewer-perfect-tens-for-the-same-core-hours-so-stopped).** 1.201 ± 0.007% against 1.250 ± 0.008% for ordinary training at the same cost. Reading 2 isn't played.
+
 Turbo3, asked by the coordinator, target A. Our best recipe trains the ordinary way from random weights for 66,000 updates, then gives five core-hours of [lessons from the search](RESULTS.md#learning-from-what-the-search-works-out-2-more-perfect-tens-confirmed-on-fresh-deals). The gain is about the same from every start and levels off within 10,000 to 20,000 updates. **Is that the most lessons can do, or does a network that has them nearly from the start end up higher for the same core-hours?**
 
 - **Shape:** ordinary columns, 51,898 weights. It has the best stored runs by far: Turbo4's and Turbo8's seeds 7 to 10, a network every 1,000 updates, with their games by the one setting at 66,000 and 140,000. **No control needs training or playing.**
@@ -9275,6 +9277,7 @@ Turbo4, asked by the coordinator, target A. `ten-candidate-1` came from `ten-end
 **The confirmation (fixed 28 December, 12:29 UTC, before any game there).** The table against `ten-candidate-1` as it is, both with `deep80-12-85-t80`, on 60,000 fresh deals from 92,000,000 to 92,059,999, luck out by `tensturdy.py`, read once when all are in.
 
 - **It's the new best player if it's over three errors ahead,** and ahead too with no luck taken out. Its time is settled above.
+- **Two machines (13:35 UTC, no score read):** Turbo4 plays 92,000,000 to 92,039,999, Turbo3 the last 20,000 deals, both by [`tentwin.sh`](tools/tentwin.sh), once it has repeated stored games of both players exactly.
 - **Both sides are played in one go,** by `TWIN` in [`tentime.c`](src/tentime.c): each game is forked at 20 to come. No search from there can reach 10 to come, so before it the two are the same game. It repeats 1,000 of the stored games of both players exactly, traces too (12:29 UTC).
 - **What I expect:** +0.011 points again, 0.8%, with an error near 0.0012, so about nine errors. The gain is small but costs nothing.
 

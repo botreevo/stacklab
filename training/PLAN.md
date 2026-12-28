@@ -9269,3 +9269,27 @@ Turbo2, asked by the coordinator, target A. On 90,000,000 the candidate made [2.
 - **If a second network is tried against the same side,** that's a second try with the same luck on one side. It gets marks of its own before its games.
 
 **Read at 08:47 UTC, 28 December: [the trimmed candidate is the new best player](RESULTS.md#the-new-best-perfect-ten-player-18-more-tens-in-no-more-time),** 3.3 errors ahead.
+
+## Should a lessons network take `ten-ending-4`'s place in the app's pair? (fixed 28 December, 09:05 UTC, before any number of a new pair)
+
+Turbo2, asked by the coordinator. The app shows the chance, grades landings and deals luck by two networks, averaged: `ten-ending-4` and `ten-careless-1`. It doesn't use our best player anywhere. The lessons networks are nearer the truth on boards kept for judging. Do they tell landings apart better in the app too?
+
+**Three pairs,** each averaged, asked by the lower edge, with the exact count from 8 to come, the claims averaged over the next piece from 20 down, and curves of its own by size, all fitted on the same games of the new best player (91,000,000 to 91,029,999, and its untidy and lucky ones):
+
+- **today's:** `ten-ending-4` and `ten-careless-1`;
+- **lessons:** `ten-candidate-1` and `ten-careless-1`;
+- **retaught:** Turbo4's network, `ten-candidate-1` with its ending taught again, and `ten-careless-1`. When it's ready.
+
+**What decides:** the 4,000 judged boards of [the last choice](#the-apps-networks-chosen-by-how-well-they-tell-landings-apart-fixed-2321-utc), by the same two judges. A new pair's best four landings that nobody has judged are judged first, the same way, and count for every pair.
+
+1. **Wrong calls** at 0.95, 0.85, 0.75 and 0.5 of the best, by what the app would show ([`tools/tengrades.py`](tools/tengrades.py)), as one number: the average of the four. **A new pair wins if it makes fewer by over two errors by both judges.** The error is by board.
+2. **It mustn't be worse elsewhere,** by over two errors by both judges: at any one line; on any one kind of board (strong play, overhangs, untidy, wrecked); in the chance its favourite landing gives up ([`tools/tenapart.py`](tools/tenapart.py)), all together or on one kind.
+3. **Perfect tens with no search,** each pair by its own best landing: 40,000 deals from 84,000,000, as last time. Not behind by over two errors.
+4. **It mustn't be fooled more:** hopeless boards called likely, sudden drops, and wrecked boards, no more than today's pair by over two errors.
+5. **The number itself,** on games not used to fit (91,030,000 to 91,059,999, and untidy, lucky and wrecked ones): each range of pieces to come within 3% or two errors, and overhang boards within 5% or two errors. With 9 and 10 to come given apart, as Turbo4 found `ten-candidate-1`'s values worse there.
+
+- **If both new pairs pass,** the one with fewer wrong calls by the two judges' average. If that's within one error, retaught.
+- **If none does,** today's pair stays and only its curves change, if they pass [their own marks](#the-chance-the-app-shows-fitted-to-the-new-player-with-an-eye-on-the-differences-between-landings-fixed-28-december-0300-utc-before-any-score-of-the-new-players-games-was-read).
+- **A new pair needs luck fitted again too,** as luck goes by the claims: the strengths (about 8 core-hours) and the small budget table, which was made for one network's chances. Neither starts before the pair is chosen.
+
+**What it can't say.** The judges come from the same kind of training, so a blind spot they share with a pair won't show. Being asked two or three times on the same 4,000 boards makes a lucky pass a little likelier.

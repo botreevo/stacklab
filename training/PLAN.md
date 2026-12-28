@@ -7434,6 +7434,28 @@ With the app's search and both rules (never topping out by choice, both ways rou
 
 **Cost:** about 6 core-hours to train by the last race network's speed, to be timed before it starts, and 4 to test. About 10 in all.
 
+## One network for every rate at the app's size (written 28 December, 13:49 UTC, before any of its training)
+
+Asked by the coordinator, second to perfect tens: it pauses if cores are wanted there. The app has one network for endless play and another for 10,000 pieces. Could one of the same size, 51,898 weights, told only the price of a top-out, do the work of both, at any Tetris rate from 15 to 64% and in races past ten? [The large one can](RESULTS.md#one-network-told-only-the-price-of-a-top-out-covers-races-and-endless-play).
+
+- **Start:** the endless network trained further, `steady40-61-further` (12.4M Tetrises a life at 40% with the app's search), given a dial that does nothing yet. Low rates are the hard end: the large network was [short at 40% first](RESULTS.md#one-network-for-every-rate-from-15-to-64-short-at-40) and never at 60%.
+- **Training:** the [large one's last recipe](tools/lowratelong.sh), with half the games at low rates from the start and not only for the last 50,000 updates. Prices from 30 to 100 million Tetrises a life, looking 100 pieces ahead. The low-rate half is drawn from 0.3 to 3 million and not 1 to 10, as the price that gives 40% without search is about a third of the large one's. By [`everysmall.sh`](tools/everysmall.sh), seeds 1 and 2.
+- **Order, each step without search,** lives by replay on seeds 175 to 178, against the start at 40% and the 10,000-piece player at 60%:
+
+| Step | Updates | About | Goes on if, at 40%, it has |
+|---|---:|---:|---|
+| First leg, the rate falling over its last quarter | 10,000 | 1 core-hour | 0.4 of the start's life. The large one had about 0.5 of its parent's after 6,000 |
+| Half of the long leg, a copy finished over 5,000 more | 50,000 | 6 | 0.65 |
+| The whole of it, the rate falling over the last 25,000 | 100,000 | 5 | 0.8 of it, for a second seed to be trained |
+
+- **Judged with the app's search,** the best three one piece ahead, every reply, no pruner. The seed with the longer life at 40% without search is the one judged, and the other is played at 40% only.
+  - *Endless at 40%:* replay seeds 171 to 178 against the start's [stored lives](results/app-players/further/lives-new.csv), at a rate within 0.3 of a point. **Under 0.8 of the life is a failure.** 20, 30 and 60% on 171 to 174, 60% against the 10,000-piece player and the others for the record.
+  - *10,000 pieces:* Tetrises made in 400 races, against the 10,000-piece player as the app has it, on the same deals. The price from three, on other deals.
+  - *Races to 30 and 100:* the fresh deals of [the races](#races-of-1-to-100-tetrises-and-beyond-by-one-network-written-28-december-0223-utc-before-any-of-its-code-training-or-games), 1,500 and 1,000, beside the same player at its race price. The price from two.
+  - **What loss is worth one download fewer is Andrew's to say,** so the losses are reported as they come, with no mark at the high end.
+- **What I expect:** about 0.8 of the life at 40%, as a small network has less room for a dial, and level at the high end within a few per cent.
+- **Cost:** 24 core-hours to train two seeds with their checks, about 10 to judge. 40 at most.
+
 ## The most perfect tens from the same push (fixed 25 December, 07:15 UTC, after 500 games a level to try the program, before any that count)
 
 Point 18's target B, for hunts. [Today's approved rule](RESULTS.md#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it) makes the odds softmax(strength x ln chance). At the same push, how many more tens can another rule make?

@@ -9807,6 +9807,28 @@ Turbo2, 28 December. Turbo4 found that [`ten-candidate-1` badly overrates a bloc
 
 Counts: [`closed-column.csv`](results/tens/app-new/pairs/closed-column.csv).
 
+#### `ten-candidate-1`'s pair is fooled more often than today's too, so the app keeps today's pair for now
+
+Turbo2, 28 December, read once at 21:48 UTC. [The retaught pair failed this test](#the-retaught-pair-is-fooled-more-often-than-todays-so-it-doesnt-go-in-the-app-yet), so `ten-candidate-1` with `ten-careless-1` took it too: the same boards, hunts and [marks](PLAN.md#is-the-retaught-pair-fooled-more-often-than-todays-fixed-28-december-1445-utc-before-any-count-of-its-test). It fails the same two.
+
+| | landings or moves | today's pair | `ten-candidate-1`'s pair | difference |
+|---|---|---|---|---|
+| **Hopeless boards called likely,** all kinds | 5.8 million | 254 | **386** | +132 ± 14 |
+| strong | 1.50 million | 39 | 64 | +25 ± 7 |
+| untidy | 1.41 million | 63 | 89 | +26 ± 6 |
+| lucky | 1.43 million | 107 | 166 | +59 ± 9 |
+| wrecked | 1.45 million | 45 | 67 | +22 ± 5 |
+| **Sudden drops,** plain play | 131,000 | 0.013% | 0.023% | +0.010 ± .006 |
+| player changes sides | 128,000 | 0.159% | 0.126% | −0.033 ± .016 |
+| careless play | 114,000 | 0.442% | **0.666%** | +0.224 ± .033 |
+
+- **Today's pair has 254 here and 252 in the retaught pair's test** because the boards were played on by `ten-ending-4` and `ten-candidate-1` this time, not the retaught network.
+- **The claims are small again.** Shown at 2% or more it's 67 against 28, at 3% or more 13 against 6, and neither has one at 5%.
+- **It says nearly the same as the retaught pair.** Of the boards each calls likely (1,969 and 2,019), 1,939 are the same ones. 242 of today's 254 hopeless ones are among its 386.
+- **Whether the extra drops in careless play are right** isn't tested yet.
+
+The last three bullets were looked at afterwards. Counts: [`fooled-candidate.csv`](results/tens/app-new/pairs/fooled-candidate.csv), and every board played on: [`fooled-candidate-boards.csv`](results/tens/app-new/pairs/fooled-candidate-boards.csv).
+
 #### The retaught pair is fooled more often than today's, so it doesn't go in the app yet
 
 Turbo2, 28 December. Turbo4's retaught network had passed every other mark for `ten-ending-4`'s place in the app's pair. This was [the last one](PLAN.md#is-the-retaught-pair-fooled-more-often-than-todays-fixed-28-december-1445-utc-before-any-count-of-its-test), read once, and it fails.

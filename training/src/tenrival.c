@@ -9,6 +9,7 @@
      kind,to come,the claims x 12.25 of all six,then for TRIES games each led on by A's and by B's favourites: the mean chance x 12.25 and its error, and the rows as hex
    tenrival jumps OLD.bin NEW.bin FIRST GAMES                    does a claim fall when a player changes sides? Hunts at +12, 45 pieces, game % 3 led by 0, 4 or 3; game / 3 % 3: plain, changes sides after 10 to 25 pieces, careless (one landing in ten is any with a tenth of the best claim)
      game,player,kind,to come,the claims x 12.25 of 0, 2, 3 and 4 for every board after a landing
+     KIND=2: only the careless hunts. ROWS=1: the rows as hex last
    tenrival wild OLD.bin NEW.bin EVERY JUDGES.bin,... PREFIX...  hopeless boards called likely: over every landing on one in EVERY boards, 12 or more to come, where 0, 2, 3 or 4 says 1% or more and ten times what the judges (other networks, both ways, the larger) all say
      prefix,board,to come,piece,the claims x 12.25 of 0, 2, 3 and 4,the judges' largest,the rows as hex. Last: landings looked at
      WILD=.003,3: from that claim on, and that many times the judges, in place of .01 and 10
@@ -20,6 +21,9 @@
    tenrival landings OLD.bin NEW.bin BANK                        every landing of each board in a bank of src/tentime.c's (its piece dealt), with the claims x 12.25 of 0, 2, 3 and 4
    tenrival blocked OLD.bin NEW.bin RIVAL EVERY FROM PREFIX...   landings that close the last open outer column. One in EVERY boards with FROM or more to come and an outer column empty, each piece: the best landing that leaves a cell in both, if RIVAL gives it .4 of its best or more
      prefix,board,to come,piece,its claim x 12.25,the best one's,the rows of each as hex. Last for a prefix: looked,places,prefix
+   tenrival holed OLD.bin NEW.bin RIVAL EVERY FROM PREFIX...     landings that make a hole. One in EVERY boards with FROM (13 at least) or more to come and an even piece for each: is RIVAL's best landing one that leaves more holes than there were? Then the best that doesn't, too
+     prefix,board,to come,piece,holes before,after,its claim x 12.25,the other's (0: there's none),the rows of each as hex. From 20 to come after the landing the claims are the mean over the next piece's best, as `says` has it. Last for a prefix: looked,places,prefix
+     A hole: an empty cell that can't be reached from above the stack through empty cells
    SHOWN=6,2,3,4: these rivals in `wild`, `landings` and `jumps` in place of 0, 2, 3 and 4
    Build as src/tenboth.c. TEN_TABLE for all but says */
 #define INSIDE
@@ -30,6 +34,10 @@ static float ask(int w,const Board*b,int n){
  capped=1;Board m;mirror(b,&m);if(w==1)return fmaxf(says(b,n,net+1,tab+1),says(&m,n,net+1,tab+1));if(w==2)return sided(b,&m,n,net+1,tab+1);if(w==3)return sided(b,&m,n,net,tab);
  float x=sided(b,&m,n,net+1,tab+1),y=sided(b,&m,n,net,tab),u=sqrtf(x*y);if(w==6)return fmaxf(x,y)>30*fminf(x,y)?fmaxf(x,y):u;return w==4?u:fminf(u,1.7320508f*fminf(x,y));}
 static int pickOf(int w,const Board*a,int m,int n,float*top){int best=-1;*top=0;for(int i=0;i<m;i++){float v;if(dead(a+i,n))continue;if(n<=8&&tenKnown(a+i,n,&v))v*=12.25f;else v=ask(w,a+i,n);if(v>*top)*top=v,best=i;}return best;}
+static int holesIn(const Board*b){int e[21],o[21]={0},s=0;e[0]=o[0]=1023;for(int y=0;y<20;y++)e[y+1]=~b->rows[y]&1023;
+ for(int more=1;more;){more=0;for(int y=1;y<21;y++){int t=o[y]|(o[y-1]&e[y])|(y<20?o[y+1]&e[y]:0);for(int c=0;c!=t;){c=t;t|=(t<<1|t>>1)&e[y];}if(t!=o[y])o[y]=t,more=1;}}
+ for(int y=1;y<21;y++)s+=__builtin_popcount(e[y]&~o[y]);return s;}
+static float ahead(int w,const Board*x,int n){double s=0;for(int p=0;p<7;p++){Board a[MAXC];int m=choices(x,p,a);float t=0;for(int i=0;i<m;i++)t=fmaxf(t,ask(w,a+i,n-1));s+=t;}return s/7;}
 static double playOn(Board b,int n,int w,uint64_t seed){Pieces r={mix64(seed)};float v,t;while(!tenKnown(&b,n,&v)){Board a[MAXC];int m=choices(&b,nextPiece(&r),a),k=pickOf(w,a,m,--n,&t);if(k<0)return 0;b=a[k];}return 12.25*v;}
 static void loadNet(int k,const char*name){FILE*f=fopen(name,"rb");assert(f&&fread(net+k,sizeof*net,1,f)==1&&fgetc(f)==EOF);fclose(f);build(net+k,tab+k);}
 int main(int argc,char**argv){
@@ -50,6 +58,14 @@ int main(int argc,char**argv){
      printf("%s,%ld,%d,%d",argv[p],at,n-1,k);for(int j=0;j<4;j++)printf(",%.3g",u[j]);printf(",%.3g,",most);for(int y=0;y<20;y++)printf("%03x",a[i].rows[y]);puts("");}}}
    fclose(c);fclose(f);}
   printf("looked,%ld\n",looked);return 0;}
+ if(!strcmp(argv[1],"holed")){int w=atoi(argv[4]),every=atoi(argv[5]),from=atoi(argv[6]);assert(from>=13);
+  for(int p=7;p<argc;p++){char name[500];snprintf(name,500,"%s.claims",argv[p]);FILE*c=fopen(name,"rb");snprintf(name,500,"%s.boards",argv[p]);FILE*f=fopen(name,"rb");assert(c&&f);float q[3];uint16_t r[20];long places=0,seen=0;
+   for(long at=0;fread(q,4,3,c)==3&&fread(r,2,20,f)==20;at++){int n=q[0];if(n<from||n!=q[0]||seen++%every)continue;Board x={0};for(int y=0;y<20;y++)x.rows[y]=r[y];columns(&x);if(dead(&x,n))continue;
+    int k=mix64(at*31+n+0x401e5ull)%7,before=holesIn(&x),i=-1,j=-1;Board a[MAXC];int z=choices(&x,k,a);float u[MAXC];for(int l=0;l<z;l++){u[l]=0;if(dead(a+l,n-1))continue;u[l]=n-1<=20?ahead(w,a+l,n-1):ask(w,a+l,n-1);if(u[l]>0&&(j<0||u[l]>u[j]))j=l;if(u[l]>0&&holesIn(a+l)<=before&&(i<0||u[l]>u[i]))i=l;}
+    if(j<0)continue;places++;if(i==j)continue;
+     printf("%s,%ld,%d,%d,%d,%d,%.5g,%.5g,",argv[p],at,n-1,k,before,holesIn(a+j),u[j],i<0?0:u[i]);for(int y=0;y<20;y++)printf("%03x",a[j].rows[y]);putchar(',');if(i>=0)for(int y=0;y<20;y++)printf("%03x",a[i].rows[y]);puts("");}
+   fclose(c);fclose(f);printf("looked,%ld,%s\n",places,argv[p]);}
+  return 0;}
  if(!strcmp(argv[1],"blocked")){int w=atoi(argv[4]),every=atoi(argv[5]),from=atoi(argv[6]);
   for(int p=7;p<argc;p++){char name[500];snprintf(name,500,"%s.claims",argv[p]);FILE*c=fopen(name,"rb");snprintf(name,500,"%s.boards",argv[p]);FILE*f=fopen(name,"rb");assert(c&&f);float q[3];uint16_t r[20];long places=0,seen=0;
    for(long at=0;fread(q,4,3,c)==3&&fread(r,2,20,f)==20;at++){int n=q[0];if(n<from||n!=q[0]||seen++%every)continue;Board x={0};for(int y=0;y<20;y++)x.rows[y]=r[y];columns(&x);if(dead(&x,n)||(edge(&x,0)&&edge(&x,9)))continue;
@@ -69,15 +85,16 @@ int main(int argc,char**argv){
   return 0;}
  if(!strcmp(argv[1],"jumps")){
   static const int by[3]={0,4,3};static const double strength[3]={.70464,.7147,.70464};
+  int rows=!!getenv("ROWS"),only=getenv("KIND")?atoi(getenv("KIND")):-1;
   for(int g=atoi(argv[4]),e=g+atoi(argv[5]);g<e;g++){
-   int w=by[g%3],kind=g/3%3;Pieces r={mix64(g+0x7e4ull)};Board b={0};int turn=kind==1?10+(int)(16*uniform(&r)):1000;uniform(&r);
+   int w=by[g%3],kind=g/3%3;if(only>=0&&kind!=only)continue;Pieces r={mix64(g+0x7e4ull)};Board b={0};int turn=kind==1?10+(int)(16*uniform(&r)):1000;uniform(&r);
    for(int h=100;h>55;h--){static Board a[7][MAXC];int m[7],best[7];float top[7];double c[7],t=0,sum=0;
     if(100-h==turn){Board z;mirror(&b,&z);b=z;}
     for(int q=0;q<7;q++)m[q]=choices(&b,q,a[q]),best[q]=pickOf(w,a[q],m[q],h-1,top+q),t=fmax(t,top[q]);
     for(int q=0;q<7;q++)sum+=c[q]=t>0?pow(fmax(top[q]/t,.001),strength[g%3]):1;double x=uniform(&r)*sum;int p;for(p=0;p<6&&(x-=c[p])>=0;p++);
     if(best[p]<0)break;int k=best[p];
     if(kind==2&&uniform(&r)<.1){static float u[MAXC];int n=0;for(int i=0;i<m[p];i++)n+=(u[i]=ask(w,a[p]+i,h-1))>=.1f*top[p];int j=(int)(uniform(&r)*n);for(int i=0;i<m[p];i++)if(u[i]>=.1f*top[p]&&!j--){k=i;break;}}
-    b=a[p][k];printf("%d,%d,%d,%d",g,w,kind,h-1);for(int j=0;j<4;j++)printf(",%.4g",ask(all[j],&b,h-1));puts("");}}
+    b=a[p][k];printf("%d,%d,%d,%d",g,w,kind,h-1);for(int j=0;j<4;j++)printf(",%.4g",ask(all[j],&b,h-1));if(rows){putchar(',');for(int y=0;y<20;y++)printf("%03x",b.rows[y]);}puts("");}}
   return 0;}
  if(!strcmp(argv[1],"hunts")){
   int w=atoi(argv[4]);double push=atof(argv[5]);puts("game,chance,fell");

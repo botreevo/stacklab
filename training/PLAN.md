@@ -9395,6 +9395,18 @@ A lesson's playout goes *H* pieces by the network alone, luck out, and ends in t
 - **Kept back:** lots 56 to 59 of these as well, and all of the player's games from 98,000,000. On those I give, for `ten-candidate-1` and each pupil and for both ways round, how often such a landing is rated at 80% of the best or more, and what it's worth of what the network says. The same boards for all, by [`tools/tenrightplay.c`](tools/tenrightplay.c).
 - **It doesn't stop the games,** like the other check of the column.
 
+**The fits, read 28 December, 21:41 UTC: no games, by the marks.** All four pupils ended about 10% further from the playouts than `ten-candidate-1` on the ordinary boards kept out, where 13.3% nearer was needed: -10.1 ± 2.4 and -10.2 ± 2.5 at the rate of .0008, -10.1 ± 1.4 and -10.9 ± 1.8 at .0004 (± one standard error). The column's gaps they learned to 93%, and landings with a block there rated at 80% or more of the best went from 343 of 2,800 boards to none, those that close both outer columns from 206 to none, and mirrored from 276 to 136 and 122. [Every reading](results/tens/teach/fits.csv).
+
+### Did the column's lessons drown the others? (fixed 28 December, 21:43 UTC, before either of these fits)
+
+- **Why ask:** `d1` learned 17% from ordinary lessons of this kind alone. Here the pupils lost up to half in the first sixth of the fit and then slowly won most of it back. A column position's gaps are cut at .2 of the mean, where the ordinary ones are about .03, so a seventh or so of the positions gave most of the push.
+- **This is a second try, thought of after seeing the first fail,** and the kept-out boards have now been read for four pupils. Two more pairs on them can flatter the best by a standard error or so.
+- **Two pairs of fits,** seeds 1 and 2, rate .0004, the same files, once through, else the same: *A*, the column's positions left out (`COLUMNS=0`); *B*, all of them, with the column's at a tenth of their weight (`COLUMNS=.1`).
+- **The same mark:** a pair's mean has to be 13.3% or more for games. If both pass, B plays unless it's behind A by over two errors, as it should also have the column cured.
+- **If A fails too,** the column isn't the reason, and played-out lessons of this kind don't better this network's ordinary choices. Then it's closed.
+- **Cost:** about 4.5 core-hours, 17 in all by then of the 30. Read about 23:00 UTC.
+- **What I expect:** A learns 5 to 15%, B a little less, so more likely than not no games.
+
 ## Where does the new best perfect-ten player still lose the most tens? (fixed 28 December, 15:11 UTC, before any board that counts; 80 were judged to try the program and size it)
 
 **Read on 28 December: [no stretch stands out, and a wider search isn't shown to help](RESULTS.md#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them).** The model's figure below broke on a few landings that were far worse than they looked. Those showed a blind spot for boards with a block in the right-hand column.
@@ -9573,6 +9585,33 @@ Turbo2, asked by the coordinator. [The retaught pair](RESULTS.md#where-the-two-p
 
 - **Read, 28 December, 20:00 UTC: [within two errors, so the retaught one](RESULTS.md#in-the-apps-pair-the-retaught-network-and-ten-candidate-1-make-as-many-tens-as-each-other).**
 - **Added 17:10 UTC, before any of these games were read or any count for `ten-candidate-1`:** the retaught pair has now failed the fooled test, so winning here can't put it in the app. `ten-candidate-1`'s pair takes the same test next, whichever wins: same boards, same hunts, same marks against today's pair, with `ten-ending-4` and `ten-candidate-1` playing the boards on. If it fails too, the app keeps today's pair, unless [the search's lessons for `ten-careless-1`](#the-searchs-lessons-for-the-careless-network-fixed-28-december-1028-utc-before-any-of-its-training) change the other half. **Time:** about 4 core-hours.
+  - **Done, 21:48 UTC:** [it fails too](RESULTS.md#ten-candidate-1s-pair-is-fooled-more-often-than-todays-too-so-the-app-keeps-todays-pair-for-now), by the same two marks.
+
+## How true is the shown chance on boards with holes? (fixed 28 December, 22:08 UTC, before any shown chance was set against a result)
+
+Turbo2, asked by the coordinator, and done before [the careless drops](#are-the-extra-drops-in-careless-play-right-fixed-28-december-2153-utc-before-any-count-but-a-trials), which are paused for it. In the app a hunt has ended at the first hole, so nobody saw a chance on a board with one. That's to change. Is today's pair (`ten-ending-4` and `ten-careless-1`) right there?
+
+- **A hole** is an empty cell that can't be reached from above the stack through empty cells, side to side, after full lines have gone. A cell under an overhang that a piece can slide into isn't one. That's the app's meaning too.
+- **Provably lost:** the test of `wells()` and `regions()` in [`src/counted.h`](src/counted.h), carried on past three Tetrises to any number: the rows can't be parted into fours that touch by the time they go, each with an I in one column, so that every empty area left is a multiple of four cells. It ignores whether pieces can get there, so "could open" means only that this proof doesn't close it. On the fitting games it agrees with `counted.h` on all 335 holed boards with one to three to make, and leaves 8 of about 29,000 unsettled.
+- **Shown** as in the app: the pair's curves, the mean over the next piece's best from 20 to come down. With 8 or fewer the app counts exactly, so for those I only give how often a holed board still made a ten.
+- **Part 1, games already played:** every board with a hole in the test games: strong, untidy (careless pieces first), lucky, wrecked. Shown against made, luck out, errors by game: all of them, those that could open, those provably lost, each by pieces to come. The same for boards with no hole, to compare.
+- **Part 2, how often a lost board looks alive:** provably lost boards shown at 0.1%, 1% and 5% or more.
+- **Part 3, holes made by carelessness:** Part 1's boards were mostly reached by a strong player, whose holes may be good ones. So also the first hole in each of 300 careless hunts led by today's pair (the drops check's), played on 50 times each by `ten-ending-4` and `ten-candidate-1`, small search, luck out. All have 55 or more to come.
+- **Part 4, does it like holes too much?** One in 300 strong boards, one in 40 untidy and wrecked, 13 or more to come, an even piece. Where the pair's best landing leaves more holes than there were, up to 100 places of each kind, one a game: that landing and its best one that doesn't, each played on 100 times as in part 3. *Clearly better:* a quarter more tens at least, by over two errors.
+- **Reading:** what's shown is called right for a group if it's within 10% of what's made or within two errors, and otherwise too high or too low. The pair likes holes too much if over all places of part 4 the landings without one make more, by over two errors.
+- **Seen so far:** on fitting games, how many boards fall in each group and how often the best landing makes a hole (about 8% of untidy boards, 2% of strong ones). No shown chance against a result.
+- **Time:** about an hour and a quarter on two cores. [`tools/tenholes.sh`](tools/tenholes.sh), [`tools/tenholes.py`](tools/tenholes.py), [`src/tenholes.c`](src/tenholes.c), `holed` in [`src/tenrival.c`](src/tenrival.c).
+
+## Are the extra drops in careless play right? (fixed 28 December, 21:53 UTC, before any count but a trial's)
+
+Turbo2, asked by the coordinator. The retaught pair and `ten-candidate-1`'s [failed the fooled test](RESULTS.md#ten-candidate-1s-pair-is-fooled-more-often-than-todays-too-so-the-app-keeps-todays-pair-for-now) partly because what they show collapses more often in careless play. A careless move can really ruin a board, so some of those drops may be right. This doesn't reopen the verdict: the hopeless boards fail both pairs without it.
+
+- **A flaw in the fooled test, found while writing this:** each pair led its own careless hunts, so the two rates came from different games. One landing in ten was any the pair gave a tenth of its best claim, and equal claims don't mean the same for two pairs.
+- **What a trial showed** (400 careless hunts, from 1,030,000): asked about the same moves, the pairs drop about equally often, today's 0.46% and the retaught one 0.44% in today's hunts, 0.61% and 0.57% in the retaught pair's. So I now expect the extra drops to come from the games and not from the pair. I haven't looked at which pair the trial's playouts favour, only at their errors.
+- **The count:** the fooled test's own 3,000 careless hunts led by each pair (from 1,010,000), and all three pairs asked about every move of both. *Drop* as before. First reading: each pair's rate on the same moves, by who led.
+- **Played out:** every move that's a drop for today's pair or the retaught one and not for both, or 400 at random if there are more, and 100 at random from each pair's hunts that are a drop for both. The boards before and after each, 100 times by `ten-ending-4` and 100 by `ten-candidate-1` with a small search, luck out.
+- **Second reading:** over the moves where the two disagree, how much of the chance is left after the move, all of them together, as played out and as each pair shows it. *Nearer* is the smaller distance in the logarithm, by over two errors (hunts drawn again). Also given for each pair's own drops, and for the drops both agree on. `ten-candidate-1`'s pair is asked about the same moves but decides nothing.
+- **Time:** about 40 minutes on two cores. [`tools/tendrops.sh`](tools/tendrops.sh), [`tools/tendrops.py`](tools/tendrops.py), `KIND` and `ROWS` in [`src/tenrival.c`](src/tenrival.c).
 
 ## Are the pairs fooled by a closed outer column? (fixed 28 December, 18:36 UTC, before any count on these boards)
 

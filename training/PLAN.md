@@ -9337,6 +9337,13 @@ A lesson's playout goes *H* pieces by the network alone, luck out, and ends in t
 - **The right-hand column is apart:** those landings play to 30 pieces whatever wins, as their claims take 15 to fall.
 - **What I expect:** 12.
 
+**Added 18:37 UTC, asked by the coordinator, with the pilot running and nothing of it read:**
+
+- **The pilot stops it** if the best H takes off less than a sixth of the look's squared error. That is the most a pupil could learn from such lessons, and it will learn only part of it.
+- **The fits can stop it too.** What a pupil learned on boards kept out, times what the lessons take off, is its share of the errors' variance. The sums put a sixth at 1.8% more tens, so 1% needs about a tenth. If the two seeds' mean is under a tenth, no games are played.
+- **Games:** 20,000 development deals, today's best search at equal time, luck out, the mean of two seeds less `ten-candidate-1`. Over two errors ahead: I ask for fresh deals. Between one and two: more development games, up to 60,000 in all, within the 30 core-hours, and then it's over two errors or closed. Under one: closed.
+- **At 60,000 the error is about 0.35% of the tens,** so a true 1% would then show about four times in five.
+
 ## Where does the new best perfect-ten player still lose the most tens? (fixed 28 December, 15:11 UTC, before any board that counts; 80 were judged to try the program and size it)
 
 **Read on 28 December: [no stretch stands out, and a wider search isn't shown to help](RESULTS.md#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them).** The model's figure below broke on a few landings that were far worse than they looked. Those showed a blind spot for boards with a block in the right-hand column.

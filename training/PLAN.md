@@ -7303,6 +7303,61 @@ On careless boards they save 27.6 and 27.2 ± 0.7 pieces against the priced one,
 
 The two seeds can't be told apart. No one topped out by choice. No third round. **Delivered 04:06 UTC, and the race work is closed:** seed 2's honest number is within 1.7 pieces for every number to go on held-out games, where 3 was asked, and it says 8.8 pieces for moves that cost 8.2 ± 0.3. [Empty](results/race-to-ten/fourth-test-empty.csv), [careless](results/race-to-ten/fourth-test-careless.csv).
 
+## Races of 1 to 100 Tetrises and beyond, by one network (written 28 December, 02:28 UTC, before any of its code, training or games)
+
+Andrew asked for it: "we can start with a 10 limit, but we should extend that training to at least 100 tricks. It's also just another general parameterization that could work for survival." By Turbo1. It starts when the [candidate for best player](#perfect-tens-does-learning-from-the-search-help-our-best-network-too-fixed-27-december-1202-utc-in-the-trainings-first-minutes-and-before-any-of-its-games) is read.
+
+**Two numbers matter, not one: the Tetrises still to go, and how long the whole race is.** With 10 to go, a top-out costs a whole race over again: 10 Tetrises in a race to 10, 100 in a race to 100. Today's network is told only what's left, as every race was to ten.
+
+### Is it a general dial, like the Tetris rate? On paper yes, and the guess is right
+
+The longer the race, the more a top-out costs, so the lower its best Tetris rate. Pieces a Tetris in a race to N, if a top-out starts it over and costs one more race: 10/rate x (1 + N/L)(e^(N/L) - 1)/(N/L), with L the Tetrises a life at that rate. From lives already stored, of [the one endless network](results/every-rate/low-half/) with its search, and the best of the five rates measured:
+
+| Race to | Best of 20, 30, 40, 60 and 64% |
+|---:|---:|
+| up to 10,000 | 64%, or higher |
+| 30,000 and 100,000 | 60% |
+| 1 million and 10 million | 40% |
+| 30 million | 30% |
+| 100 million | 20% |
+
+- **So a race to tens of millions is about the 30 to 40% survival player.** In between, 50% would come in too; it isn't in the table.
+- **From 10 to 100 the best rate should fall by only 2 or 3 points.** By [the larger high dial without search](results/grown-dial/rate-table-leg-2.csv) it's about 69% for ten and 66% for a hundred. Playing the hundred at ten's rate would cost about 9% more pieces. Its lives there rest on 4 to 123 deaths, so that's rough.
+- **It's the endless dial with an ending.** Far from the finish only the price of a top-out matters, and that's what the endless dial is told, as Tetrises a life. The count matters by itself only for the last few Tetrises, when the board left behind no longer does. So one network told both could cover races and survival.
+- **Turbo3's network stays the endless one.** I train nothing for survival here, and look only at whether this network's rate and life fall on the same curve.
+
+### The network
+
+- **Shape:** the race network's, 16 filters and 64 sums, one piece ahead in the app. Beside the 16 inputs for Tetrises to go it gets 16 for the length of the race, about 1,000 more weights (2%), and one more output. The app works both out once a race and count, so a move costs the same.
+- **Told:** Tetrises to go, on a log scale and held at 100 above that, and the length of the race, 1 to 1,000.
+- **A top-out costs** starting the race over and one more race, at least 150 pieces, as now. In a race to ten that's within 4 pieces of today's price.
+- **The number shown:** two fitted outputs, the pieces to a finish or a top-out, and the chance of a top-out. The app adds chance x a whole race, so the number is right for any length.
+- **From** `models/race/longer-2`, with the new inputs at 0, so in a race to ten it begins as today's player.
+- **Self-play** as [before](#messy-boards-and-an-honest-number-of-pieces-fixed-25-december-2303-utc-before-the-training-below-and-before-any-game-of-its-tests), half the games from careless boards. Races: half to 1 to 10, three eighths to 11 to 200, an eighth to 201 to 1,000, each evenly on a log scale and starting at any count of it. The level for each count is a table beside the network, a straight line from 20 to go, so a hundred Tetrises' worth of pieces needn't come through the weights.
+- **24,000 updates,** seeds 1 and 2, the rate .0002 falling over the last quarter, the average of about the last 1,000.
+
+### The tests, read once
+
+With the app's search and both rules (never topping out by choice, both ways round). Fresh deals from 10,000,000, fresh careless boards, seed 91 (training's are seed 90). Pieces to a finish, a top-out starting the race over; topped out is given beside it.
+
+| Test | Games | Against | Passes if |
+|---|---:|---|---|
+| Race to 10, empty | 20,000 | today's race network | the 95% range of what it's slower by is all under 1.0 piece |
+| 1 to 10 to go, careless boards | 20,000 | the same | all under 1.5 pieces, and no count slower by over three errors |
+| Race to 100, empty | 4,000 | the best we have untrained | faster by over three errors |
+| 11 to 100 to go of a race to 100, careless boards | 4,000 | the same | not slower by over two errors |
+| Race to 30, empty | 10,000 | the same | for information |
+
+- **The best we have untrained** for over ten to go: today's race network told ten until ten are left, or the 340 network told 340 or 130 until ten are left and that one after. Chosen by 1,000 races to 100 on deals from 9,000,000.
+- **The number is honest** if on held-out games it's within 3 pieces, 2% or three errors, for each count from 1 to 10, and for 11 to 20, 21 to 50 and 51 to 100, in races to 10, 30 and 100.
+- **Which goes to the app:** the seed that passes, and of two the one faster at 100.
+- **If it's slower at 1 to 10 but wins at 100,** both seeds go on once, 24,000 updates more, and play fresh deals by the same marks. If it's still slower, I say what a second network for long races would cost to download.
+- **The general question, by play:** the better seed plays on with 100 to go for ever, told races of 10, 30, 100, 300 and 1,000, without search. If it's a dial, the Tetris rate falls at each step, and the lives lie near the high dial's at the same rates. For information.
+
+**What could go wrong:** the small network may lose some of its play at ten to make room; values over 1,300 pieces may drift, as nothing is discounted, so I watch the claim for an empty board against play every 2,000 updates and stop if they part by over 5%; top-outs are rare at these rates, so the chance of one may be learned slowly. The careless boards are made by a network and not by people.
+
+**Cost:** about 6 core-hours to train by the last race network's speed, to be timed before it starts, and 4 to test. About 10 in all.
+
 ## The most perfect tens from the same push (fixed 25 December, 07:15 UTC, after 500 games a level to try the program, before any that count)
 
 Point 18's target B, for hunts. [Today's approved rule](RESULTS.md#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it) makes the odds softmax(strength x ln chance). At the same push, how many more tens can another rule make?

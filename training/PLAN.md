@@ -8812,6 +8812,10 @@ By Turbo2, asked by the coordinator. The best solve is now the one rule for luck
 
 **The check runs from 0 to +20, 00:34 UTC, with the hunts started and none read.** Andrew says bad luck doesn't matter for this hunt and mustn't hold anything up. The marks are for 0 and up. The hunts below 0 are already on their way, so they're reported for interest. Level 0 joins with 2,000 of the same hunts, and one more mark: **6. at 0 the deal is exactly fair,** every x 0 and nothing spent.
 
+**First check read, 00:50 UTC: every mark met but 5.** [Figures](results/luck/budget/small/check-1.csv), [jumps](results/luck/budget/small/jumps-1.txt). On 9 of 13,380 boards with hope left, a piece's odds moved by more than 0.05 in a step, 0.27 at the most, nearly all between +19 and +20. The table isn't the cause: on those deals the 50 rounds never settle and flip between two answers, because the steps stay too large. Steps of 4 / (8 + n) over 60 rounds settle: 0.014 at the most on 2,866 of the same boards. Everything else is as it was.
+
+**Second check, fixed 01:03 UTC before any of its hunts:** the same marks, on new hunts, 1,282,000 to 1,283,999, at 0, +1, +2, +5, +7, +10, +15 and +20, the full table beside it. No levels below 0 and no searching player this time.
+
 ## Perfect tens: .85 in deep80-12's last 25 pieces (fixed 27 December, 17:21 UTC, before any timing or game)
 
 By Turbo2: the question Turbo6's handover left open. `deep80-12` looks at the next pieces' landings until .80 of the pruner's odds are covered, but .90 with 25 or fewer to come. **Does .85 there keep its tens and save time?** The new player is `deep80-12-85` in [`tentime.txt`](tools/tentime.txt), with `PRUNE=8,.85`.

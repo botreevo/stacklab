@@ -1,5 +1,5 @@
 /* Checks of the best solve's small table (src/smallbudget.h): gcc -O2 -fopenmp -Isrc tools/smallcheck.c -lm -o smallcheck; smallcheck UP DOWN OTHER_UP OTHER_DOWN BIG FILE.deals7...
-   On kept boards, one in 100. OTHERs: small tables too (every h kept, say). BIG: solve.table, or - for none, by the short solver of src/pushbudget.h, above 0 only. 1: how far the xs are apart, as a share of what the deal spends (roots of sums), with the level's even share of the budget left. 2: the level in steps of .01 from -10 to 20: the most any piece's odds move in a step. */
+   On kept boards, one in 100. OTHERs: small tables too (every h kept, say). BIG: solve.table, or - for none, by the short solver of src/pushbudget.h, above 0 only. 1: how far the xs are apart, as a share of what the deal spends (roots of sums), with the level's even share of the budget left. 2: the level in steps of .01 from 0 to 20: the most any piece's odds move in a step, for boards whose best q is at least .00001 and for the others. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -14,6 +14,6 @@ int main(int argc,char**argv){if(getenv("EPS"))smallEps=atof(getenv("EPS"));for(
   printf("%g, %.3f, %.3f, %.4f, %.4f, %.4f\n",L,sqrt(d1/s),big&&up?sqrt(d2/s):0,s/all,s1/all,s2/all);}
  double*most=calloc(n,8),*where=calloc(n,8);
  #pragma omp parallel for schedule(dynamic)
- for(int i=0;i<n;i+=5){double last[7];for(int s=-1000;s<=2000;s++){double L=s*.01,x[7]={0},p[7];if(s)smallDeal(T+(s<0),Q[i],H[i],(H[i]-2)*pow(.0425*L,2),s>0?1:-1,x);smallOdds(x,p);if(s>-1000)for(int k=0;k<7;k++)if(fabs(p[k]-last[k])>most[i])most[i]=fabs(p[k]-last[k]),where[i]=L;memcpy(last,p,sizeof p);}}
- double top=0;int over[5]={0},m=0,at=0;for(int i=0;i<n;i+=5){m++;if(most[i]>top)top=most[i],at=i;for(int t=0;t<5;t++)over[t]+=most[i]>(double[]){.005,.01,.02,.05,.1}[t];}
- printf("levels in steps of .01, %d boards: the most a piece's odds move in one step: %.4f (level %g, %d to come). Boards with a step over .005 .01 .02 .05 .1: %d %d %d %d %d\n",m,top,where[at],H[at],over[0],over[1],over[2],over[3],over[4]);for(int i=0,k=0;i<n&&k<8;i+=5)if(most[i]>.05){k++;printf("  %.3f at %g, %d to come, q",most[i],where[i],H[i]);for(int j=0;j<7;j++)printf(" %.3g",Q[i][j]);puts("");}}
+ for(int i=0;i<n;i++){double last[7]={0};for(int s=0;s<=2000;s++){double L=s*.01,x[7]={0},p[7];if(s)smallDeal(T,Q[i],H[i],(H[i]-2)*pow(.0425*L,2),1,x);smallOdds(x,p);if(s)for(int k=0;k<7;k++)if(fabs(p[k]-last[k])>most[i])most[i]=fabs(p[k]-last[k]),where[i]=L;memcpy(last,p,sizeof p);}}
+ for(int gone=0;gone<2;gone++){double top=0;int over[4]={0},m=0,at=0;for(int i=0;i<n;i++){double q=0;for(int k=0;k<7;k++)q=fmax(q,Q[i][k]);if((q<1e-5)!=gone)continue;m++;if(most[i]>top)top=most[i],at=i;for(int t=0;t<4;t++)over[t]+=most[i]>(double[]){.01,.02,.05,.1}[t];}
+  printf("%s, %d boards: the most a piece's odds move in a step of .01: %.4f (level %g, %d to come). Boards with a step over .01 .02 .05 .1: %d %d %d %d\n",gone?"best q under .00001":"hope left",m,top,where[at],H[at],over[0],over[1],over[2],over[3]);}}

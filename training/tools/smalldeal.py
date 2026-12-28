@@ -36,10 +36,10 @@ def deal(T,q,h,budget,sign): # sign 1 above level 0, -1 below. T the table for t
     x=[0.]*7;m=0
     if not budget>1e-12: return x,0
     C=curves(T,q,h) if h>4 else [None]*7
-    for n in range(50):
+    for n in range(60):
         b=math.sqrt(max(budget*1e-6,budget-m));p=odds(x);V=[chance(T,C[i],q[i],h,b,sign) for i in range(7)];e=sum(a*v[0] for a,v in zip(p,V));rate=sign*max(sign*sum(a*v[1]/(2*b) for a,v in zip(p,V)),1e-30)
         if sign>0: rate+=1e-5*e*e # push is always worth a little, so a hunt that's as good as won doesn't spend on next to nothing
-        z=[min(max(7*a*(v[0]-e)/(2*rate),-12),12) for a,v in zip(p,V)];mean=sum(z)/7;k=.5 if n<30 else .25;x=[a+k*(c-mean-a) for a,c in zip(x,z)];m=sum(a*a for a in x)/7
+        z=[min(max(7*a*(v[0]-e)/(2*rate),-12),12) for a,v in zip(p,V)];mean=sum(z)/7;k=4/(8+n);x=[a+k*(c-mean-a) for a,c in zip(x,z)];m=sum(a*a for a in x)/7
         if m>budget: r=math.sqrt(budget/m);x=[a*r for a in x];m=budget
     return x,m
 def last(works,budget,sign): # third from last: works of the four types that are left lead to a ten. The odds that one of those comes, spending all that's left

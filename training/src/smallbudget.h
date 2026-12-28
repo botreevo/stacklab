@@ -1,6 +1,6 @@
 /* The best solve in a small table: every hunt has 98 x (.0425 x level)^2 of push, and each deal takes from it the x that makes most (level below 0: least) of the chance of a ten. For src/pushten.c (WORTH=budget, PACE=small) and tools/smallbudget.c, which makes the table.
    The table holds the log odds of a ten, ln(V / (1 - V)), by pieces to come h, b = root of the budget left, and z = ln of the chance after a piece, 12.25 x and at most 1. Straight lines between its h's; smooth curves that never overshoot (Fritsch and Carlson) between its b's and z's. With 4 pieces to come V is exact, no table: the chance is then a quarter, a half, three quarters or 1, and anything less is a network's guess at a board with no hope.
-   A deal, B the budget left: x = 0; 50 times: b = root(B - mean square of x), V and its slope in b for each piece, p = odds by e^x; x goes half way (a quarter of the way in the last 20) to 7 p (V - sum of p V) / (2 rate) less its average, rate = sum of p x slope / 2b, and above level 0 also .00001 x (sum of p V)^2; x is scaled down if its mean square is over B. What it costs is its mean square. */
+   A deal, B the budget left: x = 0; 60 times, n from 0: b = root(B - mean square of x), V and its slope in b for each piece, p = odds by e^x; x goes 4 / (8 + n) of the way to 7 p (V - sum of p V) / (2 rate) less its average, rate = sum of p x slope / 2b, and above level 0 also .00001 x (sum of p V)^2; x is scaled down if its mean square is over B. What it costs is its mean square. */
 static double smallEps=1e-5; // above level 0 a unit of push always counts as worth at least this much of a ten, so that a hunt that's as good as won doesn't spend on next to nothing, and no small change of level changes a deal by much
 enum{SH=97,SB=32,SZ=32};
 typedef struct{int nh,nb,nz;double h[SH],b[SB],z[SZ],v[SH][SB][SZ];}Small;
@@ -20,7 +20,7 @@ static double smallV(const Small*t,const SmallCurve*c,double b,int sign,double*s
 static void smallOdds(const double*x,double*p){double top=-1e9,s=0;for(int i=0;i<7;i++)top=fmax(top,x[i]);for(int i=0;i<7;i++)s+=p[i]=exp(x[i]-top);for(int i=0;i<7;i++)p[i]/=s;}
 static double smallSolve(const Small*t,const SmallCurve*c,double B,int sign,double*x){ // gives x and returns its mean square
  double m=0,p[7],v[7];memset(x,0,7*sizeof*x);if(!(B>1e-12))return 0;
- for(int n=0;n<50;n++){double b=sqrt(fmax(B*1e-6,B-m)),e=0,rate=0,mean=0,g=0,z[7],k=n<30?.5:.25;smallOdds(x,p);for(int i=0;i<7;i++){double s;v[i]=smallV(t,c+i,b,sign,&s);e+=p[i]*v[i];rate+=p[i]*s/(2*b);}rate=sign*fmax(sign*rate,1e-30);if(sign>0)rate+=smallEps*e*e;
+ for(int n=0;n<60;n++){double b=sqrt(fmax(B*1e-6,B-m)),e=0,rate=0,mean=0,g=0,z[7],k=4./(8+n);smallOdds(x,p);for(int i=0;i<7;i++){double s;v[i]=smallV(t,c+i,b,sign,&s);e+=p[i]*v[i];rate+=p[i]*s/(2*b);}rate=sign*fmax(sign*rate,1e-30);if(sign>0)rate+=smallEps*e*e;
   for(int i=0;i<7;i++)mean+=(z[i]=fmax(-12,fmin(12,7*p[i]*(v[i]-e)/(2*rate))))/7;for(int i=0;i<7;i++)x[i]+=k*(z[i]-mean-x[i]),g+=x[i]*x[i]/7;if(g>B){double r=sqrt(B/g);for(int i=0;i<7;i++)x[i]*=r;g=B;}m=g;}
  return m;}
 static double smallDeal(const Small*t,const double*q,int h,double B,int sign,double*x){SmallCurve c[7];smallCurves(t,q,h,c);return smallSolve(t,c,B,sign,x);}

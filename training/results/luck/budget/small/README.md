@@ -26,13 +26,13 @@ The two tables are 16 KB together with gzip, where the full table above 0 alone 
 
 **With h 4 there's no table.** V is known exactly: q is a quarter, a half, three quarters or 1, and ln odds = ln(q / (1 - q)) ± b / root(q (1 - q)), plus above level 0. Take q under 0.2 as no hope and over 0.99 as certain.
 
-**The deal.** Start with every x at 0, then 50 times:
+**The deal.** Start with every x at 0, then 60 times, counting n from 0:
 
 1. b = root(budget - mean square of the x's), and at least a thousandth of root(budget).
 2. For each piece, V and its slope in b. The pieces' odds p go as e^x.
 3. e = sum of p V. rate = sum of p x slope / (2 b), what a little more budget is worth. Above level 0 add 0.00001 e². Without it, a hunt that's as good as won spends on next to nothing, and its odds jump between levels.
 4. Each x's aim is 7 p (V - e) / (2 rate), kept within -12 and 12, less the average of the seven aims.
-5. Move each x half the way to its aim, or a quarter of the way in the last 20 rounds. If the mean square is now over the budget, scale the x's down to it.
+5. Move each x 4 / (8 + n) of the way to its aim. With steps that stay large, a few deals never settle and flip between two answers. If the mean square is now over the budget, scale the x's down to it.
 
 Then deal by odds e^x. All in 64-bit numbers.
 

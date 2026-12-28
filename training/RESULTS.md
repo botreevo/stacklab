@@ -9580,7 +9580,7 @@ The ordinary pair had all five core-hours: 1.275 ± 0.008%.
 | Without the column lessons | 364 and 361 | 204 and 206 | 269 and 277 |
 | Column lessons at a tenth | **0 and 0** | **0 and 0** | 118 and 101 |
 
-- **Mended on boards the player's own way round, well under half as common mirrored.** There the networks learned only a third of the gaps (35 ± 16% and 32 ± 16%).
+- **Mended on boards the player's own way round, less than half as common mirrored.** There the networks learned only a third of the gaps (35 ± 16% and 32 ± 16%).
 - **Not shown:** how these two networks play. They've had no games, with search or without.
 
 The two are [`ten-columns-1.bin`](models/hundred/ten-columns-1.bin) and [`ten-columns-2.bin`](models/hundred/ten-columns-2.bin), the well on the right. [Every reading of the fits](results/tens/teach/fits.csv), [the blind spot's counts](results/tens/teach/columns.csv), [the pilot](results/tens/teach/horizon.csv). About 17 core-hours of the 30 allowed.

@@ -9213,6 +9213,24 @@ Turbo4, asked by the coordinator, target A. `ten-candidate-1` came from `ten-end
 
 - **A new one is taught only if** the old one loses more of the chance on `ten-candidate-1`'s boards than on `ten-ending-4`'s, by over two errors, at .80 or at .85. Otherwise it stops there.
 
+**Read 09:43 UTC: the pruner still fits, so no new one is taught.** ± one standard error, each network on its own boards ([all four pairings](results/tens/stale/pruner.csv)):
+
+| Odds kept | | `ten-candidate-1`, 3,377 boards | `ten-ending-4`, 2,144 boards |
+|---|---|---:|---:|
+| .80 | the best reply is dropped | 1.50 ± 0.08% | 1.84 ± 0.11% |
+| | chance lost on a reply | 0.049 ± 0.005% | 0.087 ± 0.028% |
+| .85 | the best reply is dropped | 0.85 ± 0.06% | 1.01 ± 0.08% |
+| | chance lost on a reply | 0.025 ± 0.003% | 0.058 ± 0.023% |
+
+**With two or three Tetrises to make, the lessons brought the late values nearer the truth, not further.** On 518 boards with 9 to 11 to come, all counted out, the typical miss (the mean of its size, in plain chance) is 0.18% for `ten-ending-4` and 0.11% for `ten-candidate-1` ([by pieces to come](results/tens/stale/late-counted.csv)). From 12 to come few can be counted. So only the boards with one Tetris to make have slipped.
+
+**So there are two ways to put that right (fixed 09:46 UTC, before any game of either):**
+
+- **Taught:** the ending again, as above. It may cost some of what the lessons brought elsewhere, so its misses on the same 518 boards are given too.
+- **Looked up:** the network as it is, and `TABLE=10` in [`tentime.c`](src/tentime.c), so the search takes boards with one Tetris to make from the table at 9 and 10 to come as well, not from the network. It's exact and changes nothing else, so it also shows about the most that a better ending of that kind can give.
+
+Both are played and read together. That's two tries on these deals, which is one more reason for fresh ones after a lead.
+
 **The games:** 20,000 deals from 50,000,000, luck out, against the stored games of `ten-candidate-1` with `deep80-12-85-t80`, with whatever of the two is left. First 1,000 games from 56,000,000 for time alone, by turns: if a move takes over 1.02 times as long as `ten-candidate-1`'s, near ties are narrowed until it doesn't. **Over two errors ahead, about 1.6% more tens, it goes to fresh deals.** Otherwise it stops and I give the range.
 
 - **What I expect:** 0 to 1% more, so level by the marks is likelier than not.

@@ -18,6 +18,7 @@
    FLOOR=x: with over 10 to come, no search where the network gives its best landing a plain chance of x or less (12.25 times as much with the game's ending): the game is lost, and there it can rate all landings alike, which makes them all near ties.
    FROM=file (src/tenroofs.c's SPOTS): games go on from its boards. Game 1000 k + d is board k (from 0) with deal SEED + d, so FIRST is 1000 k and GAMES at most 1000: the same pieces for every board and player.
      EACH=n with it: FIRST is the first board and GAMES how many, n games from each: game 1000 k + d with deal SEED + 1000 pos + d, so that boards with one pos share their pieces and others don't.
+   TABLE=10: boards with one Tetris to make are looked up in TEN_TABLE from 10 to come, not 8, so no network is asked about them.
    TRACE=file: four float32 a move: pieces to come with it, the network's chance before it's dealt, its luck, seconds. A move with 0 to come ends a game. */
 #define TENPLAY_MAIN
 #include "tenplay.c"
@@ -79,7 +80,7 @@ static int scores(const char*bank,const char*settings){
   printf("%d,%.4g",t.h,t.v/t.take);if(more){float next=0;for(int j=0;j<m;j++)if(j!=best&&u[j]>next)next=u[j];printf(",%.4g,%.4g,%.4f,%.4f",t.v,t.take,next>0?logf(u[best]/next):99,gaps[1]);}for(int i=0;i<sets;i++)printf(",%.5f,%.3f",w[pick[i]]/top,ms[i]);puts("");fflush(stdout);}
  return 0;}
 int main(int argc,char**argv){
- int scoring=argc==5&&!strcmp(argv[1],"scores"),judging=argc==5&&!strcmp(argv[1],"judge");assert(argc==4||scoring||judging);char*mine[66]={0};int models=0;for(char*s=strtok(strdup(argv[argc-1]),",");s;s=strtok(0,","))assert(models<64),mine[2+models++]=s;setup(2+models,mine);tenSetup();searchSetup();tenDepth=8;countUpTo(16,20000);if(getenv("WORK"))lookMost=atol(getenv("WORK"));if(getenv("BELIEVE"))believeSetup(atof(getenv("BELIEVE")));held=calloc(1<<HeldBits,sizeof*held);if(scoring)return scores(argv[2],argv[3]);if(judging)return judge(argv[2],argv[3]);int first=atoi(argv[1]),games=atoi(argv[2]),most=0,legacy=getenv("LEGACY")!=0;float within=0,near[2]={-1,-1},usual=massReplies;
+ int scoring=argc==5&&!strcmp(argv[1],"scores"),judging=argc==5&&!strcmp(argv[1],"judge");assert(argc==4||scoring||judging);char*mine[66]={0};int models=0;for(char*s=strtok(strdup(argv[argc-1]),",");s;s=strtok(0,","))assert(models<64),mine[2+models++]=s;setup(2+models,mine);tenSetup();searchSetup();tenDepth=getenv("TABLE")?atoi(getenv("TABLE")):8;countUpTo(16,20000);if(getenv("WORK"))lookMost=atol(getenv("WORK"));if(getenv("BELIEVE"))believeSetup(atof(getenv("BELIEVE")));held=calloc(1<<HeldBits,sizeof*held);if(scoring)return scores(argv[2],argv[3]);if(judging)return judge(argv[2],argv[3]);int first=atoi(argv[1]),games=atoi(argv[2]),most=0,legacy=getenv("LEGACY")!=0;float within=0,near[2]={-1,-1},usual=massReplies;
  if(getenv("ONE"))assert(sscanf(getenv("ONE"),"%d %f",&most,&within)==2);if(getenv("TWO"))near[0]=atof(getenv("TWO"));if(getenv("THREE"))near[1]=atof(getenv("THREE"));if(getenv("KEEP"))pruneReplies=atoi(getenv("KEEP"));
  float deep=getenv("DEEP")?atof(getenv("DEEP")):0;
  for(int i=0;i<3;i++){char name[8];sprintf(name,"SHAPE%d",i+1);char*s=getenv(name);if(!s){assert(i?near[i-1]<0:!most);continue;}shapeOf(shape+i,s,i+1);shape[i].id=i+1;}

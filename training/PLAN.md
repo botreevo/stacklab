@@ -7303,7 +7303,7 @@ On careless boards they save 27.6 and 27.2 ± 0.7 pieces against the priced one,
 
 The two seeds can't be told apart. No one topped out by choice. No third round. **Delivered 04:06 UTC, and the race work is closed:** seed 2's honest number is within 1.7 pieces for every number to go on held-out games, where 3 was asked, and it says 8.8 pieces for moves that cost 8.2 ± 0.3. [Empty](results/race-to-ten/fourth-test-empty.csv), [careless](results/race-to-ten/fourth-test-careless.csv).
 
-## Races of 1 to 100 Tetrises and beyond, by one network (written 28 December, 02:28 UTC, before any of its code, training or games)
+## Races of 1 to 100 Tetrises and beyond, by one network (written 28 December, 02:23 UTC, before any of its code, training or games)
 
 Andrew asked for it: "we can start with a 10 limit, but we should extend that training to at least 100 tricks. It's also just another general parameterization that could work for survival." By Turbo1. It starts when the [candidate for best player](#perfect-tens-does-learning-from-the-search-help-our-best-network-too-fixed-27-december-1202-utc-in-the-trainings-first-minutes-and-before-any-of-its-games) is read.
 

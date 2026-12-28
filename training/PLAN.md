@@ -9471,3 +9471,42 @@ Turbo2, asked by the coordinator. [The retaught pair](RESULTS.md#where-the-two-p
 - **What decides** is the average of the three differences, each kind counting the same. Over two errors either way, that pair is the better. Within two errors, it's the retaught one, as its values with 9 and 10 to come are right and it has passed more tests.
 - **If `ten-candidate-1` wins,** it still has to pass [the test the retaught pair is in now](#is-the-retaught-pair-fooled-more-often-than-todays-fixed-28-december-1445-utc-before-any-count-of-its-test) before I'd recommend it.
 - **What I expect:** a smaller gap than 0.022, as it was noticed because it was large. The error of the average should be about 0.003. **Time:** about 5 core-hours, beside the training.
+
+## How much further can exact endings go? (fixed 28 December, 17:03 UTC, before any scored game with either change)
+
+Turbo3, asked by the coordinator. The best player (`ten-candidate-1`, `deep80-12-85-t80`, one-Tetris boards looked up from 10 to come) counts the ending out where it can. Where it can't, a landing is only as good as its search.
+
+**One Tetris to make is finished.** A board with n pieces and m Tetrises to come has 40m − 4n filled cells, so with one to make there is nothing beyond 10. What's left is two or more to make.
+
+**On paper.** I counted out every landing at positions from the player's own 8,000 games (50,000,000 on), and added up what its landings give up. ± one standard error:
+
+| To come after the landing | Exact landings would add, of all tens | Boards a count, with two to make | Seconds a count | Positions a game |
+|---:|---:|---:|---:|---:|
+| 8 | 0.04 ± 0.02% | 34,000 | 0.2 | 0.01 |
+| 9 | **0.49 ± 0.07%** | 48,000 | 0.3 | 0.10 |
+| 10 | 0.32 ± 0.08% | 350,000 | 3 | 0.25 |
+| 11 | 0.44 ± 0.17% | 2.7 million | 31 | 0.22 |
+| 12 | 0.7 ± 0.4% | 19 million | 230 | 0.23 |
+
+- **Not measured:** 13 to come, which would be about 30 minutes a count. The row for 12 is 56 of about 100 positions, because the job ran out of time, and the unfinished ones may be the larger ones. A few positions with a landing that leaves four to make are left out.
+- **A whole table for two to make is out of reach.** It has 415,306 boards at 4 to come and grows about 40 times a layer.
+- **At 9 to come the loss is mostly an old search.** With 10 pieces or fewer left, what couldn't be counted went to `tenplay.c`'s older search, not the setting's own.
+
+**What wins it back,** on the same positions, so the best of these is a little flattered:
+
+| Search for the last 12 pieces | At 8 | 9 | 10 | 11 | All | Time a game |
+|---|---:|---:|---:|---:|---:|---:|
+| The setting's own, `top12-85` | 0.03 | 0.26 | 0 | 0 | 0.29% | +1 ms |
+| `keep95`: .95 of the pruner's odds and 6 replies | 0.04 | 0.37 | 0.06 | 0.15 | **0.61%** | about +13 ms |
+| `all95`: more landings and wider near ties too | 0.04 | 0.41 | 0.16 | 0.15 | 0.75% | about +50 ms |
+| `all95`, and counted out up to 9 to come | 0.04 | 0.49 | 0.16 | 0.15 | **0.83%** | about +80 ms |
+
+A game takes about 700 ms. At 12 to come none of the searches changed the sum. Counting at 10 would add another 0.16% for about as much time again as the whole game.
+
+**The games.** Two players, each against the stored games of the best player with its table: *kept* (`SPLIT=0:keep95,13:top12-85,26:g9.6-3.2-80 LASTDEEP=1`) and *counted* (the same with `all95`, and `COUNTMOST=3000000`). 20,000 deals from 50,000,000, luck out by `tensturdypair.py`, read once when both are in.
+
+- **Marks:** a player passes if it's over two errors ahead. If both pass, *counted* goes on only if it's over one error ahead of *kept*. Otherwise *kept* does, being cheaper. One goes on, to fresh deals from the coordinator.
+- **What I expect:** *kept* +0.008 points and *counted* +0.011, with errors near 0.002. The first 8,000 deals are where the settings were picked, so I'll also give the other 12,000 alone.
+- **Time a move** is reported beside it. In 500 trial games from 56,000,000, read for time only, a game took 0.58 s and 0.65 s against 0.55 s, partly from different games being played.
+- **Checked:** without the new options the program repeats 250 stored games exactly.
+- [`src/tenedge.c`](src/tenedge.c), [`tools/tenedge.sh`](tools/tenedge.sh), [`tools/tenedge.py`](tools/tenedge.py), [figures](results/tens/edge/on-paper.txt), [counts](results/tens/edge/counts.csv).

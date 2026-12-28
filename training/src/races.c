@@ -71,23 +71,26 @@ static void player(const char *text){
  if(!counts)prices();
 }
 static void ruleOut(const char *name,const float (*a)[Knots]){FILE *f=fopen(name,"wb");assert(f&&fwrite(&q,4,1,f)==1&&fwrite(guess,sizeof guess,1,f)==1&&fwrite(a,sizeof add,1,f)==1&&fwrite(mid,sizeof mid,1,f)==1&&fwrite(&bent,4,1,f)==1&&!fclose(f));}
+static int left; // pieces the counting network is told: the same for every board looked at in one move, but one less a piece on
+static float gone(int k,int i){return counts?0:lost[i]-(old==1&&k>10?(k-10)*tenth:0);} // a top-out with k to go. OLD=1 prices it as a race to ten does with ten to go
 static float landing(const Board *a,int k,int i){ // k: to make before it
- if(counts)return .001f*a->score+(a->finished?0:heard(a,k>10?counts:10*k+39));
- return a->finished?lost[i]:worthNow(a,k-(a->tetrises>0),i);
+ if(counts)return .001f*a->score+(a->finished?0:heard(a,left));
+ return a->finished?gone(k,i):worthNow(a,k-(a->tetrises>0),i);
 }
 static int landings(const Board *b,int piece,int k,int i,Board *a,float *u){
  Board x=*b;x.score=x.linesCleared=x.tetrises=x.finished=0;x.horizon=100;int n=choices(&x,piece,a);for(int j=0;j<n;j++)u[j]=landing(a+j,k,i);return n;
 }
 static float best(const Board *b,int piece,int go,int span,Board *to){
- Board a[MAXC];float u[MAXC];int n=landings(b,piece,go,span,a,u),k=0;if(!n){if(to){*to=*b;to->finished=1;to->tetrises=to->score=0;}return counts?0:lost[span];}
+ if(to)left=go>10?counts:10*go+39;
+ Board a[MAXC];float u[MAXC];int n=landings(b,piece,go,span,a,u),k=0;if(!n){if(to){*to=*b;to->finished=1;to->tetrises=to->score=0;}return gone(go,span);}
  if(to&&safe){int live=0;for(int i=0;i<n;i++)live|=!a[i].finished;if(live)for(int i=0;i<n;i++)if(a[i].finished)u[i]=-INFINITY;}
  for(int i=1;i<n;i++)if(u[i]>u[k])k=i;
  if(go==1)for(int i=0;i<n;i++)if(a[i].tetrises)k=i; // done
  if(to&&ahead>1&&!(go==1&&a[k].tetrises)){
   float top=-INFINITY;int pick=k;
-  for(int c=0;c<ahead&&c<n;c++){int i=0;for(int j=1;j<n;j++)if(u[j]>u[i])i=j;if(u[i]==-INFINITY)break;u[i]=-INFINITY;
+  left--;for(int c=0;c<ahead&&c<n;c++){int i=0;for(int j=1;j<n;j++)if(u[j]>u[i])i=j;if(u[i]==-INFINITY)break;u[i]=-INFINITY;
    float v=0;int then=go-(a[i].tetrises>0);
-   if(a[i].finished)v=counts?0:lost[span];else{for(int p=0;p<7;p++)v+=best(a+i,p,then,span,0)/7;v+=counts?.001f*a[i].score:-1/q;}
+   if(a[i].finished)v=gone(go,span);else{for(int p=0;p<7;p++)v+=best(a+i,p,then,span,0)/7;v+=counts?.001f*a[i].score:-1/q;}
    if(v>top){top=v;pick=i;}}
   k=pick;}
  if(to)*to=a[k];return u[k];

@@ -9259,6 +9259,24 @@ Turbo4, asked by the coordinator, target A. `ten-candidate-1` came from `ten-end
 
 - **What I expect:** 0 to 1% more, so level by the marks is likelier than not.
 
+**Read 12:20 UTC, once, both together: the table passes, teaching doesn't.** ± one standard error ([figures](results/tens/stale/games-50m.csv)):
+
+| | Near ties, as wide | Time a move, over `ten-candidate-1`'s | Perfect tens | Less `ten-candidate-1` |
+|---|---:|---:|---:|---:|
+| `ten-candidate-1` as it is | .8 | 1 | 1.362 ± 0.009% | |
+| **One-Tetris boards looked up from 10 to come** | .8 | 0.986 ± 0.016 | 1.374 ± 0.009% | **+0.011 ± 0.002, 5.3 errors** |
+| Ending taught again | .76 | 0.956 ± 0.013 | 1.364 ± 0.009% | +0.001 ± 0.009 |
+
+- **The error is that small because nearly every game is the same one twice.** The players part only where the search meets those boards: 359 of 20,000 games differ at all, 81 in how they ended.
+- **Without taking the luck out it's +0.009 ± 0.003,** and between that and +0.011 whatever share of the luck is taken out.
+- **The two mends can't be told apart:** taught again less looked up is -0.011 ± 0.008. The table goes on, as was fixed.
+
+**The confirmation (fixed 28 December, 12:29 UTC, before any game there).** The table against `ten-candidate-1` as it is, both with `deep80-12-85-t80`, on 60,000 fresh deals from 92,000,000 to 92,059,999, luck out by `tensturdy.py`, read once when all are in.
+
+- **It's the new best player if it's over three errors ahead,** and ahead too with no luck taken out. Its time is settled above.
+- **Both sides are played in one go,** by `TWIN` in [`tentime.c`](src/tentime.c): each game is forked at 20 to come. No search from there can reach 10 to come, so before it the two are the same game. It repeats 1,000 of the stored games of both players exactly, traces too (12:29 UTC).
+- **What I expect:** +0.011 points again, 0.8%, with an error near 0.0012, so about nine errors. The gain is small but costs nothing.
+
 ## Two follow-ups to the lessons: an average of two networks, and the larger one with its ending (fixed 28 December, 05:05 UTC, before any game of either)
 
 **Both read on 28 December, and neither goes further:** [the average](RESULTS.md#averaging-the-two-lessons-networks-into-one-gains-nothing) is -0.009 ± 0.007 points from its pair, and [the larger one](RESULTS.md#the-larger-lessons-network-with-its-ending-isnt-ahead-of-our-best-at-equal-time) -0.010 ± 0.011 from `ten-candidate-1` at equal time.

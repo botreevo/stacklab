@@ -9356,6 +9356,35 @@ Turbo4, asked by the coordinator. [Played-out lessons on filled outer columns](R
 - **What it decides:** if a pair meets both marks, it goes on to the pair's other tests. If not, the first half is taught from `ten-ending-4`, unless a new pair is within two errors of today's on the hopeless boards.
 - **Time:** about 2 core-hours. Step 2's marks are fixed after this is read and before any lesson that counts.
 
+**Step 1, read 28 December, 23:43 UTC: [neither pair passes](RESULTS.md#the-two-networks-with-mended-columns-still-call-too-many-hopeless-boards-likely-in-the-apps-pair).** 367 and 370 hopeless boards called likely, against 252. They do [pass the closed-column count](RESULTS.md#turbo4s-two-networks-taught-on-closed-outer-columns-no-longer-overrate-them-in-the-apps-pair).
+
+### Step 2: lessons for both halves of the pair (fixed 28 December, 23:52 UTC, after a trial on fitting games and before any lesson that counts)
+
+- **Boards,** none from a test game: the fitting games (strong, untidy, lucky), 6,000 careless hunts of today's pair from 3,000,000 and 24,000 wrecked boards from 7,000,000. Only boards with 14 or more to come where the best is given 0.05% or more ([`src/tenpairasks.c`](src/tenpairasks.c)). Each is turned as the app turns it, so the two ways round are one.
+- **Three kinds of lesson:**
+  1. *Rivals:* two to four landings of a piece within 30% of the pair's best.
+  2. *Closing:* the best landing that closes the last open outer column, if the pair gives it 30% of its best or more, beside the best that doesn't. 40 or more to come.
+  3. *Doubted:* a landing the pair gives 0.3% or more and five times what an unrelated network says. The unrelated one is the fooled test's own, so I may mend mostly the faults that test can see.
+- **Played on** 4 to 8 times each by `ten-ending-4` and `ten-candidate-1` alone, luck out: rivals for 6 pieces, the others to the exact end. So on the last two no network's opinion is in the lesson ([`src/tenpairplays.c`](src/tenpairplays.c)).
+- **The fit** ([`fitted/tenpairfit.c`](fitted/tenpairfit.c)) teaches only differences between landings, and holds each board's level. Closing and doubted ones have .02 of a rival's weight, as [too much of the columns drowned the rest](RESULTS.md#played-out-lessons-teach-the-best-perfect-ten-network-a-little-under-our-mark-for-games-but-they-mend-its-blind-spot) before. The last eighth of each kind of game is kept out.
+- **The trial** (18,000 groups to learn from, 8,000 kept out): `ten-ending-4` learned 8% of the rivals' gaps, 79% of the closing ones' and 55% of the doubted boards' faults, `ten-careless-1` 9, 49 and 61%.
+- **Holes are left out.** Turbo2 found today's pair shows next to nothing on them, and teaches the ones that could open itself.
+- **I change one rule of step 1.** It said to start the first half from `ten-ending-4` if the new pairs failed. The trial shows the doubted boards can be taught, and `ten-columns` makes more tens than `ten-ending-4`. So both are taught, two seeds each, as well as two of `ten-careless-1`: seed 1 with seed 1, 2 with 2, from `ten-columns-1` and `-2`.
+- **Which start goes on,** by the kept-out fitting boards only: the one whose pairs come nearer the playouts on rivals, both seeds together, unless it's behind on the doubted boards by over two errors. Its seed with the better rivals takes the test.
+
+**The marks, for one pair, read once on the test games,** against today's pair:
+
+1. **Hopeless boards called likely** ([`tools/tenfooled.sh`](tools/tenfooled.sh)): fewer, all kinds together, by over two errors.
+2. **Closing landings** ([`tools/tenblocked.sh`](tools/tenblocked.sh)): at most half as many overrated ones where the best is shown at 0.1% or more, by over two errors.
+3. **As true on ordinary boards:** what's shown, with curves fitted on the fitting games, not behind by over two errors on strong, untidy, lucky or wrecked boards.
+4. **Tens with no search:** 40,000 deals from 84,000,000, not behind by over two errors.
+5. **Wrong calls between landings** on the 4,000 judged boards, not more by over two errors by both judges. Andrew cares most about the differences, so I give this one even if another fails.
+
+- **Sudden drops aren't a mark:** [asked about the same moves the pairs drop about equally often](RESULTS.md#asked-about-the-same-careless-moves-the-pairs-drop-about-equally-often).
+- **If it fails 1 or 2,** it's reported and not taught again on the same tests without asking. If it passes all five, it goes to the coordinator. Nothing goes in the app without Andrew's yes, and luck would have to be fitted again.
+- **What I expect:** 1 and 2 pass, 3 and 4 level. On 5 I don't know.
+- **Cost:** lessons about 8 core-hours, fits 1, tests 5. The cap is 30, with 3 used by now.
+
 ## Can `ten-candidate-1` learn better values from played-out results? On paper first (fixed 28 December, 18:34 UTC, before any of these sums)
 
 **Read on 28 December: [no games, and closed for tens](RESULTS.md#played-out-lessons-teach-the-best-perfect-ten-network-a-little-under-our-mark-for-games-but-they-mend-its-blind-spot).** The best pair learned 12.5% where 13.3% was the mark. With the column's lessons at a tenth, the blind spot is mended on boards as they are, and the ordinary choices still improve.

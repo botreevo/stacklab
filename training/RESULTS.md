@@ -9838,6 +9838,25 @@ That's 1.1 errors, so by the rule fixed beforehand the retaught one is preferred
 
 Counts: [`retaught-or-candidate.csv`](results/tens/app-new/pairs/retaught-or-candidate.csv).
 
+#### The two networks with mended columns still call too many hopeless boards likely in the app's pair
+
+Turbo4, 28 December, read once at 23:43 UTC. `ten-columns-1` and `-2`, each beside `ten-careless-1`, [pass the closed-column count](#turbo4s-two-networks-taught-on-closed-outer-columns-no-longer-overrate-them-in-the-apps-pair), but not the [fooled test](PLAN.md#mending-the-apps-pair-with-played-out-lessons-step-1-fixed-28-december-2259-utc-before-any-count-of-a-new-pair). **So neither goes into the app as it is.** I expected this, as nothing in their lessons was about such boards.
+
+| Hopeless boards called likely | landings | today's pair | `ten-columns-1` | `ten-columns-2` |
+|---|---|---|---|---|
+| **all kinds** | 5.8 million | 252 | **367** (+115 ± 28) | **370** (+118 ± 28) |
+| strong | 1.50 million | 38 | 61 | 63 |
+| untidy | 1.41 million | 62 | 86 | 87 |
+| lucky | 1.43 million | 107 | 156 | 156 |
+| wrecked | 1.45 million | 45 | 64 | 64 |
+
+± is 95%. `ten-candidate-1`'s pair had 386.
+
+- **Sudden drops** in plain play and when a player changes sides are level with today's. In careless play there are more, 0.63% against 0.44%, but each pair led its own hunts there, and [on the same moves the newer networks drop no more often](#asked-about-the-same-careless-moves-the-pairs-drop-about-equally-often), so that isn't held against them.
+- **About 90% of the boards had been played on already** for `ten-candidate-1`'s pair and keep those results ([`tools/tenfooledkeep.py`](tools/tenfooledkeep.py)).
+
+Counts: [`fooled-columns.csv`](results/tens/app-new/pairs/fooled-columns.csv).
+
 #### Turbo4's two networks taught on closed outer columns no longer overrate them in the app's pair
 
 Turbo2, 28 December, read once at 23:34 UTC by [a mark fixed beforehand](PLAN.md#are-the-pairs-fooled-by-a-closed-outer-column-fixed-28-december-1836-utc-before-any-count-on-these-boards). `ten-columns-1` and `-2` are `ten-candidate-1` taught on from [played-out results](RESULTS.md#played-out-lessons-teach-the-best-perfect-ten-network-a-little-under-our-mark-for-games-but-they-mend-its-blind-spot), some of them on these boards. Each stands beside `ten-careless-1` in `ten-ending-4`'s place. The boards are [the first count's](#all-three-of-the-apps-pairs-overrate-landings-that-close-the-last-open-outer-column-todays-too).

@@ -184,6 +184,25 @@ What's worth keeping for next time:
 
 [The plan and every reading](PLAN.md#races-of-1-to-100-tetrises-and-beyond-by-one-network-written-28-december-0223-utc-before-any-of-its-code-training-or-games), [program](src/anyrace.c), [the runs](results/races/fresh.sh).
 
+### One network told only the price of a top-out covers races and endless play
+
+**Yes, for races of any length we've played and endless play from 15 to 64%, at a cost we can't measure except in the shortest races, where it's 2%.** The endless network for every rate, `every-rate-low-half`, had never been trained for a race. Told what a top-out costs, it's level with the best network of its size from 30 Tetrises up. Fresh deals, 28 December, 13:44 UTC, all with the app's search. Restarts; the same deals within a column:
+
+| | Weights | To 10 | Topped out | To 30 | Topped out | To 100 | Topped out |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **`every-rate-low-half`, for every rate** | 115,670 | 148.6 ± 0.4 | 0.5% | 435.4 ± 1.5 | 1.1% | 1,459 ± 5 | 1.9% |
+| `high-dial-3`, for high rates | 115,670 | 147.7 ± 0.4 | 0.4% | 436.4 ± 1.3 | 0.3% | 1,474 ± 4 | 1.0% |
+| `tetris-rc-longer-dial-1`, for high rates | 51,898 | 150.1 ± 0.5 | 0.8% | 438.0 ± 1.4 | 0.9% | 1,478 ± 3 | 0.5% |
+| Today's race network, for ten and fewer | 51,898 | **145.7 ± 0.4** | 0.8% | | | | |
+
+4,000, 1,500 and 1,000 races. [Every reading, paired](results/races/every-rate.csv).
+
+- **Races of 30 and 100: nothing we can measure.** Against `high-dial-3`, with a top-out costing one more race, it's 2.4 ± 2.6 pieces slower to 30 and 1.7 ± 12.9 faster to 100. It's quicker and tops out more, so its price is a little low: told twice the price in the picking games, it was level again.
+- **A race to ten: 3.0 ± 0.5 pieces, 2%,** behind the network trained for it, though that one is half the size. The end is so near there that the Tetrises to go matter by themselves. A network for ten of the larger size might be further ahead; there isn't one.
+- **Endless play: nothing.** It lives at least as long as our best at every rate tested from 20 to 64% ([Turbo3's test](#one-network-for-every-rate-from-15-to-64-with-more-low-rate-games-it-passes-everywhere)).
+- **So "Tetrises to go" is mostly the same dial as the Tetris rate.** A longer race is a dearer top-out. Only within about the last ten Tetrises is it a dial of its own.
+- **Limits:** one network, one training seed. Races over 100 are only on paper. The price each of the two larger networks is told was picked from two on 400 other races. No network of the app's size has been trained for every rate, so what size costs there isn't known.
+
 ## The 10,000-piece player loses to the app's AI in its matches
 
 **The app's matches are short, about 60 pieces each, and care doesn't pay in them.** The 10,000-piece player packaged for the app wins 35.7 ± 1.5% against the app's present AI. The larger one wins 40.3 ± 1.5%. Turned down to play as if 340 or 100 pieces were left, the larger one is level, so its care looks like the whole reason. The app's own network does a little better told that 100 pieces are left, not 340: 52.4 ± 0.8%.

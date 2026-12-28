@@ -1,0 +1,55 @@
+Winnable boards, one line a run of 450 walks:
+228986 boards that can be won, 91938 with a hole, furthest 47 to come before the added ones; called lost by the rules 4, 7, 15: 0 0 0; gave up 273; steps a board 88.7, most 20001
+229122 boards that can be won, 95964 with a hole, furthest 51 to come before the added ones; called lost by the rules 4, 7, 15: 0 0 0; gave up 307; steps a board 106.4, most 20001
+229216 boards that can be won, 94000 with a hole, furthest 59 to come before the added ones; called lost by the rules 4, 7, 15: 0 0 0; gave up 269; steps a board 90.2, most 20001
+229160 boards that can be won, 94420 with a hole, furthest 55 to come before the added ones; called lost by the rules 4, 7, 15: 0 0 0; gave up 231; steps a board 94.4, most 20001
+229047 boards that can be won, 90160 with a hole, furthest 47 to come before the added ones; called lost by the rules 4, 7, 15: 0 0 0; gave up 237; steps a board 85.3, most 20001
+229073 boards that can be won, 89628 with a hole, furthest 47 to come before the added ones; called lost by the rules 4, 7, 15: 0 0 0; gave up 249; steps a board 86.6, most 20001
+228921 boards that can be won, 93490 with a hole, furthest 52 to come before the added ones; called lost by the rules 4, 7, 15: 0 0 0; gave up 235; steps a board 83.3, most 20001
+229100 boards that can be won, 94124 with a hole, furthest 55 to come before the added ones; called lost by the rules 4, 7, 15: 0 0 0; gave up 313; steps a board 87.0, most 20001
+229139 boards that can be won, 96287 with a hole, furthest 53 to come before the added ones; called lost by the rules 4, 7, 15: 0 0 0; gave up 279; steps a board 90.8, most 20001
+229127 boards that can be won, 94906 with a hole, furthest 50 to come before the added ones; called lost by the rules 4, 7, 15: 0 0 0; gave up 236; steps a board 87.3, most 20001
+229162 boards that can be won, 94144 with a hole, furthest 52 to come before the added ones; called lost by the rules 4, 7, 15: 0 0 0; gave up 279; steps a board 104.2, most 20001
+228966 boards that can be won, 90342 with a hole, furthest 46 to come before the added ones; called lost by the rules 4, 7, 15: 0 0 0; gave up 265; steps a board 86.2, most 20001
+229209 boards that can be won, 91119 with a hole, furthest 54 to come before the added ones; called lost by the rules 4, 7, 15: 0 0 0; gave up 319; steps a board 95.2, most 20001
+229191 boards that can be won, 92945 with a hole, furthest 54 to come before the added ones; called lost by the rules 4, 7, 15: 0 0 0; gave up 247; steps a board 90.8, most 20001
+229069 boards that can be won, 90912 with a hole, furthest 56 to come before the added ones; called lost by the rules 4, 7, 15: 0 0 0; gave up 266; steps a board 82.9, most 20001
+229068 boards that can be won, 93642 with a hole, furthest 53 to come before the added ones; called lost by the rules 4, 7, 15: 0 0 0; gave up 304; steps a board 106.0, most 20001
+228989 boards that can be won, 91078 with a hole, furthest 54 to come before the added ones; called lost by the rules 4, 7, 15: 0 0 0; gave up 242; steps a board 80.7, most 20001
+229104 boards that can be won, 92826 with a hole, furthest 62 to come before the added ones; called lost by the rules 4, 7, 15: 0 0 0; gave up 246; steps a board 84.1, most 20001
+228919 boards that can be won, 89924 with a hole, furthest 55 to come before the added ones; called lost by the rules 4, 7, 15: 0 0 0; gave up 301; steps a board 89.7, most 20001
+229070 boards that can be won, 93359 with a hole, furthest 53 to come before the added ones; called lost by the rules 4, 7, 15: 0 0 0; gave up 253; steps a board 82.9, most 20001
+229027 boards that can be won, 92029 with a hole, furthest 52 to come before the added ones; called lost by the rules 4, 7, 15: 0 0 0; gave up 245; steps a board 84.2, most 20001
+229042 boards that can be won, 92303 with a hole, furthest 55 to come before the added ones; called lost by the rules 4, 7, 15: 0 0 0; gave up 259; steps a board 93.6, most 20001
+229097 boards that can be won, 90110 with a hole, furthest 55 to come before the added ones; called lost by the rules 4, 7, 15: 0 0 0; gave up 269; steps a board 98.4, most 20001
+229108 boards that can be won, 92892 with a hole, furthest 54 to come before the added ones; called lost by the rules 4, 7, 15: 0 0 0; gave up 265; steps a board 77.3, most 20001
+Small boards against every way to play them:
+can't be won: 17207 called lost, 174 not. Can be won: 0 called lost, 7619 not. Skipped 0
+can't be won: 17432 called lost, 157 not. Can be won: 0 called lost, 7411 not. Skipped 0
+can't be won: 17299 called lost, 145 not. Can be won: 0 called lost, 7556 not. Skipped 0
+can't be won: 17291 called lost, 153 not. Can be won: 0 called lost, 7556 not. Skipped 0
+Stored games:
+strong3/kept-96000000: 343056 boards, 112727 that can be won, 0 of them called lost. 74.6 us a board, most 61740
+strong3/kept-96005000: 341181 boards, 115474 that can be won, 0 of them called lost. 41.4 us a board, most 51617
+strong3/kept-96010000: 342152 boards, 111803 that can be won, 0 of them called lost. 45.0 us a board, most 35456
+strong3/kept-96015000: 341881 boards, 110881 that can be won, 0 of them called lost. 40.0 us a board, most 35067
+strong3/kept-96020000: 341087 boards, 112822 that can be won, 0 of them called lost. 48.1 us a board, most 72554
+strong3/kept-96025000: 341832 boards, 109970 that can be won, 0 of them called lost. 66.2 us a board, most 69211
+strong3/kept-96030000: 341138 boards, 112498 that can be won, 0 of them called lost. 49.5 us a board, most 75394
+strong3/kept-96035000: 341453 boards, 110429 that can be won, 0 of them called lost. 43.7 us a board, most 51475
+strong3/kept-96040000: 341977 boards, 113269 that can be won, 0 of them called lost. 57.2 us a board, most 70967
+strong3/kept-96045000: 341673 boards, 106777 that can be won, 0 of them called lost. 40.7 us a board, most 36714
+strong3/kept-96050000: 339728 boards, 110798 that can be won, 0 of them called lost. 52.4 us a board, most 82548
+strong3/kept-96055000: 340843 boards, 114268 that can be won, 0 of them called lost. 45.3 us a board, most 59593
+strong3/now-96000000: 343054 boards, 112821 that can be won, 0 of them called lost. 73.9 us a board, most 59574
+strong3/now-96005000: 341184 boards, 114923 that can be won, 0 of them called lost. 41.4 us a board, most 35898
+strong3/now-96010000: 342154 boards, 111529 that can be won, 0 of them called lost. 44.8 us a board, most 37576
+strong3/now-96015000: 341875 boards, 110784 that can be won, 0 of them called lost. 59.5 us a board, most 73343
+strong3/now-96020000: 341087 boards, 112825 that can be won, 0 of them called lost. 45.1 us a board, most 48680
+strong3/now-96025000: 341827 boards, 109785 that can be won, 0 of them called lost. 57.8 us a board, most 70690
+strong3/now-96030000: 341134 boards, 112590 that can be won, 0 of them called lost. 40.5 us a board, most 33712
+strong3/now-96035000: 341451 boards, 110156 that can be won, 0 of them called lost. 72.9 us a board, most 81459
+strong3/now-96040000: 341977 boards, 112993 that can be won, 0 of them called lost. 55.1 us a board, most 64316
+strong3/now-96045000: 341673 boards, 106779 that can be won, 0 of them called lost. 44.0 us a board, most 36724
+strong3/now-96050000: 339737 boards, 110804 that can be won, 0 of them called lost. 53.3 us a board, most 83574
+strong3/now-96055000: 340838 boards, 114082 that can be won, 0 of them called lost. 46.2 us a board, most 61311

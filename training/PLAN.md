@@ -9801,6 +9801,9 @@ Turbo3, asked by the coordinator. The app is to end a hunt at a hole only if the
 
 If no order does all three, the board is lost whatever the pieces. The old proof had 3 and the first half of 1.
 
+- **Added 23:07 UTC, before any count but a trial on 500 stored games:** the I also has to stand on something, or it falls on past the four. If there's a row under them, its cell in that column is a block by then: one now, or one a piece could reach, and it's not kept for a later I. That was missing here, and the coordinator passed it on from another proof of the same thing. All the tests were started again with it.
+- **Also changed, by the coordinator:** a hole no longer ends a hunt in the app. The proof is for looking back at a hunt, so a phone's time doesn't matter, and the best player's search stays on paper.
+
 - **It must never call a winnable board lost. One such board and it isn't used.** Tried on: over 5 million boards made backwards from finished tens, each step led forward again by the game's own landings; every board in the 120,000 stored games from 96,000,000 whose exact chance in the end was above nothing; and 100,000 small boards against every way to play them, with no rule used in the count. "Not lost" is all it says if it gives up, after 20,000 steps.
 - **What it catches,** beside the old proof, by Tetrises to make: of boards with a hole, and with up to three to make, of boards whose exact chance is nothing. Boards from untidy, lucky and wrecked starts and from strong games, one a game for the errors.
 - **The fooled test:** of the landings that each pair called likely in [the last two tests](RESULTS.md#ten-candidate-1s-pair-is-fooled-more-often-than-todays-too-so-the-app-keeps-todays-pair-for-now), how many are proven lost. *It removes most* if that's over half of the hopeless ones for every pair. The marks those pairs failed aren't changed by it: a new test would have to be fixed first.
@@ -9808,3 +9811,5 @@ If no order does all three, the board is lost whatever the pieces. The old proof
 - **The best player:** on paper first, how much of its search goes to landings that are proven lost, and what share of the chance the network gives them. It's played only if that says over 0.3% more tens at equal time.
 - **Seen so far:** in trials, none of 250,000 winnable boards was called lost, and 2,078 of 2,104 small lost ones were. No count on real boards. **Time:** up to 15 core-hours.
 - [`src/tenproof.c`](src/tenproof.c).
+
+**Read 28 December, 23:52 UTC: it passes, and it doesn't remove most of the fooled test's hopeless landings.** No winnable board was called lost. Of the hopeless landings it proves 41 to 45%, where over half was needed. In the best player's search there's at most 0.17% to be had, so that wasn't played. [The result](RESULTS.md#a-proof-that-a-board-cant-make-ten-never-wrong-in-7-million-boards-that-could-and-it-closes-seven-in-ten-holes-with-four-tetrises-to-make).

@@ -9630,6 +9630,64 @@ All are % of the player's tens, ± one standard error. The table leaves out four
 
 Counts: [every landing judged](results/tens/lost/landings.csv.gz) · [as fixed](results/tens/lost/stretches.csv) · [without the right-hand column](results/tens/lost/stretches-no-right.csv) · [second model](results/tens/lost/lopsided.csv) · [the blind spot](results/tens/lost/right-column.csv). Programs: [`tenlost.c`](src/tenlost.c), [`tenlost.py`](tools/tenlost.py), [`tenlost2.py`](tools/tenlost2.py), [`tenlostsim.py`](tools/tenlostsim.py), [`tenrightplay.c`](tools/tenrightplay.c). Cost: 3 hours on four cores, about 12.5 core-hours in all.
 
+#### A proof that a board can't make ten: never wrong in 7 million boards that could, and it closes seven in ten holes with four Tetrises to make
+
+28 December, Turbo3, by [marks fixed beforehand](PLAN.md#proving-that-a-board-cant-make-ten-fixed-28-december-2301-utc-after-trials-to-build-it-and-before-any-count-below). `provenLost(rows, n)` in [`src/tenproof.h`](src/tenproof.h): 1 if the board can't make ten whatever the pieces, for any number of Tetrises to make. 0 says nothing.
+
+**The rule in plain words.** A perfect ten clears lines only four at a time, so every row leaves in a four. Look for an order in which they can go. Each time:
+
+1. **Four rows that touch at that moment go together,** by an upright I in a column that's empty in all four.
+2. **The I comes from above:** its column is empty in the next three rows up too, and an I can get down there past the blocks there are now.
+3. **The I stands on something,** or it falls on past the four. If there's a row under them, its cell in that column is a block by then. It's one now, or a cell a piece could reach. That cell can't be kept for a later I.
+4. **Every other empty cell of the four rows could be reached** by some piece, sliding and turning past today's blocks, with the rows that had gone by then taken out.
+5. **In the end, every area adds up.** Leave out the I's cells. Each area of empty cells that hangs together, counting rows as neighbours once those between them have gone, is a multiple of four.
+
+If no order does all five, the board is lost. Blocks still to be placed are left out of 2 and 4, which only makes them easier. So it can miss a lost board, but shouldn't call a winnable one lost. The old proof had 1 and 5. The third is from another proof of the same thing, passed on by the coordinator; the rest was written without seeing that one.
+
+**No winnable board was called lost:**
+
+| Boards that can be won | How it's known | Boards | With a hole | Called lost |
+|---|---|---:|---:|---:|
+| Made backwards from finished tens | the game's own landings lead forward again | 5,497,912 | 2,222,542 | **0** |
+| From 120,000 stored games | the exact chance in the end was above nothing | 2,681,787 | 34 | **0** |
+| Small ones, 2 to 5 to come | every way to play them | 30,142 | not counted | **0** |
+| Turbo2's exact counts, 9 to 13 to come | [exact chances](results/tens/app-new/pairs/holes-exact.csv) | 577 | 44 | **0** |
+
+The stored games are 60,000 deals played by two players that part only at 12 to come, so about half of their boards are there twice.
+
+**How much it catches.** Of boards with a hole, in percent, ± one standard error, the old proof in brackets:
+
+| Tetrises to make | From strong games | Untidy starts | Lucky starts | Wrecked starts |
+|---:|---:|---:|---:|---:|
+| 3 | **84 ± 1** (60) | 84 ± 4 (62) | 84 ± 3 (65) | 85 ± 3 (65) |
+| 4 | **70 ± 1** (38) | 68 ± 2 (37) | 65 ± 2 (37) | 71 ± 2 (41) |
+| 5 | **38 ± 1** (10) | 36 ± 2 (9) | 34 ± 2 (10) | 36 ± 2 (9) |
+| 6 | 13 ± 1 (1) | 14 ± 1 (1) | 12 ± 1 (0) | 13 ± 2 (1) |
+| 7 | 4 (0) | 5 (0) | 2 (0) | 4 (0) |
+| 8 or more | under 1 (0) | 1 or less (0) | 1 or less (0) | 1 or less (0) |
+
+- **With many Tetrises to make a hole is seldom provably fatal.** There's nearly always some order that opens it, so little there is to be expected of any proof.
+- **How much it misses near the end:** of the small boards that can't be won it proves 99.1% (69,229 of 69,858). Turbo2 counted 736 boards with a hole out exactly, 9 to 13 to come, that the old proof couldn't close and that have no chance. It closes 498 of them, 68%.
+- **Time:** 24 µs for the middle board, 74 on average on one core. It gives up after 20,000 steps, up to 60 ms. That's rare but on wrecked boards with all ten to make, one holed board in nine.
+
+**In [the fooled test](#ten-candidate-1s-pair-is-fooled-more-often-than-todays-too-so-the-app-keeps-todays-pair-for-now) it removes 41 to 45% of the hopeless landings, so not most, and the gap between the pairs stays:**
+
+| | Hopeless, today's pair | The rival | Rival less today's |
+|---|---:|---:|---:|
+| Retaught network, as it was | 252 | 404 | +152 ± 15 |
+| **Without the proven lost** | 148 | 222 | **+74 ± 10** |
+| `ten-candidate-1`, as it was | 254 | 386 | +132 ± 14 |
+| **Without the proven lost** | 146 | 211 | **+65 ± 10** |
+
+- **It's the count of areas that catches them, not the holes.** Only 6 or 7 of the hopeless ones have a hole at all, and the old proof already catches all but one or two. The pairs can't see that an empty area doesn't come out in fours.
+- **Of the landings that no playout ever won it proves about half.** Nearly all of those have two or three Tetrises to make. With two to make it proves 109 of 113, with three 101 of 128, and with four or more none of 181. The ones I looked at there are open boards that would need long luck.
+
+**In the best player's search it isn't worth having,** on paper. In 5,000 of its stored games it moved onto a proven lost board 793 times, and what the network still claimed for those boards comes to 0.17% of all its tens. That's about the most it could be misled by them, and the mark for trying it was 0.3%.
+
+**For checking against another proof:** [8,128 boards](results/tens/proof/verdicts.csv.gz), 7,193 with a hole: where from, pieces to come, tricks to go, holes, proven lost (1) or not (0), whether it can be won where that's known, and twenty rows from the top, three hex digits each with the left column as the highest bit.
+
+Figures: [checks](results/tens/proof/checks.txt), [by Tetrises to make](results/tens/proof/boards.csv), [exact counts](results/tens/proof/exact.csv), [the fooled test](results/tens/proof/fooled.csv), [its gaps](results/tens/proof/fooled-gap.txt), [the best player](results/tens/proof/best-player.txt). Code: [`src/tenproof.c`](src/tenproof.c), [`tools/tenproof.py`](tools/tenproof.py).
+
 #### The new best perfect-ten player searches to the end: 0.4% more tens in about the same time
 
 28 December, Turbo3. **Confirmed: today's best player makes 0.39 ± 0.15% (95%) more perfect tens when its own deep search also plays the last 12 pieces, with more replies kept. A move takes 1.6% longer.** [The plan, the figures on paper and the marks](PLAN.md#how-much-further-can-exact-endings-go-fixed-28-december-1703-utc-before-any-scored-game-with-either-change) came first.

@@ -8589,6 +8589,20 @@ Fixed 28 December, 03:59 UTC, after 1,000 updates with another seed to time them
 
 **Read 28 December, 06:44 UTC, once, when all were played: better.** [It lives 1.44 times as long as the present one](RESULTS.md#trained-further-the-apps-small-endless-network-lives-144-times-as-long) (1.25 to 1.67), at 40.40 against 40.33%. The third output is fitted, and whether the app takes it is Andrew's to decide.
 
+### Reviews by the endless network trained further: does F still price a move truly, and do the grade limits move?
+
+Fixed 28 December, 08:29 UTC, before any of these moves were played. **Changed at 08:29, before any result was looked at:** the limits tested are the ones the app uses for this player, 0.015, 0.04, 0.09 and 0.24. I had written 0.015, 0.09, 0.25 and 0.7, which are older. A review charges a move the F it gave up, one piece further, against the best landing by V ([app/README.md](app/README.md#what-a-move-cost-in-tricks)). Both networks here are the app's shape, each with its own price.
+
+- **True to what comes:** careless players led by the new network, carelessness 100, 400, 1,500 and 30,000 points, seed 991, 8,000 moves each. Each move that wasn't the best is played on from both landings, 100 pieces, 6 times with the same pieces, by the new network with the app's search ([`endlessapp.c`](src/endlessapp.c) `careless`, `PLAYS=6`). **Passes if what came is 0.85 to 1.15 of what F said over all four, or within two errors of that range's edge.** Today's was 1.06 ± 0.05. Given for each player as well.
+- **Grade limits:** the same moves reviewed by both networks: 8,000 each from careless players led by the present network (seed 992) and by the new one (seed 991), at the four levels, boards valued both ways round. For each of 0.015, 0.04, 0.09 and 0.24 tricks, the limit for the new network that calls the same share of all these moves worse. **The limits stay** if at the old ones the new network's share is within a tenth of the present one's (relative) at all four. **Otherwise** the matching ones are offered, rounded to two figures.
+- **Also told, no mark:** how often the two networks give one move different grades.
+- **What I expect:** both pass. The two read nearly the same F on ordinary boards.
+- **Cost:** about 2 core-hours.
+
+**Read 28 December, 08:45 UTC: [both pass](app/README.md#the-endless-player-trained-further).** What came was 0.96 ± 0.06 of what F said. At the app's four limits the new network's share is 1.015 to 1.024 times the present one's, so the limits stay. 15% of moves change grade.
+
+**A general rule, from Andrew by way of the coordinator, 28 December:** "We don't hold back stronger ais because of changes to past recommendations." A stronger player goes in even when it changes earlier advice. The app is to take this network.
+
 ## Would a deeper lesson teach the perfect-ten network more? (fixed 27 December, 23:33 UTC, before any error was worked out)
 
 Turbo3, asked by the coordinator, target A. Turbo7's lesson values a board by looking one piece further than ordinary training does, and is worth [2.8 ± 0.7% more tens](RESULTS.md#learning-from-the-search-helps-our-best-network-too-28-more-perfect-tens-on-two-new-seeds) from `ten-ending-4`. **Do lessons that reach further teach more, in the same core-hours?**
@@ -8622,6 +8636,44 @@ That would be about +0.010 points, where a reading on 20,000 deals has an error 
 - **Turbo4's lessons on the larger columns network come first.** It's the one step left that adds two gains already seen, about 2% each. If it passes, that network is the next to confirm on fresh deals with the deeper player.
 - **Then, only if that passes: lessons from the start.** So far they've been given to finished networks for five core-hours, and [the gain levels off within 10,000 updates](RESULTS.md#learning-from-the-search-for-longer-no-sign-that-its-still-growing-after-34000-updates). Whether a network that has them from random weights ends up higher isn't known. It would take about 40 core-hours for two seeds beside the stored ordinary ones, so it needs marks of its own, and a stop part-way.
 - **Not again:** deeper lessons, longer traces, averages of networks.
+
+## The search's lessons from 12,000 updates on, not only at the end: does a perfect-ten network end up higher? (fixed 28 December, 09:01 UTC, before any of this training)
+
+Turbo3, asked by the coordinator, target A. Our best recipe trains the ordinary way from random weights for 66,000 updates, then gives five core-hours of [lessons from the search](RESULTS.md#learning-from-what-the-search-works-out-2-more-perfect-tens-confirmed-on-fresh-deals). The gain is about the same from every start and levels off within 10,000 to 20,000 updates. **Is that the most lessons can do, or does a network that has them nearly from the start end up higher for the same core-hours?**
+
+- **Shape:** ordinary columns, 51,898 weights. It has the best stored runs by far: Turbo4's and Turbo8's seeds 7 to 10, a network every 1,000 updates, with their games by the one setting at 66,000 and 140,000. **No control needs training or playing.**
+- **The runs:** the same four networks at 12,000 updates of tens, a fifth of the way to 66,000, go on with lessons, one core each, by [`tools/tenearly.sh`](tools/tenearly.sh), deals 907 to 910. Everything else is as in `KINDS=lesson` [`tenseek.sh`](tools/tenseek.sh), `BELIEVE=10`. So each run and its control share their whole beginning. 7, 9 and 10 have their wells on the left and are turned round exactly, for the pruner.
+- **Why 12,000 and not random weights:** a network that knows nothing calls every board lost, and has nothing to teach by searching. At 12,000 they made 0.44 to 0.46% without search, where 66,000 made 0.775%. It's also the earliest that's stored for all four.
+- **Not quite from nothing:** the training search uses the pruner taught on `ten-ending-4`'s boards, as the late lessons did.
+
+**Equal cost.** An update with lessons takes 2.13 times an ordinary one: 0.504 s against 0.237, two of each side by side, 250 and 750 updates. Turbo1's pairs at five hours give 2.13 as well. The stored ordinary runs used a build half as fast, so their hours don't count, only their updates.
+
+| Lessons from 12,000 on, updates | Costs as much as ordinary training to | Core-hours in all |
+|---:|---:|---:|
+| 25,000 | 65,000 | 5 |
+| **60,000** | **140,000** | **10** |
+| Late lessons: 34,000 from 66,000 | 138,000 | 10 |
+| Late lessons on the taught ending: 26,000 from `ten-ending-4` | 121,000, and an hour for the ending | 9 to 10 |
+
+**Reading 1, at 25,000 updates: may it go on?** The first 10,000 deals from 50,000,000 by [the one setting](#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc) with `BELIEVE=10`, against the same four seeds' stored games at 66,000, luck out, paired by deal. **It stops there if the four's mean is behind by over two errors.** Otherwise it goes on, and nothing else is decided by it. The error should be about 0.010 points.
+
+**Reading 2, at 60,000, once:** all 20,000 deals from 50,000,000, the same setting.
+
+- **Against the best recipe, the one that counts:** the mean of the four late-lessons networks (901 and 902 at 34,000, 903 and 904 at 26,000), 1.300 and 1.309% as pairs. **Lessons from early on end up higher** if the new four's mean is over two errors ahead, with at least three of the four ahead of that mean. **They're worse** if it's over two errors behind. Between those it's level as far as this can show, and I give the range. The error should be about 0.007 points, so the mark is about 1.1% more tens.
+- **Against ordinary training at equal cost:** the same seeds at 140,000. The lessons pay from early on if the mean is over two errors ahead and at least three are ahead of their own partner.
+- **If they end up higher,** what follows (the ending, longer training, fresh deals) gets marks of its own. If they're level, early lessons aren't worth a new recipe, and what limits these networks isn't when the lessons come.
+
+**Checks:**
+
+- The stored games were played with `BELIEVE=1.5` and these need 10. All eight ordinary networks (7 to 10 at 66,000 and 140,000) played their first 500 deals again with 10: the same games, every one. So they stand.
+- My build repeats Turbo7's run 901 number for number over its first 60 updates.
+- Claims on the 20,000 held-out boards ([`tenclaims.py`](tools/tenclaims.py)) at 2,000, 5,000, 10,000, 25,000 and 40,000 updates. A run stops if its average passes the 1.80% that `deep90` made of them.
+
+**What I expect:** well ahead of ordinary training, and level with the late lessons. One chance in four that it passes the mark that counts. For it: the lessons take away a share of the errors in every update, not only the last ones. Against it: the late gain stops growing within a few hours whatever the start, which looks like the size of the network or the kind of lesson setting the limit.
+
+**What it can't say:** the four late networks all come from one training start, columns 7, and two of them had their ending taught. The errors are the luck of the deals, not of training. The deals have been used for many choices.
+
+**Cost:** 34 core-hours of training and 12 of games. The runs keep their state every 1,000 updates, about 8 minutes, and each can be stopped alone by a file.
 
 **If it goes on:** the picked lesson in place of today's and nothing else changed: `ten-ending-4` turned, seeds 903 and 904, `BELIEVE=10`, rate and average as before. As many updates as cost the same core time as Turbo1's 26,000, by the two programs' times an update by turns on this machine. Read by the one setting with `BELIEVE=10` on the 20,000 deals from 50,000,000, luck out, paired with Turbo1's stored lesson pair (1.309 ± 0.007%), once.
 
@@ -9148,7 +9200,53 @@ The second judge says the same. With over 20 to come, level only leaves the rati
 
 **So one fit, by size, against today's.** It's put forward if it's truer than today's on the test games (mark 4), keeps marks 1 and 3, and its wrong calls on the judged boards aren't more than today's by over two errors at any of the four lines, by both judges. If it fails only the last, I give both sides and the coordinator decides. The other marks are reported as before.
 
+## The ending and the pruner of the new best player (fixed 28 December, 09:03 UTC, before the pruner's check and before any game)
+
+Turbo4, asked by the coordinator, target A. `ten-candidate-1` came from `ten-ending-4` by lessons from the search, and still uses two things fitted to `ten-ending-4`: the ending it was taught before the lessons, and the pruner. **Do they still fit?** First without games.
+
+**1. The ending has slipped, clearly (09:00 UTC).** The error on held-out boards with one Tetris to make, as [`endfit.c`](src/endfit.c) counts it, both networks with the well on the right:
+
+| | 9 to come | Late boards from games |
+|---|---:|---:|
+| `ten-ending-4` | 0.029 | 0.0114 |
+| `ten-candidate-1` | 0.094 | 0.0367 |
+| Seed 904's lessons network | 0.100 | 0.0388 |
+
+- **Why:** the lessons never show boards with one Tetris to make and 10 or fewer to come, as the training looks those up in the table. So nothing holds those values in place.
+- **Why it can matter in play:** `tentime` counts out boards with 8 or fewer to come but asks the network at 9 and 10, so its searches from 10 to about 14 to come end in those values.
+- **So the ending is taught again** by [`tenending.sh`](tools/tenending.sh), begun 09:01. It has to come back under 0.031, as was asked of `ten-ending-4`'s kin.
+- **Beside it:** how far both are from the counted chance on boards with two or three Tetrises to make and 9 to 14 to come, by [`tenstale.c`](src/tenstale.c), where that can be counted. This decides nothing, as the teaching is already begun.
+
+**2. The pruner: how often does the old one drop the best reply?** On boards from 4,000 searched games by each player (deals from 98,000,000, no result read), after the network's best landing: for each next piece, is the reply that's best by two more pieces of search, nothing pruned, still there with .80 and .85 of the odds kept? Weighed by chance.
+
+- **A new one is taught only if** the old one loses more of the chance on `ten-candidate-1`'s boards than on `ten-ending-4`'s, by over two errors, at .80 or at .85. Otherwise it stops there.
+
+**Read 09:43 UTC: the pruner still fits, so no new one is taught.** ± one standard error, each network on its own boards ([all four pairings](results/tens/stale/pruner.csv)):
+
+| Odds kept | | `ten-candidate-1`, 3,377 boards | `ten-ending-4`, 2,144 boards |
+|---|---|---:|---:|
+| .80 | the best reply is dropped | 1.50 ± 0.08% | 1.84 ± 0.11% |
+| | chance lost on a reply | 0.049 ± 0.005% | 0.087 ± 0.028% |
+| .85 | the best reply is dropped | 0.85 ± 0.06% | 1.01 ± 0.08% |
+| | chance lost on a reply | 0.025 ± 0.003% | 0.058 ± 0.023% |
+
+**With two or three Tetrises to make, the lessons brought the late values nearer the truth, not further.** On 518 boards with 9 to 11 to come, all counted out, the typical miss (the mean of its size, in plain chance) is 0.18% for `ten-ending-4` and 0.11% for `ten-candidate-1` ([by pieces to come](results/tens/stale/late-counted.csv)). From 12 to come few can be counted. So only the boards with one Tetris to make have slipped.
+
+**So there are two ways to put that right (fixed 09:46 UTC, before any game of either):**
+
+- **Taught:** the ending again, as above. It may cost some of what the lessons brought elsewhere, so its misses on the same 518 boards are given too.
+  - **Taught by 10:04 UTC, and it took:** the error with 9 to come is 0.028, on late boards from games 0.0109, both a little better than `ten-ending-4`'s. The misses on the 518 boards are the same as before to within 0.008% in every row.
+- **Looked up:** the network as it is, and `TABLE=10` in [`tentime.c`](src/tentime.c), so the search takes boards with one Tetris to make from the table at 9 and 10 to come as well, not from the network. It's exact and changes nothing else, so it also shows about the most that a better ending of that kind can give.
+
+**If both lead about equally, the table is preferred,** as it leaves the network alone. A lead goes to 92,000,000 to 92,059,999, both sides played fresh (the coordinator, 09:56 UTC). Both are played and read together. That's two tries on these deals, which is one more reason for fresh ones after a lead.
+
+**The games:** 20,000 deals from 50,000,000, luck out, against the stored games of `ten-candidate-1` with `deep80-12-85-t80`, with whatever of the two is left. First 1,000 games from 56,000,000 for time alone, by turns: if a move takes over 1.02 times as long as `ten-candidate-1`'s, near ties are narrowed until it doesn't. **Over two errors ahead, about 1.6% more tens, it goes to fresh deals.** Otherwise it stops and I give the range.
+
+- **What I expect:** 0 to 1% more, so level by the marks is likelier than not.
+
 ## Two follow-ups to the lessons: an average of two networks, and the larger one with its ending (fixed 28 December, 05:05 UTC, before any game of either)
+
+**Both read on 28 December, and neither goes further:** [the average](RESULTS.md#averaging-the-two-lessons-networks-into-one-gains-nothing) is -0.009 ± 0.007 points from its pair, and [the larger one](RESULTS.md#the-larger-lessons-network-with-its-ending-isnt-ahead-of-our-best-at-equal-time) -0.010 ± 0.011 from `ten-candidate-1` at equal time.
 
 Turbo4, asked by the coordinator, target A. The larger columns networks at 140,000 updates are no longer set against ordinary ones at 200,000: with the lessons [the larger size isn't shown to add anything](RESULTS.md#learning-from-the-search-helps-the-larger-network-with-columns-as-much-29-more-perfect-tens), so the answer would change little.
 
@@ -9169,6 +9267,8 @@ Turbo4, asked by the coordinator, target A. The larger columns networks at 140,0
 - **Over two errors ahead, it goes to fresh deals,** with marks of their own. The error is near 0.010 points, so that takes about 1.6% more tens. Otherwise it stops here.
 - **These deals flatter both sides:** the candidate was the best of four on them, mine the better of two.
 - **What I expect:** level or behind. The two sorts of lessons network were level before the ending, and the larger one pays more for each board, so it needs a harder trim.
+
+**Changed at 08:48 UTC, 28 December: it's run after all, on other games.** On 90,000,000 the candidate wasn't the new best, so nothing was run. With its search trimmed it now is, by [the re-match](RESULTS.md#the-new-best-perfect-ten-player-18-more-tens-in-no-more-time). So the games are the trimmed player's own 60,000: 91,000,000 to 91,029,999 to fit, 91,030,000 to 91,059,999 to test, with `deep80-12-85-t80` also from the untidy, lucky and wrecked boards. Of these games only the share of perfect tens has been read, not how the app's chances fit them. Everything else stays as above.
 
 ## The re-match at equal time: `ten-candidate-1` with its search trimmed (fixed 28 December, 03:43 UTC, before any of its games)
 
@@ -9194,3 +9294,31 @@ Turbo2, asked by the coordinator, target A. On 90,000,000 the candidate made [2.
 - **The games on 90,000,000 aren't pooled with these,** as the candidate had a wider search there. They're quoted beside the result.
 - **What I expect:** 1.5 to 2% more tens. The trim should cost 0.1 to 0.3%. The error is near 0.007 points, so three errors is about 1.6%: rather better than even odds.
 - **If a second network is tried against the same side,** that's a second try with the same luck on one side. It gets marks of its own before its games.
+
+**Read at 08:47 UTC, 28 December: [the trimmed candidate is the new best player](RESULTS.md#the-new-best-perfect-ten-player-18-more-tens-in-no-more-time),** 3.3 errors ahead.
+
+## Should a lessons network take `ten-ending-4`'s place in the app's pair? (fixed 28 December, 09:05 UTC, before any number of a new pair)
+
+Turbo2, asked by the coordinator. The app shows the chance, grades landings and deals luck by two networks, averaged: `ten-ending-4` and `ten-careless-1`. It doesn't use our best player anywhere. The lessons networks are nearer the truth on boards kept for judging. Do they tell landings apart better in the app too?
+
+**Three pairs,** each averaged, asked by the lower edge, with the exact count from 8 to come, the claims averaged over the next piece from 20 down, and curves of its own by size, all fitted on the same games of the new best player (91,000,000 to 91,029,999, and its untidy and lucky ones):
+
+- **today's:** `ten-ending-4` and `ten-careless-1`;
+- **lessons:** `ten-candidate-1` and `ten-careless-1`;
+- **retaught:** Turbo4's network, `ten-candidate-1` with its ending taught again, and `ten-careless-1`. When it's ready.
+
+**Added at 10:07 UTC, before any comparison of the pairs was read: a new network's claims are divided by 1.65.** The app takes a claim over [a cap](#a-new-perfect-ten-network-for-the-app-asked-both-ways-round-fixed-26-december-1229-utc-before-any-game-of-its-test-was-read) for a mistake and counts it as nothing. The cap was set at 1.5 times the highest claims of the older networks. `ten-candidate-1` claims more, 1.85 times as much on the empty board, as it learned from what search makes. So its true claims early in a game were thrown out, on the empty board always. I saw it when the new pair's fitted curves showed 1.22% early on where 1.36% happened. On 2 million fitting boards its highest claims were 1.10 times the cap at the start and .75 to 1.0 times it later. Divided by 1.65 none is over two thirds, as the rule for the cap asks, and the app's code needn't change. No two landings change places by it, and the curves take the number up ([`tools/tenquiet.py`](tools/tenquiet.py)). The same rule holds for the retaught network, with a number of its own if its claims differ.
+
+**What decides:** the 4,000 judged boards of [the last choice](#the-apps-networks-chosen-by-how-well-they-tell-landings-apart-fixed-2321-utc), by the same two judges. A new pair's best four landings that nobody has judged are judged first, the same way, and count for every pair.
+
+1. **Wrong calls** at 0.95, 0.85, 0.75 and 0.5 of the best, by what the app would show ([`tools/tengrades.py`](tools/tengrades.py)), as one number: the average of the four. **A new pair wins if it makes fewer by over two errors by both judges.** The error is by board.
+2. **It mustn't be worse elsewhere,** by over two errors by both judges: at any one line; on any one kind of board (strong play, overhangs, untidy, wrecked); in the chance its favourite landing gives up ([`tools/tenapart.py`](tools/tenapart.py)), all together or on one kind.
+3. **Perfect tens with no search,** each pair by its own best landing: 40,000 deals from 84,000,000, as last time. Not behind by over two errors.
+4. **It mustn't be fooled more:** hopeless boards called likely, sudden drops, and wrecked boards, no more than today's pair by over two errors.
+5. **The number itself,** on games not used to fit (91,030,000 to 91,059,999, and untidy, lucky and wrecked ones): each range of pieces to come within 3% or two errors, and overhang boards within 5% or two errors. With 9 and 10 to come given apart, as Turbo4 found `ten-candidate-1`'s values worse there.
+
+- **If both new pairs pass,** the one with fewer wrong calls by the two judges' average. If that's within one error, retaught.
+- **If none does,** today's pair stays and only its curves change, if they pass [their own marks](#the-chance-the-app-shows-fitted-to-the-new-player-with-an-eye-on-the-differences-between-landings-fixed-28-december-0300-utc-before-any-score-of-the-new-players-games-was-read).
+- **A new pair needs luck fitted again too,** as luck goes by the claims: the strengths (about 8 core-hours) and the small budget table, which was made for one network's chances. Neither starts before the pair is chosen.
+
+**What it can't say.** The judges come from the same kind of training, so a blind spot they share with a pair won't show. Being asked two or three times on the same 4,000 boards makes a lucky pass a little likelier.

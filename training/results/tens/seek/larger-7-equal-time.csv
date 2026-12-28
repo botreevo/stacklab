@@ -1,0 +1,4 @@
+what,percent_points,se,ci95,errors
+ten-candidate-1 deep80-12-85-t80,1.3619,0.0085,0.0167,159.94
+larger-7-ending deep80-12-85-t60,1.3531,0.0083,0.0162,163.78
+difference,-0.0103,0.0106,0.0209,-0.96

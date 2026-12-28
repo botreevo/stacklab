@@ -1,9 +1,9 @@
 """What could lessons from played-out results bring? (PLAN.md, "Can ten-candidate-1 learn better values from played-out results?")   RIGHT=... python3 tools/tenteach.py OUT.csv FILE...
 Errors are drawn in the fitted shape of tools/tenlost2.py, at a part of their size, with the real noise of the playouts on top. shown: what picks checked outright would show.
 gain f: a pupil that knows a share f of the errors' variance chooses again; its choices by the true worth. % of all tens."""
-import sys,numpy as np
+import os,sys,numpy as np
 import tenlost as t,tenlost2 as u
-rng=np.random.default_rng(7);SIZES=(0,.25,.5,.75,1);F=(1/6,1/3,1);TRIALS=int(12)
+rng=np.random.default_rng(7);SIZES=(0,.25,.5,.75,1);F=(0,1/6,1/3,1);CAPPED=int(os.environ.get("CAPPED","1"));TRIALS=40 # CAPPED=1, added after the first reading: the player's own search had already turned the others down, so none is thought better than today's before it learns
 def shown(J,cal,T,data): # as in tools/tenlost.py, half picks and half scores
     s=0
     for p,d in zip(J,data):
@@ -13,7 +13,10 @@ def shown(J,cal,T,data): # as in tools/tenlost.py, half picks and half scores
     return s
 out=sys.argv[1];P=t.load(sys.argv[2:]);tot={s:np.zeros((TRIALS,1+len(F))) for s in SIZES};real=0;L=['stretch,size,shown,'+','.join(f'gain {f:.2f}' for f in F)]
 for (lo,hi),S in t.prepare(P):
-    J=[p for p in S if p['n']>1];cal=t.calibrate(J);R=u.rows(J,cal);f=u.shape(R);M=100*(hi-lo+1)/sum(p['w'] for p in S);mean=[(g*u.GRID).sum() for g in f];var=[(g*u.GRID**2).sum()-m*m for g,m in zip(f,mean)]
+    J=[p for p in S if p['n']>1]
+    if CAPPED:
+        for p in J:p['gap']=np.minimum(p['gap'],0)
+    cal=t.calibrate(J);R=u.rows(J,cal);f=u.shape(R);M=100*(hi-lo+1)/sum(p['w'] for p in S);mean=[(g*u.GRID).sum() for g in f];var=[(g*u.GRID**2).sum()-m*m for g,m in zip(f,mean)]
     real+=M*shown(J,cal,np.maximum(t.sizes(J,cal),0),[p['d'] for p in J])
     print((lo,hi),'fitted errors, mean and sd %:',[(round(100*a,1),round(100*b**.5,1)) for a,b in zip(mean,var)],'noise of 1,600 playouts %',round(100*np.sqrt(np.average([u.noise(p['d'],p['now'])**2 for p in J],weights=[p['w'] for p in J])),1))
     for s in SIZES:
@@ -23,7 +26,7 @@ for (lo,hi),S in t.prepare(P):
             for p in J:
                 e=np.zeros(p['n']);sd=np.zeros(p['n']);mu=np.zeros(p['n'])
                 for j in range(p['n']):
-                    if j!=p['now']:b=p['bin'][j];e[j]=s*rng.choice(u.GRID,p=f[b]);mu[j]=s*mean[b];sd[j]=s*var[b]**.5
+                    if j!=p['now']:b=p['bin'][j];e[j]=s*rng.choice(u.GRID,p=f[b]);mu[j]=s*mean[b];e[j]-=mu[j]*CAPPED;mu[j]*=1-CAPPED;sd[j]=s*var[b]**.5
                 T=cal*p['gap']+e;T[p['now']]=0;r=(p['d']-p['d'].mean(1,keepdims=True))*(8/7)**.5;d=r[:,rng.integers(0,8,8)]*rng.choice([-1,1],8)+T[:,None];data.append(d)
                 z=dict(p);z['d']=d;Q.append(z)
                 for i,g in enumerate(F):

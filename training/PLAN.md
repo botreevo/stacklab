@@ -9321,6 +9321,12 @@ Turbo4, asked by the coordinator. In [the last study](RESULTS.md#where-the-new-b
 - **The 1,402 boards count as development boards from here on.**
 - **What I expect:** 0.5 to 2%, so it could go either way.
 
+**Worked out 28 December, 18:35 UTC: it goes on, on about 1.8%, not the 5.1% the sums above gave.** [As fixed](results/tens/teach/paper-as-fixed.csv), [as corrected](results/tens/teach/paper.csv).
+
+- **The sums as fixed had a flaw.** A pupil that learned nothing "gained" 4.3%, as they trusted a shallow look over the player's own deeper search, which had already turned those landings down. Now no landing is thought better than today's until something is learned, and learning nothing gives nothing.
+- **At a sixth of the errors' variance: 1.8%, weighed.** By the errors' size: 0 at none, 0.7% at a quarter, 1.9% at a half, 4.6% at three quarters, 9.2% at the full fitted size, which the picks checked outright rule out. At a third learned: 3.6%.
+- **I expect less than that,** as `d1` learned the same share and gained 0.7 ± 0.7%. And 1.2% is the least that 20,000 development deals would show with two seeds, so a true gain near 1% would probably be left undecided.
+
 ## Where does the new best perfect-ten player still lose the most tens? (fixed 28 December, 15:11 UTC, before any board that counts; 80 were judged to try the program and size it)
 
 **Read on 28 December: [no stretch stands out, and a wider search isn't shown to help](RESULTS.md#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them).** The model's figure below broke on a few landings that were far worse than they looked. Those showed a blind spot for boards with a block in the right-hand column.

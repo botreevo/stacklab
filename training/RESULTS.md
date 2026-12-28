@@ -9580,6 +9580,7 @@ All are % of the player's tens, ± one standard error. The table leaves out four
 | Network | How often | It says | Played on | Worth, of what it says (95%) | Its best landing, the same way |
 |---|---:|---:|---:|---:|---:|
 | `ten-candidate-1` | 1 board in 9 | 0.069% | 0.004% | **6% (5 to 7)** | 75% (71 to 78) |
+| The same, [its ending taught again](PLAN.md#the-ending-and-the-pruner-of-the-new-best-player-fixed-28-december-0903-utc-before-the-pruners-check-and-before-any-game) (40 boards) | 1 board in 9 | 0.069% | 0.004% | 5% (4 to 7) | 77% (72 to 81) |
 | `ten-ending-4` | 1 board in 67 | 0.035% | 0.007% | 19% (15 to 24) | 134% (126 to 142) |
 
 - **It costs today's player nothing that I can see:** not one of the 14,000 boards I had from its games has a block in that column.

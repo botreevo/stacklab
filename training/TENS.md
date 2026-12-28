@@ -165,6 +165,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 91,000,000 | Turbo2: the re-match at equal time, 60,000 whole games each, to 91,059,999. `ten-ending-4` with `deep80-12-85` first, kept unread, then `ten-candidate-1` with its search trimmed. Played and read 28 December. Used |
 | 94,000,000 | Turbo6: games played on from boards made backwards, to 95,999,999 |
 | 97,000,000 | Turbo3: boards for judging deeper lessons, 8,000 games with the training's search, to 97,007,999 |
+| 98,000,000 | Turbo4: 4,000 games each of `ten-candidate-1` and `ten-ending-4` with search, to 98,003,999, only for the boards they pass through (are the ending and the pruner stale?). No result of theirs is read |
 
 **The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.
 

@@ -9057,3 +9057,16 @@ Turbo2, asked by the coordinator. **Only if Turbo1's comparison on 90,000,000 ma
 **What it can't say.** The judges are networks of the same kind, so an error in the size of gaps that they share with the app's networks won't show. Judged boards were chosen before this and have been looked at, by today's curves only.
 
 **Repairs to the script on the way:** `tools/tenclaims.py` had been replaced by another tool of the same name after Turbo7's fit, so the fit no longer started. The old one is back as [`tools/tenbasis.py`](tools/tenbasis.py). `tenrefit.sh` also built one program with a flag it refuses, and couldn't read a player whose search changes part-way through a game, as this one's does. With the repairs, the claims for all 92,652 landings of the judged boards come out as Turbo7 stored them.
+
+**Changed at 03:01 UTC, 28 December, still before any score of the new player's games was read: the level-only version is dropped.** I had chosen the wrong measure. The app warns and grades by the shown chance, by a landing's share of the best one's: 0.95, 0.85, 0.75 and 0.5. So what counts is how often a landing is put on the wrong side of those lines, both ways. Gaps of the right size on average aren't the same thing. The networks' claims are noisy, and pulling them together a little makes fewer wrong calls. From the judged boards ([`tools/tengrades.py`](tools/tengrades.py)), today's curves against the networks alone, by the first judge:
+
+| Line | Missed, today | Missed, networks | False, today | False, networks | All wrong calls, today | Networks | More, networks |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 0.95 | 5.0% | 4.3% | 11.7% | 14.7% | 7.0% | 7.4% | 0.35 ± 0.09 |
+| 0.85 | 6.9% | 4.6% | 7.3% | 11.4% | 7.1% | 7.7% | 0.65 ± 0.13 |
+| 0.75 | 9.9% | 6.1% | 5.1% | 8.7% | 7.1% | 7.6% | 0.46 ± 0.15 |
+| 0.5 | 15.2% | 9.0% | 2.0% | 4.2% | 4.8% | 5.2% | 0.42 ± 0.13 |
+
+The second judge says the same. With over 20 to come, level only leaves the ratios of the networks as they are, whoever the player is, so this decides it without the new games. The errors are by board. [Every line, by pieces to come and on overhangs](results/tens/app-new/grades/today-and-networks.csv). It does miss fewer real mistakes, for more false alarms. Anyone who wants that trade gets it more simply by moving the app's line.
+
+**So one fit, by size, against today's.** It's put forward if it's truer than today's on the test games (mark 4), keeps marks 1 and 3, and its wrong calls on the judged boards aren't more than today's by over two errors at any of the four lines, by both judges. If it fails only the last, I give both sides and the coordinator decides. The other marks are reported as before.

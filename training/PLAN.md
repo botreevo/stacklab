@@ -8646,6 +8646,7 @@ Then a candidate for the best player, about 13 core-hours more. **All together a
   - **Drift:** claims on the held-out boards and the empty board are looked at on the way. A run stops if its average claim passes the 1.80% that `deep90` made.
   - **What it can't say:** two starts and one run of each kind from each, on deals used for many choices.
   - **What I expect:** the lessons ahead by about 2%, as twice before.
+  - **Read 28 December, 05:02 UTC, once: [it passes](RESULTS.md#learning-from-the-search-helps-the-larger-network-with-columns-as-much-29-more-perfect-tens).** 1.312 ± 0.006% against 1.275 ± 0.007%, +0.037 ± 0.008, 4.6 errors, both ahead. The networks are at 33,000 updates with lessons and 61,000 without. It's level with Turbo1's ordinary-size lesson pair, +0.003 ± 0.008.
 - **That work is done** (Turbo2, 27 December, 17:52 UTC; no training counted). `tools/tenseek.sh` and `tests/tensearch.sh` take `$SHAPE`, and `tools/tenturn.py` turns the larger network with columns too.
   - *Checked:* training's search plays `src/tentime.c`'s games move for move, 250 games a setting, with seed 7, with seed 8 turned and with `ten-ending-4` in the usual shape. Turned networks play the same 250 games as the original read in the mirror, all four seeds. Both kinds trained for a minute or two from seed 7, stopped and went on.
   - *The well is on the right* in seeds 7 and 10, on the left in 8 and 9. So 7 and 10 need no turning.
@@ -9124,6 +9125,26 @@ Turbo2, asked by the coordinator. **Only if Turbo1's comparison on 90,000,000 ma
 The second judge says the same. With over 20 to come, level only leaves the ratios of the networks as they are, whoever the player is, so this decides it without the new games. The errors are by board. [Every line, by pieces to come and on overhangs](results/tens/app-new/grades/today-and-networks.csv). It does miss fewer real mistakes, for more false alarms. Anyone who wants that trade gets it more simply by moving the app's line.
 
 **So one fit, by size, against today's.** It's put forward if it's truer than today's on the test games (mark 4), keeps marks 1 and 3, and its wrong calls on the judged boards aren't more than today's by over two errors at any of the four lines, by both judges. If it fails only the last, I give both sides and the coordinator decides. The other marks are reported as before.
+
+## Two follow-ups to the lessons: an average of two networks, and the larger one with its ending (fixed 28 December, 05:05 UTC, before any game of either)
+
+Turbo4, asked by the coordinator, target A. The larger columns networks at 140,000 updates are no longer set against ordinary ones at 200,000: with the lessons [the larger size isn't shown to add anything](RESULTS.md#learning-from-the-search-helps-the-larger-network-with-columns-as-much-29-more-perfect-tens), so the answer would change little.
+
+**1. The mean of the weights of Turbo1's two lessons networks,** seeds 903 and 904 at five core-hours. Both started from `ten-ending-4`.
+
+- **Known already:** [averaging two seeds' weights was worse than either](RESULTS.md#averaging-the-students-weights) for networks playing for Tetrises, though both had started from one network. That was another game, so it's no proof here.
+- **On paper it's sound but not better.** The two moved 121 and 123 from the start, 83 apart, so largely the same way (cosine .77). On the 20,000 held-out boards its mean claim is 1.31% beside 1.32 and 1.29%, and it gives the empty board 0.99% beside 0.93 and 1.03%. Its error there, scaled to fit what `deep90` made, is 2.408 against 2.382 and 2.378, worse by 4 errors, where the start has 2.618. So it keeps about nine tenths of what the lessons brought.
+- **The reading:** 20,000 deals from 50,000,000, the one setting with `BELIEVE=10`, luck out, against the pair's games there. *It helps* if it's over two errors ahead of the pair's mean. *It hurts* the same way round. Otherwise I give the range.
+- **What I expect:** level or a little behind. Such scores on paper have been poor guides here, so it's played.
+
+**2. The larger lessons network from seed 7, its ending taught.** The higher of the pair, as [the proposal](#proposal-the-searchs-lessons-for-longer-and-on-the-larger-network-turbo7-27-december-nothing-here-is-started-andrew-decides) had it.
+
+- **The ending** by [`tenending.sh`](tools/tenending.sh) as `ten-ending-4` was taught it, in the larger shape. It has to come out better on the held-out late boards than it went in.
+- **The trim, by time alone,** as in [the re-match](#the-re-match-at-equal-time-ten-candidate-1-with-its-search-trimmed-fixed-28-december-0343-utc-before-any-of-its-games): by turns on every core on 1,000 development games from 56,000,000, against `ten-ending-4` with `deep80-12-85`, near ties before the last 25 pieces .8, .7, .6, .5 and .4 as wide. The widest that takes no longer than `ten-ending-4` is used. No score is looked at. If .4 still takes longer, it stops there: too slow.
+- **The reading:** 20,000 deals from 50,000,000, against `ten-candidate-1` with its own trim, `deep80-12-85-t80`. Both `BELIEVE=10 FLOOR=1e-6 SCRATCH=columns PRUNE=8,.85`, pruner `ten-ending-4-by-chance-1`, luck out, paired by deal, read once when both are in.
+- **Over two errors ahead, it goes to fresh deals,** with marks of their own. The error is near 0.010 points, so that takes about 1.6% more tens. Otherwise it stops here.
+- **These deals flatter both sides:** the candidate was the best of four on them, mine the better of two.
+- **What I expect:** level or behind. The two sorts of lessons network were level before the ending, and the larger one pays more for each board, so it needs a harder trim.
 
 ## The re-match at equal time: `ten-candidate-1` with its search trimmed (fixed 28 December, 03:43 UTC, before any of its games)
 

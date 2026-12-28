@@ -9705,6 +9705,8 @@ Asked by the coordinator. The app looks one piece ahead only from 20 to come. Be
 3. **How true:** the score used for the app's curves, by kind of board, against now. *Better* if truer on strong boards by over two errors, and not behind on untidy, lucky or wrecked ones by over two.
 4. **Tens made when the hints are followed:** 8,000 hunts from 110,000,000 by the hints alone, with none, 2, 3 and 5 landings searched above 20 to come, and 2,000 with all. From 20 down all are as the app is now. Luck out. *Better* if more by over two errors.
 
+**Settled at 22:54 UTC on Turbo2's advice, before any count on the test games.** Test 1 looks at one strong board in 10, not in 50, as today's pair had only 62 such places over all kinds. It also needs the best landings to be worth as much of what's shown as now, to within two errors, so that showing everything lower doesn't pass. Test 2 plays on every board that either way flags, and scores both on them all. It can be passed by showing less, so it counts only together with 3. Test 4 has an error of about 0.017 points on 0.8% a side, so it sees a gain or a harm of 6% or more, and rules out no smaller one.
+
 **It's worth offering to Andrew** if 1 and 3 are better and 2 isn't worse. Test 4 is reported beside it. The cheapest K that's within two errors of K = 5 on 1 and 4 is the one I'd suggest.
 
 - **Cost:** boards asked about a move, typical and most. The phone's time is an estimate: 21.7 µs a board for the pair without SIMD, from [the search timed on a server about as fast as a Pixel 8 Pro](RESULTS.md#looking-one-piece-further-nearly-halves-the-wrong-mistake-warnings), and six times that for an old phone. No phone is timed.

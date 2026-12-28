@@ -9786,6 +9786,8 @@ Turbo2, 28 December. Turbo4 found that [`ten-candidate-1` badly overrates a bloc
 - **The rule was swamped by lost boards.** Nearly all the wrecked ones have a chance near nothing whatever is done, so it doesn't matter there. Looked at afterwards, where the best landing is shown at 0.1% or more there are 62 for today's pair, 99 for the retaught and 107 for `ten-candidate-1`. The new ones do have more where it counts, but still not twice as many.
 - **It's far rarer than the 1 board in 9** Turbo4 found for `ten-candidate-1` alone. Turning the board, and `ten-careless-1`'s half of the average, may be why. I haven't taken them apart.
 - **What a person would see:** early on a good board, about one place in 1,000, the app calls a landing nearly as good as the best when it throws away most of the chance. The fooled test's count of hopeless boards misses these, as it starts at a tenth of what's shown.
+- **Both halves of the pair do it, the first one worst** (looked at afterwards, on the places played on where the best landing is shown at 0.1% or more). They're really worth 15 to 20% of the best landing. `ten-ending-4` alone says 86%, the retaught network 97%, `ten-candidate-1` 98%, and `ten-careless-1` 68 to 72%. If the first half were right and `ten-careless-1` stayed as it is, the pair would say about 37%: still too much, but no longer nearly as good as the best.
+- **No search stands in the way.** This early the app shows what the two networks say, so these counts are what it would show. It looks a piece ahead only from 20 to come.
 - **Played on by players that keep that column open themselves,** so one that built its Tetrises elsewhere could make more of them.
 
 Counts: [`closed-column.csv`](results/tens/app-new/pairs/closed-column.csv).

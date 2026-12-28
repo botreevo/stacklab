@@ -9838,6 +9838,25 @@ That's 1.1 errors, so by the rule fixed beforehand the retaught one is preferred
 
 Counts: [`retaught-or-candidate.csv`](results/tens/app-new/pairs/retaught-or-candidate.csv).
 
+#### Turbo4's two networks taught on closed outer columns no longer overrate them in the app's pair
+
+Turbo2, 28 December, read once at 23:34 UTC by [a mark fixed beforehand](PLAN.md#are-the-pairs-fooled-by-a-closed-outer-column-fixed-28-december-1836-utc-before-any-count-on-these-boards). `ten-columns-1` and `-2` are `ten-candidate-1` taught on from [played-out results](RESULTS.md#played-out-lessons-teach-the-best-perfect-ten-network-a-little-under-our-mark-for-games-but-they-mend-its-blind-spot), some of them on these boards. Each stands beside `ten-careless-1` in `ten-ending-4`'s place. The boards are [the first count's](#all-three-of-the-apps-pairs-overrate-landings-that-close-the-last-open-outer-column-todays-too).
+
+| Landings that close the last open outer column, shown at 80% or more of the pair's best | all places where the best is shown at 0.1% or more | of 63,000 strong places |
+|---|---:|---:|
+| today's pair | 62 | 47 |
+| `ten-candidate-1`'s | 107 | 76 |
+| **`ten-columns-1`'s** | **12** | **9** |
+| **`ten-columns-2`'s** | **13** | **9** |
+
+- **Both pass.** The mark was under half of `ten-candidate-1`'s, by over two errors. They're under half by 8 errors, and under half of today's by 5.
+- **What's left is overrated as much as before:** worth 12 ± 7% of what's shown on strong boards. But it's nine places.
+- **Their best landings on those places** make 93 ± 5% of what's shown, as today's do.
+- **Wrecked boards still have thousands** of such landings, for every pair. They're hopeless boards, where all landings are shown at about nothing.
+- **The two networks aren't in the app by this.** They go on to the pairs' other tests: hopeless boards called likely (Turbo4 is running it), whether what's shown is true, and tens where the pairs differ.
+
+[`closed-column-columns.csv`](results/tens/app-new/pairs/closed-column-columns.csv): col1 and col2 are the two.
+
 #### All three of the app's pairs overrate landings that close the last open outer column, today's too
 
 Turbo2, 28 December. Turbo4 found that [`ten-candidate-1` badly overrates a block in the column it keeps for its long bars](#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them). The app turns boards so that an open outer column is the one asked about, so I counted landings that close the last open one. [The plan](PLAN.md#are-the-pairs-fooled-by-a-closed-outer-column-fixed-28-december-1836-utc-before-any-count-on-these-boards), read once.

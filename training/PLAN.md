@@ -9174,6 +9174,8 @@ Turbo4, asked by the coordinator, target A. The larger columns networks at 140,0
 - **These deals flatter both sides:** the candidate was the best of four on them, mine the better of two.
 - **What I expect:** level or behind. The two sorts of lessons network were level before the ending, and the larger one pays more for each board, so it needs a harder trim.
 
+**Changed at 08:50 UTC, 28 December: it's run after all, on other games.** On 90,000,000 the candidate wasn't the new best, so nothing was run. With its search trimmed it now is, by [the re-match](RESULTS.md#the-new-best-perfect-ten-player-18-more-tens-in-no-more-time). So the games are the trimmed player's own 60,000: 91,000,000 to 91,029,999 to fit, 91,030,000 to 91,059,999 to test, with `deep80-12-85-t80` also from the untidy, lucky and wrecked boards. Of these games only the share of perfect tens has been read, not how the app's chances fit them. Everything else stays as above.
+
 ## The re-match at equal time: `ten-candidate-1` with its search trimmed (fixed 28 December, 03:43 UTC, before any of its games)
 
 Turbo2, asked by the coordinator, target A. On 90,000,000 the candidate made [2.1 ± 0.5% more tens than `ten-ending-4`, but took 1.10 times as long a move](RESULTS.md#a-lessons-network-against-our-best-21-more-perfect-tens-on-fresh-deals-but-10-slower-so-not-a-new-best-yet). **Is it still ahead when a move takes it no longer?**
@@ -9198,3 +9200,5 @@ Turbo2, asked by the coordinator, target A. On 90,000,000 the candidate made [2.
 - **The games on 90,000,000 aren't pooled with these,** as the candidate had a wider search there. They're quoted beside the result.
 - **What I expect:** 1.5 to 2% more tens. The trim should cost 0.1 to 0.3%. The error is near 0.007 points, so three errors is about 1.6%: rather better than even odds.
 - **If a second network is tried against the same side,** that's a second try with the same luck on one side. It gets marks of its own before its games.
+
+**Read at 08:47 UTC, 28 December: [the trimmed candidate is the new best player](RESULTS.md#the-new-best-perfect-ten-player-18-more-tens-in-no-more-time),** 3.3 errors ahead.

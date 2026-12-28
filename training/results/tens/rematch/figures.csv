@@ -1,0 +1,4 @@
+what,percent_points,se,ci95,errors
+ten-ending-4 deep80-12-85,1.3343,0.0064,0.0125,209.58
+ten-candidate-1 deep80-12-85-t80,1.3567,0.0049,0.0097,274.77
+candidate trimmed less ten-ending-4,0.0242,0.0073,0.0142,3.34

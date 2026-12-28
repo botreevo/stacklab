@@ -9451,6 +9451,17 @@ The ordinary pair had all five core-hours: 1.275 ± 0.008%.
 
 [The figures](results/tens/seek/from-ten-ending-4.csv), [the empty board by update](results/tens/seek/from-ten-ending-4-empty-board.csv). To train one: `tools/tenturn.py models/hundred/ten-ending-4.bin START same`, then `KINDS=lesson` [`tools/tenseek.sh`](tools/tenseek.sh) `OUT START 5`. Networks, states and games are in the shared store as `turbo1/tens-lessons-from-ten-ending-4-*.tgz`.
 
+#### The new best perfect-ten player: 1.8% more tens in no more time
+
+**`ten-candidate-1` with its search trimmed makes 1.357 ± 0.005% perfect tens against `ten-ending-4`'s 1.334 ± 0.006%: +0.024 ± 0.007 points, 3.3 errors, 1.8 ± 0.5% more. It takes 0.95 ± 0.01 times as long a move. The mark was three errors, so it's the new best player.** Turbo2 and Turbo3, 28 December, read once at 08:47 UTC by [marks fixed beforehand](PLAN.md#the-re-match-at-equal-time-ten-candidate-1-with-its-search-trimmed-fixed-28-december-0343-utc-before-any-of-its-games). 60,000 fresh deals from 91,000,000, luck out, ± one standard error.
+
+- **What was trimmed:** near ties are .8 as wide before the last 25 pieces, so about as many landings go to the deeper looks as for `ten-ending-4`. That was chosen by time alone.
+- **It agrees with [the first match](#a-lessons-network-against-our-best-21-more-perfect-tens-on-fresh-deals-but-10-slower-so-not-a-new-best-yet)**, where the same network, untrimmed and 10% slower, was 2.1 ± 0.5% ahead on other deals. The two aren't pooled.
+- **It only just passes.** The lead is real by the mark, but its size isn't well known: anything from 0.7 to 2.9% is likely.
+- **The time** is from 1,000 other games, played by turns. In the match's first 30,000 deals, played on one machine hours apart, it took 9.29 ms a move against 9.45.
+
+To play it: [`ten-candidate-1.bin`](models/hundred/ten-candidate-1.bin), its well on the right (no `m:`), with `deep80-12-85-t80` from [`tools/tentime.txt`](tools/tentime.txt), `BELIEVE=10 FLOOR=1e-6 SCRATCH=columns PRUNE=8,.85 PRUNER_NET=models/pruner/ten-ending-4-by-chance-1.net`. [The figures](results/tens/rematch/figures.csv), by [`tensturdy.py`](tools/tensturdy.py) as in the first match, and [the times](results/tens/rematch/times.csv). Games are in the shared store: `turbo2/ten-ending-4-91m-*.tgz` and `turbo2/ten-candidate-1-t80-91m-*.tgz`.
+
 #### A lessons network against our best: 2.1% more perfect tens on fresh deals, but 10% slower, so not a new best yet
 
 **`ten-candidate-1` makes 1.353 ± 0.005% perfect tens against `ten-ending-4`'s 1.324 ± 0.006%: +0.028 ± 0.007 points, 3.9 errors, 2.1 ± 0.5% more. It takes 1.10 ± 0.02 times as long a move, and the limit was 1.05. So by the rule it isn't the new best.** Turbo1 and Turbo2, 28 December, read once at 03:16 UTC by [marks fixed beforehand](PLAN.md#perfect-tens-does-learning-from-the-search-help-our-best-network-too-fixed-27-december-1202-utc-in-the-trainings-first-minutes-and-before-any-of-its-games). 60,000 fresh deals from 90,000,000, both with the search of `deep80-12-85` and `BELIEVE=10`, luck out, ± one standard error.

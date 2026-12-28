@@ -9343,6 +9343,19 @@ Turbo4, asked by the coordinator, target A. `ten-candidate-1` came from `ten-end
 
 **Read 14:53 UTC, once: [it passes and is the new best player](RESULTS.md#the-new-best-perfect-ten-player-looks-up-its-last-tetris-07-more-tens-for-nothing).** +0.0093 ± 0.0011 points (one standard error), 8.7 errors, 0.7% more tens; with no luck taken out +0.0076 ± 0.0016.
 
+## Mending the app's pair with played-out lessons (step 1 fixed 28 December, 23:03 UTC, before any count of a new pair)
+
+Turbo4, asked by the coordinator. [Played-out lessons on filled outer columns](RESULTS.md#played-out-lessons-teach-the-best-perfect-ten-network-a-little-under-our-mark-for-games-but-they-mend-its-blind-spot) mended `ten-candidate-1` there. The app's pair, `ten-ending-4` and `ten-careless-1`, has the same fault, and other boards it's fooled by. Can such lessons mend those too?
+
+**Step 1: are `ten-columns-1` and `-2`, each beside `ten-careless-1`, already good enough?** I expect not. `ten-candidate-1`'s pair called 386 hopeless boards likely against today's 254, and nothing in the column lessons was about those.
+
+- **The fooled test,** as [Turbo2 ran it](#is-the-retaught-pair-fooled-more-often-than-todays-fixed-28-december-1445-utc-before-any-count-of-its-test): the same boards, hunts and unrelated network, each new pair with curves of its own, its network's claims divided by 1.65. Turbo2 fits the curves and counts the closed columns.
+- **The same two players judge** as for `ten-candidate-1`, `ten-ending-4` and `ten-candidate-1`, 40 games each. So a board already played on there keeps its result, and only new ones are played.
+- **Marks:** no more hopeless boards called likely than today's pair, all kinds together, and no more sudden drops in any of the three ways of playing, by over two errors.
+- **The drops** come from hunts each pair leads itself, which Turbo2 has found isn't quite fair. I give those as before, and go by its count on the same moves where there is one.
+- **What it decides:** if a pair meets both marks, it goes on to the pair's other tests. If not, the first half is taught from `ten-ending-4`, unless a new pair is within two errors of today's on the hopeless boards.
+- **Time:** about 2 core-hours. Step 2's marks are fixed after this is read and before any lesson that counts.
+
 ## Can `ten-candidate-1` learn better values from played-out results? On paper first (fixed 28 December, 18:34 UTC, before any of these sums)
 
 **Read on 28 December: [no games, and closed for tens](RESULTS.md#played-out-lessons-teach-the-best-perfect-ten-network-a-little-under-our-mark-for-games-but-they-mend-its-blind-spot).** The best pair learned 12.5% where 13.3% was the mark. With the column's lessons at a tenth, the blind spot is mended on boards as they are, and the ordinary choices still improve.

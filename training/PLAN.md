@@ -9360,6 +9360,7 @@ A lesson's playout goes *H* pieces by the network alone, luck out, and ends in t
 **Added 18:52 UTC, asked by the coordinator after [Turbo2's count](RESULTS.md#all-three-of-the-apps-pairs-overrate-landings-that-close-the-last-open-outer-column-todays-too), before any lesson set was finished or any fit:**
 
 - **A second set of lessons:** boards with 86 or more to come from the same games, where a landing that closes the last open outer column has half the best's claim or more. Once as they are and **once mirrored.** About 40,000 positions, else like the right-hand-column ones: 8 times 30 pieces, the luck left in.
+  *Settled after a trial on 1,000 games:* on mirrored boards the network's claims jump so much that labels with the luck taken out came to 147 times the board's mean. There the other landings play 12 pieces, with the luck left in as well.
 - **Why mirrored too:** the main set only has the player's own way round. Of its boards with 86 or more to come, mirrored, `ten-candidate-1` still gives two in three over half their chance, and on 9% it has the fault.
 - **Kept back:** lots 56 to 59 of these as well, and all of the player's games from 98,000,000. On those I give, for `ten-candidate-1` and each pupil and for both ways round, how often such a landing is rated at 80% of the best or more, and what it's worth of what the network says. The same boards for all, by [`tools/tenrightplay.c`](tools/tenrightplay.c).
 - **It doesn't stop the games,** like the other check of the column.

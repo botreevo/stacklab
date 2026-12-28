@@ -7389,6 +7389,18 @@ With the app's search and both rules (never topping out by choice, both ways rou
 - **The players at 100:** the pick, the untrained dial, and the dial until ten are left with today's race network after.
 - **Beside each other at 3, 10, 30 and 100** (added 06:45 UTC, before the pick): the pick and the pair that needs no training, the dial until ten are left and today's race network after, which at 3 and 10 is today's network alone. Pieces, top-outs and download for both, from empty and careless boards. For it, 20,000 more races to 3 from empty, and 1,000 careless boards each with 30 and 100 to go. These have no marks. With 3 and with 10 to go on a careless board, the games are the 20,000's own, 2,000 each.
 
+**The pick (07:21 UTC, before any fresh game): `whole-1`,** the whole network trained at rate .0002, seed 1. Pieces, paired with today's race network at ten and on careless boards, and with the untrained dial at 100:
+
+| | At ten, restarts | Careless, 1 to 10 to go | At 100, priced | At 100, restarts | Topped out at 100 |
+|---|---:|---:|---:|---:|---:|
+| `whole-1` | -0.3 ± 0.6 | +0.9 ± 0.7 | -6 ± 9 | -2 ± 4 | 0.5% |
+| `whole-2` | +0.3 ± 0.6 | +0.4 ± 0.7 | +17 ± 12 | +4 ± 6 | 1.7% |
+| Untrained dial | | | 1,488 ± 7 | 1,476 ± 3 | 0.8% |
+
+- **The two with only the new inputs trained broke** at rate .001: one never finished a race to ten and the other topped out in 75% of careless boards. A lower rate wasn't tried.
+- **At 100 the lead over the untrained dial is less than its error,** so the mark there, three errors on fresh games, is likely to be missed.
+- **Two changes to the fresh games:** the 20,000 new races to 3 are dropped, as nothing needs them now, and today's race network with each Tetris past the tenth counted as the tenth (`OLD=1` in `src/races.c`) plays at 30 and 100 too, from empty and careless boards. It needs no training and no more download.
+
 **The marks at 100 change too, for a reason the untrained players showed.** With restarts alone, 9.6% topped out and 2% cost the same number of pieces (1,465 and 1,466). Counted as the networks are trained, with one more race for a top-out, they're 1,605 and about 1,500, and in a match a top-out is worse still. So:
 
 - **Race to 100, from empty: priced pieces** fewer than the best untrained player's by over three errors, and with restarts alone not slower by over two. The same two for careless boards, where priced pieces need only not be behind by over two errors.

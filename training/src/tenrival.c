@@ -11,6 +11,7 @@
      game,player,kind,to come,the claims x 12.25 of 0, 2, 3 and 4 for every board after a landing
    tenrival wild OLD.bin NEW.bin EVERY JUDGES.bin,... PREFIX...  hopeless boards called likely: over every landing on one in EVERY boards, 12 or more to come, where 0, 2, 3 or 4 says 1% or more and ten times what the judges (other networks, both ways, the larger) all say
      prefix,board,to come,piece,the claims x 12.25 of 0, 2, 3 and 4,the judges' largest,the rows as hex. Last: landings looked at
+     WILD=.003,3: from that claim on, and that many times the judges, in place of .01 and 10
    tenrival tries OLD.bin NEW.bin TRIES < LINES                  a line of `wild` comes back with the mean chance x 12.25 and its error over TRIES games each led by A's and by B's favourites
    tenrival says OLD.bin NEW.bin RIVAL PREFIX OUT                as src/tenboth.c's five numbers a board
    tenrival quarrels OLD.bin NEW.bin FIRST GAMES SHARE OUT       hunts with even pieces led by B (even numbers) and A (odd), no search. Where A's and B's favourites differ within the first 45 pieces, and not only as mirror images,
@@ -38,12 +39,12 @@ int main(int argc,char**argv){
    fwrite(v,4,5,o);}
   assert(!fclose(o));return 0;}
  static int all[4]={0,2,3,4};if(getenv("SHOWN"))assert(sscanf(getenv("SHOWN"),"%d,%d,%d,%d",all,all+1,all+2,all+3)==4);
- if(!strcmp(argv[1],"wild")){
+ if(!strcmp(argv[1],"wild")){float wild=.01f,times=10;if(getenv("WILD"))assert(sscanf(getenv("WILD"),"%f,%f",&wild,&times)==2);
   static Net judge[6];static Table judged[6];int judges=0,every=atoi(argv[4]);long looked=0;for(char*s=strtok(argv[5],",");s;s=strtok(0,",")){FILE*f=fopen(s,"rb");assert(f&&fread(judge+judges,sizeof*judge,1,f)==1&&fgetc(f)==EOF);fclose(f);build(judge+judges,judged+judges);judges++;}
   for(int p=6;p<argc;p++){char name[500];snprintf(name,500,"%s.claims",argv[p]);FILE*c=fopen(name,"rb");snprintf(name,500,"%s.boards",argv[p]);FILE*f=fopen(name,"rb");assert(c&&f);float q[3];uint16_t r[20];
    for(long at=0;fread(q,4,3,c)==3&&fread(r,2,20,f)==20;at++){int n=q[0];if(at%every||n<12||n!=q[0])continue;Board x={0},m;for(int y=0;y<20;y++)x.rows[y]=r[y];columns(&x);if(dead(&x,n))continue;
-    for(int k=0;k<7;k++){Board a[MAXC];int z=choices(&x,k,a);for(int i=0;i<z;i++)if(!dead(a+i,n-1)){looked++;float u[4],most=0,top=0;for(int j=0;j<4;j++)top=fmaxf(top,u[j]=ask(all[j],a+i,n-1));if(top<.01f)continue;
-     capped=0;mirror(a+i,&m);for(int j=0;j<judges;j++)most=fmaxf(most,fmaxf(says(a+i,n-1,judge+j,judged+j),says(&m,n-1,judge+j,judged+j)));if(top<10*most)continue;
+    for(int k=0;k<7;k++){Board a[MAXC];int z=choices(&x,k,a);for(int i=0;i<z;i++)if(!dead(a+i,n-1)){looked++;float u[4],most=0,top=0;for(int j=0;j<4;j++)top=fmaxf(top,u[j]=ask(all[j],a+i,n-1));if(top<wild)continue;
+     capped=0;mirror(a+i,&m);for(int j=0;j<judges;j++)most=fmaxf(most,fmaxf(says(a+i,n-1,judge+j,judged+j),says(&m,n-1,judge+j,judged+j)));if(top<times*most)continue;
      printf("%s,%ld,%d,%d",argv[p],at,n-1,k);for(int j=0;j<4;j++)printf(",%.3g",u[j]);printf(",%.3g,",most);for(int y=0;y<20;y++)printf("%03x",a[i].rows[y]);puts("");}}}
    fclose(c);fclose(f);}
   printf("looked,%ld\n",looked);return 0;}

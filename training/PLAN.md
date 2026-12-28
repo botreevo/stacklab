@@ -9422,5 +9422,19 @@ Turbo2, asked by the coordinator. [Two tests of a lessons network in the app's p
 These stand in for marks 1 and 2 of [the pairs' plan](#should-a-lessons-network-take-ten-ending-4s-place-in-the-apps-pair-fixed-28-december-0905-utc-before-any-number-of-a-new-pair), which `ten-candidate-1` missed. I changed them after reading those numbers, with the coordinator's agreement, because the judges may lean to today's pair. Its marks 4 and 5 still stand: not fooled more, and the shown number right.
 
 - **How big:** a pilot of 3,258 quarrels, from hunts 92,800,000 on, looked at for [its errors only](results/tens/app-new/pairs/play-on-pilot-errors.csv). At this size the error of the headline should be 0.004 points a hunt. If all of the 5% shows, the gain is about 0.02.
+- **Read 28 December, 14:28 UTC: all four marks are met, the first by 2.3 errors.** [The result](RESULTS.md#where-the-two-pairs-like-different-landings-the-retaught-networks-make-more-tens).
 - **Time:** about 8 core-hours.
 - [`src/tenpairquarrels.c`](src/tenpairquarrels.c), [`tools/tenpairquarrels.sh`](tools/tenpairquarrels.sh), [`tools/tenpairquarrels.py`](tools/tenpairquarrels.py).
+
+## Is the retaught pair fooled more often than today's? (fixed 28 December, 14:45 UTC, before any count of its test)
+
+Turbo2. The last of [the pairs' marks](#should-a-lessons-network-take-ten-ending-4s-place-in-the-apps-pair-fixed-28-december-0905-utc-before-any-number-of-a-new-pair) for Turbo4's retaught network in `ten-ending-4`'s place, beside `ten-careless-1`. [It has met the others](RESULTS.md#where-the-two-pairs-like-different-landings-the-retaught-networks-make-more-tens).
+
+- **By what the app would show,** each pair with its own curves. Earlier counts went by the networks' claims, but the new network's are divided by 1.65, so equal claims don't mean the same thing.
+- **Hopeless boards called likely:** every landing with 12 or more to come on boards from the test games: strong (one board in 200), untidy (one in 25), lucky (18) and wrecked (28), about 5 million landings. *Called likely:* shown at 1% or more, and at ten times what an unrelated network says (columns 8, as before). Each of those is played on 40 times by each network's small search. *Hopeless:* it makes a tenth of what's shown or less.
+- **Sudden drops:** 9,000 hunts of `tenrival jumps`, from its number 1,010,000: plain ones, ones where the player changes sides, and careless ones. A drop is a move after which a fifth or less is shown, from 0.1% or more.
+- **Marks:** the new pair has no more hopeless ones, all kinds together, and no more drops in any of the three ways of playing, by over two errors.
+- **Wrecked boards** were the third part of that mark. They've been answered: the new pair is truer there by 8 errors, and its favourites make more tens.
+- **Seen so far:** trials on fitting games to test the programs, 47 landings called likely in 159,000, looked at for their errors only. Before the curves were brought in I also saw two counts by claims alone on one in 100 of the untidy test boards, 12 for today's pair and 16 for the new one, not played on.
+- **If it passes,** the pair goes to the coordinator with its curves, and luck's strengths and the small budget table are next. **Time:** about 3 core-hours.
+- [`tools/tenfooled.sh`](tools/tenfooled.sh), [`tools/tenfooled.py`](tools/tenfooled.py), and `WILD` in [`src/tenrival.c`](src/tenrival.c).

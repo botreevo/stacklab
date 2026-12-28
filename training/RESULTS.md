@@ -9695,6 +9695,35 @@ Chance given up a move, on 996 boards from strong play, with the app's next pair
 
 [Everything by range, cell and kind of board](results/tens/app-new/refit-candidate).
 
+#### Where the two pairs like different landings, the retaught network's make more tens
+
+**Turbo4's retaught network in `ten-ending-4`'s place passes the four marks that send it on to the app's other tests. Where its pair and today's like different landings, its landings make more tens: 2.3 errors more over strong, untidy and wrecked boards together, and behind on none.** Turbo2, 28 December, read once at 14:28 UTC by [marks fixed beforehand](PLAN.md#which-pairs-favourite-landings-make-more-tens-played-on-from-boards-where-they-differ-fixed-28-december-1047-utc-before-any-result-but-the-size-of-a-pilots-errors). Both pairs have `ten-careless-1` as the other network. No judge is involved: both landings are played on with the same pieces.
+
+| Hunts from | Places where they differ, played on | Tens from today's landing | From the new one's | Difference | What it adds to a hunt, in points |
+|---|---:|---:|---:|---:|---:|
+| Empty boards | 31,618 | 1.231% | 1.238% | +0.007 ± 0.007 | +0.009 ± 0.010 |
+| Untidy boards | 19,991 | 1.165% | 1.179% | +0.015 ± 0.009 | +0.006 ± 0.004 |
+| Wrecked boards | 18,122 | 1.183% | 1.211% | **+0.028 ± 0.010** | **+0.011 ± 0.004** |
+| **Together** | | | | | **+0.0085 ± 0.0037** |
+
+Played by each pair alone, with no search:
+
+| From | Games each | Today's pair | New pair | Difference |
+|---|---:|---:|---:|---:|
+| Empty board | 40,000 | 0.783% | 0.802% | +0.018 ± 0.008 |
+| Untidy boards | 44,060 | 0.483% | 0.489% | +0.006 ± 0.005 |
+| Wrecked boards | 43,146 | 0.405% | 0.412% | +0.007 ± 0.005 |
+
+- **It's a small gain,** about 1.5% more tens a hunt, and 2.3 errors is no more than the mark asked. It comes from wrecked boards most, and from places with 60 pieces or fewer to come. With more than that there's nothing to see.
+- **The bigger the disagreement, the more often the new pair is right.** Where the two pairs hardly differ (a gap under .05) nothing shows. Where they differ most (over .2) its landing makes 24 to 36% more.
+- **Who plays on matters.** Finished by the new network, its landings gain on all three kinds of boards. Finished by `ten-ending-4`, only on wrecked ones. The average of the two was fixed beforehand.
+- **Wrong calls on the judged boards are level:** +0.01 ± 0.05 and -0.02 ± 0.05 points by the two judges. On wrecked boards both judges say the new pair is worse, by 0.35 ± 0.11, yet there its favourites make the most extra tens when played on. The two don't measure quite the same: a wrong call can be about any landing, and this is only about the favourite.
+- **The chance it shows is right on games not used to fit it:** within 2.5% in every range of pieces to come, and within 5.5% on overhangs, where the only miss of over 5% is 1.3 errors. Range by range that's as close as today's pair gets with curves fitted on the same games, and board by board it's truer on all four kinds of games, by 8 errors or more. The games were played with `ten-candidate-1`, which the new network comes from, so that may lean its way.
+- **`ten-candidate-1`'s pair made more from the empty board,** 0.824% against 0.802%, about 2.9 errors, though its ending is worse. So teaching the ending again may have cost something earlier on. That pair hasn't been played on, as the plan was for one network only.
+- **Still to test:** hopeless boards called likely, and sudden drops.
+
+[By kind, gap and pieces to come](results/tens/app-new/pairs/play-on.csv); no search from [the empty board](results/tens/app-new/pairs/no-search.csv), [untidy](results/tens/app-new/pairs/no-search-untidy.csv) and [wrecked](results/tens/app-new/pairs/no-search-wrecked.csv) boards; [wrong calls](results/tens/app-new/pairs/grades.csv); [the shown chance](results/tens/app-new/pairs/retaught-shown/shown.csv) and [its truth](results/tens/app-new/pairs/retaught-shown/truer.csv).
+
 #### A lessons network in the app's pair: 5% more tens with no search, but no fewer wrong calls, so not yet
 
 **With `ten-candidate-1` in `ten-ending-4`'s place, the app's pair makes 0.824 ± 0.006% perfect tens with no search against 0.784 ± 0.005%, 5.3 errors more. But on the 4,000 judged boards it calls as many landings wrong as today's: 0.03 ± 0.05 and 0.08 ± 0.05 points fewer, by the two judges. By the rule that isn't enough to change the pair.** Turbo2, 28 December, by [marks fixed beforehand](PLAN.md#should-a-lessons-network-take-ten-ending-4s-place-in-the-apps-pair-fixed-28-december-0905-utc-before-any-number-of-a-new-pair). Both pairs have `ten-careless-1` as the other network, and curves fitted on the same games.

@@ -9192,7 +9192,7 @@ The second judge says the same. With over 20 to come, level only leaves the rati
 
 **So one fit, by size, against today's.** It's put forward if it's truer than today's on the test games (mark 4), keeps marks 1 and 3, and its wrong calls on the judged boards aren't more than today's by over two errors at any of the four lines, by both judges. If it fails only the last, I give both sides and the coordinator decides. The other marks are reported as before.
 
-## The ending and the pruner of the new best player (fixed 28 December, 09:05 UTC, before the pruner's check and before any game)
+## The ending and the pruner of the new best player (fixed 28 December, 09:03 UTC, before the pruner's check and before any game)
 
 Turbo4, asked by the coordinator, target A. `ten-candidate-1` came from `ten-ending-4` by lessons from the search, and still uses two things fitted to `ten-ending-4`: the ending it was taught before the lessons, and the pruner. **Do they still fit?** First without games.
 

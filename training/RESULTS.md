@@ -9857,6 +9857,41 @@ Turbo4, 28 December, read once at 23:43 UTC. `ten-columns-1` and `-2`, each besi
 
 Counts: [`fooled-columns.csv`](results/tens/app-new/pairs/fooled-columns.csv).
 
+#### The careless network's lessons make 1.7% more tens where the pairs differ, so one of the two goes on
+
+Turbo2, 28 December, read once at 23:44 UTC by [marks fixed beforehand](PLAN.md#the-searchs-lessons-for-the-careless-network-fixed-28-december-1028-utc-before-any-of-its-training). `ten-careless-1`, one half of the app's pair, learned for five hours from what search works out in half-careless games, twice. Each new network stands beside `ten-ending-4` and is set against today's pair. Where the two pairs like different landings, both are played on.
+
+| Added to a hunt's chance, in points | seed 911 | seed 912 | the two averaged |
+|---|---:|---:|---:|
+| Untidy boards, 24,000 hunts each | +0.0025 ± .0058 | +0.0116 ± .0058 | +0.0071 ± .0041 |
+| Wrecked boards, 24,000 hunts each | +0.0028 ± .0061 | +0.0130 ± .0056 | +0.0079 ± .0042 |
+| **The two together, which decides** | +0.0027 ± .0042 | +0.0123 ± .0040 | **+0.0075 ± .0029** |
+| Empty board, 12,000 hunts each (only reported) | +0.0268 ± .0125 | +0.0030 ± .0123 | +0.0149 ± .0088 |
+
+- **Mark 1 is passed,** by 2.6 errors. Neither kind of board is behind. It's about 1.7% more tens on such boards.
+- **It's a small gain and only just shown.** Seed 911 alone shows nothing on these boards.
+- **Seed 912 goes on,** as the one with more tens there. It was picked for its result, so its own +0.0123 is probably too high.
+- **Mark 4 is passed too:** the error with 9 to come and one Tetris to make is 0.0437, where `ten-careless-1`'s is 0.0441. The same measure gives `ten-ending-4` 0.029 and `ten-candidate-1` 0.094, as Turbo4 found.
+- **Still to come for 912:** tens with no search from the empty board, and whether it's fooled more.
+
+[911](results/tens/app-new/pairs/careless-lessons-911.csv) and [912](results/tens/app-new/pairs/careless-lessons-912.csv), and from the empty board [911](results/tens/app-new/pairs/careless-lessons-911-strong.csv) and [912](results/tens/app-new/pairs/careless-lessons-912-strong.csv).
+
+#### What the pairs with Turbo4's column networks show is true, and truer than today's
+
+Turbo2, 28 December, read once at 23:44 UTC. The same two networks as [below](#turbo4s-two-networks-taught-on-closed-outer-columns-no-longer-overrate-them-in-the-apps-pair), each beside `ten-careless-1` with curves of its own, on the test games: 53,800 games and 2.8 million boards. [Marks](PLAN.md#should-a-lessons-network-take-ten-ending-4s-place-in-the-apps-pair-fixed-28-december-0905-utc-before-any-number-of-a-new-pair) from before.
+
+| Happened over shown | strong | untidy | lucky | wrecked |
+|---|---:|---:|---:|---:|
+| all boards, both pairs | 0.991 ± .005 | 0.987 ± .011 | 1.008 ± .010 | 0.980 ± .012 |
+| overhangs, `ten-columns-1` | 0.989 ± .011 | 0.967 ± .021 | 1.051 ± .042 | 0.995 ± .029 |
+| overhangs, `ten-columns-2` | 0.986 ± .011 | 0.963 ± .021 | 1.047 ± .042 | 0.992 ± .029 |
+
+- **Both pass.** Every range of pieces to come is within 2.5%, where 3% was allowed, and overhangs are within 5% or two errors.
+- **Truer than today's pair on all four kinds,** by 7 errors or more on each. The gain is largest on overhangs.
+- **The two can't be told apart by this.**
+
+[Figures](results/tens/app-new/pairs/columns-shown/).
+
 #### Turbo4's two networks taught on closed outer columns no longer overrate them in the app's pair
 
 Turbo2, 28 December, read once at 23:34 UTC by [a mark fixed beforehand](PLAN.md#are-the-pairs-fooled-by-a-closed-outer-column-fixed-28-december-1836-utc-before-any-count-on-these-boards). `ten-columns-1` and `-2` are `ten-candidate-1` taught on from [played-out results](RESULTS.md#played-out-lessons-teach-the-best-perfect-ten-network-a-little-under-our-mark-for-games-but-they-mend-its-blind-spot), some of them on these boards. Each stands beside `ten-careless-1` in `ten-ending-4`'s place. The boards are [the first count's](#all-three-of-the-apps-pairs-overrate-landings-that-close-the-last-open-outer-column-todays-too).

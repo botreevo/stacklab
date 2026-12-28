@@ -11,6 +11,7 @@ import csv, math, os, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 here = Path(__file__).resolve().parent.parent; work, tag, model = Path(sys.argv[1]).resolve(), sys.argv[2], str(Path(sys.argv[3]).resolve()); parent = len(sys.argv) > 4; work.mkdir(parents=True, exist_ok=True); os.chdir(here)
+RATES = {20: (1e7, 1e8, '-12,-10,-7.5,-4'), 30: (1e6, 3e7, '-11,-9,-7,-4'), 50: (1e4, 1e6, '-8.5,-7,-5.5,-3.5')}  # for RATES=20,30,50 in place of 40 and 60, small networks only
 small, up = os.environ.get('SMALL'), os.environ.get('HIGH')
 flags = ('-DROWF=24 -DCOLF=16 -DHID=64' if small else '-DROWF=36 -DCOLF=24 -DHID=96') + ' -DSTART=-10 -DFAST=1 -mprefer-vector-width=512 -DTETRIS_ONLY=1 -DSWIFT=2 -DPRUNED=1 -DREBORN=1 -DDISCOUNT=.99' + ('7' if up else '') + ('' if parent else ' -DDIAL=64 -DDIAL_LOW=1200*3. -DDIAL_HIGH=1200*6e4' if up else ' -DDIAL=64 -DDIAL_LOW=1200*30. -DDIAL_HIGH=1200*1e8')
 shape = ['WIDTH=16' if small else 'WIDTH=24', 'SPATIAL=1', 'DELTA=2']; build = work / ('build-parent' if parent else 'build-high' if up else 'build-dial')
@@ -18,7 +19,7 @@ subprocess.run(['make', '-s', 'ARCH=native', 'CAP=1', *shape, f'BUILD={build}', 
 def rate(price, pieces):
     out = subprocess.run([build / 'both', 'play', model, repr(price * 1200), '71', str(pieces), '1000000'], capture_output=True, text=True, check=True).stdout
     a, b, c, t = map(int, out.strip().splitlines()[-1].split(',')[6:10]); return 400 * t / (a + 2 * b + 3 * c + 4 * t)
-for want, low, high, levels in ((40, 3e5, 3e7, '-10,-8,-6,-3.5' if small else '-13,-10,-7,-4'), (60, 100, 1e5, None)):
+for want, low, high, levels in ([(int(r), *RATES[int(r)]) for r in os.environ['RATES'].split(',')] if 'RATES' in os.environ else ((40, 3e5, 3e7, '-10,-8,-6,-3.5' if small else '-13,-10,-7,-4'), (60, 100, 1e5, None))):
     if parent and want == 60: break
     if up and want == 40: continue
     for pieces in (250000, 1000000):

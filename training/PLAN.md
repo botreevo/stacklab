@@ -7462,7 +7462,7 @@ Asked by the coordinator, second to perfect tens: it pauses if cores are wanted 
 
 The search test was moved ahead of seed 2's training, being the cheaper of the two and the one that could end it.
 
-**Changed at 20:51 UTC, by the coordinator, before anything below was read:** no seed 2. What an app could take is this one network, which its own games judge; a second seed would only say whether the recipe repeats, so the recipe has one. What's left of the 40 core-hours goes on seed 1, in this order:
+**Changed at 20:49 UTC, by the coordinator, before anything below was read:** no seed 2. What an app could take is this one network, which its own games judge; a second seed would only say whether the recipe repeats, so the recipe has one. What's left of the 40 core-hours goes on seed 1, in this order:
 
 1. 10,000 pieces, and races to 30 and 100, as above. For the wider question only: the app has no 10,000-piece mode.
 2. **A race to ten** with the app's search: 4,000 fresh deals from 10,000,000, beside today's race network on the same ones. The race price times 0.5, 1, 2 or 4, picked on 2,000 other deals with a top-out costing one more race.
@@ -7470,6 +7470,16 @@ The search test was moved ahead of seed 2's training, being the cheaper of the t
 4. **60% with search** against the 10,000-piece dial at the same rate, replay seeds 171 to 174, both with starts picked by how many spells they give and not by any life.
 5. **The rates between:** the rate each of a dozen prices gives with search, which should fall smoothly, and lives without search at 20, 30 and 50%, two seeds each. It falls apart where a life is under half of what a smooth curve through the others says.
 6. **Packed in 16 bits,** with a third output for the Tetrises to come in 100 pieces fitted at 40%, and the share of the 64,000 stored careless moves over each of the app's four grade limits. They stay if each share is within a tenth of `steady40-61-further`'s, as before.
+
+**Read 22:10 UTC, points 1:** level with the 10,000-piece dial in all three, but it tops out more often. Same deals, the app's search, 95% ranges; for each, the price picked on other deals (644 Tetrises for 10,000 pieces, the usual race price for races).
+
+| | This network | The 10,000-piece dial | Difference | Topped out |
+|---|---:|---:|---:|---:|
+| Tetrises in 10,000 pieces, 400 games | 649.1 | 651.0 | -0.3% ± 1.5 | 4.0% against 1.75% |
+| Pieces to 30 Tetrises, a top-out starting the race over, 1,500 races | 439.2 | 439.0 | +1.2 ± 3.5 pieces | 1.5% against 0.9% |
+| Pieces to 100, 1,000 races | 1,471.7 | 1,479.4 | -5.9 ± 8.6 pieces | 1.6% against 0.75% |
+
+The race means are over all of each player's races and the differences over the deals both played. The 10,000 pieces count what was made before a top-out.
 
 - **Judged with the app's search,** the best three one piece ahead, every reply, no pruner. The seed with the longer life at 40% without search is the one judged, and the other is played at 40% only.
   - *Endless at 40%:* replay seeds 171 to 178 against the start's [stored lives](results/app-players/further/lives-new.csv), at a rate within 0.3 of a point. **Under 0.8 of the life is a failure.** 20, 30 and 60% on 171 to 174, 60% against the 10,000-piece player and the others for the record.

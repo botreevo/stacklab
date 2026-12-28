@@ -53,3 +53,6 @@ late50-85 0:g12-4-85,51:taught85
 # Smaller ones, to see what a phone could do with less: one more piece looked at instead of two
 one50 3 1 .50,1,.50,1
 one90 5 1.5 .90,3,.90,1
+# deep80-12-85 with near ties .8 as wide before the last 25 pieces, for ten-candidate-1 (PLAN.md, "The re-match at equal time")
+g9.6-3.2-80 8 2 .80,3,.80,1 .096 .80,2,.80,1,4,.80,1.5 .032 .80,1,.80,1,2,.80,1,4,.80,1.5
+deep80-12-85-t80 0:top12-85,26:g9.6-3.2-80

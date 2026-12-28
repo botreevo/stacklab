@@ -160,6 +160,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 84,000,000 | Turbo7: no-search games of the candidates for the app's networks, to 84,039,999 |
 | 90,000,000 | Kept for the next candidate for best player against `ten-ending-4`, 60,000 whole games each with `deep80-12-85`'s search and `BELIEVE=10`, to 90,059,999. Played and read 28 December: `ten-candidate-1` against `ten-ending-4`. Used |
 | 84,210,000 | Turbo7: 139 landings the app's candidates call likely, 800 games each, to 84,210,138 |
+| 91,000,000 | Turbo2: the re-match at equal time, 60,000 whole games each, to 91,059,999. `ten-ending-4` with `deep80-12-85` first, kept unread, then `ten-candidate-1` with its search trimmed |
 | 94,000,000 | Turbo6: games played on from boards made backwards, to 95,999,999 |
 | 97,000,000 | Turbo3: boards for judging deeper lessons, 8,000 games with the training's search, to 97,007,999 |
 

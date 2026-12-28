@@ -8530,6 +8530,21 @@ Turbo3, asked by the coordinator. Second to target A: it stops if work for that 
 
 **If it goes on,** the route, its marks and cost come here before anything is trained, and go to the coordinator first if it's over about 10 core-hours.
 
+**Read 28 December, 03:57 UTC: it goes on.** [2.80 times (2.25 to 3.50)](RESULTS.md#with-the-apps-own-search-the-large-endless-network-lives-28-times-as-long-as-the-apps).
+
+### Training the app's small endless network on
+
+Fixed 28 December, 03:59 UTC, after 1,000 updates with another seed to time them, and before any of this run.
+
+**The route: the app's network itself, 80,000 more updates, still held at a 40% rate.** It has had 19,500. In the large shape 50,000 to 100,000 updates made [1.28 and 1.57 times the life](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tetris-rate) in two starts. The app needs one rate, so there's no dial to learn or fold in, and the large network's lead at 40% over the long-trained one held at 40% is only 1.16.
+
+- **Training:** [`endless40.sh`](tools/endless40.sh)'s settings on the same shape (16/24/16/64), from the finished network with `RAMP=200`, seed 61, the price starting at its own 915,568,813 points and moving to hold 40%. The rate falls over the last 20,000. One run, only the last network judged.
+- **Price in play:** found by the app's search on 2 million pieces of replay seed 170, to a rate within 0.3 of a point of the present network's 40.4%.
+- **Lives:** the app's search, replay seeds 171 to 178, 2 million pieces each. The present network plays 175 to 178 as well. Read once, when all are played.
+- **Better** if it lives at least 1.2 times as long with the 95% range all above 1. Then the third output is fitted ([`appforecast.py`](tools/appforecast.py)) and it's offered for the app, which is Andrew's to decide. **If not,** the present one stays, and teaching the small shape from the large network is the other route, with marks of its own.
+- **What I expect:** 1.5 times.
+- **Cost:** 9 core-hours to train, about 4 to judge. It stops for target A.
+
 ## Would a deeper lesson teach the perfect-ten network more? (fixed 27 December, 23:33 UTC, before any error was worked out)
 
 Turbo3, asked by the coordinator, target A. Turbo7's lesson values a board by looking one piece further than ordinary training does, and is worth [2.8 ± 0.7% more tens](RESULTS.md#learning-from-the-search-helps-our-best-network-too-28-more-perfect-tens-on-two-new-seeds) from `ten-ending-4`. **Do lessons that reach further teach more, in the same core-hours?**
@@ -9087,3 +9102,28 @@ Turbo2, asked by the coordinator. **Only if Turbo1's comparison on 90,000,000 ma
 The second judge says the same. With over 20 to come, level only leaves the ratios of the networks as they are, whoever the player is, so this decides it without the new games. The errors are by board. [Every line, by pieces to come and on overhangs](results/tens/app-new/grades/today-and-networks.csv). It does miss fewer real mistakes, for more false alarms. Anyone who wants that trade gets it more simply by moving the app's line.
 
 **So one fit, by size, against today's.** It's put forward if it's truer than today's on the test games (mark 4), keeps marks 1 and 3, and its wrong calls on the judged boards aren't more than today's by over two errors at any of the four lines, by both judges. If it fails only the last, I give both sides and the coordinator decides. The other marks are reported as before.
+
+## The re-match at equal time: `ten-candidate-1` with its search trimmed (fixed 28 December, 03:43 UTC, before any of its games)
+
+Turbo2, asked by the coordinator, target A. On 90,000,000 the candidate made [2.1 ± 0.5% more tens than `ten-ending-4`, but took 1.10 times as long a move](RESULTS.md#a-lessons-network-against-our-best-21-more-perfect-tens-on-fresh-deals-but-10-slower-so-not-a-new-best-yet). **Is it still ahead when a move takes it no longer?**
+
+**Why it was slower:** as Turbo1 guessed, it rates landings closer together, so more of them go to the deeper looks. In the first 20 pieces 3.10 landings a move get the second look, against 2.66 for `ten-ending-4`, and 1.40 against 1.15 the third. In the last 25 pieces the two take the same time.
+
+**So the trim narrows what counts as a near tie, before the last 25 pieces only.** Nothing else changes. Chosen by time and by boards looked at, on 1,000 development games from 56,000,000, the players by turns on every core. No score was looked at.
+
+| Near ties | Time a move, over `ten-ending-4`'s | Boards looked at | Second look, first 20 pieces | Third |
+|---|---:|---:|---:|---:|
+| `ten-ending-4` as it is | 1 | 1 | 2.66 | 1.15 |
+| Candidate, as wide | 1.082 ± 0.011 | 1.124 | 3.10 | 1.40 |
+| Candidate, .9 as wide | 1.030 ± 0.009 | 1.050 | 2.90 | 1.29 |
+| **Candidate, .8 as wide** | **0.953 ± 0.009** | **0.975** | **2.68** | **1.16** |
+| Candidate, .7 as wide | 0.882 ± 0.009 | 0.895 | 2.45 | 1.02 |
+
+.8 is the widest of the three that takes no longer than `ten-ending-4`, and it sends about as many landings deeper. It's `deep80-12-85-t80` in [`tools/tentime.txt`](tools/tentime.txt). [All the times](results/tens/rematch/times.csv); the candidate as wide was timed in a round of its own.
+
+- **Games:** 60,000 deals a side, 91,000,000 to 91,059,999, never used. `ten-ending-4` with `deep80-12-85`, the candidate with `deep80-12-85-t80`. Both `BELIEVE=10 FLOOR=1e-6 SCRATCH=columns PRUNE=8,.85` and the pruner `ten-ending-4-by-chance-1`, as on 90,000,000. `ten-ending-4`'s side is played first and stored unread, as another network may be tried against it.
+- **Read once, when both sides are all in:** tens with the luck of the deals taken out, paired by deal, by the same reader as 90,000,000.
+- **It's a new best if it's over three errors ahead.** The time is settled above. Two to three errors ahead stays open, and less isn't a new best.
+- **The games on 90,000,000 aren't pooled with these,** as the candidate had a wider search there. They're quoted beside the result.
+- **What I expect:** 1.5 to 2% more tens. The trim should cost 0.1 to 0.3%. The error is near 0.007 points, so three errors is about 1.6%: rather better than even odds.
+- **If a second network is tried against the same side,** that's a second try with the same luck on one side. It gets marks of its own before its games.

@@ -65,3 +65,6 @@ deep80-12-85-t70 0:top12-85,26:g8.4-2.8-80
 deep80-12-85-t60 0:top12-85,26:g7.2-2.4-80
 deep80-12-85-t50 0:top12-85,26:g6-2-80
 deep80-12-85-t40 0:top12-85,26:g4.8-1.6-80
+# .76 as wide, for ten-candidate-1 with its ending taught again (PLAN.md, "The ending and the pruner of the new best player")
+g9.12-3.04-80 8 2 .80,3,.80,1 .0912 .80,2,.80,1,4,.80,1.5 .0304 .80,1,.80,1,2,.80,1,4,.80,1.5
+deep80-12-85-t76 0:top12-85,26:g9.12-3.04-80

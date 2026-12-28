@@ -9343,7 +9343,22 @@ Turbo4, asked by the coordinator, target A. `ten-candidate-1` came from `ten-end
 
 **Read 14:53 UTC, once: [it passes and is the new best player](RESULTS.md#the-new-best-perfect-ten-player-looks-up-its-last-tetris-07-more-tens-for-nothing).** +0.0093 ± 0.0011 points (one standard error), 8.7 errors, 0.7% more tens; with no luck taken out +0.0076 ± 0.0016.
 
+## Mending the app's pair with played-out lessons (step 1 fixed 28 December, 23:03 UTC, before any count of a new pair)
+
+Turbo4, asked by the coordinator. [Played-out lessons on filled outer columns](RESULTS.md#played-out-lessons-teach-the-best-perfect-ten-network-a-little-under-our-mark-for-games-but-they-mend-its-blind-spot) mended `ten-candidate-1` there. The app's pair, `ten-ending-4` and `ten-careless-1`, has the same fault, and other boards it's fooled by. Can such lessons mend those too?
+
+**Step 1: are `ten-columns-1` and `-2`, each beside `ten-careless-1`, already good enough?** I expect not. `ten-candidate-1`'s pair called 386 hopeless boards likely against today's 254, and nothing in the column lessons was about those.
+
+- **The fooled test,** as [Turbo2 ran it](#is-the-retaught-pair-fooled-more-often-than-todays-fixed-28-december-1445-utc-before-any-count-of-its-test): the same boards, hunts and unrelated network, each new pair with curves of its own, its network's claims divided by 1.65. Turbo2 fits the curves and counts the closed columns.
+- **The same two players judge** as for `ten-candidate-1`, `ten-ending-4` and `ten-candidate-1`, 40 games each. So a board already played on there keeps its result, and only new ones are played.
+- **Marks:** no more hopeless boards called likely than today's pair, all kinds together, and no more sudden drops in any of the three ways of playing, by over two errors.
+- **The drops** come from hunts each pair leads itself, which Turbo2 has found isn't quite fair. I give those as before, and go by its count on the same moves where there is one.
+- **What it decides:** if a pair meets both marks, it goes on to the pair's other tests. If not, the first half is taught from `ten-ending-4`, unless a new pair is within two errors of today's on the hopeless boards.
+- **Time:** about 2 core-hours. Step 2's marks are fixed after this is read and before any lesson that counts.
+
 ## Can `ten-candidate-1` learn better values from played-out results? On paper first (fixed 28 December, 18:34 UTC, before any of these sums)
+
+**Read on 28 December: [no games, and closed for tens](RESULTS.md#played-out-lessons-teach-the-best-perfect-ten-network-a-little-under-our-mark-for-games-but-they-mend-its-blind-spot).** The best pair learned 12.5% where 13.3% was the mark. With the column's lessons at a tenth, the blind spot is mended on boards as they are, and the ordinary choices still improve.
 
 Turbo4, asked by the coordinator. In [the last study](RESULTS.md#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them) I guessed that better values would have to come from played-out results. This asks whether that could give about 1% more tens for 30 core-hours. **If the sums say no, nothing is trained.**
 
@@ -9411,6 +9426,8 @@ A lesson's playout goes *H* pieces by the network alone, luck out, and ends in t
 - **If A fails too,** the column isn't the reason, and played-out lessons of this kind don't better this network's ordinary choices. Then it's closed.
 - **Cost:** about 4.5 core-hours, 17 in all by then of the 30. Read about 23:00 UTC.
 - **What I expect:** A learns 5 to 15%, B a little less, so more likely than not no games.
+
+**Read 28 December, 22:53 UTC: both pairs miss the mark, so it's closed for tens.** A learned 12.4 ± 0.5 and 12.6 ± 0.6%, B 9.4 ± 0.9 and 9.4 ± 1.0% (± one standard error), and B has the column's gaps at 83%. *My reading for "if A fails" above was wrong:* A failed the mark, but it learned where the first four lost ground, so the column's lessons were the reason.
 
 ## Where does the new best perfect-ten player still lose the most tens? (fixed 28 December, 15:11 UTC, before any board that counts; 80 were judged to try the program and size it)
 
@@ -9630,6 +9647,9 @@ Turbo2, asked by the coordinator. Turbo4 found that [`ten-candidate-1` badly ove
 - **`ten-candidate-1`'s pair is plainly fooled, and out,** if over all kinds it has at least twice as many of them as today's, by over two errors, and they're worth less than half of what's shown, by over two errors. The retaught pair is read the same way, though it's out already.
 - **Seen so far:** trials on the fitting games, 30 boards played on, to size it. **Time:** about 2 core-hours.
 - **Read, 28 December, 18:45 UTC: [`ten-candidate-1`'s pair isn't out by this, but all three pairs have the fault](RESULTS.md#all-three-of-the-apps-pairs-overrate-landings-that-close-the-last-open-outer-column-todays-too).**
+- **Two more networks, fixed 22:55 UTC, before any count with them:** Turbo4's `ten-columns-1` and `-2`, `ten-candidate-1` taught on from played-out results with some of these boards among them. Each takes `ten-ending-4`'s place beside `ten-careless-1`, claims divided by 1.65, with curves of its own from the same fitting games. The same boards and count, beside today's pair and `ten-candidate-1`'s, with 25 plays each as before.
+  - **Mended** if, where the pair's best landing is shown at 0.1% or more (all kinds together), it has under half as many as `ten-candidate-1`'s pair, by over two errors. That part of the count was only looked at afterwards the first time, but it's the one hopeless boards don't swamp.
+  - Passing only sends a network on to the pairs' other tests: tens where the pairs differ, truth, hopeless boards, drops. If both pass, Turbo4 or a rule fixed beforehand picks one.
 - [`tools/tenblocked.sh`](tools/tenblocked.sh), [`tools/tenblocked.py`](tools/tenblocked.py), `blocked` in [`src/tenrival.c`](src/tenrival.c).
 
 ## How much further can exact endings go? (fixed 28 December, 17:03 UTC, before any scored game with either change)
@@ -9689,6 +9709,29 @@ A game takes about 700 ms. At 12 to come none of the searches changed the sum. C
 - **Without taking the luck out** *kept* is +0.006 ± 0.003 and *counted* +0.002 ± 0.008. *Counted* plays 2,047 games differently, *kept* 307.
 - **The time was taken twice.** By turns on 1,600 whole games from 56,001,000 it was 1.01 ± 0.04 and 1.09 ± 0.06, too rough to go by. So I took 1,600 more from 56,003,000 move by move: before 12 to come all three do the same work, and only the rest is set against each other. That leaves 45, 55 and 130 ms a game for the last 12 pieces, beside about 590 before.
 - **The fresh match** of *kept* on 96,000,000 started at 19:39 UTC. Forked traces are the same as whole ones too, on 50 deals.
+
+## Search early in a hunt, on a phone: truer chances and hints? (fixed 28 December, 22:51 UTC, before any count on the test games)
+
+Asked by the coordinator. The app looks one piece ahead only from 20 to come. Before that it shows what the pair (`ten-ending-4` and `ten-careless-1`) says at once, and so [shows a landing that closes the last open outer column at 1.15% beside a best of 1.35%, when it makes 0.2%](RESULTS.md#all-three-of-the-apps-pairs-overrate-landings-that-close-the-last-open-outer-column-todays-too). Would one piece of search from 99 down to 21 to come mend that, at a cost a phone can bear? Research only.
+
+- **Searched:** the mean over the next piece's best landing, by the same pair, every landing, no pruner. That's what the app shows from 20 down.
+- **What the app would do.** The chance shown for a board, and for the landing a person makes, is always the searched one. The *best* landing, for hints and grades, is the best searched one among the K that the pair likes best at once: K of 2, 3, 5 or all. Limits are counted in landings and boards, never in time.
+- **A curve of its own:** Turbo2's advice, as searched numbers aren't on the scale of the ones at once. Fitted as the app's are, on the fitting games, 21 or more to come. The one at once is refitted on the same boards too, so that a gain can't come from fresh fitting.
+
+**Four tests, on the test games.** K = 3 is the one judged, the others are for the cost. *Now* is what the app shows today.
+
+1. **Closed columns:** Turbo2's boards and count, 86 or more to come, a closing landing shown at 80% or more of the best. Judged where the best is shown at 0.1% or more, since nearly all the others are lost whatever is done. *Better* if there are under half as many as now, by over two errors. Up to 100 a kind for each way of showing are played on, both landings, 25 times each by `ten-ending-4` and `ten-candidate-1`.
+2. **Hopeless boards called likely:** Turbo2's fooled test, the same boards, with 21 or more to come: shown at 1% or more and ten times what an unrelated network says, and made a tenth of that or less in 40 games each by the same two players. *Not worse* if no more, by two errors. **Sudden drops:** the same 9,000 hunts, led without search, both ways asked about the same moves. Counted for each kind of hunt, and 100 that only one way has, for each way, played on to see whether the board really fell that far.
+3. **How true:** the score used for the app's curves, by kind of board, against now. *Better* if truer on strong boards by over two errors, and not behind on untidy, lucky or wrecked ones by over two.
+4. **Tens made when the hints are followed:** 8,000 hunts from 110,000,000 by the hints alone, with none, 2, 3 and 5 landings searched above 20 to come, and 2,000 with all. From 20 down all are as the app is now. Luck out. *Better* if more by over two errors.
+
+**Settled at 22:54 UTC on Turbo2's advice, before any count on the test games.** Test 1 looks at one strong board in 10, not in 50, as today's pair had only 62 such places over all kinds. It also needs the best landings to be worth as much of what's shown as now, to within two errors, so that showing everything lower doesn't pass. Test 2 plays on every board that either way flags, and scores both on them all. It can be passed by showing less, so it counts only together with 3. Test 4 has an error of about 0.017 points on 0.8% a side, so it sees a gain or a harm of 6% or more, and rules out no smaller one.
+
+**It's worth offering to Andrew** if 1 and 3 are better and 2 isn't worse. Test 4 is reported beside it. The cheapest K that's within two errors of K = 5 on 1 and 4 is the one I'd suggest.
+
+- **Cost:** boards asked about a move, typical and most. The phone's time is an estimate: 21.7 µs a board for the pair without SIMD, from [the search timed on a server about as fast as a Pixel 8 Pro](RESULTS.md#looking-one-piece-further-nearly-halves-the-wrong-mistake-warnings), and six times that for an old phone. No phone is timed.
+- **Seen so far, on the fitting games only:** searched is truer by 0.115 ± 0.013, 0.16 ± 0.05 and 0.17 ± 0.04 on strong, untidy and lucky boards. On 26,250 strong places five closing landings are shown at 80% now and none with K of 2 or more. On untidy ones it doesn't fall (67 now, 84 to 91), without curves and mostly where next to nothing is left, which is why test 1 is judged from 0.1% up. In 400 hunts each, 0.76 ± 0.10%, 0.82 ± 0.08% and 0.70 ± 0.05% for none, 2 and 5: too few to say anything. A landing takes about 146 boards to search.
+- **Time:** about 8 core-hours, 15 at most. [`src/tenearly.c`](src/tenearly.c), [`tools/tenearly.sh`](tools/tenearly.sh), [`tools/tenearly.py`](tools/tenearly.py).
 
 **Read 28 December, 22:47 UTC, once: *kept* is the new best player.** +0.0054 ± 0.0010 points, 5.3 errors, on 60,000 fresh deals, at 1.016 ± 0.002 times the time a move. [The result](RESULTS.md#the-new-best-perfect-ten-player-searches-to-the-end-04-more-tens-in-about-the-same-time).
 

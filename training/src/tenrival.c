@@ -29,6 +29,9 @@
 #define INSIDE
 #include "tenpick.c"
 #undef main
+#ifdef INSIDE_EARLY // included by src/tenearly.c
+#define main tenrivalMain
+#endif
 static float ask(int w,const Board*b,int n){
  if(dead(b,n))return 0;if(!w){capped=0;return says(b,n,net,tab);}
  capped=1;Board m;mirror(b,&m);if(w==1)return fmaxf(says(b,n,net+1,tab+1),says(&m,n,net+1,tab+1));if(w==2)return sided(b,&m,n,net+1,tab+1);if(w==3)return sided(b,&m,n,net,tab);

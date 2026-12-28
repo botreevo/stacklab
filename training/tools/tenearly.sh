@@ -1,14 +1,21 @@
 #!/bin/bash
-# The search's lessons almost from the start (PLAN.md, "The search's lessons from 12,000 updates on"): one core a run, as tools/tenseek.sh with KINDS=lesson, but each from its own network and to a number of updates.
-#   tools/tenearly.sh OUT UPDATES SEED:START.bin...     START has its well on the right (tools/tenturn.py IN OUT same). In legs of 1,000 updates with the state kept: run it again to go on. A file OUT/stop-SEED or OUT/stop ends runs after their leg
-set -e; mkdir -p $1; export O=$(realpath $1) U=$2 LEG=${LEG:-1000}; shift 2; T="$*"; for t in $T; do [ -s ${t#*:} ] || { echo no ${t#*:}; exit 1; }; done; A=$(for t in $T; do echo ${t%%:*} $(realpath ${t#*:}); done)
-cd "$(dirname "$0")/.."; export TEN_TABLE=$PWD/build/table10.bin PRUNER_NET=$PWD/models/pruner/ten-ending-4-by-chance-1.net OMP_NUM_THREADS=1 BELIEVE=10 RAMP=200 TENSEARCH_AS="3 1 .5,1,.5,1"
-F="-std=gnu11 -O3 -march=native -mprefer-vector-width=512 -fopenmp-simd -Isrc -DWIDTH=16 -DCAP=100 -DROLL=0 -DSLIDING=0 -DDECAY=0 -DBANDROWS=5 -DSPATIAL=1 -DDELTA=2 -DEXPECT=1 -DAVERAGE=1000 -DSURVIVAL=0 -DTEN=1 -DTENQUIT=0 -DRESTART=2 -DTRACE=.5f -DRATE=.001f -DFAST=1 -DSWIFT=1"
-[ -x $O/lesson ] || gcc $F -DTENSEARCH=1 -DTENLESSON=1 src/pool.c -lm -o $O/lesson
-one(){ d=$O/$1; mkdir -p $d/last-state; cd $d; exec 9>lock; flock -n 9 || { echo $1 is running already; exit 1; }
- while :; do at=0; [ ! -s last-state/at ] || { at=$(cat last-state/at); cp last-state/state.bin last-state/training.csv .; }
-  [ $at -lt $U ] && [ ! -e $O/stop ] && [ ! -e $O/stop-$1 ] || break
-  if [ $at = 0 ]; then FROM=$2 $O/lesson $1 $LEG >> out 2>&1 || exit 1; else $O/lesson --resume state.bin $((at+LEG)) >> out 2>&1 || exit 1; fi
-  cp state.bin last-state/state.new; cp training.csv last-state/training.new; mv last-state/state.new last-state/state.bin; mv last-state/training.new last-state/training.csv; echo $((at+LEG)) > last-state/at.new; mv last-state/at.new last-state/at; done
- echo "$1 at $at, $(tail -1 training.csv | cut -d, -f2) s, $(date -u +%H:%M)"; }; export -f one
-echo "$A" | xargs -P4 -L1 bash -c 'one $0 $1'
+# Would one piece of search early in a hunt make the app's chance of a perfect ten truer? (PLAN.md, "Search early in a hunt, on a phone")
+#   A=net B=net [JUDGE=net TWO=net] tools/tenearly.sh OUT FIT TESTS CORES
+# A, B: the app's pair, turned with the well on the right and the clock of 340 (tools/tenturn.py). JUDGE: the fooled test's unrelated network. TWO: the second player for play-outs, A is the first. FIT and TESTS: folders of the boards tools/tenrefit.sh makes (r/). curves.json and .slope are in TESTS' parent. Finished parts are kept
+set -e; mkdir -p $1/{fit,test,land,hunts,wild,jumps,play}; export O=$(cd $1 && pwd) FIT=$(realpath $2) Z=$(realpath $3) K=$4 A B JUDGE TWO; cd "$(dirname "$0")/.."; export TEN_TABLE=${TEN_TABLE:-$PWD/build/table10.bin}
+F="-std=gnu11 -O3 -march=native -mprefer-vector-width=512 -fopenmp-simd -Isrc -DDECAY=0 -DBANDROWS=5 -DWIDTH=16 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -DFAST=1 -DCAP=100 -DCLOCK=340 -DTEN=1"; G="$F -DSPREAD=1 -DKNOWNI=1 -DEVENLY=1 -DCACHES=3 -DPRUNER=1 -DSWIFT=1"
+[ -x $O/tentime ] || { gcc -w $F -DCACHES=2 -DSURVIVAL=0 -DRESTART=2 -DEXPECT=1 src/tenrival.c -lm -o $O/tenrival; gcc -w $F -DCACHES=2 -DSURVIVAL=0 -DRESTART=2 -DEXPECT=1 src/tenearly.c -lm -o $O/tenearly; gcc -w $G src/tenspots.c -lm -o $O/tenspots; gcc -w $G src/tentime.c -lm -o $O/tentime; }
+export MARGIN=1 REPLIES=3 BELIEVE=10 FLOOR=1e-6 PRUNER_NET=$PWD/models/pruner/ten-ending-4-by-chance-1.net PRUNE=8,.50 ONE="5 1.5" SHAPE1=.50,3,.50,1 TWOAT=.025 SHAPE2=.50,3,.50,1,3,.50,1
+put(){ o=$1; shift; [ -s $o ] || { "$@" > $o.t && mv $o.t $o; }; }; ahead(){ [ -s $1.ahead ] || { $O/tenearly ahead $A $B $3 21 $1.t $2 && mv $1.t $1.ahead; }; }
+play(){ o=$O/play/$1-$2-$3; [ -s $o.csv ] || { l=$O/$1.txt; n=$(wc -l < $l); m=$((n-$3)); [ $2 = E ] && x=$A || x=$TWO; TWO=$TWOAT SEED=$4 FROM=$O/$1.spots EACH=$5 $O/tentime $3 $((m<20?m:20)) $x > $o.t && mv $o.t $o.csv; }; }; export -f put ahead play
+go(){ xargs -P$K -L1 bash -c '$0 "$@" || exit 255'; }
+every(){ case $1 in test64*|fit56*) echo $2;; *) echo $3;; esac; }
+case ${STEP:-1} in
+1) { for f in $FIT/*.claims; do b=$(basename $f .claims); echo ahead $O/fit/$b $FIT/$b $(every $b 8 2); done; for f in $Z/*.claims; do b=$(basename $f .claims); echo ahead $O/test/$b $Z/$b $(every $b 8 2); done
+  for f in $Z/test64-*.claims; do b=$(basename $f .claims); echo put $O/land/strong-$b $O/tenearly landings $A $B 10 86 $Z/$b; done; echo put $O/land/untidy-0 $O/tenearly landings $A $B 1 86 $Z/test-0; echo put $O/land/wrecked-0 $O/tenearly landings $A $B 5 86 $Z/wrecks-0
+  for i in $(seq 0 500 7500); do for k in 0 3 2 5; do echo put $O/hunts/$k-$i $O/tenearly hunts $A $B $k $((110000000+i)) 500; done; done; for i in $(seq 0 125 1875); do echo put $O/hunts/99-$i $O/tenearly hunts $A $B 99 $((110000000+i)) 125; done; } | go;;
+2) { for x in strong=200:test64- untidy=25:test-0 lucky=18:ltest-0 wrecked=28:wrecks-0; do v=${x#*=}; for f in $Z/${v#*:}*.claims; do b=$(basename $f .claims); echo put $O/wild/${x%%=*}-$b $O/tenearly wild $A $B ${v%%:*} $JUDGE .002 $Z/$b; done; done
+  for i in $(seq 0 750 8250); do echo put $O/jumps/$i env ROWS=1 $O/tenrival jumps $A $B $((1010000+i)) 750; done; } | go
+  python3 tools/tenearly.py moves $O; for i in 0 1 2 3; do echo ahead $O/jumps/part$i $O/jumps/part$i 1; done | go;;
+3) for w in land wild drops; do [ $w = land ] && s=97000000000 e=25; [ $w = wild ] && s=95000000000 e=40; [ $w = drops ] && s=96000000000 e=40; [ -s $O/$w.spots ] || $O/tenspots $A 0 $O/$w.spots < $O/$w.txt; for x in E C; do for i in $(seq 0 20 $(($(wc -l < $O/$w.txt)-1))); do echo play $w $x $i $s $e; done; done; done | go;;
+esac; echo "STEP ${STEP:-1} $(date -u +%T)"

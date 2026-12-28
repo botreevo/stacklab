@@ -68,3 +68,6 @@ deep80-12-85-t40 0:top12-85,26:g4.8-1.6-80
 # .76 as wide, for ten-candidate-1 with its ending taught again (PLAN.md, "The ending and the pruner of the new best player")
 g9.12-3.04-80 8 2 .80,3,.80,1 .0912 .80,2,.80,1,4,.80,1.5 .0304 .80,1,.80,1,2,.80,1,4,.80,1.5
 deep80-12-85-t76 0:top12-85,26:g9.12-3.04-80
+# top12-85 with .95 of the pruner's odds and up to 6 replies kept, and that with more landings and wider near ties, for the last 12 pieces, with LASTDEEP=1 (PLAN.md, "How much further can exact endings go?")
+keep95 12 3 .95,6,.95,2 .30 .95,4,.95,1.5,6,.95,2 .06 .95,3,.95,1.5,4,.95,1.5,6,.95,2
+all95 16 4 .95,6,.95,2 1.0 .95,4,.95,1.5,6,.95,2 .40 .95,3,.95,1.5,4,.95,1.5,6,.95,2

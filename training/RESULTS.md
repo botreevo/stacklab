@@ -9553,6 +9553,51 @@ The ordinary pair had all five core-hours: 1.275 ± 0.008%.
 
 [The figures](results/tens/seek/from-ten-ending-4.csv), [the empty board by update](results/tens/seek/from-ten-ending-4-empty-board.csv). To train one: `tools/tenturn.py models/hundred/ten-ending-4.bin START same`, then `KINDS=lesson` [`tools/tenseek.sh`](tools/tenseek.sh) `OUT START 5`. Networks, states and games are in the shared store as `turbo1/tens-lessons-from-ten-ending-4-*.tgz`.
 
+#### Where the new best perfect-ten player still loses its tens: no one part of the game, and a wider search wouldn't find them
+
+28 December, Turbo4. **The losses are small mistakes spread over the whole game, and they come from the network's values. A much wider search with the same network isn't shown to pick better. On the way I found a blind spot: the network badly overrates some boards with a block in the right-hand column. Today's player never goes there.** [The plan and its marks](PLAN.md#where-does-the-new-best-perfect-ten-player-still-lose-the-most-tens-fixed-28-december-1511-utc-before-any-board-that-counts-80-were-judged-to-try-the-program-and-size-it) came first, but its main figure broke, so part of this was worked out after seeing the results. I say which.
+
+1,402 boards from the player's own games, read once. On the 848 with a choice, every good landing was played on 1,600 times by the network alone, until the end could be counted exactly.
+
+| Pieces to come | Boards | Lost there, first model (± SE) | Lost there, second model (± SE) | Shown outright (± SE) | A much wider search would gain (± SE) |
+|---|---:|---:|---:|---:|---:|
+| 86 to 100 | 279 | 10.7 ± 3.2% | 12.4 ± 3.1% | -0.1 ± 2.1% | -0.2 ± 0.2% |
+| 66 to 85 | 280 | 7.6 ± 5.5% | 8.7 ± 3.3% | 3.5 ± 2.4% | 0.5 ± 0.4% |
+| 46 to 65 | 281 | 5.3 ± 2.2% | 3.0 ± 1.3% | -1.6 ± 1.8% | 0.1 ± 0.1% |
+| 26 to 45 | 281 | 11.5 ± 4.5% | 2.1 ± 0.7% | -2.6 ± 1.1% | 0.0 ± 0.0% |
+| 13 to 25 | 281 | 8.7 ± 1.9% | 4.2 ± 1.5% | 3.1 ± 1.6% | 1.0 ± 1.0% |
+| **All** | **1,402** | **44 ± 8%** | **30 ± 5%** | **2 ± 4%** | **1.4 ± 1.2%** |
+
+All are % of the player's tens, ± one standard error. The table leaves out four landings that put a block in the right-hand column (below).
+
+- **No stretch stands out** by the mark fixed beforehand: over two errors above the others, a move. The first 15 moves come nearest, at 1.9 errors by the figure as it was fixed and 1.0 without the four landings. The second model has them at 2.7, but it reads high just there, so I don't count that.
+- **How much is lost in all, I can't say closely.** The models say 30 to 44%, but the picks that could be checked outright gained only 2 ± 4%. In made-up results with the real noise, a true loss of about 21% showed about 6% that way, and one of about 75% showed 47%. So I'd trust the lower end more, and wouldn't plan on any of these totals.
+- **More search isn't the way.** The much wider search gains 1.4 ± 1.2% in all, and the player's own search has already brought most of what search can: the network alone would lose 20 ± 4% in the last stretch only, and 52 ± 8% over all five added up.
+- **Nor is the older network's opinion:** `ten-ending-4`'s picks do 2 ± 2% worse.
+
+**The blind spot.** The network keeps the right-hand column open for its long bars. Four of the landings judged left a block there. A look ahead rated them at 84 to 91% of today's landing. Played on they were worth 5 to 13% of it. I then looked for more, on boards with 86 or more to come, taking those where such a landing is rated at 80% or more of the network's best:
+
+| Network | How often | It says | Played on | Worth, of what it says (95%) | Its best landing, the same way |
+|---|---:|---:|---:|---:|---:|
+| `ten-candidate-1` | 1 board in 9 | 0.069% | 0.004% | **6% (5 to 7)** | 75% (71 to 78) |
+| The same, [its ending taught again](PLAN.md#the-ending-and-the-pruner-of-the-new-best-player-fixed-28-december-0903-utc-before-the-pruners-check-and-before-any-game) (40 boards) | 1 board in 9 | 0.069% | 0.004% | 5% (4 to 7) | 77% (72 to 81) |
+| `ten-ending-4` | 1 board in 67 | 0.035% | 0.007% | 19% (15 to 24) | 134% (126 to 142) |
+
+- **It costs today's player nothing that I can see:** not one of the 14,000 boards I had from its games has a block in that column.
+- **It can cost a wider search.** The much wider search took one of the four, and that one board turns its total from +1.4 ± 1.2% into -9 ± 9%.
+- **It matters for showing chances in the app,** where people build boards this player never would. `ten-candidate-1` does it far more often than `ten-ending-4`. My guess is that it learned from games that never go there, so nothing corrected it. I haven't tested that.
+- **Played on by the network alone,** which may be poor at such boards. A player that moved its long bars elsewhere could do better.
+
+**What I'd do next:** put boards with a block in that column, with their true results, into the next training, and check for this before any wider search or any use in the app. I don't expect more tens for today's player from it. For more tens I'd look to better values, learned from played-out results and not from this network's own search, as more of the same search has nothing left to teach here.
+
+**What went wrong with the plan's figure:**
+- *It came out at 76 ± 16%, which can't be right.* The model takes errors to be as likely up as down, so three landings that were far *worse* than they looked were read as tens lost. In made-up results where one landing in twenty is worthless, it says 35 to 144% a stretch where the truth is 1 to 2%.
+- *So I added, afterwards:* the same figure without right-hand-column landings (dropped by that rule, not by how they scored; none was today's pick), and a second model that lets errors lean one way. On made-up errors that go both ways both find the truth. The second reads 1 to 4 points a stretch high when the errors are small, most in the first 15 moves.
+- *Two boards where no playout made ten* first gave no figure at all. They count as nothing lost.
+- *The first count of the blind spot was wrong and isn't used:* it played the last pieces by the network, whose values there are poor, and gave even the best landings a tenth of their worth. It now plays as the judge does.
+
+Counts: [every landing judged](results/tens/lost/landings.csv.gz) · [as fixed](results/tens/lost/stretches.csv) · [without the right-hand column](results/tens/lost/stretches-no-right.csv) · [second model](results/tens/lost/lopsided.csv) · [the blind spot](results/tens/lost/right-column.csv). Programs: [`tenlost.c`](src/tenlost.c), [`tenlost.py`](tools/tenlost.py), [`tenlost2.py`](tools/tenlost2.py), [`tenlostsim.py`](tools/tenlostsim.py), [`tenrightplay.c`](tools/tenrightplay.c). Cost: 3 hours on four cores, about 12.5 core-hours in all.
+
 #### The new best perfect-ten player looks up its last Tetris: 0.7% more tens for nothing
 
 28 December, Turbo4, with Turbo3's cores. **Confirmed: `ten-candidate-1` makes 0.7 ± 0.2% (95%) more perfect tens when boards with one Tetris to make are looked up from 10 pieces to come, not 8.** It takes no longer. [The plan and its marks](PLAN.md#the-ending-and-the-pruner-of-the-new-best-player-fixed-28-december-0903-utc-before-the-pruners-check-and-before-any-game) came first.
@@ -9720,6 +9765,72 @@ Chance given up a move, on 996 boards from strong play, with the app's next pair
 - **With 9 and 10 pieces to come** today's curves show about 1.3% too little on strong boards (7.05% where 7.14% happened, and 3.99% where 4.04% did). The new ones are within 0.8%. A small thing, and the app isn't touched by `ten-candidate-1`'s own poor values there, as it doesn't use that network.
 
 [Everything by range, cell and kind of board](results/tens/app-new/refit-candidate).
+
+#### In the app's pair the retaught network and `ten-candidate-1` make as many tens as each other
+
+Turbo2, 28 December. [Fresh games with no search](PLAN.md#the-retaught-network-or-ten-candidate-1-in-the-apps-pair-fixed-28-december-1452-utc-before-any-of-its-games), each network paired with `ten-careless-1`, the same deals for both, luck out, read once.
+
+| Perfect tens | games each | with `ten-candidate-1` | with the retaught network | retaught less candidate |
+|---|---|---|---|---|
+| Empty board | 120,000 | 0.810% | 0.804% | −0.006 ± .004 |
+| Untidy | 49,085 | 0.494% | 0.492% | −0.003 ± .004 |
+| Wrecked | 43,146 | 0.415% | 0.416% | +0.001 ± .004 |
+| **Average of the three** | | | | **−0.0024 ± .0023** |
+
+That's 1.1 errors, so by the rule fixed beforehand the retaught one is preferred, as its values near the end are right. The 0.022 lead `ten-candidate-1` had in earlier games was mostly luck. It doesn't put the retaught pair in the app: [that one is fooled too often](#the-retaught-pair-is-fooled-more-often-than-todays-so-it-doesnt-go-in-the-app-yet).
+
+Counts: [`retaught-or-candidate.csv`](results/tens/app-new/pairs/retaught-or-candidate.csv).
+
+#### All three of the app's pairs overrate landings that close the last open outer column, today's too
+
+Turbo2, 28 December. Turbo4 found that [`ten-candidate-1` badly overrates a block in the column it keeps for its long bars](#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them). The app turns boards so that an open outer column is the one asked about, so I counted landings that close the last open one. [The plan](PLAN.md#are-the-pairs-fooled-by-a-closed-outer-column-fixed-28-december-1836-utc-before-any-count-on-these-boards), read once.
+
+**By the rule fixed beforehand `ten-candidate-1`'s pair isn't out:** it needed twice as many as today's, and has fewer. **But every pair has the fault.** On strong boards such a landing is shown at about 85% of the best one, and makes about a fifth of what's shown.
+
+| 86 or more to come | today's pair | retaught | `ten-candidate-1` |
+|---|---|---|---|
+| Board and piece where it's shown at 80% of the best or more, all | 3.66 ± .15% | 3.06 ± .13% | 3.01 ± .13% |
+| strong | 0.075 ± .011% | 0.113 ± .013% | 0.121 ± .014% |
+| untidy | 0.55 ± .22% | 0.29 ± .16% | 0.29 ± .16% |
+| wrecked | 10.4 ± .4% | 8.7 ± .4% | 8.6 ± .4% |
+| On strong boards it shows | 1.15% | 1.15% | 1.15% |
+| and makes | 0.18% | 0.22% | 0.25% |
+| Worth of what's shown, all | **17 ± 2%** | **20 ± 2%** | **22 ± 2%** |
+| The best landing's worth, on the same boards | 94 ± 2% | 93 ± 2% | 95 ± 2% |
+
+- **The rule was swamped by lost boards.** Nearly all the wrecked ones have a chance near nothing whatever is done, so it doesn't matter there. Looked at afterwards, where the best landing is shown at 0.1% or more there are 62 for today's pair, 99 for the retaught and 107 for `ten-candidate-1`. The new ones do have more where it counts, but still not twice as many.
+- **It's far rarer than the 1 board in 9** Turbo4 found for `ten-candidate-1` alone. Turning the board, and `ten-careless-1`'s half of the average, may be why. I haven't taken them apart.
+- **What a person would see:** early on a good board, about one place in 1,000, the app calls a landing nearly as good as the best when it throws away most of the chance. The fooled test's count of hopeless boards misses these, as it starts at a tenth of what's shown.
+- **Both halves of the pair do it, the first one worst** (looked at afterwards, on the places played on where the best landing is shown at 0.1% or more). They're really worth 15 to 20% of the best landing. `ten-ending-4` alone says 86%, the retaught network 97%, `ten-candidate-1` 98%, and `ten-careless-1` 68 to 72%. If the first half were right and `ten-careless-1` stayed as it is, the pair would say about 37%: still too much, but no longer nearly as good as the best.
+- **No search stands in the way.** This early the app shows what the two networks say, so these counts are what it would show. It looks a piece ahead only from 20 to come.
+- **Played on by players that keep that column open themselves,** so one that built its Tetrises elsewhere could make more of them.
+
+Counts: [`closed-column.csv`](results/tens/app-new/pairs/closed-column.csv).
+
+#### The retaught pair is fooled more often than today's, so it doesn't go in the app yet
+
+Turbo2, 28 December. Turbo4's retaught network had passed every other mark for `ten-ending-4`'s place in the app's pair. This was [the last one](PLAN.md#is-the-retaught-pair-fooled-more-often-than-todays-fixed-28-december-1445-utc-before-any-count-of-its-test), read once, and it fails.
+
+| | landings or moves | today's pair | retaught pair | difference |
+|---|---|---|---|---|
+| **Hopeless boards called likely,** all kinds | 5.8 million | 252 | **404** | +152 ± 15 |
+| strong | 1.50 million | 38 | 62 | +24 ± 7 |
+| untidy | 1.41 million | 59 | 91 | +32 ± 6 |
+| lucky | 1.43 million | 110 | 180 | +70 ± 10 |
+| wrecked | 1.45 million | 45 | 71 | +26 ± 6 |
+| **Sudden drops,** plain play | 131,000 | 0.013% | 0.022% | +0.009 ± .005 |
+| player changes sides | 128,000 | 0.159% | 0.134% | −0.025 ± .016 |
+| careless play | 114,000 | 0.442% | **0.673%** | +0.231 ± .033 |
+
+- **The marks** were no more hopeless ones, all kinds together, and no more drops in any way of playing, by over two errors. The hopeless ones are over by 10 errors and careless play's drops by 7.
+- **It's still rare:** about 70 landings in a million, against 43.
+- **The claims are small.** Counting only hopeless ones shown at 2% or more it's 74 against 29, at 3% or more 14 against 7, and neither pair has one at 5%.
+- **Mostly the same boards, shown higher.** 245 of today's pair's 252 are among the retaught pair's 404. In the ones I looked at that only the retaught pair was counted for, today's pair showed a little under the 1% where counting starts. So this looks like a network that says more about boards it was already wrong about, not a new kind of mistake.
+- **Who plays them on doesn't matter much:** 439 against 279 when only `ten-ending-4` plays them, 372 against 233 when only the retaught network does.
+- **Careless play's drops could be partly right,** as a careless move can really ruin a board, and a pair that sees it sooner drops sooner. I haven't tested that.
+- **What it leaves:** the retaught pair makes about 1.5% more tens where the two disagree and its shown chances are truer on the whole, but it's wrong a little more often on hopeless boards. The mark was fixed beforehand, so the app keeps today's pair for now. Everything below the first bullet was looked at afterwards.
+
+Counts: [`fooled.csv`](results/tens/app-new/pairs/fooled.csv), and every board played on: [`fooled-boards.csv`](results/tens/app-new/pairs/fooled-boards.csv).
 
 #### Where the two pairs like different landings, the retaught network's make more tens
 

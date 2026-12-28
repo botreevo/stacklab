@@ -9319,7 +9319,66 @@ Turbo4, asked by the coordinator, target A. `ten-candidate-1` came from `ten-end
 
 **Read 14:53 UTC, once: [it passes and is the new best player](RESULTS.md#the-new-best-perfect-ten-player-looks-up-its-last-tetris-07-more-tens-for-nothing).** +0.0093 ± 0.0011 points (one standard error), 8.7 errors, 0.7% more tens; with no luck taken out +0.0076 ± 0.0016.
 
+## Can `ten-candidate-1` learn better values from played-out results? On paper first (fixed 28 December, 18:34 UTC, before any of these sums)
+
+Turbo4, asked by the coordinator. In [the last study](RESULTS.md#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them) I guessed that better values would have to come from played-out results. This asks whether that could give about 1% more tens for 30 core-hours. **If the sums say no, nothing is trained.**
+
+- **Already known:** [the same kind of lesson](RESULTS.md#the-same-boards-taught-by-playouts-clearly-better-values-but-no-more-perfect-tens-that-we-can-see) taught `d1` 17% of what the playouts would correct, and gave 0.7 ± 0.7% more tens with search. At 340 pieces [all 781,118 labels](RESULTS.md#can-a-network-learn-what-the-playouts-know-a-sixth-of-it-and-slowly) taught a sixth, and doubling them added little.
+- **The sums,** on the 1,402 judged boards, right-hand column left out: the player's errors between good landings, by stretch, with the playouts' own noise taken off. Then a pupil that knows a share *f* of the errors' variance chooses again, and its choices are valued by the true worth.
+- **The errors' size isn't settled,** as the models say 30 to 44% lost and the picks checked outright 2 ± 4%. So the errors are tried at 0, a quarter, a half, three quarters and all of their fitted size, each weighed by how well it agrees with the picks checked outright.
+- **f is a sixth,** the most any such lesson here has taught. A third is given beside it, for information.
+- **It goes on** if the weighed gain at a sixth is 1% or more. Otherwise it stops.
+- **What games could show:** two seeds on 20,000 development deals have an error of about 0.6% of the tens, so 1.2% is the least that would show.
+- **The 1,402 boards count as development boards from here on.**
+- **What I expect:** 0.5 to 2%, so it could go either way.
+
+**Worked out 28 December, 18:35 UTC: it goes on, on about 1.8%, not the 5.1% the sums above gave.** [As fixed](results/tens/teach/paper-as-fixed.csv), [as corrected](results/tens/teach/paper.csv).
+
+- **The sums as fixed had a flaw.** A pupil that learned nothing "gained" 4.3%, as they trusted a shallow look over the player's own deeper search, which had already turned those landings down. Now no landing is thought better than today's until something is learned, and learning nothing gives nothing.
+- **At a sixth of the errors' variance: 1.8%, weighed.** By the errors' size: 0 at none, 0.7% at a quarter, 1.9% at a half, 4.6% at three quarters, 9.2% at the full fitted size, which the picks checked outright rule out. At a third learned: 3.6%.
+- **I expect less than that,** as `d1` learned the same share and gained 0.7 ± 0.7%. And 1.2% is the least that 20,000 development deals would show with two seeds, so a true gain near 1% would probably be left undecided.
+
+### The pilot: how long should a playout run? (fixed 28 December, 18:36 UTC, before any of its playouts)
+
+A lesson's playout goes *H* pieces by the network alone, luck out, and ends in the network's own value. The old lessons used 6. A longer one is nearer the truth but noisier and slower.
+
+- **Boards:** the 846 judged ones with a choice, right-hand column left out, all their landings. **H is 6, 12, 20 or 30,** each landing 64 times in 8 groups, on other pieces than the judge's, the same for all of a board's landings.
+- **What's read:** for each H, the squared error of the gaps between landings against the 1,600 playouts, by products of separate groups so that no noise is in it; how much of the look's own error it takes off, *S*; the noise of one playout, *N*; and its time, *c*.
+- **The rule:** the lessons cost what 8 playouts a landing cost. The H with the largest S² / (c (S + N/8)) is used, which is how fast lessons bring certainty for the time spent. If none takes off anything by over two errors, it stops there.
+- **The right-hand column is apart:** those landings play to 30 pieces whatever wins, as their claims take 15 to fall.
+- **What I expect:** 12.
+
+**Added 18:37 UTC, asked by the coordinator, with the pilot running and nothing of it read:**
+
+- **The pilot stops it** if the best H takes off less than a sixth of the look's squared error. That is the most a pupil could learn from such lessons, and it will learn only part of it.
+- **The fits can stop it too.** What a pupil learned on boards kept out, times what the lessons take off, is its share of the errors' variance. The sums put a sixth at 1.8% more tens, so 1% needs about a tenth. If the two seeds' mean is under a tenth, no games are played.
+- **Games:** 20,000 development deals, today's best search at equal time, luck out, the mean of two seeds less `ten-candidate-1`. Over two errors ahead: I ask for fresh deals. Between one and two: more development games, up to 60,000 in all, within the 30 core-hours, and then it's over two errors or closed. Under one: closed.
+- **At 60,000 the error is about 0.35% of the tens,** so a true 1% would then show about four times in five.
+
+**The pilot, read 18:43 UTC: six pieces, and it goes on.** They take 5.3 ± 0.5 off the look's squared error of 7.1 (squared % of the board's chance), 75%. The noise of a playout grows from 62 at 6 pieces to thousands at 12 and more, from a few wild ones, so nothing longer comes near by the rule. [All of it](results/tens/teach/horizon.csv). It isn't mere scale: with each stretch's slope taken out first, 6 pieces still take off 75 ± 5%.
+
+### The lessons, the fits and the games (fixed 28 December, 18:49 UTC, after trials on 1,250 games and before any lesson that counts)
+
+- **Boards:** the best player's own 60,000 games from 92,000,000, replayed. That match was read before, and those deals won't be used to compare players again. Each board with 14 or more to come is drawn by its chance, with a random piece: about 750,000 with a choice. Landings within 15% of the best by the look, each played 8 times for 6 pieces, luck out.
+- **The right-hand column:** where the network gives a landing that leaves a block there half its best or more, that landing is a lesson too, about 7 boards in 100. It's played 8 times for 30 pieces **with the luck left in,** as in the trial that has less than half the noise there. In the trial the look gave those 0.81 of their board's mean, the playouts 0.10.
+- **The fit:** [`fitted/tenleaffit.c`](fitted/tenleaffit.c) from `ten-candidate-1`, its own usual settings, 16 boards a step, once through. Two rates, .0008 and .0004, two seeds each. Lots 56 to 59 of the 60 are kept out. The rate with the higher mean share of the ordinary boards' gaps learned there is used, both seeds.
+- **First judge, the boards kept out:** that share times .75 has to be a tenth or more, so 13.3% learned. Otherwise no games.
+- **Second, the right-hand column:** [`tools/tenrightplay.c`](tools/tenrightplay.c) as it was run for `ten-candidate-1`. Cured if such landings rated at 80% of the best or more are at most a fifth as common. It doesn't stop the games.
+- **Third, the games,** as marked above, on the 20,000 deals from 50,000,000, against `ten-candidate-1` with `TABLE=10`, the same search for all. If a pupil takes over 3% more time a move, its search is trimmed by time alone, as in [the re-match](#the-re-match-at-equal-time-ten-candidate-1-with-its-search-trimmed-fixed-28-december-0343-utc-before-any-of-its-games).
+- **Costs, about:** lessons 5 core-hours, fits 6, first games 4, more games 10. The fits should be done by about 21:45 UTC.
+- **What I expect:** 15% learned, the column cured, and 0 to 2% more tens, more likely than not under two errors.
+
+**Added 18:52 UTC, asked by the coordinator after [Turbo2's count](RESULTS.md#all-three-of-the-apps-pairs-overrate-landings-that-close-the-last-open-outer-column-todays-too), before any lesson set was finished or any fit:**
+
+- **A second set of lessons:** boards with 86 or more to come from the same games, where a landing that closes the last open outer column has half the best's claim or more. Once as they are and **once mirrored.** About 40,000 positions, else like the right-hand-column ones: 8 times 30 pieces, the luck left in.
+  *Settled after a trial on 1,000 games:* on mirrored boards the network's claims jump so much that labels with the luck taken out came to 147 times the board's mean. There the other landings play 12 pieces, with the luck left in as well.
+- **Why mirrored too:** the main set only has the player's own way round. Of its boards with 86 or more to come, mirrored, `ten-candidate-1` still gives two in three over half their chance, and on 9% it has the fault.
+- **Kept back:** lots 56 to 59 of these as well, and all of the player's games from 98,000,000. On those I give, for `ten-candidate-1` and each pupil and for both ways round, how often such a landing is rated at 80% of the best or more, and what it's worth of what the network says. The same boards for all, by [`tools/tenrightplay.c`](tools/tenrightplay.c).
+- **It doesn't stop the games,** like the other check of the column.
+
 ## Where does the new best perfect-ten player still lose the most tens? (fixed 28 December, 15:11 UTC, before any board that counts; 80 were judged to try the program and size it)
+
+**Read on 28 December: [no stretch stands out, and a wider search isn't shown to help](RESULTS.md#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them).** The model's figure below broke on a few landings that were far worse than they looked. Those showed a blind spot for boards with a block in the right-hand column.
 
 Turbo4, asked by the coordinator. [Turbo8's answer for the player of 25 December](RESULTS.md#where-todays-perfect-ten-player-loses-its-tens-many-small-mistakes-mostly-from-the-networks-values) was many small mistakes, 5 to 15% of all tens, mostly from the network's values, and no stretch stood out. That was at 1.10%. The player now makes 1.37%, with another network, pruner and search. Where is the most left, and is it more search or better values that would bring it?
 
@@ -9436,6 +9495,14 @@ Turbo2, asked by the coordinator. The app goes by two networks, averaged: `ten-e
 
 **What I expect:** 3 to 5% more tens with no search as part of the pair, and a gain on untidy boards that's about as large. For wrecks I'd give it rather better than even odds.
 
+**How they're judged (fixed 28 December, 18:42 UTC, after the training and before any result of either network):** training ended at 18:15 UTC, 24,000 updates each. The other network in the pair is still `ten-ending-4`, as [the retaught one failed its last test](RESULTS.md#the-retaught-pair-is-fooled-more-often-than-todays-so-it-doesnt-go-in-the-app-yet).
+
+- **The networks** are each run's last, claims divided by 1.65 like the other lessons networks', so none reaches the cap.
+- **Played on,** each seed's pair against today's: 24,000 hunts from untidy boards and 24,000 from wrecked ones, then 12,000 from the empty board. That's half the size of the retaught pair's test for each seed, so as large for both together. Seed 911's are 99,000,000, 99,100,000 and 99,200,000 on, seed 912's 99,300,000, 99,400,000 and 99,500,000 on.
+- **The players** for each landing are the two networks that differ, `ten-careless-1` and the seed's own, averaged.
+- **Mark 1** is read on untidy and wrecked boards with the same number of hunts of each. The strong ones are only reported.
+- **If mark 1 fails, that's the end of it:** the later marks aren't played.
+
 ## Which pair's favourite landings make more tens, played on from boards where they differ? (fixed 28 December, 10:47 UTC, before any result but the size of a pilot's errors)
 
 Turbo2, asked by the coordinator. [Two tests of a lessons network in the app's pair disagree](RESULTS.md#a-lessons-network-in-the-apps-pair-5-more-tens-with-no-search-but-no-fewer-wrong-calls-so-not-yet): 5% more tens with no search, but as many wrong calls by two judges who may share today's pair's mistakes. This one has no judge. Where the two pairs like different landings, both are played on with the same pieces, and what counts is the tens they make.
@@ -9473,6 +9540,8 @@ Turbo2. The last of [the pairs' marks](#should-a-lessons-network-take-ten-ending
 - **If it passes,** the pair goes to the coordinator with its curves, and luck's strengths and the small budget table are next. **Time:** about 3 core-hours.
 - [`tools/tenfooled.sh`](tools/tenfooled.sh), [`tools/tenfooled.py`](tools/tenfooled.py), and `WILD` in [`src/tenrival.c`](src/tenrival.c).
 
+- **Read, 28 December, 17:06 UTC: [it fails](RESULTS.md#the-retaught-pair-is-fooled-more-often-than-todays-so-it-doesnt-go-in-the-app-yet).** 404 hopeless ones against 252, and more drops in careless play.
+
 ## The retaught network or `ten-candidate-1` in the app's pair? (fixed 28 December, 14:52 UTC, before any of its games)
 
 Turbo2, asked by the coordinator. [The retaught pair](RESULTS.md#where-the-two-pairs-like-different-landings-the-retaught-networks-make-more-tens) goes on to the app's tests, but the pair with `ten-candidate-1`, the network it was taught on from, made more tens with no search from the empty board: 0.824% against 0.802%, by 3.0 errors. Those games were read for another question, so fresh ones decide.
@@ -9482,3 +9551,77 @@ Turbo2, asked by the coordinator. [The retaught pair](RESULTS.md#where-the-two-p
 - **What decides** is the average of the three differences, each kind counting the same. Over two errors either way, that pair is the better. Within two errors, it's the retaught one, as its values with 9 and 10 to come are right and it has passed more tests.
 - **If `ten-candidate-1` wins,** it still has to pass [the test the retaught pair is in now](#is-the-retaught-pair-fooled-more-often-than-todays-fixed-28-december-1445-utc-before-any-count-of-its-test) before I'd recommend it.
 - **What I expect:** a smaller gap than 0.022, as it was noticed because it was large. The error of the average should be about 0.003. **Time:** about 5 core-hours, beside the training.
+
+- **Read, 28 December, 20:00 UTC: [within two errors, so the retaught one](RESULTS.md#in-the-apps-pair-the-retaught-network-and-ten-candidate-1-make-as-many-tens-as-each-other).**
+- **Added 17:10 UTC, before any of these games were read or any count for `ten-candidate-1`:** the retaught pair has now failed the fooled test, so winning here can't put it in the app. `ten-candidate-1`'s pair takes the same test next, whichever wins: same boards, same hunts, same marks against today's pair, with `ten-ending-4` and `ten-candidate-1` playing the boards on. If it fails too, the app keeps today's pair, unless [the search's lessons for `ten-careless-1`](#the-searchs-lessons-for-the-careless-network-fixed-28-december-1028-utc-before-any-of-its-training) change the other half. **Time:** about 4 core-hours.
+
+## Are the pairs fooled by a closed outer column? (fixed 28 December, 18:36 UTC, before any count on these boards)
+
+Turbo2, asked by the coordinator. Turbo4 found that [`ten-candidate-1` badly overrates landings that leave a block in the right-hand column](RESULTS.md#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them), where it drops its long bars. This asks whether the app's pairs are fooled that way too, beside the fooled test's marks and not in place of them.
+
+- **What's counted isn't quite Turbo4's.** The app turns every board so that the lower outer column is on the right. A block there does no harm while the other outer column is empty. So I count landings that close the *last* open one: an outer column was empty before, and neither is after.
+- **Three pairs,** each with `ten-careless-1`: today's `ten-ending-4`, the retaught network, `ten-candidate-1`. Each with its own curves, by what the app would show.
+- **Boards** with 86 or more to come from the test games, each with all seven pieces: strong (one in 50), untidy (all) and wrecked (one in 5). *Counted:* the best landing that closes the column is shown at 80% or more of the pair's best one.
+- **Played on:** up to 100 of those for each pair and kind, one a game, and the pair's best landing on the same board. 25 times each by `ten-ending-4` and by `ten-candidate-1`, both with a small search, luck out. *Worth* is what it makes over what's shown.
+- **`ten-candidate-1`'s pair is plainly fooled, and out,** if over all kinds it has at least twice as many of them as today's, by over two errors, and they're worth less than half of what's shown, by over two errors. The retaught pair is read the same way, though it's out already.
+- **Seen so far:** trials on the fitting games, 30 boards played on, to size it. **Time:** about 2 core-hours.
+- **Read, 28 December, 18:45 UTC: [`ten-candidate-1`'s pair isn't out by this, but all three pairs have the fault](RESULTS.md#all-three-of-the-apps-pairs-overrate-landings-that-close-the-last-open-outer-column-todays-too).**
+- [`tools/tenblocked.sh`](tools/tenblocked.sh), [`tools/tenblocked.py`](tools/tenblocked.py), `blocked` in [`src/tenrival.c`](src/tenrival.c).
+
+## How much further can exact endings go? (fixed 28 December, 17:03 UTC, before any scored game with either change)
+
+Turbo3, asked by the coordinator. The best player (`ten-candidate-1`, `deep80-12-85-t80`, one-Tetris boards looked up from 10 to come) counts the ending out where it can. Where it can't, a landing is only as good as its search.
+
+**One Tetris to make is finished.** A board with n pieces and m Tetrises to come has 40m − 4n filled cells, so with one to make there is nothing beyond 10. What's left is two or more to make.
+
+**On paper.** I counted out every landing at positions from the player's own 8,000 games (50,000,000 on), and added up what its landings give up. ± one standard error:
+
+| To come after the landing | Exact landings would add, of all tens | Boards a count, with two to make | Seconds a count | Positions a game |
+|---:|---:|---:|---:|---:|
+| 8 | 0.04 ± 0.02% | 34,000 | 0.2 | 0.01 |
+| 9 | **0.49 ± 0.07%** | 48,000 | 0.3 | 0.10 |
+| 10 | 0.32 ± 0.08% | 350,000 | 3 | 0.25 |
+| 11 | 0.44 ± 0.17% | 2.7 million | 31 | 0.22 |
+| 12 | 0.7 ± 0.4% | 19 million | 230 | 0.23 |
+
+- **Not measured:** 13 to come, which would be about 30 minutes a count. The row for 12 is 56 of about 100 positions, because the job ran out of time, and the unfinished ones may be the larger ones. A few positions with a landing that leaves four to make are left out.
+- **A whole table for two to make is out of reach.** It has 415,306 boards at 4 to come and grows about 40 times a layer.
+- **At 9 to come the loss is mostly an old search.** With 10 pieces or fewer left, what couldn't be counted went to `tenplay.c`'s older search, not the setting's own.
+
+**What wins it back,** on the same positions, so the best of these is a little flattered:
+
+| Search for the last 12 pieces | At 8 | 9 | 10 | 11 | All | Time a game |
+|---|---:|---:|---:|---:|---:|---:|
+| The setting's own, `top12-85` | 0.03 | 0.26 | 0 | 0 | 0.29% | +1 ms |
+| `keep95`: .95 of the pruner's odds and 6 replies | 0.04 | 0.37 | 0.06 | 0.15 | **0.61%** | about +13 ms |
+| `all95`: more landings and wider near ties too | 0.04 | 0.41 | 0.16 | 0.15 | 0.75% | about +50 ms |
+| `all95`, and counted out up to 9 to come | 0.04 | 0.49 | 0.16 | 0.15 | **0.83%** | about +80 ms |
+
+A game takes about 700 ms. At 12 to come none of the searches changed the sum. Counting at 10 would add another 0.16% for about as much time again as the whole game.
+
+**The games.** Two players, each against the stored games of the best player with its table: *kept* (`SPLIT=0:keep95,13:top12-85,26:g9.6-3.2-80 LASTDEEP=1`) and *counted* (the same with `all95`, and `COUNTMOST=3000000`). 20,000 deals from 50,000,000, luck out by `tensturdypair.py`, read once when both are in.
+
+- **Marks:** a player passes if it's over two errors ahead. If both pass, *counted* goes on only if it's over one error ahead of *kept*. Otherwise *kept* does, being cheaper. One goes on, to fresh deals from the coordinator.
+- **What I expect:** *kept* +0.008 points and *counted* +0.011, with errors near 0.002. The first 8,000 deals are where the settings were picked, so I'll also give the other 12,000 alone.
+- **Time a move** is reported beside it. In 500 trial games from 56,000,000, read for time only, a game took 0.58 s and 0.65 s against 0.55 s, partly from different games being played.
+- **Checked:** without the new options the program repeats 250 stored games exactly.
+- [`src/tenedge.c`](src/tenedge.c), [`tools/tenedge.sh`](tools/tenedge.sh), [`tools/tenedge.py`](tools/tenedge.py), [figures](results/tens/edge/on-paper.txt), [counts](results/tens/edge/counts.csv).
+
+**If one passes: the fresh match (fixed 28 December, 17:28 UTC, before either player's games were read).** The coordinator gave 96,000,000 to 96,059,999. The player that goes on meets the best player with its table on 60,000 whole games each, luck out by `tensturdypair.py`, read once when all are in.
+
+- **New best** if it's over three errors ahead **and** its time a move is within 1.05 of today's best, known to about 0.02 and timed by turns on the same deals.
+- **If *counted* earns its place on tens but is slower than that, *kept* goes on instead,** and I give both figures.
+- **Forked where they can first differ,** at 12 pieces to come: the first part of each game is played once (`TWINSPLIT` in `src/tentime.c`). On 500 deals from 56,000,000 both players' forked games were the same as whole ones, to every figure kept.
+
+**Read 28 December, 19:08 UTC, once: both pass, and *kept* goes on because *counted* is too slow.** ± one standard error, 20,000 deals from 50,000,000 ([figures](results/tens/edge/development.txt), [times](results/tens/edge/time.txt)):
+
+| | Perfect tens | Over today's best | On the 12,000 deals not used to pick settings | Time a move, over today's best |
+|---|---:|---:|---:|---:|
+| Today's best, with its table | 1.374 ± 0.009% | | | 1 |
+| *Kept* | 1.380 ± 0.009% | **+0.006 ± 0.002, 3.5 errors** | +0.005 ± 0.002 | **1.016 ± 0.002** |
+| *Counted* | 1.384 ± 0.008% | +0.010 ± 0.003, 3.0 errors | +0.010 ± 0.004 | 1.135 ± 0.009 |
+
+- ***Counted* is 1.06 errors ahead of *kept*** (+0.003 ± 0.003), just over what it needed, but 1.05 was the most a move could take.
+- **Without taking the luck out** *kept* is +0.006 ± 0.003 and *counted* +0.002 ± 0.008. *Counted* plays 2,047 games differently, *kept* 307.
+- **The time was taken twice.** By turns on 1,600 whole games from 56,001,000 it was 1.01 ± 0.04 and 1.09 ± 0.06, too rough to go by. So I took 1,600 more from 56,003,000 move by move: before 12 to come all three do the same work, and only the rest is set against each other. That leaves 45, 55 and 130 ms a game for the last 12 pieces, beside about 590 before.
+- **The fresh match** of *kept* on 96,000,000 started at 19:39 UTC. Forked traces are the same as whole ones too, on 50 deals.

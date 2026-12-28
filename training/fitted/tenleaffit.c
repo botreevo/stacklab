@@ -3,7 +3,7 @@
    The search averages chances, so in the log of the chance a board counts by its share p of its landing's value, and a landing is off by the sum of p x its boards' errors.
    Loss of a landing: LEAF x sum of p x error^2 + GROUP x (the landing's error)^2 + GAP x (that less its position's mean)^2. Positions count by their weight. HOLD x the square of what other replies on the same boards move, less the mean move of the taught ones.
    PLAYS=1: each file has a .plays beside it, and playouts take the labels' place. The gaps between rivals' searched values, as shares of the position's mean by IN.bin, move to the playouts': GAP x (a landing's value less its playouts', less that of its position's mean)^2.
-   They enter linearly, so their noise is averaged. LEAF then holds the taught boards near their old values and GROUP the position's mean. The gaps printed are the share learned of what the playouts would correct, their own noise taken out by their halves.
+   They enter linearly, so their noise is averaged. LEAF then holds the taught boards near their old values and GROUP the position's mean. The gaps printed are the share learned of what the playouts would correct, their own noise taken out by their halves, and apart for positions with a landing marked in its first leaf's unused (the right-hand column, src/tenleaves.c).
    CUT (.2): one landing's pull is cut there.
    OLD=file: values in the lessons are that network's, when IN.bin is another one to start from.
    RATE is the highest learning rate, PER positions a step. Every EVERY steps it prints the share of the correction learned, over boards, landings and gaps between rivals. SAVE=1 writes OUT.bin.STEP then too. */
@@ -38,10 +38,10 @@ int main(int argc,char**argv){
  for(long step=0;step<=steps;step++){
   if(step%every==0||step==steps){
    double e=0,z=0,ez=0,zz=0,eg=0,zg=0,drift=0;
-   if(plays){double was=0,is=0,noise=0,var=0,level=0,sw=0;for(long v=0;v<check.n;v++){Landing*l=check.at[v];int m=l->many;double w=l->weight,S=scale(l),V[5],O[5],a=0,b=0,h=0;float(*y)[2]=check.plays[v];
+   if(plays)for(int kind=0;kind<2;kind++){double was=0,is=0,noise=0,var=0,level=0,sw=0;for(long v=0;v<check.n;v++){Landing*l=check.at[v];int m=l->many,marked=0;for(int i=0;i<m;i++)marked|=l[i].leaf[0].unused;if(marked!=kind)continue;double w=l->weight,S=scale(l),V[5],O[5],a=0,b=0,h=0;float(*y)[2]=check.plays[v];
      for(int i=0;i<m;i++){V[i]=O[i]=0;for(int j=0;j<49;j++){Leaf*x=l[i].leaf+j;O[i]+=x->own/49;if(x->left<=0||x->own<=0){V[i]+=x->own/49;continue;}Cache c;Board q=boardAt(x);V[i]+=x->own/49*exp(low(forward(&q,&s.net,&online,&c))-asLog(x->own));}double t=(y[i][0]+y[i][1])/2;V[i]=(V[i]-t)/S;O[i]=(O[i]-t)/S;a+=V[i]/m;b+=O[i]/m;h+=(y[i][0]-y[i][1])/2/S/m;}
      double d=0;for(int i=0;i<m;i++){is+=w*pow(V[i]-a,2);was+=w*pow(O[i]-b,2);noise+=w*pow((y[i][0]-y[i][1])/2/S-h,2);d+=pow(V[i]-a,2)-pow(O[i]-b,2);}var+=w*w*d*d;level+=w*(a-b);sw+=w;}
-    printf("step %ld gaps %.1f%% +- %.1f, level %+.2f%%, fit %.4f %.0fs\n",step,100*(was-is)/(was-noise),100*sqrt(var)/(was-noise),100*level/sw,seen?sqrt(fit/seen):0,now()-begun);
+    if(sw>0)printf("step %ld%s gaps %.1f%% +- %.1f, level %+.2f%%, fit %.4f %.0fs\n",step,kind?" right-hand column":"",100*(was-is)/(was-noise),100*sqrt(var)/(was-noise),100*level/sw,seen?sqrt(fit/seen):0,now()-begun);
    }else{for(long v=0;v<check.n;v++){Landing*l=check.at[v];double w=l->weight,r[5],t[5],mr=0,mt=0;int m=l->many;
     for(int i=0;i<m;i++){float p[49];sharesOf(l+i,p);r[i]=t[i]=0;for(int j=0;j<49;j++){Leaf*x=l[i].leaf+j;if(x->left<=0||p[j]<=0)continue;Cache c;Board b=boardAt(x);double want=asLog(x->label)-asLog(x->own),d=low(forward(&b,&s.net,&online,&c))-asLog(x->label);e+=w*p[j]*d*d;z+=w*p[j]*want*want;r[i]+=p[j]*d;t[i]+=p[j]*want;}
      ez+=w*r[i]*r[i];zz+=w*t[i]*t[i];drift+=w*(r[i]+t[i])/m;mr+=r[i]/m;mt+=t[i]/m;}

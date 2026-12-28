@@ -1,0 +1,35 @@
+w8.csv played     lost 0.035 +- 0.019% of all tens  
+w8.csv top12-85   lost 0.010 +- 0.010% of all tens  6.1 ms/position 0.01 positions/game, gain 0.026 +- 0.016
+w8.csv near60     lost 0.010 +- 0.010% of all tens  8.2 ms/position 0.01 positions/game, gain 0.026 +- 0.016
+w8.csv near60-20  lost 0.010 +- 0.010% of all tens  14.6 ms/position 0.01 positions/game, gain 0.026 +- 0.016
+w8.csv near99-40  lost 0.010 +- 0.010% of all tens  23.7 ms/position 0.01 positions/game, gain 0.026 +- 0.016
+w8.csv keep95     lost 0.000 +- 0.000% of all tens  18.4 ms/position 0.01 positions/game, gain 0.035 +- 0.019
+w8.csv all95      lost 0.000 +- 0.000% of all tens  57.7 ms/position 0.01 positions/game, gain 0.035 +- 0.019
+w9.csv played     lost 0.490 +- 0.071% of all tens  
+w9.csv top12-85   lost 0.231 +- 0.051% of all tens  8.6 ms/position 0.10 positions/game, gain 0.259 +- 0.071
+w9.csv near60     lost 0.210 +- 0.046% of all tens  10.4 ms/position 0.10 positions/game, gain 0.280 +- 0.074
+w9.csv near60-20  lost 0.205 +- 0.046% of all tens  17.5 ms/position 0.10 positions/game, gain 0.285 +- 0.074
+w9.csv near99-40  lost 0.196 +- 0.045% of all tens  32.6 ms/position 0.10 positions/game, gain 0.295 +- 0.074
+w9.csv keep95     lost 0.124 +- 0.031% of all tens  18.6 ms/position 0.10 positions/game, gain 0.366 +- 0.064
+w9.csv all95      lost 0.084 +- 0.021% of all tens  79.6 ms/position 0.10 positions/game, gain 0.407 +- 0.068
+w10.csv played     lost 0.320 +- 0.079% of all tens  
+w10.csv top12-85   lost 0.320 +- 0.079% of all tens  9.4 ms/position 0.25 positions/game, gain 0.000 +- 0.000
+w10.csv near60     lost 0.320 +- 0.079% of all tens  10.8 ms/position 0.25 positions/game, gain 0.000 +- 0.000
+w10.csv near60-20  lost 0.221 +- 0.054% of all tens  19.4 ms/position 0.25 positions/game, gain 0.099 +- 0.063
+w10.csv near99-40  lost 0.221 +- 0.054% of all tens  34.4 ms/position 0.25 positions/game, gain 0.099 +- 0.063
+w10.csv keep95     lost 0.260 +- 0.069% of all tens  19.3 ms/position 0.25 positions/game, gain 0.060 +- 0.043
+w10.csv all95      lost 0.163 +- 0.040% of all tens  86.6 ms/position 0.25 positions/game, gain 0.157 +- 0.072
+w11.csv played     lost 0.436 +- 0.168% of all tens  
+w11.csv top12-85   lost 0.436 +- 0.168% of all tens  14.4 ms/position 0.22 positions/game, gain 0.000 +- 0.000
+w11.csv near60     lost 0.436 +- 0.168% of all tens  16.8 ms/position 0.22 positions/game, gain 0.000 +- 0.000
+w11.csv near60-20  lost 0.436 +- 0.168% of all tens  27.0 ms/position 0.22 positions/game, gain 0.000 +- 0.000
+w11.csv near99-40  lost 0.436 +- 0.168% of all tens  47.1 ms/position 0.22 positions/game, gain 0.000 +- 0.000
+w11.csv keep95     lost 0.286 +- 0.124% of all tens  29.9 ms/position 0.22 positions/game, gain 0.150 +- 0.114
+w11.csv all95      lost 0.286 +- 0.124% of all tens  121.3 ms/position 0.22 positions/game, gain 0.150 +- 0.114
+w12part.csv played     lost 0.733 +- 0.385% of all tens  
+w12part.csv top12-85   lost 0.733 +- 0.385% of all tens  11.6 ms/position 0.23 positions/game, gain 0.000 +- 0.000
+w12part.csv near60     lost 0.733 +- 0.385% of all tens  13.4 ms/position 0.23 positions/game, gain 0.000 +- 0.000
+w12part.csv near60-20  lost 0.733 +- 0.385% of all tens  23.1 ms/position 0.23 positions/game, gain 0.000 +- 0.000
+w12part.csv near99-40  lost 0.733 +- 0.385% of all tens  40.4 ms/position 0.23 positions/game, gain 0.000 +- 0.000
+w12part.csv keep95     lost 0.733 +- 0.385% of all tens  24.4 ms/position 0.23 positions/game, gain 0.000 +- 0.000
+w12part.csv all95      lost 0.733 +- 0.385% of all tens  104.5 ms/position 0.23 positions/game, gain 0.000 +- 0.000

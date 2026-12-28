@@ -165,12 +165,14 @@ Play the same deals and take the difference of `chance`, game by game.
 | 90,000,000 | Kept for the next candidate for best player against `ten-ending-4`, 60,000 whole games each with `deep80-12-85`'s search and `BELIEVE=10`, to 90,059,999. Played and read 28 December: `ten-candidate-1` against `ten-ending-4`. Used |
 | 84,210,000 | Turbo7: 139 landings the app's candidates call likely, 800 games each, to 84,210,138 |
 | 91,000,000 | Turbo2: the re-match at equal time, 60,000 whole games each, to 91,059,999. `ten-ending-4` with `deep80-12-85` first, kept unread, then `ten-candidate-1` with its search trimmed. Played and read 28 December. Used |
-| 92,000,000 | Turbo4: `ten-candidate-1` with boards with one Tetris to make looked up from 10 to come against the same player as it is, 60,000 whole games each, to 92,059,999. Played, read once at 14:53 UTC on 28 December |
-| 84,500,000 | Turbo2: no-search games of the retaught pair and `ten-candidate-1`'s for the app, to 84,619,999, read once |
+| 92,000,000 | Turbo4: `ten-candidate-1` with boards with one Tetris to make looked up from 10 to come against the same player as it is, 60,000 whole games each, to 92,059,999. Played, read once at 14:53 UTC on 28 December. Since then lessons for new networks come from these games, so no player is to be compared here again |
+| 84,500,000 | Turbo2: no-search games of the retaught pair and `ten-candidate-1`'s for the app, to 84,619,999. Read once 28 December, 20:00 UTC. Used |
 | 93,000,000 | Turbo2: hunts with no search for the app's pairs, 24,000 from here, 48,000 from 93,100,000 and 48,000 from 93,200,000. The pilot was 92,800,000 to 92,804,799. Read 28 December. Used |
 | 94,000,000 | Turbo6: games played on from boards made backwards, to 95,999,999 |
+| 96,000,000 | Turbo3: the best player against itself with better endings from 11 to come, 60,000 whole games each, to 96,059,999. Played only if one passes on 50,000,000 |
 | 97,000,000 | Turbo3: boards for judging deeper lessons, 8,000 games with the training's search, to 97,007,999 |
 | 98,000,000 | Turbo4: 4,000 games each of `ten-candidate-1` and `ten-ending-4` with search, to 98,003,999, only for the boards they pass through (are the ending and the pruner stale?). No result of theirs is read |
+| 99,000,000 | Turbo2: hunts with no search for the app's pairs with the careless lessons networks. 24,000 each from 99,000,000, 99,100,000, 99,300,000 and 99,400,000, 12,000 each from 99,200,000 and 99,500,000. Read once |
 
 **The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.
 

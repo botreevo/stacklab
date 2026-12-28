@@ -1,6 +1,6 @@
 #!/bin/bash
 # can the endless network for every rate play races, told only the price of a top-out? beside the best high-rate network of its size. -> t8/
-cd /home/user/races; while [ ! -e t10/done ]; do sleep 3; done; mkdir -p t8; export LOOK=3 BOTH=1 SAFE=1; M=/home/user/push/training/models; L=$M/tetris-s24-36-24-96
+cd /home/user/races; while [ ! -e t9/done ]; do sleep 3; done; mkdir -p t8; export LOOK=3 BOTH=1 SAFE=1; M=/home/user/push/training/models; L=$M/tetris-s24-36-24-96
 E="./ar-every play $L-every-rate-low-half.bin" H="./ar-high play $L-high-dial-3.bin" S="./ar-small play $M/tetris-rc-longer-dial-1.bin"
 run(){ xargs -P4 -d '\n' -I{} bash -c '{}'; }
 for x in 1 2; do echo "SCALE=$x $E 100 9300000 400 > t8/try-every-$x.csv"; echo "SCALE=$x $H 100 9300000 400 > t8/try-high-$x.csv"; done | run

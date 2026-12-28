@@ -168,6 +168,16 @@ What's worth keeping for next time:
 - **The price:** what's been made so far + one whole race, in Tetrises, at least 10.7 for the second part. That's 100 at the start of a race to 100 and 200 at its end, where the 10,000-piece player is told 644.
 - **How many pieces are left can be said at every count,** by the untrained dial, with no search: two readings of its last hidden sums, the pieces to a finish or top-out and the chance of a top-out. On 4,300 races it wasn't fitted on, to 30 and to 100, from empty and careless boards, it's right within 3 pieces, 2% or three errors in 48 of 50 groups. The two misses are at 6 and 8 to go in races to 100, where it says 4.4 and 3.4 pieces too many (3 and 5%). [Every group](results/races/dial-pieces-to-go.csv), [the fit](tools/anytrue.py), [its weights](models/race/dial-pieces-to-go.npz).
 - **It is a dial.** Told for ever that it's at the start of a race to 10, 30, 100, 300 and 1,000, the untrained network plays at Tetris rates of 65.8, 65.1, 63.7, 62.2 and 60.1% without search, and makes 620, 1,210, 2,610, 5,870 and 12,400 Tetrises a life. The network trained for races does the same up to 100, and at 1,000 it lives only 8,300 at a slightly lower rate, so it gave up long life for nothing. [Every setting](results/races/dial-for-ever.csv).
+- **Where a top-out ends the game, a dearer price buys very little alone.** The untrained dial told one price throughout, 2,000 races to 100 from empty and 1,000 from careless boards, all on the same deals, 28 December, 12:38 UTC ([empty](results/races/prices-empty.csv), [careless](results/races/prices-careless.csv), with 10, 25 and 50 too):
+
+  | Told a top-out costs | Finished 100, empty | Careless | Pieces to 100, empty |
+  |---|---:|---:|---:|
+  | 100 to 200 Tetrises, the price where a race restarts | 99.25% | 98.0% | 1,474 |
+  | 644, as the 10,000-piece player is packaged | 99.55% | 98.5% | +54 ± 2 |
+  | 2,000 | 99.85% | 98.7% | +107 ± 2 |
+  | 6,000 | 99.95% | 99.2% | +167 ± 3 |
+
+  Pieces are for the races all four finished. By the rule set beforehand the pick is 2,000: only 6,000 beats 644 by over two errors, and it doesn't beat 2,000 by that. It's 7% more pieces than the restart price for half a point more races finished.
 - **How the training went:** its picking games had the network level at ten (-0.3 ± 0.6) and 6 ± 9 pieces ahead at 100. A second seed was no better. Training only the new inputs for the Tetrises to go, at rate .001, ruined the play.
 - **The first design was worse:** one number, pieces to go, for everything. The network got slower at 100 as it learned (1,615 and 1,655 pieces), as a top-out of a long race is a cost ten times the size of anything else it learns.
 - **A limit:** the careless boards were made by a network and not by people.

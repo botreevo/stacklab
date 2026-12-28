@@ -8566,6 +8566,8 @@ Fixed 28 December, 03:59 UTC, after 1,000 updates with another seed to time them
 - **What I expect:** 1.5 times.
 - **Cost:** 9 core-hours to train, about 4 to judge. It stops for target A.
 
+**Read 28 December, 06:44 UTC, once, when all were played: better.** [It lives 1.44 times as long as the present one](RESULTS.md#trained-further-the-apps-small-endless-network-lives-144-times-as-long) (1.25 to 1.67), at 40.40 against 40.33%. The third output is fitted, and whether the app takes it is Andrew's to decide.
+
 ## Would a deeper lesson teach the perfect-ten network more? (fixed 27 December, 23:33 UTC, before any error was worked out)
 
 Turbo3, asked by the coordinator, target A. Turbo7's lesson values a board by looking one piece further than ordinary training does, and is worth [2.8 ± 0.7% more tens](RESULTS.md#learning-from-the-search-helps-our-best-network-too-28-more-perfect-tens-on-two-new-seeds) from `ten-ending-4`. **Do lessons that reach further teach more, in the same core-hours?**

@@ -1,10 +1,10 @@
 """Makes endless-examples.json: boards with the endless player's answers, worked out in double precision by export.py, and the landing the app's search picks.
-usage, from training/app/: PLAYER=built/endlessapp OWN=board.txt python3 endless_examples.py       TEN=1 for the 10,000-piece player and long-examples.json. (tools/endlessapp.sh builds it; the landings come from it, the numbers from here)"""
+usage, from training/app/: PLAYER=built/endlessapp OWN=board.txt python3 endless_examples.py       TEN=1 for the 10,000-piece player and long-examples.json, FURTHER=1 for the endless player trained further. (tools/endlessapp.sh builds it; the landings come from it, the numbers from here)"""
 import json, math, os, random, subprocess
 import numpy as np
 from export import read, forward, walled, endless_worth
-TEN = 'TEN' in os.environ; PRICE, NAME, LOOK = (772496., 'long', .997) if TEN else (1611401110.88, 'endless', .99); w = read(NAME + '-value.weights'); Pieces = 'IOJLSZT'
-net = '../models/' + ('tetris-rc-longer-dial-1.bin' if TEN else 'tetris-s16-24-16-64-steady40-61-short.bin')
+TEN, FURTHER = 'TEN' in os.environ, 'FURTHER' in os.environ; PRICE, NAME, LOOK = (772496., 'long', .997) if TEN else (1907694129.84, 'endless-further', .99) if FURTHER else (1611401110.88, 'endless', .99); w = read(NAME + '-value.weights'); Pieces = 'IOJLSZT'
+net = '../models/' + ('tetris-rc-longer-dial-1.bin' if TEN else f'tetris-s16-24-16-64-steady40-61-{"further" if FURTHER else "short"}.bin')
 DEAD = (1000 * endless_worth(w, '0' * 60)[1] if TEN else 0) - PRICE  # the 10,000-piece player starts again from an empty board, and counts that
 def landings(rows, piece):
     s = subprocess.run([os.environ['PLAYER'], 'show', net], input=f'{rows},{piece}\n', text=True, capture_output=True, check=True, env={**os.environ, 'PRICE': str(PRICE)}).stdout.strip().split(';')[1:]

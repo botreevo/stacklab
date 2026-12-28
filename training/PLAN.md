@@ -7367,6 +7367,27 @@ With the app's search and both rules (never topping out by choice, both ways rou
 - **The price is exact outside the network:** a board is worth points - price x risk, so nothing has to learn it.
 - **A second trial** of 4,000 updates: rates .0002 and .0001, seeds 901 and 902 each, 800 races to 100 and 4,000 to 10 on development deals. The rate with fewer priced pieces at 100, mean of two seeds, goes on, unless it's over two errors behind at 10. **If neither beats the untrained dial at 100, the long run is for the end of the race alone,** and I look at that again before it starts.
 
+**The second trial, read 04:58 UTC: at 100 none of the four beats the untrained dial, at ten .0002 gains.** ± one standard error, topped out in brackets:
+
+| | Race to 100, priced | Restarts alone | Race to 10, restarts alone |
+|---|---:|---:|---:|
+| The dial, untrained | 1,493 ± 8 (1.0%) | 1,479 ± 4 | 150.0 ± 0.5 (0.7%) |
+| .0002, seeds 901 and 902 | 1,517 and 1,529 ± 12 | 1,494 and 1,501 ± 6 | 149.0 and 148.3 ± 0.5 |
+| .0001, seeds 901 and 902 | 1,518 and 1,541 ± 10 | 1,505 and 1,514 ± 5 | 150.2 and 150.4 ± 0.5 |
+| Today's race network | 1,605 ± 24 (9.6%) | 1,465 ± 9 | 146.9 ± 0.4 (0.7%) |
+
+**So two things are trained, not one (04:58 UTC, before either).** Every dial trained further here first lost play for thousands of updates and won it back as the rate fell, and 4,000 updates have only 1,000 of that.
+
+- **The whole network,** as planned: .0002, 24,000 updates, 6,000 of them falling, seeds 1 and 2. This departs from the line above, that the long run would then be for the end of the race alone.
+- **The end alone (`ENDS=1`),** as that line asked: only the 1,024 weights of the new inputs learn, at .001, 8,000 updates, seeds 1 and 2. With 30 or more to go it plays exactly as the untrained dial, so long play can't get worse. What it can gain at ten is limited.
+- **Both kinds take the same tests by the same marks.** Of those that pass, the one with the fewest priced pieces at 100 goes. **If none passes,** the answer without more training is two networks: the dial until ten are left and today's race network after, for about 104 KB more to download. Those two together play the race to 100 in the test as well.
+
+**One network goes to the fresh tests, and they're smaller (05:02 UTC, before any of the four is trained).** A race to 100 takes about 1.4 s of one core, so the tests as first written, for four networks, would take over 14 core-hours.
+
+- **The pick, on development deals:** 1,000 races to 100 from 9,000,000, 3,000 to 10 from 9,500,000 and 3,000 careless boards with 1 to 10 to go, seed 92. Of the four networks that at ten and on careless boards are behind today's by under 1.0 and 1.5 pieces, the one with the fewest priced pieces at 100. If none is, the one least behind at ten.
+- **The fresh tests:** 2,000 races to 100, not 4,000, and 2,000 careless boards with 11 to 100 to go; 4,000 races to 30; ten and careless 1 to 10 stay at 20,000. Two thousand put the error at about 5 pieces, and three errors is 1%.
+- **The players at 100:** the pick, the untrained dial, and the dial until ten are left with today's race network after.
+
 **The marks at 100 change too, for a reason the untrained players showed.** With restarts alone, 9.6% topped out and 2% cost the same number of pieces (1,465 and 1,466). Counted as the networks are trained, with one more race for a top-out, they're 1,605 and about 1,500, and in a match a top-out is worse still. So:
 
 - **Race to 100, from empty: priced pieces** fewer than the best untrained player's by over three errors, and with restarts alone not slower by over two. The same two for careless boards, where priced pieces need only not be behind by over two errors.

@@ -19,8 +19,9 @@ static const float Low=3,High=6e4,Keep=.997f;static float Pace=14.f;
 static float over=1,wonAt,empty[CAP+1],life[CAP+1]; // life: the price in Tetrises at each spot
 static int ahead,both,safe,every=8,odd,careless;
 static int spotOf(int k,int span){ // k: 1 or more
+ static int kept[256][3];int *m=kept[(k*31+span)&255];if(m[0]==k&&m[1]==span)return m[2];
  float all=span+.6f,here=k+.6f,extra=over*fmaxf(150/Pace,all),p=all-here+extra;p=p<Low?Low:p>High?High:p;
- return (k<=Near?k-1:Near)*Steps+1+(int)(log(p/Low)/log(High/Low)*(Steps-1)+.5);
+ m[0]=k;m[1]=span;return m[2]=(k<=Near?k-1:Near)*Steps+1+(int)(log(p/Low)/log(High/Low)*(Steps-1)+.5);
 }
 static void inputs(void){
  wonAt=1.2f/Pace*Keep/(1-Keep);
@@ -90,14 +91,16 @@ static void play1(int span,long first,int games){
  }
 }
 typedef struct {Board b;Pair y,v;int spot;} Seen;
-static Pieces own;
+static Pieces own;static int ends; // ENDS=1: only the inputs for the Tetrises to go are trained, on boards with 1 to 30 to go, so with more than that it plays to the last bit as it did
 static void deal(int j,Board *b,int *k,int *span){ // slots by eights: four play 1 to 10, three 11 to 200, one 200 to 20,000
  int r=j&7,messy=starts&&j>>3&1;double u=uniform(&own);
  if(r<4)*span=u<.4?10:u<.5?3:1+(int)(uniform(&own)*10);else *span=r<7?(int)(11*pow(200/11.,u)):(int)(200*pow(100,u));
  *k=!messy&&r<4?*span:1+(int)(uniform(&own)**span);if(r>=4&&uniform(&own)<.2)*k=1+(int)(uniform(&own)*(*span<Near?*span:Near)); // and enough of the last stretch of long races
+ if(ends&&*k>Near)*k=1+(int)(uniform(&own)*Near);
  *b=messy?from[(int)(uniform(&own)*starts)].b:(Board){0};
 }
 static void trainer(char **v){
+ ends=getenv("ENDS")!=0;
  unsigned seed=atoi(v[3]);int updates=atoi(v[4]);s.net=s.target;build(&s.net,&online);ahead=0;
  enum {Long=300};static Board on[Streams];static int go[Streams],span[Streams],age[Streams],then[N];static Seen got[N];static Net mean;double kept=0;
  own.state=seed^0x1b2f77u;for(int j=0;j<Streams;j++)deal(j,on+j,go+j,span+j);
@@ -121,7 +124,7 @@ static void trainer(char **v){
    for(int i=0;i<N;i+=MINI){
     static Table dt;static Net g;memset(&dt,0,sizeof dt);memset(&g,0,sizeof g);
     for(int j=i;j<i+MINI;j++){Cache c;Board b=got[j].b;b.horizon=got[j].spot;float d=forward(&b,&s.net,&online,&c)-got[j].y.q,l=logit(&s.net,&c)-got[j].y.l;miss[0]+=d*d;miss[1]+=l*l;backBoth(&c,d,l,&g,&dt,&b);}
-    kernelGradient(&g,&dt);update(&g);
+    kernelGradient(&g,&dt);if(ends){static Net all;all=g;memset(&g,0,sizeof g);memcpy(g.dense[Spatial+16],all.dense[Spatial+16],16*sizeof g.dense[0]);}update(&g);
    }}
   ema();refresh();
   {double w=kept?1-.001:0;if(up>updates/4||!kept){kept=1;for(size_t i=0;i<sizeof(Net)/4;i++)((float*)&mean)[i]=w*((float*)&mean)[i]+(1-w)*((float*)&s.net)[i];}} // over about 1,000 updates

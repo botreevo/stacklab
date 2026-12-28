@@ -177,7 +177,7 @@ What's worth keeping for next time:
   | 2,000 | 99.85% | 98.7% | +107 ± 2 |
   | 6,000 | 99.95% | 99.2% | +167 ± 3 |
 
-  Pieces are for the races all four finished. By the rule set beforehand the pick is 2,000: only 6,000 beats 644 by over two errors, and it doesn't beat 2,000 by that. It's 7% more pieces than the restart price for half a point more races finished.
+  Pieces are for the races all four finished. By the rule set beforehand the pick is 6,000: over all 3,000 it finishes 0.23 ± 0.10 points more than 2,000 and 0.50 ± 0.14 more than 644. That narrowly passes two errors, and it costs 11% more pieces than the restart price, so 644 as packaged is the practical choice for playing alone.
 - **How the training went:** its picking games had the network level at ten (-0.3 ± 0.6) and 6 ± 9 pieces ahead at 100. A second seed was no better. Training only the new inputs for the Tetrises to go, at rate .001, ruined the play.
 - **The first design was worse:** one number, pieces to go, for everything. The network got slower at 100 as it learned (1,615 and 1,655 pieces), as a top-out of a long race is a cost ten times the size of anything else it learns.
 - **A limit:** the careless boards were made by a network and not by people.

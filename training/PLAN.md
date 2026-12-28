@@ -9656,6 +9656,7 @@ Turbo2, asked by the coordinator. [Every player we have gives a hunt up at the f
 - **How much it's worth** is read against the same good boards before the landing that spoiled them, played by today's pair, by pieces to come. That's a first look and no mark. If it's under half a percent of theirs I'd say so before spending the 20 core-hours.
 - **Ordinary boards** aren't judged in the pilot, only reported: 14,956 of those same good boards by each seed. A network for the app would have to pass every test of the pair's.
 - **Seen so far:** 1,500 trial games of today's pair from spoiled fitting boards: one ended with a chance. That's how the number of games was set. A training trial of 500 updates showed its speed.
+- **Added 28 December, 23:54 UTC, during training and before any judged game:** the reader and its judging script are written and tried on 150 fitting boards only ([`tools/tenopens.sh`](tools/tenopens.sh), [`tools/tenopens.py`](tools/tenopens.py)). The good boards are all 16,000 drawn, not 14,956 of them. The spoiled boards' worth is a share of what today's pair makes of good boards with one more piece to come, matched piece by piece.
 - **What I expect:** the boards stepped back pass easily. For the spoiled ones, better than even odds to pass, at a few percent of the unspoiled boards' chance at most.
 - **Time:** four core-hours of training once the careless networks' test is done, one of games. `slips` and `opens` in [`src/tenrival.c`](src/tenrival.c), [`tools/tenopenstarts.py`](tools/tenopenstarts.py).
 
@@ -9814,3 +9815,23 @@ If no order does all three, the board is lost whatever the pieces. The old proof
 - [`src/tenproof.c`](src/tenproof.c).
 
 **Read 28 December, 23:34 UTC: it passes, and it doesn't remove most of the fooled test's hopeless landings.** No winnable board was called lost. Of the hopeless landings it proves 41 to 45%, where over half was needed. In the best player's search there's at most 0.17% to be had, so that wasn't played. [The result](RESULTS.md#a-proof-that-a-board-cant-make-ten-never-wrong-in-7-million-boards-that-could-and-it-closes-seven-in-ten-holes-with-four-tetrises-to-make).
+
+## What our networks can't see (fixed 28 December, 23:55 UTC, before any count was set against a playout)
+
+Turbo3, asked by the coordinator. [The proof that a board is lost](RESULTS.md#a-proof-that-a-board-cant-make-ten-never-wrong-in-7-million-boards-that-could-and-it-closes-seven-in-ten-holes-with-four-tetrises-to-make) caught the pairs' hopeless favourites almost only by an empty area that isn't a multiple of four cells. A network of rows and columns can hardly count that. Is there something about a board that's easy to work out but hard for our networks to see, and that explains part of what they get wrong?
+
+- **What's wrong is measured** as in [Turbo4's lessons](RESULTS.md#played-out-lessons-teach-the-best-perfect-ten-network-a-little-under-our-mark-for-games-but-they-mend-its-blind-spot): the gaps between a position's good landings, played 8 times for 6 pieces, against `ten-candidate-1`'s look two pieces on. *Learned* is how much nearer a change brings the gaps, the playouts' noise taken off. Whole games are kept apart: every second position of lots 0 to 51 to learn from, 52 to 55 to choose the best pass over the data by, and 56 to 59 to test, read once.
+- **The counts,** for each of the 49 boards where a landing's look ends:
+  - *Areas:* how many separate empty areas there are in the rows to be filled, how many aren't in fours, the smallest, with and without the well's column.
+  - *Fours:* empty cells in each four rows from the bottom, and under the stack's top, and what's left of each over fours.
+  - *Colours:* the balance of the blocks on a chessboard, across and up in stripes. Only a T changes the chessboard's, by two.
+  - *Orders:* from the proof, up to 300 steps: surely lost or not, in which columns the lowest four can still go, and how many first fours there are.
+  - *Bars:* tricks a bar would make now, rows full but for one, their run and where it starts, the well's floor.
+  - *Plain,* to compare: heights, buried cells, steps between columns, changes along the rows, pieces and Tetrises to come, the network's own value. It sees those, so what they teach is only a second look.
+- **The model:** says how much each of the 49 boards should move, from one number a step of each count, through 64 and 32 units. Trained on the gaps as the lessons were. With *plain* alone, with each kind of count added, with the counts alone and with everything, two seeds each.
+- **The scale:** Turbo4's lessons learned 12.5%, on paper about 1% more tens.
+- **Marks,** the mean of two seeds, on `ten-candidate-1`: *everything* learns at least 12.5%, and at least 6.25 of it over *plain*, by over two errors. Or, on top of the two networks taught without the column's lessons (seed 1 on each), *everything* adds at least 6.25 over *plain*, by over two errors. If either holds, I propose how to give the counts to a network, what they cost, and a training plan of up to 25 core-hours, before any training. If neither, it's closed.
+- **Also given:** the same on `ten-careless-1`, the other half of the app's pair, whose level is brought to the lessons' in each position. It decides nothing.
+- **Those four test lots have been read for eight fits,** though not by me and not for anything like this.
+- **What I expect:** 3 to 6% for everything, most of it from *plain*, so closed. **Time:** about 3 core-hours.
+- [`src/tenscreen.c`](src/tenscreen.c), [`src/tenown.c`](src/tenown.c), [`tools/tenscreen.py`](tools/tenscreen.py).

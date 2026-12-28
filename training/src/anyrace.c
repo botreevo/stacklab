@@ -5,7 +5,8 @@
    anyrace train PLAYER SEED UPDATES OUT   self-play: OUT.bin, the running average of the last updates
    PLAYER is a network file. One of both.c's shape is taken with the new inputs at 0.
    In the environment, as in totens.c: LOOK=n, BOTH=1, SAFE=1, FROM=FILE, ODD=1; DUMP=FILE, EVERY=n: int32 game, pieces so far, to go, span; the hidden sums, the output and the log risk.
-   PRICED=x: a top-out costs x more races than the one it starts over (1), at least x x 150 pieces. ENDLESS=n: see races.c
+   PRICED=x: a top-out costs x more races than the one it starts over (1), at least x x 150 pieces. ENDLESS=n: see races.c. STOP=k ends games with k to go, and HAND=FILE
+   writes the boards they end on, as FROM reads them, so that another player can go on
 
    A board is worth points - 1.2 x price x e^(log risk), points in thousands and price in Tetrises. The points are the Tetrises to come at 1.2 each, those further off for less (.997 a piece).
    The end of the race is worth what goes on for ever at Pace pieces a Tetris, so a piece saved is worth as much there as anywhere. The price is the pieces a top-out costs from here, by
@@ -78,16 +79,17 @@ static void keep(const Board *b,int g,int t,int k,int span){
  int spot=spotOf(k,span);Cache c;Board x=*b;if(both&&worth(says(flipped(x),spot),spot)>worth(says(x,spot),spot))x=flipped(x);x.horizon=spot;float y=forward(&x,&s.target,&slow,&c),l=logit(&s.target,&c);int h[4]={g,t,k,span};fwrite(h,4,4,dump);fwrite(c.sum,4,D,dump);fwrite(&y,4,1,dump);fwrite(&l,4,1,dump);
 }
 static void play1(int span,long first,int games){
- int endless=getenv("ENDLESS")?atoi(getenv("ENDLESS")):0;
+ int stop=getenv("STOP")?atoi(getenv("STOP")):0;FILE *handed=getenv("HAND")?fopen(getenv("HAND"),"w"):0;int endless=getenv("ENDLESS")?atoi(getenv("ENDLESS")):0;
  for(int g=0;g<games;g++){
   Pieces p={(unsigned)(first+g)*2654435761u+1};Board b={0};int k=span,t=0,other=0,cells=0,dead=0;careless=0;
   if(endless){int outs=0,made=0;for(;t<endless;t++){Board a;best(&b,nextPiece(&p),span,span,&a);if(a.finished){outs++;b=(Board){0};continue;}if(a.tetrises)made++;else other+=a.linesCleared;b=a;}printf("%ld,%d,%d,%d,%d\n",first+g,t,outs,made,other);continue;}
   if(from){b=from[(first+g)%starts].b;k=from[(first+g)%starts].go;}int began=k,high=maxHeight(&b);
-  while(k&&!dead&&t<2000000){Board a;int piece=nextPiece(&p);best(&b,piece,k,span,&a);t++;dead=a.finished;
+  while(k>stop&&!dead&&t<2000000){Board a;int piece=nextPiece(&p);best(&b,piece,k,span,&a);t++;dead=a.finished;
    if(odd&&dead){Board z[MAXC];Pair w[MAXC];float u[MAXC];int n=landings(&b,piece,k,span,z,w,u);for(int j=0;j<n;j++)if(!z[j].finished){careless++;break;}}
    if(a.tetrises)k--;else other+=a.linesCleared;b=a;if(dump&&k&&!dead&&(first+g+t)%every==0)keep(&b,first+g,t,k,span);}
   for(int y=0;y<20;y++)cells+=__builtin_popcount(b.rows[y]);
-  printf("%ld,%d,%d,%d,%d,%d",first+g,!k,t,began-k,other,cells);if(odd)printf(",%d,%d",high,careless);puts("");
+  if(handed&&!dead){fprintf(handed,"%d ",k);for(int y=0;y<20;y++)fprintf(handed,"%03x",b.rows[y]);fputs("\n",handed);}
+  printf("%ld,%d,%d,%d,%d,%d",first+g,!dead,t,began-k,other,cells);if(odd)printf(",%d,%d",high,careless);puts("");
  }
 }
 typedef struct {Board b;Pair y,v;int spot;} Seen;

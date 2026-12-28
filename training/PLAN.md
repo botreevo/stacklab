@@ -9689,3 +9689,5 @@ A game takes about 700 ms. At 12 to come none of the searches changed the sum. C
 - **Without taking the luck out** *kept* is +0.006 ± 0.003 and *counted* +0.002 ± 0.008. *Counted* plays 2,047 games differently, *kept* 307.
 - **The time was taken twice.** By turns on 1,600 whole games from 56,001,000 it was 1.01 ± 0.04 and 1.09 ± 0.06, too rough to go by. So I took 1,600 more from 56,003,000 move by move: before 12 to come all three do the same work, and only the rest is set against each other. That leaves 45, 55 and 130 ms a game for the last 12 pieces, beside about 590 before.
 - **The fresh match** of *kept* on 96,000,000 started at 19:39 UTC. Forked traces are the same as whole ones too, on 50 deals.
+
+**Read 28 December, 22:47 UTC, once: *kept* is the new best player.** +0.0054 ± 0.0010 points, 5.3 errors, on 60,000 fresh deals, at 1.016 ± 0.002 times the time a move. [The result](RESULTS.md#the-new-best-perfect-ten-player-searches-to-the-end-04-more-tens-in-about-the-same-time).

@@ -71,3 +71,5 @@ deep80-12-85-t76 0:top12-85,26:g9.12-3.04-80
 # top12-85 with .95 of the pruner's odds and up to 6 replies kept, and that with more landings and wider near ties, for the last 12 pieces, with LASTDEEP=1 (PLAN.md, "How much further can exact endings go?")
 keep95 12 3 .95,6,.95,2 .30 .95,4,.95,1.5,6,.95,2 .06 .95,3,.95,1.5,4,.95,1.5,6,.95,2
 all95 16 4 .95,6,.95,2 1.0 .95,4,.95,1.5,6,.95,2 .40 .95,3,.95,1.5,4,.95,1.5,6,.95,2
+# The best player from 28 December, with TABLE=10 LASTDEEP=1: the same, and keep95 for the last 12 pieces
+deep80-12-85-t80-last 0:keep95,13:top12-85,26:g9.6-3.2-80

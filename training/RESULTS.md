@@ -9598,6 +9598,31 @@ All are % of the player's tens, ± one standard error. The table leaves out four
 
 Counts: [every landing judged](results/tens/lost/landings.csv.gz) · [as fixed](results/tens/lost/stretches.csv) · [without the right-hand column](results/tens/lost/stretches-no-right.csv) · [second model](results/tens/lost/lopsided.csv) · [the blind spot](results/tens/lost/right-column.csv). Programs: [`tenlost.c`](src/tenlost.c), [`tenlost.py`](tools/tenlost.py), [`tenlost2.py`](tools/tenlost2.py), [`tenlostsim.py`](tools/tenlostsim.py), [`tenrightplay.c`](tools/tenrightplay.c). Cost: 3 hours on four cores, about 12.5 core-hours in all.
 
+#### The new best perfect-ten player searches to the end: 0.4% more tens in about the same time
+
+28 December, Turbo3. **Confirmed: today's best player makes 0.39 ± 0.15% (95%) more perfect tens when its own deep search also plays the last 12 pieces, with more replies kept. A move takes 1.6% longer.** [The plan, the figures on paper and the marks](PLAN.md#how-much-further-can-exact-endings-go-fixed-28-december-1703-utc-before-any-scored-game-with-either-change) came first.
+
+60,000 fresh deals from 96,000,000, the same for both, luck out, read once at 22:47 UTC:
+
+| | Perfect tens (95%) | Time a move |
+|---|---:|---:|
+| `ten-candidate-1`, `deep80-12-85-t80`, `TABLE=10`, as it was | 1.371 ± 0.010% | 1 |
+| **The same with `deep80-12-85-t80-last` and `LASTDEEP=1`** | **1.377 ± 0.010%** | 1.016 ± 0.004 |
+| Paired | **+0.0054 ± 0.0020 points, 5.3 errors** | |
+
+- **With no luck taken out it's +0.0059 ± 0.0034,** 3.4 errors. On the 20,000 development deals it was +0.006 ± 0.004, and on paper about +0.008.
+- **Only 923 of the 60,000 games end differently.** Each was played once to 12 to come, where the players can first part, and from there twice.
+
+**Why there was something to gain.** With 10 pieces or fewer left, boards too big to count out went to an older, shallower search. The player's own search is better there, and in the last 12 pieces it's worth keeping .95 of the pruner's odds and up to 6 replies, not .85 and 4.
+
+**How much is left in the endings.** With one Tetris to make they are already exact: 10 to come is the most there can be. With two or more, exact landings would have added about 0.5% at 9 to come, 0.3% at 10, 0.4% at 11 and perhaps 0.7% at 12. Counting takes 0.3, 3, 31 and 230 seconds a position there, and a whole table for two to make grows about 40 times a layer, so only 9 is within reach.
+
+**A stronger one is too slow for now.** Wider near ties, more landings, and counting at 9 to come made +0.010 ± 0.007 (95%) on the development deals, but a move took 1.135 ± 0.018 times as long and the limit was 1.05. Its lead over this player there was only 1.06 errors. A faster count might bring it back.
+
+**To play it:** `TABLE=10 LASTDEEP=1 BELIEVE=10 FLOOR=1e-6 SCRATCH=columns PRUNE=8,.85`, the pruner `ten-ending-4-by-chance-1`, `MODEL=models/hundred/ten-candidate-1.bin`, setting `deep80-12-85-t80-last`, by [`tentime.sh`](tools/tentime.sh).
+
+Data: [this match](results/tens/edge/fresh.txt), [the development games](results/tens/edge/development.txt), [times](results/tens/edge/time.txt), [what's lost by pieces to come](results/tens/edge/on-paper.txt), [counts](results/tens/edge/counts.csv). Code: [`tentime.c`](src/tentime.c) (`LASTDEEP`, `COUNTMOST`, `TWINSPLIT`), [`tenedge.c`](src/tenedge.c). Games are in the shared store: `turbo3/tens-better-endings-*.tgz`.
+
 #### The new best perfect-ten player looks up its last Tetris: 0.7% more tens for nothing
 
 28 December, Turbo4, with Turbo3's cores. **Confirmed: `ten-candidate-1` makes 0.7 ± 0.2% (95%) more perfect tens when boards with one Tetris to make are looked up from 10 pieces to come, not 8.** It takes no longer. [The plan and its marks](PLAN.md#the-ending-and-the-pruner-of-the-new-best-player-fixed-28-december-0903-utc-before-the-pruners-check-and-before-any-game) came first.

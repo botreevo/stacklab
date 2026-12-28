@@ -1,1 +1,7 @@
-round,player,time_over_ten_ending_4,se,ms_a_move,boards_over_ten_ending_4,se,boards_a_move,games,moves
+round,player,time_over_ten_ending_4,se,ms_a_move,boards_over_ten_ending_4,se,boards_a_move,moves
+1,ten-ending-4 deep80-12-85,1.000,0.000,10.23,1.000,0.000,5938,68269
+1,ten-candidate-1 deep80-12-85,1.082,0.011,11.07,1.124,0.008,6672,69027
+2,ten-ending-4 deep80-12-85,1.000,0.000,9.94,1.000,0.000,5938,68269
+2,ten-candidate-1 near ties x .9,1.030,0.009,10.24,1.050,0.007,6236,69023
+2,ten-candidate-1 near ties x .8,0.953,0.009,9.48,0.975,0.007,5790,69102
+2,ten-candidate-1 near ties x .7,0.882,0.009,8.77,0.895,0.007,5314,69127

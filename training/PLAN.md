@@ -9089,7 +9089,7 @@ Turbo2, asked by the coordinator, target A. On 90,000,000 the candidate made [2.
 | **Candidate, .8 as wide** | **0.953 ± 0.009** | **0.975** | **2.68** | **1.16** |
 | Candidate, .7 as wide | 0.882 ± 0.009 | 0.895 | 2.45 | 1.02 |
 
-.8 is the widest of the three that takes no longer than `ten-ending-4`, and it sends about as many landings deeper. It's `deep80-12-85-t80` in [`tools/tentime.txt`](tools/tentime.txt).
+.8 is the widest of the three that takes no longer than `ten-ending-4`, and it sends about as many landings deeper. It's `deep80-12-85-t80` in [`tools/tentime.txt`](tools/tentime.txt). [All the times](results/tens/rematch/times.csv); the candidate as wide was timed in a round of its own.
 
 - **Games:** 60,000 deals a side, 91,000,000 to 91,059,999, never used. `ten-ending-4` with `deep80-12-85`, the candidate with `deep80-12-85-t80`. Both `BELIEVE=10 FLOOR=1e-6 SCRATCH=columns PRUNE=8,.85` and the pruner `ten-ending-4-by-chance-1`, as on 90,000,000. `ten-ending-4`'s side is played first and stored unread, as another network may be tried against it.
 - **Read once, when both sides are all in:** tens with the luck of the deals taken out, paired by deal, by the same reader as 90,000,000.

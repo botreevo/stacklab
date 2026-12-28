@@ -9325,3 +9325,22 @@ Turbo2, asked by the coordinator. The app shows the chance, grades landings and 
 - **A new pair needs luck fitted again too,** as luck goes by the claims: the strengths (about 8 core-hours) and the small budget table, which was made for one network's chances. Neither starts before the pair is chosen.
 
 **What it can't say.** The judges come from the same kind of training, so a blind spot they share with a pair won't show. Being asked two or three times on the same 4,000 boards makes a lucky pass a little likelier.
+
+## The search's lessons for the careless network (fixed 28 December, 10:28 UTC, before any of its training)
+
+Turbo2, asked by the coordinator. The app goes by two networks, averaged: `ten-ending-4`, and `ten-careless-1`, which has learned from careless games too. [A lessons network in the first one's place](RESULTS.md#a-lessons-network-in-the-apps-pair-5-more-tens-with-no-search-but-no-fewer-wrong-calls-so-not-yet) made 5% more tens with no search, but told landings apart worse on wrecked boards. It had only seen its own good games. So here the careless network gets the lessons, and keeps its careless games.
+
+**Two runs,** seeds 911 and 912, one core each, five hours, from [`ten-careless-1`](models/hundred/ten-careless-1.bin): `KINDS=lesson SEEDS="911 912" SHAPE="-DSIDE=1 -DCLUMSY=50 -DLATEEACH=10"` [`tools/tenseek.sh`](tools/tenseek.sh) `OUT START 5`. They may be paused for other work; the hours are of training.
+
+- **From the lessons' recipe:** the games' moves are searched, each board's lesson has what looking a piece further found, the rate is .001 and the average over 1,000 updates.
+- **From the careless recipe:** half the games have slips, 1 to 40 in a hundred moves, and the lesson stops at a slip. Every board is asked about by its lower edge. And with every 100 boards come 10 with the last Tetris to make, with their exact chances, so the ending shouldn't go bad as `ten-candidate-1`'s did.
+- **New in the program:** the search's pruner knows wells on the right only, so each board is turned for it. A board and its mirror image then come out exactly the same ([`tests/tensearchside.c`](tests/tensearchside.c)).
+
+**What's judged is the app's pair:** the new network in `ten-careless-1`'s place, beside the network the app has in the other by then, against the pair without the change. Each pair has curves of its own, fitted on the same games. The two seeds are read apart and as an average of their results; the one with more tens on untidy and wrecked boards goes on.
+
+1. **Wrecked and untidy boards first,** by [playing on](#which-pairs-favourite-landings-make-more-tens-played-on-from-boards-where-they-differ): over the two kinds together its favourites make more tens, by over two errors as the seeds' average, and on neither kind fewer by over two.
+2. **Strong play second:** perfect tens with no search, 40,000 deals from 84,000,000, not behind by over two errors, for the seed that goes on.
+3. **Not fooled more:** hopeless boards called likely and sudden drops, no more than the present pair by over two errors.
+4. **The ending:** its error with 9 to come and one Tetris to make, on the held-out boards Turbo4 used, no worse than `ten-careless-1`'s by over a tenth.
+
+**What I expect:** 3 to 5% more tens with no search as part of the pair, and a gain on untidy boards that's about as large. For wrecks I'd give it rather better than even odds.

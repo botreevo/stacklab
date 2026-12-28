@@ -718,7 +718,7 @@ static Board kindMove(int i,int j,const Board *b){
 #define TENSEARCH 0
 #endif
 #if TENSEARCH
-_Static_assert(TEN&&!KINDDEALS&&!CLUMSY,"TENSEARCH needs TEN and even deals");
+_Static_assert(TEN&&!KINDDEALS,"TENSEARCH needs TEN and even deals");
 #include "tensearch.h"
 #if TENLESSON
 static float seekLesson(const Board*b,int n){float u=seekOn(b,n,0,seekShape);if(u<=seekLeast*TENPAY)return 0;float v=seekOn(b,n,1,seekShape);return v>0?fmaxf(-1,fminf(1,logf(v/u))):0;}

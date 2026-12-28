@@ -13,6 +13,8 @@
         (HEAD), and Tetrises in the next 100 pieces after each
    endlessapp wells MODEL SEED MOVES TEMPERATURE        height, then what a review says each move of the careless player costs, in F: as played, turned round (a
         well on the other side), and with every board valued both ways round
+   endlessapp review MODEL < MOVES        moves of any player, a line each: rows,piece,rows after it, as `careless` writes them to MOVES=file. For each: height, then what this
+        network's review says it cost, in F: boards valued as they are, and both ways round; -1 where the landing isn't one of ours
    endlessapp careless MODEL SEED MOVES TEMPERATURE     a player who takes a landing with chance e^(-short/TEMPERATURE), by value alone, in points. A line a
         move: height; the landing's rank by value alone; 1 if it's the best by the app's search, which the rest is against: value given up, Tetris points
         given up; risk of the best and of the one played; F of each, with HEAD=file (a third output); and with PLAYS=n, over n plays of 100 pieces from
@@ -84,7 +86,9 @@ static int playOut(Board b,uint64_t seed,int *dead){
  for(int t=0;t<100;t++){Board o;int was=0,is=0;moveOn(&b,endlessPiece(&rng),&o);if(o.finished)return made;for(int y=0;y<20;y++){was+=__builtin_popcount(b.rows[y]);is+=__builtin_popcount(o.rows[y]);}made+=is-was==-36;b=o;}
  *dead=0;return made;
 }
+static void putTo(FILE *f,const Board *b){for(int r=0;r<20;r++)fprintf(f,"%03x",b->rows[r]);}
 static void careless(char **a){
+ FILE *moves=getenv("MOVES")?fopen(getenv("MOVES"),"w"):NULL;
  ENDLESS(rng,atoi(a[3]));Pieces luck={(uint32_t)atoi(a[3])*2654435761u};double T=atof(a[5]);Board b=clean((Board){0});int plays=getenv("PLAYS")?atoi(getenv("PLAYS")):0;
  for(long i=0;i<atol(a[4]);i++){
   int piece=endlessPiece(&rng);Board c[MAXC];int n=choices(&b,piece,c),best=0,at,k;if(!n){b=clean((Board){0});continue;}
@@ -104,8 +108,10 @@ static void careless(char **a){
    int dead,j=side?at:first;uint64_t seed=(uint64_t)atoi(a[3])*1000003+i*101+k;sums[side]+=playOut(c[j],seed,&dead)+(c[j].score>b.score&&!c[j].finished);sums[2+side]+=dead;}
   int d=plays?plays:1;
   printf("%d,%d,%d,%.7g,%.6g,%.6g,%.6g,%.5g,%.5g,%.5g,%.5g,%.5g,%.5g\n",maxHeight(&b),rank,first==at,top-mine,1000*(won.points-got.points),won.risk,got.risk,wonF,gotF,sums[0]/d,sums[1]/d,sums[2]/d,sums[3]/d);
+  if(moves&&!c[at].finished){putTo(moves,&b);fprintf(moves,",%d,",piece);putTo(moves,c+at);fputc('\n',moves);}
   b=c[at].finished?clean((Board){0}):clean(c[at]);
  }
+ if(moves)fclose(moves);
 }
 // Boards turned round: what the network makes of each way round, and what comes when it plays on from each, PLAYS times with the same pieces.
 static void bothWays(char **a){
@@ -149,9 +155,15 @@ static void wells(char **a){
   b=c[at].finished?clean((Board){0}):clean(c[at]);
  }
 }
+static void review(void){
+ char from[80],to[80];int piece;
+ while(scanf(" %60[^,],%d,%60s",from,&piece,to)==3){
+  Board b=fromRows(from),o=fromRows(to);int one,two;double x=charge(&b,piece,&o,0,&one),y=charge(&b,piece,&o,1,&two);printf("%d,%.5g,%.5g\n",maxHeight(&b),one?x:-1,two?y:-1);
+ }
+}
 int main(int argc,char **argv){
  assert(argc>=3&&getenv("PRICE"));initTables();initBasis();FILE *f=fopen(argv[2],"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);build(&s.target,&slow);
  setPrice(atof(getenv("PRICE")));refresh();deeper();if(getenv("HEAD")){FILE *g=fopen(getenv("HEAD"),"rb");assert(g&&fread(head,4,D+1,g)==D+1);fclose(g);heads=1;}
  if(getenv("SEARCH"))keepBest=atoi(getenv("SEARCH"));
- if(!strcmp(argv[1],"show"))show();else if(!strcmp(argv[1],"forecast"))follow100(argv);else if(!strcmp(argv[1],"mirror"))mirror(argv);else if(!strcmp(argv[1],"careless"))careless(argv);else if(!strcmp(argv[1],"turned"))bothWays(argv);else if(!strcmp(argv[1],"wells"))wells(argv);else return 2;
+ if(!strcmp(argv[1],"show"))show();else if(!strcmp(argv[1],"review"))review();else if(!strcmp(argv[1],"forecast"))follow100(argv);else if(!strcmp(argv[1],"mirror"))mirror(argv);else if(!strcmp(argv[1],"careless"))careless(argv);else if(!strcmp(argv[1],"turned"))bothWays(argv);else if(!strcmp(argv[1],"wells"))wells(argv);else return 2;
 }

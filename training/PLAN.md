@@ -8581,6 +8581,16 @@ Fixed 28 December, 03:59 UTC, after 1,000 updates with another seed to time them
 
 **Read 28 December, 06:44 UTC, once, when all were played: better.** [It lives 1.44 times as long as the present one](RESULTS.md#trained-further-the-apps-small-endless-network-lives-144-times-as-long) (1.25 to 1.67), at 40.40 against 40.33%. The third output is fitted, and whether the app takes it is Andrew's to decide.
 
+### Reviews by the endless network trained further: does F still price a move truly, and do the grade limits move?
+
+Fixed 28 December, 08:35 UTC, before any of these moves were played. A review charges a move the F it gave up, one piece further, against the best landing by V ([app/README.md](app/README.md#what-a-move-cost-in-tricks)). Both networks here are the app's shape, each with its own price.
+
+- **True to what comes:** careless players led by the new network, carelessness 100, 400, 1,500 and 30,000 points, seed 991, 8,000 moves each. Each move that wasn't the best is played on from both landings, 100 pieces, 6 times with the same pieces, by the new network with the app's search ([`endlessapp.c`](src/endlessapp.c) `careless`, `PLAYS=6`). **Passes if what came is 0.85 to 1.15 of what F said over all four, or within two errors of that range's edge.** Today's was 1.06 ± 0.05. Given for each player as well.
+- **Grade limits:** the same moves reviewed by both networks: 8,000 each from careless players led by the present network (seed 992) and by the new one (seed 991), at the four levels, boards valued both ways round. For each of 0.015, 0.09, 0.25 and 0.7 tricks, the limit for the new network that calls the same share of all these moves worse. **The limits stay** if at the old ones the new network's share is within a tenth of the present one's (relative) at 0.015, 0.09 and 0.25; 0.7 is too rare to judge. **Otherwise** the matching ones are offered, rounded to two figures.
+- **Also told, no mark:** how often the two networks give one move different grades.
+- **What I expect:** both pass. The two read nearly the same F on ordinary boards.
+- **Cost:** about 2 core-hours.
+
 ## Would a deeper lesson teach the perfect-ten network more? (fixed 27 December, 23:33 UTC, before any error was worked out)
 
 Turbo3, asked by the coordinator, target A. Turbo7's lesson values a board by looking one piece further than ordinary training does, and is worth [2.8 ± 0.7% more tens](RESULTS.md#learning-from-the-search-helps-our-best-network-too-28-more-perfect-tens-on-two-new-seeds) from `ten-ending-4`. **Do lessons that reach further teach more, in the same core-hours?**

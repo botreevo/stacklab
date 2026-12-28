@@ -9634,6 +9634,9 @@ Turbo2, asked by the coordinator. Turbo4 found that [`ten-candidate-1` badly ove
 - **`ten-candidate-1`'s pair is plainly fooled, and out,** if over all kinds it has at least twice as many of them as today's, by over two errors, and they're worth less than half of what's shown, by over two errors. The retaught pair is read the same way, though it's out already.
 - **Seen so far:** trials on the fitting games, 30 boards played on, to size it. **Time:** about 2 core-hours.
 - **Read, 28 December, 18:45 UTC: [`ten-candidate-1`'s pair isn't out by this, but all three pairs have the fault](RESULTS.md#all-three-of-the-apps-pairs-overrate-landings-that-close-the-last-open-outer-column-todays-too).**
+- **Two more networks, fixed 22:55 UTC, before any count with them:** Turbo4's `ten-columns-1` and `-2`, `ten-candidate-1` taught on from played-out results with some of these boards among them. Each takes `ten-ending-4`'s place beside `ten-careless-1`, claims divided by 1.65, with curves of its own from the same fitting games. The same boards and count, beside today's pair and `ten-candidate-1`'s, with 25 plays each as before.
+  - **Mended** if, where the pair's best landing is shown at 0.1% or more (all kinds together), it has under half as many as `ten-candidate-1`'s pair, by over two errors. That part of the count was only looked at afterwards the first time, but it's the one hopeless boards don't swamp.
+  - Passing only sends a network on to the pairs' other tests: tens where the pairs differ, truth, hopeless boards, drops. If both pass, Turbo4 or a rule fixed beforehand picks one.
 - [`tools/tenblocked.sh`](tools/tenblocked.sh), [`tools/tenblocked.py`](tools/tenblocked.py), `blocked` in [`src/tenrival.c`](src/tenrival.c).
 
 ## How much further can exact endings go? (fixed 28 December, 17:03 UTC, before any scored game with either change)

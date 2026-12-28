@@ -9344,6 +9344,19 @@ A lesson's playout goes *H* pieces by the network alone, luck out, and ends in t
 - **Games:** 20,000 development deals, today's best search at equal time, luck out, the mean of two seeds less `ten-candidate-1`. Over two errors ahead: I ask for fresh deals. Between one and two: more development games, up to 60,000 in all, within the 30 core-hours, and then it's over two errors or closed. Under one: closed.
 - **At 60,000 the error is about 0.35% of the tens,** so a true 1% would then show about four times in five.
 
+**The pilot, read 18:43 UTC: six pieces, and it goes on.** They take 5.3 ± 0.5 off the look's squared error of 7.1 (squared % of the board's chance), 75%. The noise of a playout grows from 62 at 6 pieces to thousands at 12 and more, from a few wild ones, so nothing longer comes near by the rule. [All of it](results/tens/teach/horizon.csv). It isn't mere scale: with each stretch's slope taken out first, 6 pieces still take off 75 ± 5%.
+
+### The lessons, the fits and the games (fixed 28 December, 18:49 UTC, after trials on 1,250 games and before any lesson that counts)
+
+- **Boards:** the best player's own 60,000 games from 92,000,000, replayed. That match was read before, and those deals won't be used to compare players again. Each board with 14 or more to come is drawn by its chance, with a random piece: about 750,000 with a choice. Landings within 15% of the best by the look, each played 8 times for 6 pieces, luck out.
+- **The right-hand column:** where the network gives a landing that leaves a block there half its best or more, that landing is a lesson too, about 7 boards in 100. It's played 8 times for 30 pieces **with the luck left in,** as in the trial that has less than half the noise there. In the trial the look gave those 0.81 of their board's mean, the playouts 0.10.
+- **The fit:** [`fitted/tenleaffit.c`](fitted/tenleaffit.c) from `ten-candidate-1`, its own usual settings, 16 boards a step, once through. Two rates, .0008 and .0004, two seeds each. Lots 56 to 59 of the 60 are kept out. The rate with the higher mean share of the ordinary boards' gaps learned there is used, both seeds.
+- **First judge, the boards kept out:** that share times .75 has to be a tenth or more, so 13.3% learned. Otherwise no games.
+- **Second, the right-hand column:** [`tools/tenrightplay.c`](tools/tenrightplay.c) as it was run for `ten-candidate-1`. Cured if such landings rated at 80% of the best or more are at most a fifth as common. It doesn't stop the games.
+- **Third, the games,** as marked above, on the 20,000 deals from 50,000,000, against `ten-candidate-1` with `TABLE=10`, the same search for all. If a pupil takes over 3% more time a move, its search is trimmed by time alone, as in [the re-match](#the-re-match-at-equal-time-ten-candidate-1-with-its-search-trimmed-fixed-28-december-0343-utc-before-any-of-its-games).
+- **Costs, about:** lessons 5 core-hours, fits 6, first games 4, more games 10. The fits should be done by about 21:45 UTC.
+- **What I expect:** 15% learned, the column cured, and 0 to 2% more tens, more likely than not under two errors.
+
 ## Where does the new best perfect-ten player still lose the most tens? (fixed 28 December, 15:11 UTC, before any board that counts; 80 were judged to try the program and size it)
 
 **Read on 28 December: [no stretch stands out, and a wider search isn't shown to help](RESULTS.md#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them).** The model's figure below broke on a few landings that were far worse than they looked. Those showed a blind spot for boards with a block in the right-hand column.

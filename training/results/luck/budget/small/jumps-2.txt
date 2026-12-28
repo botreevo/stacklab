@@ -1,0 +1,15 @@
+13690 boards
+level, other table's x apart, big table's x apart, spent here, other, big (a share of the budget left)
+-10, 0.013, 0.000, 0.0097, 0.0097, 0.0000
+-5, 0.019, 0.000, 0.0057, 0.0057, 0.0000
+-2, 0.025, 0.000, 0.0059, 0.0059, 0.0000
+-1, 0.027, 0.000, 0.0061, 0.0061, 0.0000
+1, 0.103, 0.227, 0.0080, 0.0082, 0.0062
+2, 0.046, 0.232, 0.0081, 0.0081, 0.0062
+5, 0.039, 0.157, 0.0076, 0.0076, 0.0065
+7, 0.044, 0.154, 0.0078, 0.0078, 0.0066
+10, 0.054, 0.209, 0.0079, 0.0079, 0.0067
+15, 0.199, 0.374, 0.0082, 0.0082, 0.0072
+20, 0.351, 0.844, 0.0090, 0.0090, 0.0122
+hope left, 13356 boards: the most a piece's odds move in a step of .01: 0.0356 (level 5.03, 6 to come). Boards with a step over .01 .02 .05 .1: 148 1 0 0
+best q under .00001, 334 boards: the most a piece's odds move in a step of .01: 0.5981 (level 19.42, 5 to come). Boards with a step over .01 .02 .05 .1: 66 48 25 15

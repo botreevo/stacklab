@@ -7303,6 +7303,67 @@ On careless boards they save 27.6 and 27.2 ± 0.7 pieces against the priced one,
 
 The two seeds can't be told apart. No one topped out by choice. No third round. **Delivered 04:06 UTC, and the race work is closed:** seed 2's honest number is within 1.7 pieces for every number to go on held-out games, where 3 was asked, and it says 8.8 pieces for moves that cost 8.2 ± 0.3. [Empty](results/race-to-ten/fourth-test-empty.csv), [careless](results/race-to-ten/fourth-test-careless.csv).
 
+## Races of 1 to 100 Tetrises and beyond, by one network (written 28 December, 02:23 UTC, before any of its code, training or games)
+
+Andrew asked for it: "we can start with a 10 limit, but we should extend that training to at least 100 tricks. It's also just another general parameterization that could work for survival." By Turbo1. It starts when the [candidate for best player](#perfect-tens-does-learning-from-the-search-help-our-best-network-too-fixed-27-december-1202-utc-in-the-trainings-first-minutes-and-before-any-of-its-games) is read.
+
+**Two numbers matter, not one: the Tetrises still to go, and how long the whole race is.** With 10 to go, a top-out costs a whole race over again: 10 Tetrises in a race to 10, 100 in a race to 100. Today's network is told only what's left, as every race was to ten.
+
+### Is it a general dial, like the Tetris rate? On paper yes, and the guess is right
+
+The longer the race, the more a top-out costs, so the lower its best Tetris rate. Pieces a Tetris in a race to N, if a top-out starts it over and costs one more race: 10/rate x (1 + N/L)(e^(N/L) - 1)/(N/L), with L the Tetrises a life at that rate. From lives already stored, of [the one endless network](results/every-rate/low-half/) with its search, and the best of the five rates measured:
+
+| Race to | Best of 20, 30, 40, 60 and 64% |
+|---:|---:|
+| up to 10,000 | 64%, or higher |
+| 30,000 and 100,000 | 60% |
+| 1 million and 10 million | 40% |
+| 30 million | 30% |
+| 100 million | 20% |
+
+- **So a race to tens of millions is about the 30 to 40% survival player.** In between, 50% would come in too; it isn't in the table.
+- **From 10 to 100 the best rate should fall by only 2 or 3 points.** By [the larger high dial without search](results/grown-dial/rate-table-leg-2.csv) it's about 69% for ten and 66% for a hundred. Playing the hundred at ten's rate would cost about 9% more pieces. Its lives there rest on 4 to 123 deaths, so that's rough.
+- **It's the endless dial with an ending.** Far from the finish only the price of a top-out matters, and that's what the endless dial is told, as Tetrises a life. The count matters by itself only for the last few Tetrises, when the board left behind no longer does. So one network told both could cover races and survival.
+- **Turbo3's network stays the endless one.** I train nothing for survival here, and look only at whether this network's rate and life fall on the same curve.
+
+### The network
+
+- **Shape:** the race network's, 16 filters and 64 sums, one piece ahead in the app. Beside the 16 inputs for Tetrises to go it gets 16 for the length of the race, about 1,000 more weights (2%), and one more output. The app works both out once a race and count, so a move costs the same.
+- **Told:** Tetrises to go, on a log scale and held at 100 above that, and the length of the race, 1 to 1,000.
+- **A top-out costs** starting the race over and one more race, at least 150 pieces, as now. In a race to ten that's within 4 pieces of today's price.
+- **The number shown:** two fitted outputs, the pieces to a finish or a top-out, and the chance of a top-out. The app adds chance x a whole race, so the number is right for any length.
+- **From** `models/race/longer-2`, with the new inputs at 0, so in a race to ten it begins as today's player.
+- **Self-play** as [before](#messy-boards-and-an-honest-number-of-pieces-fixed-25-december-2303-utc-before-the-training-below-and-before-any-game-of-its-tests), half the games from careless boards. Races: half to 1 to 10, three eighths to 11 to 200, an eighth to 201 to 1,000, each evenly on a log scale and starting at any count of it. The level for each count is a table beside the network, a straight line from 20 to go, so a hundred Tetrises' worth of pieces needn't come through the weights.
+- **24,000 updates,** seeds 1 and 2, the rate .0002 falling over the last quarter, the average of about the last 1,000.
+
+### The tests, read once
+
+With the app's search and both rules (never topping out by choice, both ways round). Fresh deals from 10,000,000, fresh careless boards, seed 91 (training's are seed 90). Pieces to a finish, a top-out starting the race over; topped out is given beside it.
+
+| Test | Games | Against | Passes if |
+|---|---:|---|---|
+| Race to 10, empty | 20,000 | today's race network | the 95% range of what it's slower by is all under 1.0 piece |
+| 1 to 10 to go, careless boards | 20,000 | the same | all under 1.5 pieces, and no count slower by over three errors |
+| Race to 100, empty | 4,000 | the best we have untrained | faster by over three errors |
+| 11 to 100 to go of a race to 100, careless boards | 4,000 | the same | not slower by over two errors |
+| Race to 30, empty | 10,000 | the same | for information |
+
+- **The best we have untrained** for over ten to go: today's race network told ten until ten are left, or the 340 network told 340 or 130 until ten are left and that one after. Chosen by 1,000 races to 100 on deals from 9,000,000.
+- **The number is honest** if on held-out games it's within 3 pieces, 2% or three errors, for each count from 1 to 10, and for 11 to 20, 21 to 50 and 51 to 100, in races to 10, 30 and 100.
+- **Which goes to the app:** the seed that passes, and of two the one faster at 100.
+- **If it's slower at 1 to 10 but wins at 100,** both seeds go on once, 24,000 updates more, and play fresh deals by the same marks. If it's still slower, I say what a second network for long races would cost to download.
+- **The general question, by play:** the better seed plays on with 100 to go for ever, told races of 10, 30, 100, 300 and 1,000, without search. If it's a dial, the Tetris rate falls at each step, and the lives lie near the high dial's at the same rates. For information.
+
+**What the app counts isn't quite this (from the coordinator, 02:23 UTC).** In its matches a top-out puts you out and the last one left wins, so it costs the match. That's more than starting over, above all in short races. Pieces with restarts stay the one measure, as for today's network, whose price of one more race stands in for some of that. How often the new player and today's top out is given for races to 3, 10, 30 and 100, from empty and from careless boards.
+
+**One choice to make by a trial, 02:29 UTC, before the runs that count: how the network says that a board is dangerous.** In 200 updates to try the program its errors were 3 to 5 units (a unit is 12.9 pieces), against under 1 in the race to ten, as a top-out costs 214 units in a race to 100 and 2,100 in one to 1,000. The bent scale leaves a board up to 5 units behind an empty one as it is, and beyond that the network's word counts as an exponent. Two runs of 4,000 updates, seed 901, plain and bent, played with the app's search on development deals from 9,500,000: 1,000 races to 100 and 4,000 to 10. The one with fewer pieces to a finish at 100 is used, unless it's over two errors slower at 10.
+
+**Told apart from the first draft:** in training, half the boards played at once are races to 1 to 10, two fifths of those to 10 and a tenth to 3, three eighths to 12 to 200, an eighth to 300 to 1,000, and a game over ten Tetrises is cut after 300 pieces, so that all counts are met. The 340 network, if it's the best untrained, keeps to itself in the last ten too, told 10 for each + 40.
+
+**What could go wrong:** the small network may lose some of its play at ten to make room; values over 1,300 pieces may drift, as nothing is discounted, so I watch the claim for an empty board against play every 2,000 updates and stop if they part by over 5%; top-outs are rare at these rates, so the chance of one may be learned slowly. The careless boards are made by a network and not by people.
+
+**Cost:** about 6 core-hours to train by the last race network's speed, to be timed before it starts, and 4 to test. About 10 in all.
+
 ## The most perfect tens from the same push (fixed 25 December, 07:15 UTC, after 500 games a level to try the program, before any that count)
 
 Point 18's target B, for hunts. [Today's approved rule](RESULTS.md#luck-in-every-mode-the-strength-for-each-level-and-a-perfect-ten-under-it) makes the odds softmax(strength x ln chance). At the same push, how many more tens can another rule make?
@@ -8426,12 +8487,17 @@ Turbo1, asked by the coordinator. [Turbo7's lessons](#perfect-tens-learning-from
 - It started before step 1 is read, as the cores were free. If step 1 says the gain comes early, that's no reason to stop it: it was measured from the other start.
 - **What I expect:** 0 to 1% more than at five hours, so most likely open.
 
+**Read once at 01:16 UTC, 28 December: no sign that longer pays, and the lessons still pay.** The lessons pair makes 1.303 ± 0.007% at ten hours, -0.006 ± 0.008 points against itself at five. It's still +0.023 ± 0.009 ahead of the ordinary pair at ten (2.5 errors), both seeds ahead of that pair's mean. No run broke down or was stopped. [Full result](RESULTS.md#twice-as-long-adds-nothing-we-can-see).
+
 **A candidate for best player from these (fixed 27 December, before any ten-hour game is played).** One network plays `ten-ending-4` on 60,000 fresh deals, 90,000,000 to 90,059,999, both with `deep80-12-85`'s search (`PRUNE=8,.85`; first written as `deep80-12`, changed at the coordinator's word at 18:54 UTC, before any game), the same pruner and `BELIEVE=10`. `ten-ending-4`'s side may be played first, by Turbo2, and is kept unread. The line for both, agreed with Turbo2: `BELIEVE=10 FLOOR=1e-6 SCRATCH=columns PRUNE=8,.85 PRUNER_NET=models/pruner/ten-ending-4-by-chance-1.net MODEL=... tools/tentime.sh OUT deep80-12-85 90000000 60000 4`. Read once, when all are in, luck out, paired by deal.
 
 - **Which one goes:** first the age, five or ten hours, whose lessons pair makes more on 50,000,000, whether or not the lead is over two errors. Then the higher seed of that pair. Nothing else is looked at.
 - **It's a new best** if it's over three errors ahead, as asked of the earlier ones, at no more than 1.05 times the time a move on 200 games by turns. The error should be near 0.0075 points, so that takes about 1.7% more tens. Two to three errors ahead stays open.
 - **Picking the best of four flatters its figure on 50,000,000,** so that figure isn't quoted for it and isn't pooled. The fresh deals played no part in the choice, and one network plays there, so the reading needs no correction. The size given is that block's alone.
 - **What I expect:** 1.5 to 2.5% ahead: less than the 2.8% seen, as a stronger search leaves less to gain.
+- **The time a move, 02:44 UTC, before any score of either side is read: 1.055 on the 200 games, where 1.05 was the limit.** By 25 games at a time the ratio runs from 0.95 to 1.21, so its error is about 0.035 and 200 games can't tell 1.05 from 1.00: the players meet different boards. So 800 more games by turns, 56,000,200 to 56,000,999, are timed now, and all 1,000 decide against the same 1.05. This changes a mark after seeing its first reading, though not after any score, and both figures are given with the result.
+- **All 1,000 games, 03:02 UTC, still before any score: 1.103 ± 0.017 times the time a move (9.20 against 8.34 ms). It misses the 1.05,** and the 800 new ones alone say 1.115. So as it stands the candidate can't be called a new best at equal time, whatever its tens. The two sides are still read once, for how many more it makes at 1.10 times the time.
+- **Picked at 01:16 UTC, 28 December: seed 903 at five hours,** 26,000 updates. The five-hour pair makes more (1.309 against 1.303%), and 903 is its higher seed. In the store as `turbo1/ten-candidate-1.bin`, sha256 `1172c6b0…`, its well on the right, so no `m:`. Turbo1 plays 90,000,000 to 90,029,999 and Turbo2 the rest. Nobody has read `ten-ending-4`'s side, which is all in.
 
 ## A small endless network for the app: is there anything to gain? (fixed 28 December, 00:16 UTC, before any of its games)
 
@@ -8796,6 +8862,28 @@ What a hunt that ends early gets is no longer a mark, but it's reported, apart f
 
 **Stopped 23:30 UTC, before any of the 500 development hunts or the new hunts were played.** Andrew's view of luck moved on while this waited for the machine, and the best solve is now the only rule being worked on, so comparing the others would measure something already out of date. The trials above, 125 hunts a rule, are all there is. None of the marks was read on more than that. What comes next is the best solve in a table small enough for the app.
 
+## The best solve in a small table (fixed 28 December, 00:33 UTC, before any of the new hunts)
+
+By Turbo2, asked by the coordinator. The best solve is now the one rule for luck in the hunt that's being worked on, and its table has to be small enough for the app and right on both sides of 0. [The small tables, the rule in plain words and examples](results/luck/budget/small/README.md). They're a refit, not only a smaller copy: [`tools/smallbudget.c`](tools/smallbudget.c), on 3,140,000 to 3,141,999, 3,150,000 to 3,151,999, and hunts of its own on the first of those and 3,160,000 to 3,161,999. 3,170,000 to 3,171,999 was for choosing.
+
+**The final check,** read once, on the files as they are now. New hunts from 1,280,000, the same for every level, by the app's kind of player (`ten-ending-2`, one piece ahead, no search): 2,000 each at -10, -5, -2, -1, +1, +2, +5, +7, +10, +15 and +20. The full table plays the same hunts above 0. The searching player plays 1,000 each at -5, +5, +10 and +20, for information.
+
+**Marks:**
+
+1. **No hunt over its budget.**
+2. **Tens rise with the level:** no level has fewer than a lower one by more than two errors.
+3. **As good as the full table:** at no level above 0 are the tens fewer by more than two errors and also by more than 2 points.
+4. **Hunts that reach the end use the budget:** 90% of it or more, all of them together, from +1 to +10. At +15 and +20 they may use less, if at least 98% make their ten.
+5. **No jump between levels:** with the level in steps of 0.01 from -10 to +20, on one in 100 of the boards of these hunts, no piece's odds move by more than 0.05 in a step. Boards whose best q is under 0.00001 don't count, as their ten is gone, but are reported.
+
+**The check runs from 0 to +20, 00:34 UTC, with the hunts started and none read.** Andrew says bad luck doesn't matter for this hunt and mustn't hold anything up. The marks are for 0 and up. The hunts below 0 are already on their way, so they're reported for interest. Level 0 joins with 2,000 of the same hunts, and one more mark: **6. at 0 the deal is exactly fair,** every x 0 and nothing spent.
+
+**First check read, 00:50 UTC: every mark met but 5.** [Figures](results/luck/budget/small/check-1.csv), [jumps](results/luck/budget/small/jumps-1.txt). On 9 of 13,380 boards with hope left, a piece's odds moved by more than 0.05 in a step, 0.27 at the most, nearly all between +19 and +20. The table isn't the cause: on those deals the 50 rounds never settle and flip between two answers, because the steps stay too large. Steps of 4 / (8 + n) over 60 rounds settle: 0.014 at the most on 2,866 of the same boards. Everything else is as it was.
+
+**Second check, fixed 01:03 UTC before any of its hunts:** the same marks, on new hunts, 1,282,000 to 1,283,999, at 0, +1, +2, +5, +7, +10, +15 and +20, the full table beside it. No levels below 0 and no searching player this time.
+
+**Done 01:10 UTC: every mark met** ([result](results/luck/budget/small/README.md#the-final-check-every-mark-met)).
+
 ## Perfect tens: .85 in deep80-12's last 25 pieces (fixed 27 December, 17:21 UTC, before any timing or game)
 
 By Turbo2: the question Turbo6's handover left open. `deep80-12` looks at the next pieces' landings until .80 of the pruner's odds are covered, but .90 with 25 or fewer to come. **Does .85 there keep its tens and save time?** The new player is `deep80-12-85` in [`tentime.txt`](tools/tentime.txt), with `PRUNE=8,.85`.
@@ -8946,3 +9034,40 @@ The numbers behind every result are CSVs in [`results/tens/longer`](results/tens
 - A long job started as an ordinary background task dies at its time limit. Start it with `setsid nohup` and leave a small watcher waiting on it.
 - A price search on a quarter of a million pieces can just miss the rate wanted once a million are played. `nosearchlives.py` now looks wider by itself.
 - Two blocks of 20,000 deals have disagreed by 2.9 errors here. Don't believe one block.
+
+## The chance the app shows, fitted to the new player, with an eye on the differences between landings (fixed 28 December, 03:00 UTC, before any score of the new player's games was read)
+
+Turbo2, asked by the coordinator. **Only if Turbo1's comparison on 90,000,000 makes `ten-candidate-1` the new best player.** Otherwise nothing below is run. Andrew has said that being right about the differences between positions probably matters more than getting the overall number right, so both are checked, against what the app shows today ([`ten-deep90`](app-luck/ten-deep90/README.md)). The app's two networks stay, and so does luck, which goes by their claims without curves.
+
+**What I found while setting up, on boards judged already.** Turbo7 had every likely landing on 4,000 boards judged by a search four pieces deep. Asked for the ratio of a landing's chance to the best one's, the two networks have it about the right size: 1.03 and 1.02 times the judges', by the two judges. After today's curves it's 0.90 and 0.89: the app shows landings about 10% closer together than they are. Which landing comes first hardly changes. Of the landings that are really under three quarters of the best, what's shown misses 9.9%, and the networks' claims 6.1% (with more false alarms, 8.7% against 5.2%). The curves do this because they were fitted to get the number right for each size of claim, and nothing in the fit looks at two landings of one board.
+
+**So two fits, on the same games:**
+
+- **By size:** as Turbo7's, a correction by pieces to come and by the size of the claim.
+- **Level only:** one correction for each number of pieces to come, whatever the claim (`LEVEL=1`). The ratio of two landings stays what the networks say.
+
+**Games.** The new player's 60,000 from the comparison: 90,000,000 to 90,029,999 to fit and the rest to test. Also its games from untidy, lucky and wrecked boards, by [`tools/tenrefit.sh`](tools/tenrefit.sh), as for `deep90`. The test games are read once, for both fits together.
+
+**What's read:**
+
+1. *Differences,* on the 4,000 judged boards, by both judges ([`tools/tenshowngaps.py`](tools/tenshowngaps.py), then `tenapart.py read`): the size of the gaps (1 is right), mistakes missed, false alarms, and the chance given up by the favourite, all together and on overhangs alone.
+2. *The overall number,* on the test games: Turbo7's [marks](#the-chance-the-app-shows-fitted-again-to-the-best-player-fixed-26-december-2220-utc-before-any-test-game-was-read) 1 to 4, and overhang boards within 5% or two errors (mark 7).
+
+**Which I'd put forward:** level only, if by both judges its gaps are nearer the right size than by size's, and it keeps marks 1 and 3 (each range of pieces to come, and the empty board). It may well miss mark 2, the finer cells by size of chance: I say by how much and where. Otherwise by size, if that beats today's on the test games. If neither does, today's stays.
+
+**What it can't say.** The judges are networks of the same kind, so an error in the size of gaps that they share with the app's networks won't show. Judged boards were chosen before this and have been looked at, by today's curves only.
+
+**Repairs to the script on the way:** `tools/tenclaims.py` had been replaced by another tool of the same name after Turbo7's fit, so the fit no longer started. The old one is back as [`tools/tenbasis.py`](tools/tenbasis.py). `tenrefit.sh` also built one program with a flag it refuses, and couldn't read a player whose search changes part-way through a game, as this one's does. With the repairs, the claims for all 92,652 landings of the judged boards come out as Turbo7 stored them.
+
+**Changed at 03:01 UTC, 28 December, still before any score of the new player's games was read: the level-only version is dropped.** I had chosen the wrong measure. The app warns and grades by the shown chance, by a landing's share of the best one's: 0.95, 0.85, 0.75 and 0.5. So what counts is how often a landing is put on the wrong side of those lines, both ways. Gaps of the right size on average aren't the same thing. The networks' claims are noisy, and pulling them together a little makes fewer wrong calls. From the judged boards ([`tools/tengrades.py`](tools/tengrades.py)), today's curves against the networks alone, by the first judge:
+
+| Line | Missed, today | Missed, networks | False, today | False, networks | All wrong calls, today | Networks | More, networks |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 0.95 | 5.0% | 4.3% | 11.7% | 14.7% | 7.0% | 7.4% | 0.35 ± 0.09 |
+| 0.85 | 6.9% | 4.6% | 7.3% | 11.4% | 7.1% | 7.7% | 0.65 ± 0.13 |
+| 0.75 | 9.9% | 6.1% | 5.1% | 8.7% | 7.1% | 7.6% | 0.46 ± 0.15 |
+| 0.5 | 15.2% | 9.0% | 2.0% | 4.2% | 4.8% | 5.2% | 0.42 ± 0.13 |
+
+The second judge says the same. With over 20 to come, level only leaves the ratios of the networks as they are, whoever the player is, so this decides it without the new games. The errors are by board. [Every line, by pieces to come and on overhangs](results/tens/app-new/grades/today-and-networks.csv). It does miss fewer real mistakes, for more false alarms. Anyone who wants that trade gets it more simply by moving the app's line.
+
+**So one fit, by size, against today's.** It's put forward if it's truer than today's on the test games (mark 4), keeps marks 1 and 3, and its wrong calls on the judged boards aren't more than today's by over two errors at any of the four lines, by both judges. If it fails only the last, I give both sides and the coordinator decides. The other marks are reported as before.

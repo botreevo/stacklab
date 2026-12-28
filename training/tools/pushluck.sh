@@ -8,7 +8,7 @@
 #       UNDER=dealp:PRICE:FILE, S the budget: the same push for every hunt and a price on unlikely luck (src/dealp.h)
 #       UNDER=purse:FILE, S the budget: the same push for every hunt by the trained dealer (src/pursenet.h)
 #       UNDER=even:STRENGTH:K:C, S the level: the level's push for every hunt (src/evenpush.h). LATER=file for STRENGTH 0
-#       UNDER=budget:PACE:FILE, S the budget: the same push for every hunt (src/pushbudget.h; FILE by its full path from tools/budgetdeal.c)
+#       UNDER=budget:PACE:FILE, S the budget: the same push for every hunt (src/pushbudget.h; FILE by its full path from tools/budgetdeal.c, or with PACE small results/luck/budget/small)
 # DUMPS=1: every deal's seven chances, WORK/NAME_FIRST.deals7 (DUMP in src/pushten.c). KEEPS=1: WORK/NAME_FIRST.keep, to train a dealer on
 # EVERY=1: every deal's mean square of x but the third from last, WORK/NAME_FIRST.deals. The csv ends with the best odds any one piece had in a deal before it
 #   CARELESS=.3 for all of LIST: another weaker player (src/pushten.c)

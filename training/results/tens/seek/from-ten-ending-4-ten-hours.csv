@@ -1,0 +1,25 @@
+what,percent,se,errors
+lesson-903 (raw 1.3300),1.3147,0.0085,153.88
+lesson-904 (raw 1.3125),1.3026,0.0085,153.58
+plain-903 (raw 1.2864),1.2839,0.0098,130.64
+plain-904 (raw 1.2580),1.2614,0.0098,128.95
+start (raw 1.2864),1.2735,0.0106,120.30
+ten-lesson-903 (raw 1.3203),1.3096,0.0086,151.75
+ten-lesson-904 (raw 1.3217),1.2954,0.0085,151.67
+ten-plain-903 (raw 1.2636),1.2786,0.0097,132.37
+ten-plain-904 (raw 1.2952),1.2806,0.0099,129.46
+lesson pair,1.3086,0.0069,190.25
+plain pair,1.2726,0.0081,156.34
+ten lesson pair,1.3025,0.0070,186.16
+ten plain pair,1.2796,0.0078,164.98
+ten lesson pair less lesson pair,-0.0061,0.0081,-0.75
+ten-lesson-903 less lesson-903,-0.0050,0.0110,-0.46
+ten-lesson-904 less lesson-904,-0.0072,0.0105,-0.69
+ten lesson pair less ten plain pair,0.0229,0.0092,2.49
+ten-lesson-903 less ten plain pair,0.0300,0.0105,2.86
+ten-lesson-904 less ten plain pair,0.0158,0.0104,1.52
+ten plain pair less plain pair,0.0070,0.0084,0.83
+ten lesson pair less start,0.0290,0.0117,2.49
+ten plain pair less start,0.0061,0.0111,0.55
+ten-lesson-903 less ten-lesson-904,0.0142,0.0100,1.43
+lesson pair less plain pair,0.0360,0.0093,3.86

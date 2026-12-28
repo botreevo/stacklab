@@ -2,7 +2,7 @@
 import sys,glob,json,numpy as np
 d,pre,grid,out=sys.argv[1:5];sys.path.insert(0,sys.argv[5]) # tools
 import os;os.environ.setdefault('FIT','');os.environ.setdefault('TEST','')
-import tenclaims as T
+import tenbasis as T
 J=json.load(open(grid));J=J.get('shown',J);T.N=np.array(J['left'],float);T.L=np.array(J['ln'],float);W=np.array(J.get('far') or J['curve']).ravel()
 R=[]
 for f in sorted(glob.glob(f'{d}/{pre}-*.trace')):

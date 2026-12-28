@@ -1,0 +1,7 @@
+player,near_ties,turns,moves,ms_a_move,over_ten_ending_4,se
+ten-ending-4,1,100,68269,9.775,1.0000,0.0000
+larger-7-ending,0.8,100,68931,10.990,1.1243,0.0167
+larger-7-ending,0.7,100,68974,10.103,1.0336,0.0162
+larger-7-ending,0.6,100,68991,9.394,0.9610,0.0148
+larger-7-ending,0.5,100,68952,8.423,0.8617,0.0144
+larger-7-ending,0.4,100,68984,7.530,0.7704,0.0134

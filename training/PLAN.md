@@ -9143,6 +9143,8 @@ Turbo4, asked by the coordinator, target A. The larger columns networks at 140,0
 
 - **The ending** by [`tenending.sh`](tools/tenending.sh) as `ten-ending-4` was taught it, in the larger shape. It has to come out better on the held-out late boards than it went in.
 - **The trim, by time alone,** as in [the re-match](#the-re-match-at-equal-time-ten-candidate-1-with-its-search-trimmed-fixed-28-december-0343-utc-before-any-of-its-games): by turns on every core on 1,000 development games from 56,000,000, against `ten-ending-4` with `deep80-12-85`, near ties before the last 25 pieces .8, .7, .6, .5 and .4 as wide. The widest that takes no longer than `ten-ending-4` is used. No score is looked at. If .4 still takes longer, it stops there: too slow.
+- **The trim is .6,** settled at 07:10 UTC on 28 December: 0.961 ± 0.015 of `ten-ending-4`'s time a move, where .8 takes 1.124 ± 0.017 and .7 1.034 ± 0.016. `ten-candidate-1`'s .8 took 0.953 ± 0.009. [All the times](results/tens/seek/larger-7-trim-times.csv). It's `deep80-12-85-t60` in [`tentime.txt`](tools/tentime.txt).
+- **The ending took:** the error on the held-out late boards fell from 0.112 to 0.025, and the mean claim on whole-game boards stayed at 1.31%.
 - **The reading:** 20,000 deals from 50,000,000, against `ten-candidate-1` with its own trim, `deep80-12-85-t80`. Both `BELIEVE=10 FLOOR=1e-6 SCRATCH=columns PRUNE=8,.85`, pruner `ten-ending-4-by-chance-1`, luck out, paired by deal, read once when both are in.
 - **Over two errors ahead, it goes to fresh deals,** with marks of their own. The error is near 0.010 points, so that takes about 1.6% more tens. Otherwise it stops here.
 - **These deals flatter both sides:** the candidate was the best of four on them, mine the better of two.

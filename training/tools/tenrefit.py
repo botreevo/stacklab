@@ -1,5 +1,5 @@
 """The chance the app shows, fitted to a player's own games: the curves `far` and `near` for app-luck, and their test (PLAN.md, "The chance the app shows, fitted again to the best player"). tools/tenrefit.sh does all of it. Run from training/.
-  python3 tools/tenrefit.py fit NOW.json OUT.json GAMES... [-- MORE=GAMES...]     smoothing 100, every board alike. MORE: another player's games on the first GAMES' deals, scaled to the first's level on the empty board. OWN=b takes claims from .b files, not .pair
+  python3 tools/tenrefit.py fit NOW.json OUT.json GAMES... [-- MORE=GAMES...]     smoothing 100, every board alike. MORE: another player's games on the first GAMES' deals, scaled to the first's level on the empty board. OWN=b takes claims from .b files, not .pair. LEVEL=1: a number for each count of pieces to come and nothing by the size of the claim, without MORE
   python3 tools/tenrefit.py halves NOW.json LEVEL=GAMES... -- MORE=GAMES...     does adding another player's games, at a level of their own, do better on halves of the first's? Both on the same deals, and the others' are halved alike
   python3 tools/tenrefit.py test NOW.json NEW.json OUTDIR KIND=GAMES...
      OLD=pair: the claims NOW.json goes by, where they aren't OWN's. Wrecked boards are scored by the kind in KINDS too, a file with a kind for each game in order
@@ -42,6 +42,14 @@ def curves(ds,slope,keep=None,wt=None):
     n,own,av,one=(np.concatenate([getattr(d,a) for d in ds]) for a in('n','own','av','one'));y=np.concatenate([d.less(slope) for d in ds]) if wt is None else np.concatenate([d.less(slope)/w for d,w in zip(ds,wt)])
     if keep is not None:n,own,av,one,y=(x[keep] for x in(n,own,av,one,y))
     k=(own>0)&~one;f=X.fit(np.stack([n[k],own[k],y[k]],1),None,100,None);k=(av>0)&(n<=20)&~one;return f,X.fit(np.stack([n[k],av[k],y[k]],1),None,100,None)
+def levels(ds,slope): # one number for each number of pieces to come, whatever the claim: the ratio of two landings' chances stays the network's own
+    n,own,av,one=(np.concatenate([getattr(d,a) for d in ds]) for a in('n','own','av','one'));y=np.concatenate([d.less(slope) for d in ds]);R=[]
+    for x,k in((own,(own>0)&~one),(av,(av>0)&(n<=20)&~one)):
+        N=X.T.N;m=n[k];p=x[k];t=y[k];i=np.clip(np.searchsorted(N,m,'right')-1,0,len(N)-2);a=(m-N[i])/(N[i+1]-N[i]);w=np.zeros(len(N))
+        for _ in range(30):
+            q=p*np.exp((1-a)*w[i]+a*w[i+1]);g=np.bincount(i,(1-a)*(t-q),len(N))+np.bincount(i+1,a*(t-q),len(N))-1e-6*w;C=np.diag(np.bincount(i,(1-a)**2*q,len(N))+np.bincount(i+1,a*a*q,len(N))+1e-6);o=np.bincount(i,a*(1-a)*q,len(N))[:-1];C+=np.diag(o,1)+np.diag(o,-1);w+=np.linalg.solve(C,g)
+        R.append(np.repeat(w,len(X.T.L)))
+    return tuple(R)
 def show(d,c):
     p=X.says(np.stack([d.n,np.maximum(d.own,1e-12)],1),None,c[0])*(d.own>0);a=d.n<=20;p[a]=(X.says(np.stack([d.n,np.maximum(np.minimum(d.av,1),1e-12)],1),None,c[1])*(d.av>0))[a];p[d.one]=d.own[d.one];return np.minimum(p,.999)
 def score(p,r,y,g):p,r=np.maximum(p,1e-7),np.maximum(r,1e-7);x=np.bincount(g,y*np.log(p/r)-(p-r));t=y.sum();x=x[np.bincount(g)>0];return 100*x.sum()/t,100*(((x-x.mean())**2).sum())**.5/t
@@ -52,7 +60,7 @@ if __name__=='__main__':
     what=sys.argv[1]
     top=lambda d,s:d.less(s)[d.n==100].mean()
     if what=='fit':
-        a=sys.argv[4:];i=a.index('--') if '--' in a else len(a);now=read(sys.argv[2]);ds=[D(x) for x in a[:i]];s=slopes(ds);more=[D(x.split('=')[-1]) for x in a[i+1:]];w=[top(d,slopes([d]))/top(ds[0],s) for d in more];print('slopes',np.round(s,2),'levels of the others',np.round(w,4));c=curves(ds+more,s,None,[1]*len(ds)+w);z=[rising(x) for x in c];print('moved so that more said never shows less, at most',[round(float(abs(a-b).reshape(15,11)[6:].max()),3) for a,b in zip(c,z)]);c=z;c=[np.r_[o.reshape(15,11)[:6].ravel(),w.reshape(15,11)[6:].ravel()] for o,w in zip(now,c)]
+        a=sys.argv[4:];i=a.index('--') if '--' in a else len(a);now=read(sys.argv[2]);ds=[D(x) for x in a[:i]];s=slopes(ds);more=[D(x.split('=')[-1]) for x in a[i+1:]];w=[top(d,slopes([d]))/top(ds[0],s) for d in more];print('slopes',np.round(s,2),'levels of the others',np.round(w,4));c=levels(ds,s) if os.environ.get('LEVEL') else curves(ds+more,s,None,[1]*len(ds)+w);z=[rising(x) for x in c];print('moved so that more said never shows less, at most',[round(float(abs(a-b).reshape(15,11)[6:].max()),3) for a,b in zip(c,z)]);c=z;c=[np.r_[o.reshape(15,11)[:6].ravel(),w.reshape(15,11)[6:].ravel()] for o,w in zip(now,c)]
         json.dump(dict(far=c[0].reshape(15,11).round(3).tolist(),near=c[1].reshape(15,11).round(3).tolist()),open(sys.argv[3],'w'));json.dump(s,open(sys.argv[3]+'.slope','w'))
         for x,d in zip(a[:i],ds):
             y=d.less(s);print(x,len(np.unique(d.g)),'games',len(d.n),'boards');[print('  %d to %d: happened %.3f, shows %.3f, now %.3f, over what is shown %.3f +- %.3f'%(*BANDS[i],100*y[k].mean(),100*show(d,c)[k].mean(),100*show(d,now)[k].mean(),*off(show(d,c)[k],y[k],d.g[k]))) for i in range(8) for k in [band(d.n)==i] if k.sum()]

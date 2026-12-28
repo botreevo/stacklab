@@ -9034,3 +9034,40 @@ The numbers behind every result are CSVs in [`results/tens/longer`](results/tens
 - A long job started as an ordinary background task dies at its time limit. Start it with `setsid nohup` and leave a small watcher waiting on it.
 - A price search on a quarter of a million pieces can just miss the rate wanted once a million are played. `nosearchlives.py` now looks wider by itself.
 - Two blocks of 20,000 deals have disagreed by 2.9 errors here. Don't believe one block.
+
+## The chance the app shows, fitted to the new player, with an eye on the differences between landings (fixed 28 December, 03:00 UTC, before any score of the new player's games was read)
+
+Turbo2, asked by the coordinator. **Only if Turbo1's comparison on 90,000,000 makes `ten-candidate-1` the new best player.** Otherwise nothing below is run. Andrew has said that being right about the differences between positions probably matters more than getting the overall number right, so both are checked, against what the app shows today ([`ten-deep90`](app-luck/ten-deep90/README.md)). The app's two networks stay, and so does luck, which goes by their claims without curves.
+
+**What I found while setting up, on boards judged already.** Turbo7 had every likely landing on 4,000 boards judged by a search four pieces deep. Asked for the ratio of a landing's chance to the best one's, the two networks have it about the right size: 1.03 and 1.02 times the judges', by the two judges. After today's curves it's 0.90 and 0.89: the app shows landings about 10% closer together than they are. Which landing comes first hardly changes. Of the landings that are really under three quarters of the best, what's shown misses 9.9%, and the networks' claims 6.1% (with more false alarms, 8.7% against 5.2%). The curves do this because they were fitted to get the number right for each size of claim, and nothing in the fit looks at two landings of one board.
+
+**So two fits, on the same games:**
+
+- **By size:** as Turbo7's, a correction by pieces to come and by the size of the claim.
+- **Level only:** one correction for each number of pieces to come, whatever the claim (`LEVEL=1`). The ratio of two landings stays what the networks say.
+
+**Games.** The new player's 60,000 from the comparison: 90,000,000 to 90,029,999 to fit and the rest to test. Also its games from untidy, lucky and wrecked boards, by [`tools/tenrefit.sh`](tools/tenrefit.sh), as for `deep90`. The test games are read once, for both fits together.
+
+**What's read:**
+
+1. *Differences,* on the 4,000 judged boards, by both judges ([`tools/tenshowngaps.py`](tools/tenshowngaps.py), then `tenapart.py read`): the size of the gaps (1 is right), mistakes missed, false alarms, and the chance given up by the favourite, all together and on overhangs alone.
+2. *The overall number,* on the test games: Turbo7's [marks](#the-chance-the-app-shows-fitted-again-to-the-best-player-fixed-26-december-2220-utc-before-any-test-game-was-read) 1 to 4, and overhang boards within 5% or two errors (mark 7).
+
+**Which I'd put forward:** level only, if by both judges its gaps are nearer the right size than by size's, and it keeps marks 1 and 3 (each range of pieces to come, and the empty board). It may well miss mark 2, the finer cells by size of chance: I say by how much and where. Otherwise by size, if that beats today's on the test games. If neither does, today's stays.
+
+**What it can't say.** The judges are networks of the same kind, so an error in the size of gaps that they share with the app's networks won't show. Judged boards were chosen before this and have been looked at, by today's curves only.
+
+**Repairs to the script on the way:** `tools/tenclaims.py` had been replaced by another tool of the same name after Turbo7's fit, so the fit no longer started. The old one is back as [`tools/tenbasis.py`](tools/tenbasis.py). `tenrefit.sh` also built one program with a flag it refuses, and couldn't read a player whose search changes part-way through a game, as this one's does. With the repairs, the claims for all 92,652 landings of the judged boards come out as Turbo7 stored them.
+
+**Changed at 03:01 UTC, 28 December, still before any score of the new player's games was read: the level-only version is dropped.** I had chosen the wrong measure. The app warns and grades by the shown chance, by a landing's share of the best one's: 0.95, 0.85, 0.75 and 0.5. So what counts is how often a landing is put on the wrong side of those lines, both ways. Gaps of the right size on average aren't the same thing. The networks' claims are noisy, and pulling them together a little makes fewer wrong calls. From the judged boards ([`tools/tengrades.py`](tools/tengrades.py)), today's curves against the networks alone, by the first judge:
+
+| Line | Missed, today | Missed, networks | False, today | False, networks | All wrong calls, today | Networks | More, networks |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 0.95 | 5.0% | 4.3% | 11.7% | 14.7% | 7.0% | 7.4% | 0.35 ± 0.09 |
+| 0.85 | 6.9% | 4.6% | 7.3% | 11.4% | 7.1% | 7.7% | 0.65 ± 0.13 |
+| 0.75 | 9.9% | 6.1% | 5.1% | 8.7% | 7.1% | 7.6% | 0.46 ± 0.15 |
+| 0.5 | 15.2% | 9.0% | 2.0% | 4.2% | 4.8% | 5.2% | 0.42 ± 0.13 |
+
+The second judge says the same. With over 20 to come, level only leaves the ratios of the networks as they are, whoever the player is, so this decides it without the new games. The errors are by board. [Every line, by pieces to come and on overhangs](results/tens/app-new/grades/today-and-networks.csv). It does miss fewer real mistakes, for more false alarms. Anyone who wants that trade gets it more simply by moving the app's line.
+
+**So one fit, by size, against today's.** It's put forward if it's truer than today's on the test games (mark 4), keeps marks 1 and 3, and its wrong calls on the judged boards aren't more than today's by over two errors at any of the four lines, by both judges. If it fails only the last, I give both sides and the coordinator decides. The other marks are reported as before.

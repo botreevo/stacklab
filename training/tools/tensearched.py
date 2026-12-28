@@ -1,5 +1,5 @@
 """The chance to show for a player that searches: fits a multiple of the network's own chance to what that player goes on to do. For `chance` in app-luck/ten-luck.js.
-ln(happens / network says), both with the game's ending in: a curve in pieces to come and ln(says) (tools/tenclaims.py's, down to 3 pieces), and with HEAD=1 also 64 weights on the network's last hidden layer.
+ln(happens / network says), both with the game's ending in: a curve in pieces to come and ln(says) (tools/tenbasis.py's, down to 3 pieces), and with HEAD=1 also 64 weights on the network's last hidden layer.
 python3 tools/tensearched.py fit WEIGHTS FIT_PREFIX OUT.json        penalties are chosen on halves by games; OUT holds both fits
 python3 tools/tensearched.py test WEIGHTS TEST_PREFIX OUT.json BANDS.csv
 python3 tools/tensearched.py sample WEIGHTS PREFIX OUT           for the average one piece ahead: picks boards with 3 to 22 to come, OUT.npz, and OUT-0.json to OUT-3.json for tools/tensahead.js, which writes OUT-0.txt ...
@@ -10,7 +10,7 @@ Games: PREFIX-0, -1 ... each .claims and .boards from src/tenplay.c, KIND=1 DEPT
 import sys,glob,json,os
 import numpy as np
 sys.path[:0]=[os.path.dirname(os.path.abspath(__file__)),os.path.dirname(os.path.abspath(__file__))+'/../app'];os.environ.setdefault('FIT','');os.environ.setdefault('TEST','')
-import tenclaims as T
+import tenbasis as T
 from export import read
 T.N=np.array([3,4,5,6,7,8,9,10,12,17,25,38,55,75,100.]);FACTOR=12.25
 def hidden(w,b,n): # the last hidden layer, 64 numbers a board

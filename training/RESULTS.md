@@ -9399,6 +9399,22 @@ The ordinary pair had all five core-hours: 1.275 ± 0.008%.
 - **What it can't say:** one run of each kind from two starts, on deals used for many choices. The ± is the luck of the deals, not of training.
 - [The figures](results/tens/seek/larger-columns-7-10.csv), by [`tensturdypair.py`](tools/tensturdypair.py). Networks and states: `turbo4/tens-columns-big-7-10-lessons-7h.tgz` in the shared store.
 
+#### Averaging the two lessons networks into one gains nothing
+
+**The mean of the weights of Turbo1's two lessons networks, seeds 903 and 904, makes 1.301 ± 0.009% perfect tens where the two make 1.309 ± 0.007%: -0.009 ± 0.007 points, 1.2 errors behind (95%: -0.023 to +0.005).** Turbo4, 28 December, read once at 06:48 UTC by [marks fixed beforehand](PLAN.md#two-follow-ups-to-the-lessons-an-average-of-two-networks-and-the-larger-one-with-its-ending-fixed-28-december-0505-utc-before-any-game-of-either). The one setting with `BELIEVE=10`, 20,000 deals from 50,000,000, luck out, ± one standard error:
+
+| | Perfect tens | The average less it |
+|---|---:|---:|
+| Seed 903 | 1.315 ± 0.009% | -0.015 ± 0.009 |
+| Seed 904 | 1.303 ± 0.008% | -0.003 ± 0.009 |
+| The two, mean | 1.309 ± 0.007% | **-0.009 ± 0.007** |
+| The average | 1.301 ± 0.009% | |
+
+- **By the marks it neither helps nor hurts.** Any gain over the pair is at most about 0.005 points, 0.4% more tens. So there's no reason to make one.
+- **It's a sound network:** nothing broke, and on the held-out boards its claims lay between the two. There it had scored a little worse than either, which the games lean towards too.
+- **What it can't say:** one pair of networks, on deals used for many choices.
+- [The figures](results/tens/seek/average-903-904.csv). The network and its games: `turbo4/tens-average-903-904.tgz` in the shared store.
+
 #### Learning from the search helps our best network too: 2.8% more perfect tens, on two new seeds
 
 **The gain repeats, and it holds on top of the taught ending. From `ten-ending-4`, five core-hours of learning from the search make 1.309 ± 0.007% perfect tens, ordinary training 1.273 ± 0.008%: +0.036 ± 0.009 points, 3.9 errors, 2.8 ± 0.7% more tens.** Turbo1, 27 December, read once at 18:39 UTC by [marks fixed beforehand](PLAN.md#perfect-tens-does-learning-from-the-search-help-our-best-network-too-fixed-27-december-1202-utc-in-the-trainings-first-minutes-and-before-any-of-its-games). The one setting with `BELIEVE=10`, 20,000 deals from 50,000,000, luck out, ± one standard error:

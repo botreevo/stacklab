@@ -3,7 +3,8 @@
    landing by the network's own word, with the trace from the next board of the game, whichever landing led to it.
    TENSEARCH_AS in the environment is a line as in tools/tentime.txt without its name: top within SHAPE1 [TWO SHAPE2]. It looks as src/tentime.c does: the best `top` landings within `within`
    in the log of the chance are valued again one piece further on than their replies, those within TWO of the best by that once more, a piece further. BELIEVE as there.
-   TENSEARCH_LEAST (2e-6): no search if the network gives its best landing less. PRUNER_NET is a pruner for wells on the right, so the network has to keep its well there (tools/tenturn.py).
+   TENSEARCH_LEAST (2e-6): no search if the network gives its best landing less. PRUNER_NET is a pruner for wells on the right, so the network has to keep its well there (tools/tenturn.py). With SIDE=1 the network keeps its well on the left, and each board is turned for the pruner.
+   With CLUMSY the careless games' other moves are searched too, and a slip is one of the careless kind, by the network's own word.
    tests/tensearch.c plays whole games with it beside src/tentime.c's. */
 #include "pruner.h"
 enum{SeekDeep=3,SeekBits=18};typedef struct{float mass[SeekDeep],within[SeekDeep];int replies[SeekDeep];uint64_t id;}SeekShape;
@@ -19,6 +20,9 @@ static void seekSetup(void){
 static float seekValue(const Board*b,int n){if(b->finished)return 0;float v=forecast(*b,n,NULL);return v>seekBelieved[n]?0:v;}
 static float seekOn(const Board*b,int n,int more,const SeekShape*s){ // the mean over the next piece of its best reply, `more` further pieces on for the best of them
  float v,sum=0;if(tenKnown(b,n,&v))return TENPAY*v;
+#if SIDE
+ Board turnedRound;if(edges(b)<0){turnedRound=flipped(*b);b=&turnedRound;} // the pruner wants the lower edge on the right, and over all seven pieces a board and its mirror image are worth the same
+#endif
  uint64_t k=tenHash(seekAge<<16|s->id<<12|n<<4|more);for(int i=0;i<20;i+=5){uint64_t r=0;for(int j=0;j<5;j++)r=r<<10|b->rows[i+j];k=tenHash(k*31^r);}k|=1;
  uint64_t at=k>>(64-SeekBits);if(seekHeld[at].key==k)return seekHeld[at].v;
  int cells=4*n-60;for(int i=0;i<20;i++)cells+=__builtin_popcount(b->rows[i]);

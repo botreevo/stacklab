@@ -8855,6 +8855,7 @@ For a session with none of my context. Paths are from `training/`; "the store" i
 - **Never leave the overhang boards out.** The outer two columns open together, with the second roofed over higher up. Strong players build them on purpose, in a third of games. `ten-ending-2` says 0.0003% there where 1.2% happens, and my first test missed it because the games in it were its own. [`tools/tencombine.py`](tools/tencombine.py) finds them and scores them apart.
 - *Must not fail:* hopeless boards called likely (`tenrival wild`, then [`tools/tenwild.py`](tools/tenwild.py)), sudden drops (`tenrival jumps`), and wrecked boards (`tenrival wrecks`, [`tools/tenwrecks.py`](tools/tenwrecks.py)).
 - **One network or two:** the average is there because each network alone is fooled by boards the other isn't.
+- **A lessons network runs into the cap.** One that learned from the search claims more: `ten-candidate-1` says 1.85 times as much of an empty board as `ten-ending-4`, 1.10 times the cap, and the app would throw that out every time. Before anything else, divide its claims by one number that brings its highest true ones to two thirds of the cap or less: [`tools/tenquiet.py`](tools/tenquiet.py) `IN OUT 1.65` for `ten-candidate-1`. No two landings change places, the curves take the number up, and the app's code needn't change. The sign of it: fitted curves that show too little with over 80 to come.
 - **The cap** (`CLAIMCAP=1`, in `src/eval.c` and `ten-luck.js`) was set from the highest true claims of 3 million boards. A better network may claim more: count how often it acts before trusting it.
 
 **2. The shown chance:** [`tools/tenrefit.sh`](tools/tenrefit.sh), about 6 core-hours.
@@ -9241,6 +9242,8 @@ Turbo4, asked by the coordinator, target A. `ten-candidate-1` came from `ten-end
   - **Taught by 10:04 UTC, and it took:** the error with 9 to come is 0.028, on late boards from games 0.0109, both a little better than `ten-ending-4`'s. The misses on the 518 boards are the same as before to within 0.008% in every row.
 - **Looked up:** the network as it is, and `TABLE=10` in [`tentime.c`](src/tentime.c), so the search takes boards with one Tetris to make from the table at 9 and 10 to come as well, not from the network. It's exact and changes nothing else, so it also shows about the most that a better ending of that kind can give.
 
+**Times, 11:13 UTC, before any score was read:** 1,000 games gave the taught one 1.055 ± 0.033, too noisy to act on, as the machine kept changing speed. So 1,000 more were timed, from 56,001,000, and all 2,000 decide. Looked up it's 0.986 ± 0.016 of `ten-candidate-1`'s time a move, so it plays as it is. Taught again it's 1.033 ± 0.020, over the limit, so its near ties go from .8 to .76 as wide, `deep80-12-85-t76`, timed again before its games ([times](results/tens/stale/times.csv)).
+
 **If both lead about equally, the table is preferred,** as it leaves the network alone. A lead goes to 92,000,000 to 92,059,999, both sides played fresh (the coordinator, 09:56 UTC). Both are played and read together. That's two tries on these deals, which is one more reason for fresh ones after a lead.
 
 **The games:** 20,000 deals from 50,000,000, luck out, against the stored games of `ten-candidate-1` with `deep80-12-85-t80`, with whatever of the two is left. First 1,000 games from 56,000,000 for time alone, by turns: if a move takes over 1.02 times as long as `ten-candidate-1`'s, near ties are narrowed until it doesn't. **Over two errors ahead, about 1.6% more tens, it goes to fresh deals.** Otherwise it stops and I give the range.
@@ -9325,3 +9328,45 @@ Turbo2, asked by the coordinator. The app shows the chance, grades landings and 
 - **A new pair needs luck fitted again too,** as luck goes by the claims: the strengths (about 8 core-hours) and the small budget table, which was made for one network's chances. Neither starts before the pair is chosen.
 
 **What it can't say.** The judges come from the same kind of training, so a blind spot they share with a pair won't show. Being asked two or three times on the same 4,000 boards makes a lucky pass a little likelier.
+
+## The search's lessons for the careless network (fixed 28 December, 10:28 UTC, before any of its training)
+
+Turbo2, asked by the coordinator. The app goes by two networks, averaged: `ten-ending-4`, and `ten-careless-1`, which has learned from careless games too. [A lessons network in the first one's place](RESULTS.md#a-lessons-network-in-the-apps-pair-5-more-tens-with-no-search-but-no-fewer-wrong-calls-so-not-yet) made 5% more tens with no search, but told landings apart worse on wrecked boards. It had only seen its own good games. So here the careless network gets the lessons, and keeps its careless games.
+
+**Two runs,** seeds 911 and 912, one core each, five hours, from [`ten-careless-1`](models/hundred/ten-careless-1.bin): `KINDS=lesson SEEDS="911 912" SHAPE="-DSIDE=1 -DCLUMSY=50 -DLATEEACH=10"` [`tools/tenseek.sh`](tools/tenseek.sh) `OUT START 5`. They may be paused for other work; the hours are of training.
+
+- **From the lessons' recipe:** the games' moves are searched, each board's lesson has what looking a piece further found, the rate is .001 and the average over 1,000 updates.
+- **From the careless recipe:** half the games have slips, 1 to 40 in a hundred moves, and the lesson stops at a slip. Every board is asked about by its lower edge. And with every 100 boards come 10 with the last Tetris to make, with their exact chances, so the ending shouldn't go bad as `ten-candidate-1`'s did.
+- **New in the program:** the search's pruner knows wells on the right only, so each board is turned for it. A board and its mirror image then come out exactly the same ([`tests/tensearchside.c`](tests/tensearchside.c)).
+
+**What's judged is the app's pair:** the new network in `ten-careless-1`'s place, beside the network the app has in the other by then, against the pair without the change. Each pair has curves of its own, fitted on the same games. The two seeds are read apart and as an average of their results; the one with more tens on untidy and wrecked boards goes on.
+
+1. **Wrecked and untidy boards first,** by [playing on](#which-pairs-favourite-landings-make-more-tens-played-on-from-boards-where-they-differ-fixed-28-december-1047-utc-before-any-result-but-the-size-of-a-pilots-errors): over the two kinds together its favourites make more tens, by over two errors as the seeds' average, and on neither kind fewer by over two.
+2. **Strong play second:** perfect tens with no search, 40,000 deals from 84,000,000, not behind by over two errors, for the seed that goes on.
+3. **Not fooled more:** hopeless boards called likely and sudden drops, no more than the present pair by over two errors.
+4. **The ending:** its error with 9 to come and one Tetris to make, on the held-out boards Turbo4 used, no worse than `ten-careless-1`'s by over a tenth.
+
+**What I expect:** 3 to 5% more tens with no search as part of the pair, and a gain on untidy boards that's about as large. For wrecks I'd give it rather better than even odds.
+
+## Which pair's favourite landings make more tens, played on from boards where they differ? (fixed 28 December, 10:47 UTC, before any result but the size of a pilot's errors)
+
+Turbo2, asked by the coordinator. [Two tests of a lessons network in the app's pair disagree](RESULTS.md#a-lessons-network-in-the-apps-pair-5-more-tens-with-no-search-but-no-fewer-wrong-calls-so-not-yet): 5% more tens with no search, but as many wrong calls by two judges who may share today's pair's mistakes. This one has no judge. Where the two pairs like different landings, both are played on with the same pieces, and what counts is the tens they make.
+
+- **The pairs:** today's, `ten-ending-4` and `ten-careless-1`, against Turbo4's retaught network and `ten-careless-1`. If there's no retaught network worth using, `ten-candidate-1` takes its place. Run once, with one of them.
+- **Hunts of three kinds,** with even pieces and no search, half led by each pair's favourites: 24,000 *strong* ones from the empty board, 48,000 from *untidy* boards and 48,000 from *wrecked* ones (the 8,800 and 14,382 boards of [`tools/tenrefit.sh`](tools/tenrefit.sh), each used several times). Hunts 93,000,000, 93,100,000 and 93,200,000 on.
+- **Quarrels:** every place in them, down to 9 to come, where the pairs' favourites differ as the app ranks them, and not only as mirror images. Those with a gap under .02 are left out: ln of how much better each pair calls its own landing, added up. They're over half of all quarrels, and hold about a fifth of what the pairs claim to gain by them.
+- **Played on** once each by two players with a small search, one with `ten-ending-4` and one with the new network, and averaged. [Each network does best with its own landings](RESULTS.md#ten-ending-4s-early-landings-arent-blunders-they-make-at-least-as-many-tens-as-the-present-networks), so neither alone is fair. Luck out as before.
+- **The headline** is what the new pair's landings add to a hunt's tens, with the same number of hunts of each kind. So each kind counts by how often the pairs differ there and by how much a ten is still likely.
+
+**The new pair goes on to the app's other tests if,**
+
+1. together, its landings make more tens by over two errors;
+2. on no kind alone are they behind by over two errors;
+3. played on by itself from the same untidy and wrecked boards with no search, 5 games from each untidy one and 3 from each wrecked one, it's behind today's pair by over two errors on neither; and from the empty board, 40,000 deals from 84,000,000, it isn't behind either;
+4. its wrong calls on the judged boards aren't more by over two errors, all kinds together, by both judges.
+
+These stand in for marks 1 and 2 of [the pairs' plan](#should-a-lessons-network-take-ten-ending-4s-place-in-the-apps-pair-fixed-28-december-0905-utc-before-any-number-of-a-new-pair), which `ten-candidate-1` missed. I changed them after reading those numbers, with the coordinator's agreement, because the judges may lean to today's pair. Its marks 4 and 5 still stand: not fooled more, and the shown number right.
+
+- **How big:** a pilot of 3,258 quarrels, from hunts 92,800,000 on, looked at for [its errors only](results/tens/app-new/pairs/play-on-pilot-errors.csv). At this size the error of the headline should be 0.004 points a hunt. If all of the 5% shows, the gain is about 0.02.
+- **Time:** about 8 core-hours.
+- [`src/tenpairquarrels.c`](src/tenpairquarrels.c), [`tools/tenpairquarrels.sh`](tools/tenpairquarrels.sh), [`tools/tenpairquarrels.py`](tools/tenpairquarrels.py).

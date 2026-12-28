@@ -9613,6 +9613,48 @@ Chance given up a move, on 996 boards from strong play, with the app's next pair
 - With as many boards with overhangs beside them it's 3.2, 6.0, 7.9 and 57%.
 - The boards were judged for another question, and this reading of them wasn't planned beforehand. By [`tools/tenlost.py`](tools/tenlost.py); the judged landings are in the shared store as `turbo7/overhang-search-judged.tgz`.
 
+#### The chance the app shows already fits the new best player
+
+**The app shows 1.362% for an empty board, and the new best player makes 1.357 ± 0.005%. Curves fitted to its own games are no better, so today's stay.** Turbo2, 28 December, read once at 09:59 UTC by [marks fixed beforehand](PLAN.md#the-chance-the-app-shows-fitted-to-the-new-player-with-an-eye-on-the-differences-between-landings-fixed-28-december-0300-utc-before-any-score-of-the-new-players-games-was-read). Fitted on 30,000 of the player's games and tested on 30,000 others, with untidy, lucky and wrecked boards beside.
+
+| Pieces to come | Happened, strong test games | Today's curves show | Fitted again |
+|---|---:|---:|---:|
+| 81 to 100 | 1.350 ± 0.007% | 1.330% | 1.361% |
+| 61 to 80 | 1.408 ± 0.007% | 1.398% | 1.429% |
+| 41 to 60 | 1.838 ± 0.009% | 1.823% | 1.852% |
+| 31 to 40 | 2.426 ± 0.012% | 2.427% | 2.452% |
+| 21 to 30 | 2.913 ± 0.013% | 2.900% | 2.929% |
+| 16 to 20 | 3.369 ± 0.015% | 3.369% | 3.394% |
+| 12 to 15 | 3.632 ± 0.015% | 3.634% | 3.671% |
+| 9 to 11 | 4.414 ± 0.017% | 4.370% | 4.447% |
+
+- **Two marks missed.** On strong play the new curves are truer by 1.1 errors, and the mark was two. For the empty board they show 1.393% where the test games made 1.350 ± 0.007%, six errors too high. Its fitting games happened to go about 1% better than its test games.
+- **Warnings and grades don't change either:** 6.63% of landings on the wrong side of a line with the new curves and 6.62% with today's, on the judged boards.
+- **With 9 and 10 pieces to come** today's curves show about 1.3% too little on strong boards (7.05% where 7.14% happened, and 3.99% where 4.04% did). The new ones are within 0.8%. A small thing, and the app isn't touched by `ten-candidate-1`'s own poor values there, as it doesn't use that network.
+
+[Everything by range, cell and kind of board](results/tens/app-new/refit-candidate).
+
+#### A lessons network in the app's pair: 5% more tens with no search, but no fewer wrong calls, so not yet
+
+**With `ten-candidate-1` in `ten-ending-4`'s place, the app's pair makes 0.824 ± 0.006% perfect tens with no search against 0.784 ± 0.005%, 5.3 errors more. But on the 4,000 judged boards it calls as many landings wrong as today's: 0.03 ± 0.05 and 0.08 ± 0.05 points fewer, by the two judges. By the rule that isn't enough to change the pair.** Turbo2, 28 December, by [marks fixed beforehand](PLAN.md#should-a-lessons-network-take-ten-ending-4s-place-in-the-apps-pair-fixed-28-december-0905-utc-before-any-number-of-a-new-pair). Both pairs have `ten-careless-1` as the other network, and curves fitted on the same games.
+
+| Judged boards | Wrong calls, today's pair | Lessons pair less today's, first judge | Second judge |
+|---|---:|---:|---:|
+| **All 3,951** | 6.6% | **-0.03 ± 0.05** | **-0.08 ± 0.05** |
+| Strong play | 6.2% | +0.08 ± 0.10 | -0.02 ± 0.10 |
+| Overhangs | 6.5% | -0.29 ± 0.10 | -0.35 ± 0.10 |
+| Untidy | 6.7% | -0.13 ± 0.10 | -0.14 ± 0.10 |
+| Wrecked | 7.1% | +0.27 ± 0.11 | +0.27 ± 0.11 |
+
+A wrong call is a landing put on the wrong side of 0.95, 0.85, 0.75 or 0.5 of the best one's chance, the average of the four.
+
+- **Better on overhangs, worse on wrecks.** That's its second miss: it mustn't be over two errors worse on any kind of board, and it's 2.5 behind on wrecks. `ten-candidate-1`'s lessons came from its own good games, so it's no surprise.
+- **The two tests disagree, and I don't know which to believe.** The judges learned the ordinary way, as `ten-ending-4` did. If ordinary training has errors of its own, they share them, and that would favour today's pair. Playing on from boards where the pairs disagree would settle it without a judge.
+- **Its claims ran into the app's cap** and had to be [divided by 1.65](tools/tenquiet.py) first. Any lessons network needs that.
+- **Not tested,** as the pair had failed already: hopeless boards called likely, sudden drops, and the shown chance on held-out games.
+
+[Every line and kind](results/tens/app-new/pairs/grades.csv), by [`tools/tenpairs.py`](tools/tenpairs.py); [no search](results/tens/app-new/pairs/no-search.csv), 40,000 deals from 84,000,000.
+
 #### The app's chance goes by `ten-ending-4` and the careless network, and shows what our best player makes
 
 **The app's next pair, `ten-ending-4` and `ten-careless-1` averaged, tells landings apart better than any other choice and shows what happens to within 1%.** 27 December, Turbo7. Over 40,000 held-out games of `deep90` it shows 1.818% on average, and 1.818% happened. The pair the app has shows 1.550%. The files are in [`app-luck/ten-deep90`](app-luck/ten-deep90/README.md).

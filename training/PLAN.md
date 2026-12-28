@@ -9438,3 +9438,13 @@ Turbo2. The last of [the pairs' marks](#should-a-lessons-network-take-ten-ending
 - **Seen so far:** trials on fitting games to test the programs, 47 landings called likely in 159,000, looked at for their errors only. Before the curves were brought in I also saw two counts by claims alone on one in 100 of the untidy test boards, 12 for today's pair and 16 for the new one, not played on.
 - **If it passes,** the pair goes to the coordinator with its curves, and luck's strengths and the small budget table are next. **Time:** about 3 core-hours.
 - [`tools/tenfooled.sh`](tools/tenfooled.sh), [`tools/tenfooled.py`](tools/tenfooled.py), and `WILD` in [`src/tenrival.c`](src/tenrival.c).
+
+## The retaught network or `ten-candidate-1` in the app's pair? (fixed 28 December, 14:52 UTC, before any of its games)
+
+Turbo2, asked by the coordinator. [The retaught pair](RESULTS.md#where-the-two-pairs-like-different-landings-the-retaught-networks-make-more-tens) goes on to the app's tests, but the pair with `ten-candidate-1`, the network it was taught on from, made more tens with no search from the empty board: 0.824% against 0.802%, by 3.0 errors. Those games were read for another question, so fresh ones decide.
+
+- **Whole games, not places where they differ.** The two pairs nearly always agree: in a trial of 300 hunts they had 14 places with a gap of .02 or more, where the retaught pair and today's have about 400. Playing on from so few would miss what counts, many tiny differences. Playing by itself shows them all.
+- **Games with no search,** each pair by its own best landing, the same deals for both, luck out by [`tools/tenbare.py`](tools/tenbare.py): 120,000 from the empty board, from 84,500,000; 5 from each of 9,817 untidy boards that weren't used for this before (the fitting ones); 3 from each of the 14,382 wrecked boards, with new pieces.
+- **What decides** is the average of the three differences, each kind counting the same. Over two errors either way, that pair is the better. Within two errors, it's the retaught one, as its values with 9 and 10 to come are right and it has passed more tests.
+- **If `ten-candidate-1` wins,** it still has to pass [the test the retaught pair is in now](#is-the-retaught-pair-fooled-more-often-than-todays-fixed-28-december-1445-utc-before-any-count-of-its-test) before I'd recommend it.
+- **What I expect:** a smaller gap than 0.022, as it was noticed because it was large. The error of the average should be about 0.003. **Time:** about 5 core-hours, beside the training.

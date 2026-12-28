@@ -9306,6 +9306,25 @@ Turbo4, asked by the coordinator, target A. `ten-candidate-1` came from `ten-end
 
 **Read 14:53 UTC, once: [it passes and is the new best player](RESULTS.md#the-new-best-perfect-ten-player-looks-up-its-last-tetris-07-more-tens-for-nothing).** +0.0093 ± 0.0011 points (one standard error), 8.7 errors, 0.7% more tens; with no luck taken out +0.0076 ± 0.0016.
 
+## Where does the new best perfect-ten player still lose the most tens? (fixed 28 December, 15:11 UTC, before any board that counts; 80 were judged to try the program and size it)
+
+Turbo4, asked by the coordinator. [Turbo8's answer for the player of 25 December](RESULTS.md#where-todays-perfect-ten-player-loses-its-tens-many-small-mistakes-mostly-from-the-networks-values) was many small mistakes, 5 to 15% of all tens, mostly from the network's values, and no stretch stood out. That was at 1.10%. The player now makes 1.37%, with another network, pruner and search. Where is the most left, and is it more search or better values that would bring it?
+
+- **Boards:** from `ten-candidate-1`'s own searched games, 98,000,000 on, taken in proportion to their chance. Five stretches by turns: 86 to 100, 66 to 85, 46 to 65, 26 to 45 and 13 to 25 pieces to come. Turbo3 looks at the last 12.
+- **Landings:** those of the network alone, of today's player, of a much heavier search with the same network, and of `ten-ending-4` with its own search; and others within 12% of the best by a look two pieces past the next one. Six at most.
+- **The judge:** each landing is played on 1,600 times by the network alone, in 8 separate groups, the same pieces for all of a board's landings, until the end can be counted out exactly: from 8 to come, or from 10 with one Tetris to make. **No network's opinion of any board is in the result,** but the luck of the pieces by the network is taken out, with slopes fitted on other boards. The noise is about 2.5 to 5% of a landing's chance.
+- **It favours the network's own line a little,** as the network plays on. So `ten-ending-4`'s landings are judged a bit hard, and a landing only a searching player can use is judged low.
+- **The loss** of a stretch is the share of the chance lost a move, times its moves:
+  1. *Shown:* picks by the player's values and half of the playouts together, scored by the other half. It's a low figure.
+  2. *Model:* the size of the errors among good landings, from products of separate groups of playouts, which noise can't raise, and what perfect choices would gain with normal errors of that size. As in Turbo8's second reading.
+  3. *More search:* the heavier search's landings less today's, and today's less the network's alone, by the playouts themselves.
+- **By kind,** as leads only: chance of the board, height, holes and roofs, the piece dealt.
+- **What I'd call an answer:** a stretch holds more than its share if its loss a move by the model is over the mean of the others' by over two errors. Otherwise none stands out, and I say so.
+- **How long:** about 950 boards in three hours on four cores, whole rounds of the five stretches, stopped by the clock at about 18:12 UTC and not by what it shows. Read once then.
+- **What I expect:** 5 to 15% in all, the most a move late and the most in all in the middle, and little from more search.
+
+[`src/tenlost.c`](src/tenlost.c).
+
 ## Two follow-ups to the lessons: an average of two networks, and the larger one with its ending (fixed 28 December, 05:05 UTC, before any game of either)
 
 **Both read on 28 December, and neither goes further:** [the average](RESULTS.md#averaging-the-two-lessons-networks-into-one-gains-nothing) is -0.009 ± 0.007 points from its pair, and [the larger one](RESULTS.md#the-larger-lessons-network-with-its-ending-isnt-ahead-of-our-best-at-equal-time) -0.010 ± 0.011 from `ten-candidate-1` at equal time.

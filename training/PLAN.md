@@ -9358,7 +9358,7 @@ Turbo4, asked by the coordinator. [Played-out lessons on filled outer columns](R
 
 **Step 1, read 28 December, 23:43 UTC: [neither pair passes](RESULTS.md#the-two-networks-with-mended-columns-still-call-too-many-hopeless-boards-likely-in-the-apps-pair).** 367 and 370 hopeless boards called likely, against 252. They do [pass the closed-column count](RESULTS.md#turbo4s-two-networks-taught-on-closed-outer-columns-no-longer-overrate-them-in-the-apps-pair).
 
-### Step 2: lessons for both halves of the pair (fixed 28 December, 23:52 UTC, after a trial on fitting games and before any lesson that counts)
+### Step 2: lessons for both halves of the pair (fixed 28 December, 23:44 UTC, after a trial on fitting games and before any lesson that counts)
 
 - **Boards,** none from a test game: the fitting games (strong, untidy, lucky), 6,000 careless hunts of today's pair from 3,000,000 and 24,000 wrecked boards from 7,000,000. Only boards with 14 or more to come where the best is given 0.05% or more ([`src/tenpairasks.c`](src/tenpairasks.c)). Each is turned as the app turns it, so the two ways round are one.
 - **Three kinds of lesson:**
@@ -9380,6 +9380,7 @@ Turbo4, asked by the coordinator. [Played-out lessons on filled outer columns](R
 4. **Tens with no search:** 40,000 deals from 84,000,000, not behind by over two errors.
 5. **Wrong calls between landings** on the 4,000 judged boards, not more by over two errors by both judges. Andrew cares most about the differences, so I give this one even if another fails.
 
+- **Added 23:48 UTC, asked by the coordinator, before any lesson was finished: a check the unrelated network has no part in.** Landings on the test games' boards, drawn at random by what a pair shows, 0.1 to 1% and over 1%, half by today's pair and half by the new one, all four kinds of game alike. Each is played to its exact end by the fooled test's two players, and what each pair shows is held to what was made. If [Turbo3's proof](#a-proof-that-a-board-cant-make-ten-for-any-number-of-tetrises) is ready, also how many of them are surely lost. It's reported beside the marks.
 - **Sudden drops aren't a mark:** [asked about the same moves the pairs drop about equally often](RESULTS.md#asked-about-the-same-careless-moves-the-pairs-drop-about-equally-often).
 - **If it fails 1 or 2,** it's reported and not taught again on the same tests without asking. If it passes all five, it goes to the coordinator. Nothing goes in the app without Andrew's yes, and luck would have to be fitted again.
 - **What I expect:** 1 and 2 pass, 3 and 4 level. On 5 I don't know.

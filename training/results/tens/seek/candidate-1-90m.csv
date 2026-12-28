@@ -1,0 +1,4 @@
+what,percent_points,se,ci95,errors
+ten-ending-4,1.3240,0.0063,0.0124,208.62
+candidate,1.3529,0.0049,0.0097,274.55
+candidate less ten-ending-4,0.0279,0.0072,0.0142,3.86

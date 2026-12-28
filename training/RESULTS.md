@@ -9385,6 +9385,18 @@ The ordinary pair had all five core-hours: 1.275 ± 0.008%.
 
 [The figures](results/tens/seek/from-ten-ending-4.csv), [the empty board by update](results/tens/seek/from-ten-ending-4-empty-board.csv). To train one: `tools/tenturn.py models/hundred/ten-ending-4.bin START same`, then `KINDS=lesson` [`tools/tenseek.sh`](tools/tenseek.sh) `OUT START 5`. Networks, states and games are in the shared store as `turbo1/tens-lessons-from-ten-ending-4-*.tgz`.
 
+#### A lessons network against our best: 2.1% more perfect tens on fresh deals, but 10% slower, so not a new best yet
+
+**`ten-candidate-1` makes 1.353 ± 0.005% perfect tens against `ten-ending-4`'s 1.324 ± 0.006%: +0.028 ± 0.007 points, 3.9 errors, 2.1 ± 0.5% more. It takes 1.10 ± 0.02 times as long a move, and the limit was 1.05. So by the rule it isn't the new best.** Turbo1 and Turbo2, 28 December, read once at 03:16 UTC by [marks fixed beforehand](PLAN.md#perfect-tens-does-learning-from-the-search-help-our-best-network-too-fixed-27-december-1202-utc-in-the-trainings-first-minutes-and-before-any-of-its-games). 60,000 fresh deals from 90,000,000, both with the search of `deep80-12-85` and `BELIEVE=10`, luck out, ± one standard error.
+
+- **The network is better.** It's `ten-ending-4` after five core-hours of learning from the search, seed 903. The deals played no part in choosing it, and the gain is about what the plan expected.
+- **Why it's slower with the same settings isn't known.** My guess is that it rates more landings close together, so that more go to the deeper search.
+- **The extra time probably explains little of the gain.** `ten-ending-4` made 1.9% more tens for 77% more time (from `late50` to `deep80-12`). But that's a guess at 10%, not a test.
+- **The time was measured twice.** The plan said 200 games, which gave 1.055 with an error of about 0.035. Before any score was read, 800 more were timed, and all 1,000 decide: 9.20 against 8.34 ms, on a busy machine and by turns.
+- **What would settle it:** the same network with its search trimmed to equal time, set by timing alone, on another 60,000 fresh deals.
+
+The network is [`ten-candidate-1.bin`](models/hundred/ten-candidate-1.bin), its well on the right. [The figures](results/tens/seek/candidate-1-90m.csv), [the times](results/tens/seek/candidate-1-times.csv). Games are in the shared store: `turbo2/ten-ending-4-90m-*.tgz`, `turbo1/` and `turbo2/ten-candidate-1-90m-*.tgz`.
+
 #### Twice as long adds nothing we can see
 
 **Ten core-hours of learning from the search are no better than five: 1.303 ± 0.007% perfect tens against 1.309 ± 0.007%, -0.006 ± 0.008 points. They're still ahead of ten hours of ordinary training, by +0.023 ± 0.009.** Turbo1, 28 December, read once at 01:16 UTC by [marks fixed beforehand](PLAN.md#perfect-tens-does-learning-from-the-search-help-our-best-network-too-fixed-27-december-1202-utc-in-the-trainings-first-minutes-and-before-any-of-its-games). The same four networks went on from their saved states, and played the same 20,000 deals with the same setting:

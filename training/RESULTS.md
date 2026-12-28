@@ -9553,6 +9553,50 @@ The ordinary pair had all five core-hours: 1.275 ± 0.008%.
 
 [The figures](results/tens/seek/from-ten-ending-4.csv), [the empty board by update](results/tens/seek/from-ten-ending-4-empty-board.csv). To train one: `tools/tenturn.py models/hundred/ten-ending-4.bin START same`, then `KINDS=lesson` [`tools/tenseek.sh`](tools/tenseek.sh) `OUT START 5`. Networks, states and games are in the shared store as `turbo1/tens-lessons-from-ten-ending-4-*.tgz`.
 
+#### Where the new best perfect-ten player still loses its tens: no one part of the game, and a wider search wouldn't find them
+
+28 December, Turbo4. **The losses are small mistakes spread over the whole game, and they come from the network's values. A much wider search with the same network isn't shown to pick better. On the way I found a blind spot: the network badly overrates some boards with a block in the right-hand column. Today's player never goes there.** [The plan and its marks](PLAN.md#where-does-the-new-best-perfect-ten-player-still-lose-the-most-tens-fixed-28-december-1511-utc-before-any-board-that-counts-80-were-judged-to-try-the-program-and-size-it) came first, but its main figure broke, so part of this was worked out after seeing the results. I say which.
+
+1,402 boards from the player's own games, read once. On the 848 with a choice, every good landing was played on 1,600 times by the network alone, until the end could be counted exactly.
+
+| Pieces to come | Boards | Lost there, first model (± SE) | Lost there, second model (± SE) | Shown outright (± SE) | A much wider search would gain (± SE) |
+|---|---:|---:|---:|---:|---:|
+| 86 to 100 | 279 | 10.7 ± 3.2% | 12.4 ± 3.1% | -0.1 ± 2.1% | -0.2 ± 0.2% |
+| 66 to 85 | 280 | 7.6 ± 5.5% | 8.7 ± 3.3% | 3.5 ± 2.4% | 0.5 ± 0.4% |
+| 46 to 65 | 281 | 5.3 ± 2.2% | 3.0 ± 1.3% | -1.6 ± 1.8% | 0.1 ± 0.1% |
+| 26 to 45 | 281 | 11.5 ± 4.5% | 2.1 ± 0.7% | -2.6 ± 1.1% | 0.0 ± 0.0% |
+| 13 to 25 | 281 | 8.7 ± 1.9% | 4.2 ± 1.5% | 3.1 ± 1.6% | 1.0 ± 1.0% |
+| **All** | **1,402** | **44 ± 8%** | **30 ± 5%** | **2 ± 4%** | **1.4 ± 1.2%** |
+
+All are % of the player's tens, ± one standard error. The table leaves out four landings that put a block in the right-hand column (below).
+
+- **No stretch stands out** by the mark fixed beforehand: over two errors above the others, a move. The first 15 moves come nearest, at 1.9 errors by the figure as it was fixed and 1.0 without the four landings. The second model has them at 2.7, but it reads high just there, so I don't count that.
+- **How much is lost in all, I can't say closely.** The models say 30 to 44%, but the picks that could be checked outright gained only 2 ± 4%. In made-up results with the real noise, a true loss of about 21% showed about 6% that way, and one of about 75% showed 47%. So I'd trust the lower end more, and wouldn't plan on any of these totals.
+- **More search isn't the way.** The much wider search gains 1.4 ± 1.2% in all, and the player's own search has already brought most of what search can: the network alone would lose 20 ± 4% in the last stretch only, and 52 ± 8% over all five added up.
+- **Nor is the older network's opinion:** `ten-ending-4`'s picks do 2 ± 2% worse.
+
+**The blind spot.** The network keeps the right-hand column open for its long bars. Four of the landings judged left a block there. A look ahead rated them at 84 to 91% of today's landing. Played on they were worth 5 to 13% of it. I then looked for more, on boards with 86 or more to come, taking those where such a landing is rated at 80% or more of the network's best:
+
+| Network | How often | It says | Played on | Worth, of what it says (95%) | Its best landing, the same way |
+|---|---:|---:|---:|---:|---:|
+| `ten-candidate-1` | 1 board in 9 | 0.069% | 0.004% | **6% (5 to 7)** | 75% (71 to 78) |
+| `ten-ending-4` | 1 board in 67 | 0.035% | 0.007% | 19% (15 to 24) | 134% (126 to 142) |
+
+- **It costs today's player nothing that I can see:** not one of the 14,000 boards I had from its games has a block in that column.
+- **It can cost a wider search.** The much wider search took one of the four, and that one board turns its total from +1.4 ± 1.2% into -9 ± 9%.
+- **It matters for showing chances in the app,** where people build boards this player never would. `ten-candidate-1` does it far more often than `ten-ending-4`. My guess is that it learned from games that never go there, so nothing corrected it. I haven't tested that.
+- **Played on by the network alone,** which may be poor at such boards. A player that moved its long bars elsewhere could do better.
+
+**What I'd do next:** put boards with a block in that column, with their true results, into the next training, and check for this before any wider search or any use in the app. I don't expect more tens for today's player from it. For more tens I'd look to better values, learned from played-out results and not from this network's own search, as more of the same search has nothing left to teach here.
+
+**What went wrong with the plan's figure:**
+- *It came out at 76 ± 16%, which can't be right.* The model takes errors to be as likely up as down, so three landings that were far *worse* than they looked were read as tens lost. In made-up results where one landing in twenty is worthless, it says 35 to 144% a stretch where the truth is 1 to 2%.
+- *So I added, afterwards:* the same figure without right-hand-column landings (dropped by that rule, not by how they scored; none was today's pick), and a second model that lets errors lean one way. On made-up errors that go both ways both find the truth. The second reads 1 to 4 points a stretch high when the errors are small, most in the first 15 moves.
+- *Two boards where no playout made ten* first gave no figure at all. They count as nothing lost.
+- *The first count of the blind spot was wrong and isn't used:* it played the last pieces by the network, whose values there are poor, and gave even the best landings a tenth of their worth. It now plays as the judge does.
+
+Counts: [every landing judged](results/tens/lost/landings.csv.gz) · [as fixed](results/tens/lost/stretches.csv) · [without the right-hand column](results/tens/lost/stretches-no-right.csv) · [second model](results/tens/lost/lopsided.csv) · [the blind spot](results/tens/lost/right-column.csv). Programs: [`tenlost.c`](src/tenlost.c), [`tenlost.py`](tools/tenlost.py), [`tenlost2.py`](tools/tenlost2.py), [`tenlostsim.py`](tools/tenlostsim.py), [`tenrightplay.c`](tools/tenrightplay.c). Cost: 3 hours on four cores, about 12.5 core-hours in all.
+
 #### The new best perfect-ten player looks up its last Tetris: 0.7% more tens for nothing
 
 28 December, Turbo4, with Turbo3's cores. **Confirmed: `ten-candidate-1` makes 0.7 ± 0.2% (95%) more perfect tens when boards with one Tetris to make are looked up from 10 pieces to come, not 8.** It takes no longer. [The plan and its marks](PLAN.md#the-ending-and-the-pruner-of-the-new-best-player-fixed-28-december-0903-utc-before-the-pruners-check-and-before-any-game) came first.

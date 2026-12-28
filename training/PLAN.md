@@ -9310,6 +9310,8 @@ Turbo4, asked by the coordinator, target A. `ten-candidate-1` came from `ten-end
 
 ## Where does the new best perfect-ten player still lose the most tens? (fixed 28 December, 15:11 UTC, before any board that counts; 80 were judged to try the program and size it)
 
+**Read on 28 December: [no stretch stands out, and a wider search isn't shown to help](RESULTS.md#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them).** The model's figure below broke on a few landings that were far worse than they looked. Those showed a blind spot for boards with a block in the right-hand column.
+
 Turbo4, asked by the coordinator. [Turbo8's answer for the player of 25 December](RESULTS.md#where-todays-perfect-ten-player-loses-its-tens-many-small-mistakes-mostly-from-the-networks-values) was many small mistakes, 5 to 15% of all tens, mostly from the network's values, and no stretch stood out. That was at 1.10%. The player now makes 1.37%, with another network, pruner and search. Where is the most left, and is it more search or better values that would bring it?
 
 - **Boards:** from `ten-candidate-1`'s own searched games, 98,000,000 on, taken in proportion to their chance. Five stretches by turns: 86 to 100, 66 to 85, 46 to 65, 26 to 45 and 13 to 25 pieces to come. Turbo3 looks at the last 12.

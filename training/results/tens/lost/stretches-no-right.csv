@@ -1,0 +1,69 @@
+stretch,figure,value,se,a_move
+13 to 25,shown,3.074,1.641,0.2365
+13 to 25,model,8.705,1.914,0.6696
+13 to 25,heavy,1.017,1.045,0.0782
+13 to 25,net,-19.573,4.352,-1.5056
+13 to 25,e4,-0.089,0.701,-0.0069
+13 to 25,model moves over 2%,8.374,1.902,0.6442
+13 to 25,model moves over 5%,6.947,1.823,0.5344
+13 to 25,model moves over 10%,3.813,1.358,0.2933
+13 to 25,error of near landings %,7.548,1.366,
+13 to 25,error of others %,8.936,0.929,
+13 to 25,slope of the look,1.287,0.123,
+13 to 25,boards,281.000,0.000,
+26 to 45,shown,-2.575,1.131,-0.1287
+26 to 45,model,11.454,4.450,0.5727
+26 to 45,heavy,-0.035,0.038,-0.0018
+26 to 45,net,-11.975,3.497,-0.5987
+26 to 45,e4,-0.809,0.707,-0.0404
+26 to 45,model moves over 2%,10.633,4.542,0.5317
+26 to 45,model moves over 5%,7.831,4.545,0.3915
+26 to 45,model moves over 10%,2.950,3.328,0.1475
+26 to 45,error of near landings %,5.986,1.893,
+26 to 45,error of others %,3.840,0.698,
+26 to 45,slope of the look,1.107,0.061,
+26 to 45,boards,281.000,0.000,
+46 to 65,shown,-1.557,1.840,-0.0778
+46 to 65,model,5.335,2.216,0.2668
+46 to 65,heavy,0.149,0.142,0.0074
+46 to 65,net,-9.713,3.309,-0.4856
+46 to 65,e4,0.529,0.779,0.0265
+46 to 65,model moves over 2%,4.384,2.219,0.2192
+46 to 65,model moves over 5%,1.843,1.733,0.0922
+46 to 65,model moves over 10%,0.135,0.646,0.0067
+46 to 65,error of near landings %,3.755,1.405,
+46 to 65,error of others %,3.625,0.360,
+46 to 65,slope of the look,1.202,0.048,
+46 to 65,boards,281.000,0.000,
+66 to 85,shown,3.493,2.366,0.1746
+66 to 85,model,7.647,5.493,0.3824
+66 to 85,heavy,0.461,0.429,0.0230
+66 to 85,net,-6.692,2.764,-0.3346
+66 to 85,e4,-0.489,0.433,-0.0245
+66 to 85,model moves over 2%,6.195,5.269,0.3097
+66 to 85,model moves over 5%,2.385,3.987,0.1193
+66 to 85,model moves over 10%,0.176,1.648,0.0088
+66 to 85,error of near landings %,3.524,0.923,
+66 to 85,error of others %,4.445,1.828,
+66 to 85,slope of the look,0.968,0.092,
+66 to 85,boards,280.000,0.000,
+86 to 100,shown,-0.146,2.086,-0.0097
+86 to 100,model,10.682,3.179,0.7121
+86 to 100,heavy,-0.220,0.227,-0.0147
+86 to 100,net,-4.006,2.985,-0.2671
+86 to 100,e4,-1.197,1.540,-0.0798
+86 to 100,model moves over 2%,9.011,3.237,0.6007
+86 to 100,model moves over 5%,3.805,2.508,0.2536
+86 to 100,model moves over 10%,0.197,0.575,0.0132
+86 to 100,error of near landings %,3.730,0.799,
+86 to 100,error of others %,3.874,0.474,
+86 to 100,slope of the look,1.236,0.050,
+86 to 100,boards,279.000,0.000,
+all,shown,2.290,4.160,
+all,model,43.823,8.286,
+all,heavy,1.371,1.161,
+all,net,-51.958,7.659,
+all,e4,-2.055,2.038,
+all,model moves over 2%,38.597,8.211,
+all,model moves over 5%,22.812,7.012,
+all,model moves over 10%,7.271,4.048,

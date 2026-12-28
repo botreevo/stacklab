@@ -15,6 +15,7 @@ static double playOn(Board b,int n,Pieces r,double*luck){luck[0]=luck[1]=0;int c
   if(count){for(int q=0;q<7;q++){int c=choices(&b,q,a),i=0;float u=0;for(int j=0;j<c;j++){float v=value(a[j],n-1);if(v>u)u=v,i=j;}mean+=u/7;if(q==p){top=u;m=c;if(c)go=a[i];}}luck[n<40]+=times*(top-mean)/TENPAY;}
   else{m=choices(&b,p,a);int i=0;for(int j=0;j<m;j++){float v=value(a[j],n-1);if(v>top)top=v,i=j;}if(m)go=a[i];}
   if(!m||top<=0)return 0;b=go;}}
+#ifndef JUDGE_ONLY // tools/tenrightplay.c uses playOn
 int main(int argc,char**argv){
  assert(argc==5);if(getenv("DROP"))drop=atof(getenv("DROP"));if(getenv("LOW"))least=atof(getenv("LOW"));if(getenv("HIGH"))beyond=atof(getenv("HIGH"));char*mine[3]={0,0,argv[4]};setup(3,mine);tenSetup();searchSetup();tenDepth=10;countUpTo(17,getenv("LIMIT")?atol(getenv("LIMIT")):20000);if(getenv("END"))end=atoi(getenv("END"));if(getenv("BELIEVE"))believeSetup(atof(getenv("BELIEVE")));held=calloc(1<<HeldBits,sizeof*held);settingsOf(argv[2]);
  int part=0,parts=1,most=getenv("MOST")?atoi(getenv("MOST")):6,G=getenv("GROUPS")?atoi(getenv("GROUPS")):8,E=getenv("EACH")?atoi(getenv("EACH")):40;double within=getenv("WITHIN")?atof(getenv("WITHIN")):.12;if(getenv("PART"))sscanf(getenv("PART"),"%d,%d",&part,&parts);
@@ -30,3 +31,4 @@ int main(int argc,char**argv){
    for(int h=0;h<G;h++){double S[3]={0};for(int r=0;r<E;r++){double l[2],x=playOn(a[j],n,(Pieces){mix64(mix64(k+0x105711ull)+h*1000+r)},l);S[0]+=x/E;S[1]+=l[0]/E;S[2]+=l[1]/E;}printf(",%.5g,%.5g,%.5g",S[0],S[1],S[2]);}}
   puts("");fflush(stdout);}
  return 0;}
+#endif

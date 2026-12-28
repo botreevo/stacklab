@@ -18,6 +18,8 @@
      it's kept with chance 1 in SHARE, whatever the claims. OUT: boards for src/tentime.c's FROM, two a quarrel: pos its number (the last six digits of the game x 100 + piece), landing 0 A's and 1 B's, each turned so that the lower edge column is on the right
      (level: the way round C claims more for). Standard output: pos,led,to come after it,A's landing as A and as B claim it x 12.25,B's landing the same
    tenrival landings OLD.bin NEW.bin BANK                        every landing of each board in a bank of src/tentime.c's (its piece dealt), with the claims x 12.25 of 0, 2, 3 and 4
+   tenrival blocked OLD.bin NEW.bin RIVAL EVERY FROM PREFIX...   landings that close the last open outer column. One in EVERY boards with FROM or more to come and an outer column empty, each piece: the best landing that leaves a cell in both, if RIVAL gives it .4 of its best or more
+     prefix,board,to come,piece,its claim x 12.25,the best one's,the rows of each as hex. Last for a prefix: looked,places,prefix
    SHOWN=6,2,3,4: these rivals in `wild`, `landings` and `jumps` in place of 0, 2, 3 and 4
    Build as src/tenboth.c. TEN_TABLE for all but says */
 #define INSIDE
@@ -48,6 +50,14 @@ int main(int argc,char**argv){
      printf("%s,%ld,%d,%d",argv[p],at,n-1,k);for(int j=0;j<4;j++)printf(",%.3g",u[j]);printf(",%.3g,",most);for(int y=0;y<20;y++)printf("%03x",a[i].rows[y]);puts("");}}}
    fclose(c);fclose(f);}
   printf("looked,%ld\n",looked);return 0;}
+ if(!strcmp(argv[1],"blocked")){int w=atoi(argv[4]),every=atoi(argv[5]),from=atoi(argv[6]);
+  for(int p=7;p<argc;p++){char name[500];snprintf(name,500,"%s.claims",argv[p]);FILE*c=fopen(name,"rb");snprintf(name,500,"%s.boards",argv[p]);FILE*f=fopen(name,"rb");assert(c&&f);float q[3];uint16_t r[20];long places=0,seen=0;
+   for(long at=0;fread(q,4,3,c)==3&&fread(r,2,20,f)==20;at++){int n=q[0];if(n<from||n!=q[0]||seen++%every)continue;Board x={0};for(int y=0;y<20;y++)x.rows[y]=r[y];columns(&x);if(dead(&x,n)||(edge(&x,0)&&edge(&x,9)))continue;
+    for(int k=0;k<7;k++){Board a[MAXC];int z=choices(&x,k,a),i=-1,j=-1;float u[MAXC];for(int l=0;l<z;l++){u[l]=ask(w,a+l,n-1);if(u[l]>0&&(j<0||u[l]>u[j]))j=l;if(u[l]>0&&edge(a+l,0)&&edge(a+l,9)&&(i<0||u[l]>u[i]))i=l;}
+     if(j<0)continue;places++;if(i<0||u[i]<.4f*u[j])continue;
+     printf("%s,%ld,%d,%d,%.5g,%.5g,",argv[p],at,n-1,k,u[i],u[j]);for(int y=0;y<20;y++)printf("%03x",a[i].rows[y]);putchar(',');for(int y=0;y<20;y++)printf("%03x",a[j].rows[y]);puts("");}}
+   fclose(c);fclose(f);printf("looked,%ld,%s\n",places,argv[p]);}
+  return 0;}
  tenSetup();tenDepth=8;
  if(!strcmp(argv[1],"landings")){
   struct{int h,p;float v,take;Board b;}t;FILE*f=fopen(argv[4],"rb");assert(f);puts("board,landing,first,second,third,fourth");

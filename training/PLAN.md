@@ -9308,6 +9308,19 @@ Turbo4, asked by the coordinator, target A. `ten-candidate-1` came from `ten-end
 
 **Read 14:53 UTC, once: [it passes and is the new best player](RESULTS.md#the-new-best-perfect-ten-player-looks-up-its-last-tetris-07-more-tens-for-nothing).** +0.0093 ± 0.0011 points (one standard error), 8.7 errors, 0.7% more tens; with no luck taken out +0.0076 ± 0.0016.
 
+## Can `ten-candidate-1` learn better values from played-out results? On paper first (fixed 28 December, 18:34 UTC, before any of these sums)
+
+Turbo4, asked by the coordinator. In [the last study](RESULTS.md#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them) I guessed that better values would have to come from played-out results. This asks whether that could give about 1% more tens for 30 core-hours. **If the sums say no, nothing is trained.**
+
+- **Already known:** [the same kind of lesson](RESULTS.md#the-same-boards-taught-by-playouts-clearly-better-values-but-no-more-perfect-tens-that-we-can-see) taught `d1` 17% of what the playouts would correct, and gave 0.7 ± 0.7% more tens with search. At 340 pieces [all 781,118 labels](RESULTS.md#can-a-network-learn-what-the-playouts-know-a-sixth-of-it-and-slowly) taught a sixth, and doubling them added little.
+- **The sums,** on the 1,402 judged boards, right-hand column left out: the player's errors between good landings, by stretch, with the playouts' own noise taken off. Then a pupil that knows a share *f* of the errors' variance chooses again, and its choices are valued by the true worth.
+- **The errors' size isn't settled,** as the models say 30 to 44% lost and the picks checked outright 2 ± 4%. So the errors are tried at 0, a quarter, a half, three quarters and all of their fitted size, each weighed by how well it agrees with the picks checked outright.
+- **f is a sixth,** the most any such lesson here has taught. A third is given beside it, for information.
+- **It goes on** if the weighed gain at a sixth is 1% or more. Otherwise it stops.
+- **What games could show:** two seeds on 20,000 development deals have an error of about 0.6% of the tens, so 1.2% is the least that would show.
+- **The 1,402 boards count as development boards from here on.**
+- **What I expect:** 0.5 to 2%, so it could go either way.
+
 ## Where does the new best perfect-ten player still lose the most tens? (fixed 28 December, 15:11 UTC, before any board that counts; 80 were judged to try the program and size it)
 
 **Read on 28 December: [no stretch stands out, and a wider search isn't shown to help](RESULTS.md#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them).** The model's figure below broke on a few landings that were far worse than they looked. Those showed a blind spot for boards with a block in the right-hand column.

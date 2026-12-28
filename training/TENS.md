@@ -172,6 +172,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 96,000,000 | Turbo3: the best player against itself with better endings from 11 to come, 60,000 whole games each, to 96,059,999. Played only if one passes on 50,000,000 |
 | 97,000,000 | Turbo3: boards for judging deeper lessons, 8,000 games with the training's search, to 97,007,999 |
 | 98,000,000 | Turbo4: 4,000 games each of `ten-candidate-1` and `ten-ending-4` with search, to 98,003,999, only for the boards they pass through (are the ending and the pruner stale?). No result of theirs is read |
+| 99,000,000 | Turbo2: hunts with no search for the app's pairs with the careless lessons networks. 24,000 each from 99,000,000, 99,100,000, 99,300,000 and 99,400,000, 12,000 each from 99,200,000 and 99,500,000. Read once |
 
 **The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.
 

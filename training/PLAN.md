@@ -9476,6 +9476,14 @@ Turbo2, asked by the coordinator. The app goes by two networks, averaged: `ten-e
 
 **What I expect:** 3 to 5% more tens with no search as part of the pair, and a gain on untidy boards that's about as large. For wrecks I'd give it rather better than even odds.
 
+**How they're judged (fixed 28 December, 18:42 UTC, after the training and before any result of either network):** training ended at 18:15 UTC, 24,000 updates each. The other network in the pair is still `ten-ending-4`, as [the retaught one failed its last test](RESULTS.md#the-retaught-pair-is-fooled-more-often-than-todays-so-it-doesnt-go-in-the-app-yet).
+
+- **The networks** are each run's last, claims divided by 1.65 like the other lessons networks', so none reaches the cap.
+- **Played on,** each seed's pair against today's: 24,000 hunts from untidy boards and 24,000 from wrecked ones, then 12,000 from the empty board. That's half the size of the retaught pair's test for each seed, so as large for both together. Seed 911's are 99,000,000, 99,100,000 and 99,200,000 on, seed 912's 99,300,000, 99,400,000 and 99,500,000 on.
+- **The players** for each landing are the two networks that differ, `ten-careless-1` and the seed's own, averaged.
+- **Mark 1** is read on untidy and wrecked boards with the same number of hunts of each. The strong ones are only reported.
+- **If mark 1 fails, that's the end of it:** the later marks aren't played.
+
 ## Which pair's favourite landings make more tens, played on from boards where they differ? (fixed 28 December, 10:47 UTC, before any result but the size of a pilot's errors)
 
 Turbo2, asked by the coordinator. [Two tests of a lessons network in the app's pair disagree](RESULTS.md#a-lessons-network-in-the-apps-pair-5-more-tens-with-no-search-but-no-fewer-wrong-calls-so-not-yet): 5% more tens with no search, but as many wrong calls by two judges who may share today's pair's mistakes. This one has no judge. Where the two pairs like different landings, both are played on with the same pieces, and what counts is the tens they make.
@@ -9537,6 +9545,7 @@ Turbo2, asked by the coordinator. Turbo4 found that [`ten-candidate-1` badly ove
 - **Played on:** up to 100 of those for each pair and kind, one a game, and the pair's best landing on the same board. 25 times each by `ten-ending-4` and by `ten-candidate-1`, both with a small search, luck out. *Worth* is what it makes over what's shown.
 - **`ten-candidate-1`'s pair is plainly fooled, and out,** if over all kinds it has at least twice as many of them as today's, by over two errors, and they're worth less than half of what's shown, by over two errors. The retaught pair is read the same way, though it's out already.
 - **Seen so far:** trials on the fitting games, 30 boards played on, to size it. **Time:** about 2 core-hours.
+- **Read, 28 December, 18:45 UTC: [`ten-candidate-1`'s pair isn't out by this, but all three pairs have the fault](RESULTS.md#all-three-of-the-apps-pairs-overrate-landings-that-close-the-last-open-outer-column-todays-too).**
 - [`tools/tenblocked.sh`](tools/tenblocked.sh), [`tools/tenblocked.py`](tools/tenblocked.py), `blocked` in [`src/tenrival.c`](src/tenrival.c).
 
 ## How much further can exact endings go? (fixed 28 December, 17:03 UTC, before any scored game with either change)

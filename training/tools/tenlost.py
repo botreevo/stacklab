@@ -1,16 +1,23 @@
 """Reads src/tenlost.c (PLAN.md, "Where does the new best perfect-ten player still lose the most tens?"): python3 tools/tenlost.py OUT.csv FILE...
 A stretch's figure is the share of the chance lost a move, by weight, times its moves: % of all tens. Errors by resampling boards."""
-import sys,numpy as np
+import os,sys,numpy as np
 G=8;NOW,HEAVY,NET,E4=2,4,1,8;ST=((13,25),(26,45),(46,65),(66,85),(86,100));BIN=(.03,);rng=np.random.default_rng(1)
 def load(files):
-    P=[]
+    P=[];RIGHT={tuple(map(int,l.split(','))) for l in open(os.environ['RIGHT']).readlines()[1:]} if 'RIGHT' in os.environ else set() # landings to leave out
     for f in files:
         for l in open(f):
             if not l.endswith('\n'):continue
             x=l.split(',');p=dict(k=int(x[0]),h=int(x[1]),v=float(x[2]),w=float(x[3]),n=int(x[4]))
             if p['n']>1:
                 a=np.array(x[5:],float).reshape(p['n'],4+3*G);by=a[:,1].astype(int);p.update(at=a[:,0].astype(int),by=by,net=a[:,2],look=a[:,3],c=a[:,4::3],e=a[:,5::3],l=a[:,6::3])
+                p['trap']=[p[q] for q in('at','by','net','look','c')]
+                ok=np.array([(p['k'],int(j)) not in RIGHT for j in p['at']]);p['fell']=int(np.bitwise_or.reduce(by[~ok])) if (~ok).any() else 0
+                if ok.sum()<len(ok):
+                    assert ok[np.flatnonzero(by&NOW)[0]];p.update({q:p[q][ok] for q in('at','by','net','look','c','e','l')},n=int(ok.sum()));by=p['by']
+                    for q in(HEAVY,NET,E4):
+                        if p['fell']&q:by[np.flatnonzero(by&NOW)[0]]|=q # its pick is out: counted as today's
                 p.update(now=int(np.flatnonzero(by&NOW)[0]),heavy=int(np.flatnonzero(by&HEAVY)[0]),best=int(np.flatnonzero(by&NET)[0]),e4=int(np.flatnonzero(by&E4)[0]))
+                if not p['c'].any():p['n']=1 # not one playout made it: nothing to lose (added after the first reading, which divided by nought on two boards)
             P.append(p)
     return P
 def slopes(S):

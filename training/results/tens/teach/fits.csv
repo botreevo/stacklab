@@ -1,0 +1,113 @@
+fit,rate,seed,step,boards,gaps_learned_percent,standard_error,level_percent
+all lessons,4e-4,1,0,ordinary,0.0,0.0,0.00
+all lessons,4e-4,1,0,right-hand column,0.0,0.0,0.00
+all lessons,4e-4,1,4000,ordinary,-23.0,2.4,0.05
+all lessons,4e-4,1,4000,right-hand column,87.7,1.9,5.30
+all lessons,4e-4,1,8000,ordinary,-39.3,3.6,6.13
+all lessons,4e-4,1,8000,right-hand column,95.1,2.1,11.57
+all lessons,4e-4,1,12000,ordinary,-16.6,2.4,3.91
+all lessons,4e-4,1,12000,right-hand column,94.0,2.0,8.68
+all lessons,4e-4,1,16000,ordinary,-12.6,2.2,1.51
+all lessons,4e-4,1,16000,right-hand column,94.5,2.1,4.36
+all lessons,4e-4,1,20000,ordinary,-13.0,1.8,4.22
+all lessons,4e-4,1,20000,right-hand column,93.2,2.0,9.06
+all lessons,4e-4,1,24000,ordinary,-12.2,1.8,4.53
+all lessons,4e-4,1,24000,right-hand column,93.3,2.0,10.28
+all lessons,4e-4,1,28000,ordinary,-15.9,1.7,2.40
+all lessons,4e-4,1,28000,right-hand column,92.4,2.0,10.80
+all lessons,4e-4,1,32000,ordinary,-11.8,1.6,0.73
+all lessons,4e-4,1,32000,right-hand column,92.5,2.0,8.11
+all lessons,4e-4,1,36000,ordinary,-8.2,1.4,3.24
+all lessons,4e-4,1,36000,right-hand column,93.7,2.0,8.90
+all lessons,4e-4,1,40000,ordinary,-12.3,1.2,2.44
+all lessons,4e-4,1,40000,right-hand column,93.6,2.0,10.41
+all lessons,4e-4,1,44000,ordinary,-8.8,1.3,2.45
+all lessons,4e-4,1,44000,right-hand column,93.1,2.0,9.39
+all lessons,4e-4,1,48000,ordinary,-10.1,1.5,3.04
+all lessons,4e-4,1,48000,right-hand column,93.4,2.0,10.28
+all lessons,4e-4,1,48164,ordinary,-10.1,1.4,1.72
+all lessons,4e-4,1,48164,right-hand column,93.3,2.0,9.07
+all lessons,4e-4,2,0,ordinary,0.0,0.0,0.00
+all lessons,4e-4,2,0,right-hand column,0.0,0.0,0.00
+all lessons,4e-4,2,4000,ordinary,-24.9,2.0,2.18
+all lessons,4e-4,2,4000,right-hand column,87.9,1.9,7.66
+all lessons,4e-4,2,8000,ordinary,-40.9,2.2,-0.98
+all lessons,4e-4,2,8000,right-hand column,90.9,2.0,6.25
+all lessons,4e-4,2,12000,ordinary,-18.7,2.0,0.89
+all lessons,4e-4,2,12000,right-hand column,88.6,1.9,7.12
+all lessons,4e-4,2,16000,ordinary,-19.6,2.2,0.80
+all lessons,4e-4,2,16000,right-hand column,93.1,2.0,7.71
+all lessons,4e-4,2,20000,ordinary,-17.6,1.5,1.98
+all lessons,4e-4,2,20000,right-hand column,92.1,2.0,8.16
+all lessons,4e-4,2,24000,ordinary,-12.1,1.8,0.05
+all lessons,4e-4,2,24000,right-hand column,91.8,2.0,6.03
+all lessons,4e-4,2,28000,ordinary,-18.7,1.9,2.01
+all lessons,4e-4,2,28000,right-hand column,93.1,2.0,10.24
+all lessons,4e-4,2,32000,ordinary,-12.9,2.3,2.15
+all lessons,4e-4,2,32000,right-hand column,92.2,2.0,8.76
+all lessons,4e-4,2,36000,ordinary,-14.7,1.8,2.06
+all lessons,4e-4,2,36000,right-hand column,93.1,2.0,9.65
+all lessons,4e-4,2,40000,ordinary,-12.5,1.9,1.30
+all lessons,4e-4,2,40000,right-hand column,92.7,2.0,8.44
+all lessons,4e-4,2,44000,ordinary,-12.2,1.9,2.76
+all lessons,4e-4,2,44000,right-hand column,92.9,2.0,9.84
+all lessons,4e-4,2,48000,ordinary,-10.9,1.7,1.44
+all lessons,4e-4,2,48000,right-hand column,92.6,2.0,8.47
+all lessons,4e-4,2,48164,ordinary,-10.9,1.8,2.81
+all lessons,4e-4,2,48164,right-hand column,93.1,2.0,9.53
+all lessons,8e-4,1,0,ordinary,0.0,0.0,0.00
+all lessons,8e-4,1,0,right-hand column,0.0,0.0,0.00
+all lessons,8e-4,1,4000,ordinary,-30.4,1.9,-3.69
+all lessons,8e-4,1,4000,right-hand column,83.1,1.9,2.18
+all lessons,8e-4,1,8000,ordinary,-51.5,3.9,8.69
+all lessons,8e-4,1,8000,right-hand column,95.7,2.1,12.44
+all lessons,8e-4,1,12000,ordinary,-21.3,1.8,8.06
+all lessons,8e-4,1,12000,right-hand column,95.1,2.1,11.36
+all lessons,8e-4,1,16000,ordinary,-19.8,2.4,2.61
+all lessons,8e-4,1,16000,right-hand column,94.8,2.1,4.87
+all lessons,8e-4,1,20000,ordinary,-19.9,2.6,6.66
+all lessons,8e-4,1,20000,right-hand column,93.6,2.1,10.49
+all lessons,8e-4,1,24000,ordinary,-16.0,2.8,6.28
+all lessons,8e-4,1,24000,right-hand column,94.2,2.1,11.53
+all lessons,8e-4,1,28000,ordinary,-23.3,2.4,1.77
+all lessons,8e-4,1,28000,right-hand column,89.9,2.0,10.56
+all lessons,8e-4,1,32000,ordinary,-12.0,2.4,-0.78
+all lessons,8e-4,1,32000,right-hand column,92.2,2.0,6.63
+all lessons,8e-4,1,36000,ordinary,-9.0,2.0,3.08
+all lessons,8e-4,1,36000,right-hand column,93.9,2.0,8.71
+all lessons,8e-4,1,40000,ordinary,-13.8,2.2,3.13
+all lessons,8e-4,1,40000,right-hand column,94.6,2.1,10.98
+all lessons,8e-4,1,44000,ordinary,-9.5,2.3,2.56
+all lessons,8e-4,1,44000,right-hand column,93.5,2.0,9.54
+all lessons,8e-4,1,48000,ordinary,-9.9,2.5,3.30
+all lessons,8e-4,1,48000,right-hand column,93.7,2.0,10.42
+all lessons,8e-4,1,48164,ordinary,-10.1,2.4,0.98
+all lessons,8e-4,1,48164,right-hand column,93.5,2.0,8.36
+all lessons,8e-4,2,0,ordinary,0.0,0.0,0.00
+all lessons,8e-4,2,0,right-hand column,0.0,0.0,0.00
+all lessons,8e-4,2,4000,ordinary,-22.5,2.1,2.28
+all lessons,8e-4,2,4000,right-hand column,87.6,1.9,7.87
+all lessons,8e-4,2,8000,ordinary,-31.7,3.2,4.69
+all lessons,8e-4,2,8000,right-hand column,93.8,2.1,10.73
+all lessons,8e-4,2,12000,ordinary,-17.8,2.1,-0.17
+all lessons,8e-4,2,12000,right-hand column,89.4,2.0,6.63
+all lessons,8e-4,2,16000,ordinary,-43.9,4.0,-0.51
+all lessons,8e-4,2,16000,right-hand column,91.4,2.0,7.15
+all lessons,8e-4,2,20000,ordinary,-22.7,2.5,3.84
+all lessons,8e-4,2,20000,right-hand column,93.1,2.2,10.40
+all lessons,8e-4,2,24000,ordinary,-13.6,2.4,1.00
+all lessons,8e-4,2,24000,right-hand column,93.2,2.0,6.43
+all lessons,8e-4,2,28000,ordinary,-16.7,2.7,3.76
+all lessons,8e-4,2,28000,right-hand column,93.8,2.0,11.31
+all lessons,8e-4,2,32000,ordinary,-11.9,2.2,-2.23
+all lessons,8e-4,2,32000,right-hand column,88.7,1.9,3.52
+all lessons,8e-4,2,36000,ordinary,-14.9,2.4,2.27
+all lessons,8e-4,2,36000,right-hand column,93.4,2.0,9.90
+all lessons,8e-4,2,40000,ordinary,-11.6,2.7,2.60
+all lessons,8e-4,2,40000,right-hand column,93.4,2.0,9.54
+all lessons,8e-4,2,44000,ordinary,-11.4,2.6,2.92
+all lessons,8e-4,2,44000,right-hand column,93.3,2.0,10.09
+all lessons,8e-4,2,48000,ordinary,-9.0,2.4,1.46
+all lessons,8e-4,2,48000,right-hand column,92.9,2.0,8.26
+all lessons,8e-4,2,48164,ordinary,-10.2,2.5,2.43
+all lessons,8e-4,2,48164,right-hand column,93.4,2.0,9.44

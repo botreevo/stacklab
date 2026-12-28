@@ -1,0 +1,9 @@
+20635 boards, 3909 games; the chance on average: today's lesson 0.0674%, near judge 0.1087, full 0.1337
+near: today's took 24.7 +- 2.1 squared % off ordinary/.5's error
+  three/.5: today's error less its own +11.6 +- 1.8 squared %, +6.3 errors, 0.47 (0.33 to 0.58) of what today's took off
+full: today's took 47.2 +- 6.4 squared % off ordinary/.5's error
+  three/.5: today's error less its own +25.5 +- 5.7 squared %, +4.5 errors, 0.54 (0.37 to 0.72) of what today's took off
+near, plain: today's took -27.5 +- 2.6 squared % off ordinary/.5's error
+  three/.5: today's error less its own +12.4 +- 2.7 squared %, +4.5 errors, -0.45 (-0.73 to -0.21) of what today's took off
+full, plain: today's took -44.4 +- 4.6 squared % off ordinary/.5's error
+  three/.5: today's error less its own +19.2 +- 4.5 squared %, +4.3 errors, -0.43 (-0.75 to -0.20) of what today's took off

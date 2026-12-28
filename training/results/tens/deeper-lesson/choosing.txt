@@ -1,0 +1,77 @@
+20643 boards, 3912 games; the chance on average: today's lesson 0.0667%, near judge 0.1076, full 0.1327
+near: today's took 43.8 +- 3.0 squared % off none/.5's error
+  none/.5: today's error less its own -43.8 +- 3.0 squared %, -14.6 errors, -1.00 (-1.00 to -1.00) of what today's took off
+  none/.8: today's error less its own -43.8 +- 3.0 squared %, -14.6 errors, -1.00 (-1.00 to -1.00) of what today's took off
+  none/.95: today's error less its own -43.8 +- 3.0 squared %, -14.6 errors, -1.00 (-1.00 to -1.00) of what today's took off
+  two/.5: today's error less its own +0.0 +- 0.0 squared %
+  two/.8: today's error less its own -19.4 +- 5.1 squared %, -3.8 errors, -0.44 (-0.72 to -0.21) of what today's took off
+  two/.95: today's error less its own -416.9 +- 101.5 squared %, -4.1 errors, -9.52 (-14.98 to -5.51) of what today's took off
+  three/.5: today's error less its own +9.2 +- 2.3 squared %, +4.0 errors, 0.21 (0.12 to 0.28) of what today's took off
+  three/.8: today's error less its own -137.8 +- 38.2 squared %, -3.6 errors, -3.15 (-5.32 to -1.68) of what today's took off
+  three/.95: today's error less its own -15114.6 +- 8888.5 squared %, -1.7 errors, -345.20 (-810.29 to -58.85) of what today's took off
+  two-wide/.5: today's error less its own +5.9 +- 0.9 squared %, +6.6 errors, 0.13 (0.09 to 0.18) of what today's took off
+  two-wide/.8: today's error less its own -19.6 +- 8.0 squared %, -2.5 errors, -0.45 (-0.86 to -0.10) of what today's took off
+  two-wide/.95: today's error less its own -1718.7 +- 865.3 squared %, -2.0 errors, -39.25 (-86.54 to -13.27) of what today's took off
+  two-replies/.5: today's error less its own +0.4 +- 0.2 squared %, +2.4 errors, 0.01 (0.00 to 0.02) of what today's took off
+  two-replies/.8: today's error less its own -18.7 +- 5.2 squared %, -3.6 errors, -0.43 (-0.70 to -0.19) of what today's took off
+  two-replies/.95: today's error less its own -422.8 +- 101.9 squared %, -4.1 errors, -9.66 (-15.17 to -5.70) of what today's took off
+  ordinary/.5: today's error less its own -24.9 +- 2.2 squared %, -11.5 errors, -0.57 (-0.64 to -0.50) of what today's took off
+  ordinary/.8: today's error less its own -67.5 +- 9.3 squared %, -7.3 errors, -1.54 (-2.05 to -1.13) of what today's took off
+  ordinary/.95: today's error less its own -1722.8 +- 1140.5 squared %, -1.5 errors, -39.35 (-99.73 to -9.74) of what today's took off
+full: today's took 61.1 +- 7.5 squared % off none/.5's error
+  none/.5: today's error less its own -61.1 +- 7.5 squared %, -8.1 errors, -1.00 (-1.00 to -1.00) of what today's took off
+  none/.8: today's error less its own -61.1 +- 7.5 squared %, -8.1 errors, -1.00 (-1.00 to -1.00) of what today's took off
+  none/.95: today's error less its own -61.1 +- 7.5 squared %, -8.1 errors, -1.00 (-1.00 to -1.00) of what today's took off
+  two/.5: today's error less its own +0.0 +- 0.0 squared %
+  two/.8: today's error less its own -29.5 +- 9.6 squared %, -3.1 errors, -0.48 (-0.94 to -0.18) of what today's took off
+  two/.95: today's error less its own -592.9 +- 139.5 squared %, -4.3 errors, -9.71 (-16.16 to -5.51) of what today's took off
+  three/.5: today's error less its own +18.5 +- 5.2 squared %, +3.6 errors, 0.30 (0.17 to 0.40) of what today's took off
+  three/.8: today's error less its own -189.4 +- 57.2 squared %, -3.3 errors, -3.10 (-5.82 to -1.47) of what today's took off
+  three/.95: today's error less its own -22055.1 +- 13764.8 squared %, -1.6 errors, -361.08 (-887.50 to -55.99) of what today's took off
+  two-wide/.5: today's error less its own +3.6 +- 2.9 squared %, +1.2 errors, 0.06 (-0.03 to 0.16) of what today's took off
+  two-wide/.8: today's error less its own -45.9 +- 14.0 squared %, -3.3 errors, -0.75 (-1.41 to -0.32) of what today's took off
+  two-wide/.95: today's error less its own -2285.7 +- 1069.9 squared %, -2.1 errors, -37.42 (-80.75 to -13.17) of what today's took off
+  two-replies/.5: today's error less its own +0.9 +- 0.5 squared %, +1.6 errors, 0.01 (-0.00 to 0.03) of what today's took off
+  two-replies/.8: today's error less its own -28.0 +- 9.6 squared %, -2.9 errors, -0.46 (-0.93 to -0.15) of what today's took off
+  two-replies/.95: today's error less its own -601.0 +- 140.2 squared %, -4.3 errors, -9.84 (-16.37 to -5.54) of what today's took off
+  ordinary/.5: today's error less its own -38.9 +- 5.8 squared %, -6.7 errors, -0.64 (-0.80 to -0.48) of what today's took off
+  ordinary/.8: today's error less its own -112.9 +- 16.0 squared %, -7.1 errors, -1.85 (-2.71 to -1.26) of what today's took off
+  ordinary/.95: today's error less its own -2276.5 +- 1401.9 squared %, -1.6 errors, -37.27 (-94.66 to -10.48) of what today's took off
+near, plain: today's took 62.7 +- 3.9 squared % off none/.5's error
+  none/.5: today's error less its own -62.7 +- 3.9 squared %, -16.2 errors, -1.00 (-1.00 to -1.00) of what today's took off
+  none/.8: today's error less its own -62.7 +- 3.9 squared %, -16.2 errors, -1.00 (-1.00 to -1.00) of what today's took off
+  none/.95: today's error less its own -62.7 +- 3.9 squared %, -16.2 errors, -1.00 (-1.00 to -1.00) of what today's took off
+  two/.5: today's error less its own +0.0 +- 0.0 squared %
+  two/.8: today's error less its own +42.3 +- 4.5 squared %, +9.5 errors, 0.67 (0.55 to 0.80) of what today's took off
+  two/.95: today's error less its own -24.6 +- 43.3 squared %, -0.6 errors, -0.39 (-1.86 to 0.79) of what today's took off
+  three/.5: today's error less its own +7.6 +- 2.8 squared %, +2.7 errors, 0.12 (0.04 to 0.19) of what today's took off
+  three/.8: today's error less its own +6.2 +- 18.5 squared %, +0.3 errors, 0.10 (-0.56 to 0.58) of what today's took off
+  three/.95: today's error less its own -7106.8 +- 4292.1 squared %, -1.7 errors, -113.29 (-271.84 to -14.44) of what today's took off
+  two-wide/.5: today's error less its own +44.7 +- 1.3 squared %, +33.9 errors, 0.71 (0.62 to 0.82) of what today's took off
+  two-wide/.8: today's error less its own +146.8 +- 5.8 squared %, +25.2 errors, 2.34 (2.10 to 2.64) of what today's took off
+  two-wide/.95: today's error less its own -511.8 +- 465.9 squared %, -1.1 errors, -8.16 (-25.36 to 1.25) of what today's took off
+  two-replies/.5: today's error less its own +11.9 +- 0.3 squared %, +40.3 errors, 0.19 (0.17 to 0.22) of what today's took off
+  two-replies/.8: today's error less its own +66.9 +- 4.4 squared %, +15.1 errors, 1.07 (0.94 to 1.22) of what today's took off
+  two-replies/.95: today's error less its own +13.3 +- 43.8 squared %, +0.3 errors, 0.21 (-1.28 to 1.37) of what today's took off
+  ordinary/.5: today's error less its own +27.6 +- 2.8 squared %, +9.8 errors, 0.44 (0.32 to 0.58) of what today's took off
+  ordinary/.8: today's error less its own +197.9 +- 8.0 squared %, +24.8 errors, 3.15 (2.75 to 3.65) of what today's took off
+  ordinary/.95: today's error less its own -358.7 +- 618.5 squared %, -0.6 errors, -5.72 (-27.30 to 5.29) of what today's took off
+full, plain: today's took 86.2 +- 5.9 squared % off none/.5's error
+  none/.5: today's error less its own -86.2 +- 5.9 squared %, -14.5 errors, -1.00 (-1.00 to -1.00) of what today's took off
+  none/.8: today's error less its own -86.2 +- 5.9 squared %, -14.5 errors, -1.00 (-1.00 to -1.00) of what today's took off
+  none/.95: today's error less its own -86.2 +- 5.9 squared %, -14.5 errors, -1.00 (-1.00 to -1.00) of what today's took off
+  two/.5: today's error less its own +0.0 +- 0.0 squared %
+  two/.8: today's error less its own +67.6 +- 6.2 squared %, +10.9 errors, 0.78 (0.66 to 0.90) of what today's took off
+  two/.95: today's error less its own +36.1 +- 45.5 squared %, +0.8 errors, 0.42 (-0.69 to 1.31) of what today's took off
+  three/.5: today's error less its own +11.4 +- 4.3 squared %, +2.7 errors, 0.13 (0.04 to 0.21) of what today's took off
+  three/.8: today's error less its own +40.5 +- 21.2 squared %, +1.9 errors, 0.47 (-0.05 to 0.88) of what today's took off
+  three/.95: today's error less its own -7027.9 +- 4295.7 squared %, -1.6 errors, -81.49 (-194.93 to -9.42) of what today's took off
+  two-wide/.5: today's error less its own +64.5 +- 2.2 squared %, +29.9 errors, 0.75 (0.64 to 0.88) of what today's took off
+  two-wide/.8: today's error less its own +214.7 +- 7.8 squared %, +27.7 errors, 2.49 (2.22 to 2.82) of what today's took off
+  two-wide/.95: today's error less its own -371.2 +- 466.3 squared %, -0.8 errors, -4.30 (-16.65 to 2.58) of what today's took off
+  two-replies/.5: today's error less its own +18.9 +- 0.5 squared %, +38.2 errors, 0.22 (0.19 to 0.26) of what today's took off
+  two-replies/.8: today's error less its own +106.3 +- 6.2 squared %, +17.2 errors, 1.23 (1.09 to 1.39) of what today's took off
+  two-replies/.95: today's error less its own +98.4 +- 46.1 squared %, +2.1 errors, 1.14 (0.02 to 2.06) of what today's took off
+  ordinary/.5: today's error less its own +48.1 +- 4.4 squared %, +10.8 errors, 0.56 (0.41 to 0.73) of what today's took off
+  ordinary/.8: today's error less its own +316.5 +- 11.1 squared %, +28.6 errors, 3.67 (3.19 to 4.27) of what today's took off
+  ordinary/.95: today's error less its own -87.2 +- 619.0 squared %, -0.1 errors, -1.01 (-16.47 to 7.21) of what today's took off

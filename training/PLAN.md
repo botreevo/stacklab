@@ -8459,6 +8459,14 @@ That would be about +0.010 points, where a reading on 20,000 deals has an error 
   - over two errors from nothing by the near judge, and of the same sign by the full one.
 - **Otherwise it stops there,** and I say what I'd do for target A instead.
 
+**Read 28 December, 00:08 UTC: it stops there.** The pick was three on with .5. On the other 4,000 games it's nearer the truth than today's, 6.3 errors by the near judge and 4.5 by the full one, but takes off [0.25 of what today's did](RESULTS.md#would-a-deeper-lesson-teach-it-more-nearer-the-truth-but-not-by-enough-to-train-on), where the mark was half. My "ordinary" lesson (none, .5) was too weak a yardstick, as it left out what an ordinary trace carries. Against the real one, added after I had seen the first figures, it's 0.47 near and 0.54 full: close, and still short by the near judge. Nothing was trained.
+
+**What I'd do for target A instead:**
+
+- **Turbo4's lessons on the larger columns network come first.** It's the one step left that adds two gains already seen, about 2% each. If it passes, that network is the next to confirm on fresh deals with the deeper player.
+- **Then, only if that passes: lessons from the start.** So far they've been given to finished networks for five core-hours, and [the gain levels off within 10,000 updates](RESULTS.md#learning-from-the-search-for-longer-no-sign-that-its-still-growing-after-34000-updates). Whether a network that has them from random weights ends up higher isn't known. It would take about 40 core-hours for two seeds beside the stored ordinary ones, so it needs marks of its own, and a stop part-way.
+- **Not again:** deeper lessons, longer traces, averages of networks.
+
 **If it goes on:** the picked lesson in place of today's and nothing else changed: `ten-ending-4` turned, seeds 903 and 904, `BELIEVE=10`, rate and average as before. As many updates as cost the same core time as Turbo1's 26,000, by the two programs' times an update by turns on this machine. Read by the one setting with `BELIEVE=10` on the 20,000 deals from 50,000,000, luck out, paired with Turbo1's stored lesson pair (1.309 ± 0.007%), once.
 
 - *Better* if the pair is over two errors ahead of Turbo1's pair, with both seeds ahead of that pair's mean. *Worse* if as far behind. Otherwise open, with its range.

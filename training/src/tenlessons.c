@@ -1,6 +1,6 @@
 /* Which lesson is nearest the truth on the boards of the training games? PLAN.md, "Would a deeper lesson teach the perfect-ten network more?"
      tenlessons lessons MODEL FIRST GAMES > OUT     games by the training search (src/tensearch.h); from about one board in 12 a line: game, pieces to come, its 20 rows, then the chance each lesson gives it: no search, two pieces on (today's), three on,
-       two on with .9 of the pruner's odds, two on with the 3 best replies looked at; each with a trace of .5, .8 and .95 along the game, cut as the training's updates cut it; then seconds a board for the five
+       two on with .9 of the pruner's odds, two on with the 3 best replies looked at; each with a trace of .5, .8 and .95 along the game, cut as the training's updates cut it; then seconds a board for the five. ORDINARY=1 adds what ordinary training teaches, whose trace carries the network's own surprises, with the three traces
      tenlessons truth MODEL K < OUT     the first two fields, then for K games played on from there by MODEL and the same search, with fresh pieces: the network's value after 12 more pieces and the end of the game, both with the luck of the pieces out
    Built as tests/tensearch.sh builds, with -DTENLESSON=1. */
 #define TENSEARCH 1
@@ -20,14 +20,15 @@ int main(int argc,char**argv){
  SeekShape three=seekShape[0],wide=seekShape[0],more=seekShape[0];seekShapeOf(&three,".5,1,.5,1,1,.5,1",2);three.id=2;seekShapeOf(&wide,".9,1,.9,1",1);wide.id=3;seekShapeOf(&more,".5,3,.5,1",1);more.id=4;
  const SeekShape*on[Kinds]={0,seekShape,&three,&wide,&more};int deep[Kinds]={0,1,2,1,1};double secs[Kinds]={0};long boards=0;
  for(int g=atoi(argv[3]),e=g+atoi(argv[4]);g<e;g++){
-  static double V[128],d[Kinds][128];static Board B[128];int len=0,first=CAP;Pieces r={mix64(g+0x7e4ull)};Board b={0};float known;
-  for(int h=CAP;h>0&&!b.finished&&!tenKnown(&b,h,&known);h--,len++){b.horizon=h;B[len]=b;double t=now(),y=chanceOn(&b,h,0);secs[0]+=now()-t;V[len]=y;boards++;
+  static double V[128],own[128],d[Kinds][128];static Board B[128];int len=0,first=CAP;Pieces r={mix64(g+0x7e4ull)};Board b={0};float known;
+  for(int h=CAP;h>0&&!b.finished&&!tenKnown(&b,h,&known);h--,len++){b.horizon=h;B[len]=b;double t=now(),y=chanceOn(&b,h,0);secs[0]+=now()-t;V[len]=y;own[len]=fmax(1e-12,forecast(b,h,NULL)/TENPAY);boards++;
    float u=y>0?seekOn(&b,h,0,seekShape):0;for(int k=1;k<Kinds;k++){t=now();d[k][len]=0;if(u>seekLeast*TENPAY){float base=k==3?seekOn(&b,h,0,&wide):u,v=seekOn(&b,h,deep[k],on[k]);if(v>0&&base>0)d[k][len]=fmaxf(-1,fminf(1,logf(v/base)));}secs[k]+=now()-t;}
    if(y<=0){len++;break;}b=seekMove(&b,nextPiece(&r));b.score=b.linesCleared=b.tetrises=0;}
   Pieces pick={mix64(g*31ull+5)};
   for(int i=0;i<len;i++){int take=uniform(&pick)*12<1,reach=uniform(&pick)*Edge;if(!take||first-i<14||V[i]<1e-5)continue;
    printf("%d,%d",g,first-i);for(int y=0;y<20;y++){printf(",%d",B[i].rows[y]);}
    for(int k=0;k<Kinds;k++)for(int l=0;l<Traces;l++){int to=i+reach<len-1?i+reach:len-1;double carry=0;for(int j=to;j>=i;j--){double add=(k?d[k][j]:0)+(j<to&&V[j+1]>0&&V[j]>0?traces[l]*V[j+1]/V[j]*carry:0);carry=V[j]>0?add:0;}printf(",%.6g",V[i]*exp(carry));}
+   if(getenv("ORDINARY"))for(int l=0;l<Traces;l++){int to=i+reach<len-1?i+reach:len-1;double add=0;for(int j=to;j>=i;j--)add=V[j]>0?(j<to&&V[j+1]>0?traces[l]*own[j+1]/V[j]*(log(V[j+1]/own[j+1])+add):0):0;printf(",%.6g",V[i]*exp(add));}
    putchar('\n');}
  }
  fprintf(stderr,"%ld boards; ms a board:",boards);for(int k=0;k<Kinds;k++)fprintf(stderr," %.3f",1e3*secs[k]/boards);fprintf(stderr,"; moves %.3f of them searched\n",(double)seekLooked/seekMoves);

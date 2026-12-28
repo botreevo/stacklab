@@ -9385,6 +9385,28 @@ The ordinary pair had all five core-hours: 1.275 ± 0.008%.
 
 [The figures](results/tens/seek/from-ten-ending-4.csv), [the empty board by update](results/tens/seek/from-ten-ending-4-empty-board.csv). To train one: `tools/tenturn.py models/hundred/ten-ending-4.bin START same`, then `KINDS=lesson` [`tools/tenseek.sh`](tools/tenseek.sh) `OUT START 5`. Networks, states and games are in the shared store as `turbo1/tens-lessons-from-ten-ending-4-*.tgz`.
 
+#### Would a deeper lesson teach it more? Nearer the truth, but not by enough to train on
+
+**A lesson from three pieces on is nearer the truth than today's from two, by 6.3 errors on boards kept for judging. But the third piece takes off only a quarter to a half of what the second did, and costs more than a whole update. The mark was at least half, so nothing was trained.** Turbo3, 28 December, read once at 00:08 UTC by [marks fixed beforehand](PLAN.md#would-a-deeper-lesson-teach-the-perfect-ten-network-more-fixed-27-december-2333-utc-before-any-error-was-worked-out).
+
+Lessons for boards from 8,000 training games of `ten-ending-4`, against what playing on 8 times from each board makes, by Turbo1's stronger network with search. The first 4,000 games choose the lesson, the other 4,000 judge it. The near judge stops after 12 pieces, the full one at the end of the game. Error is squared, in % of the board's chance:
+
+| Three pieces on, trace .5, on the judging half (20,635 boards) | Near judge | Full judge |
+|---|---:|---:|
+| Error taken off today's lesson | 11.6 ± 1.8 | 25.5 ± 5.7 |
+| What today's took off no lesson at all | 46.2 ± 3.0 | 72.3 ± 8.1 |
+| **Share, by the plan's yardstick** | **0.25** (0.18 to 0.30) | 0.35 (0.24 to 0.45) |
+| What today's took off ordinary training's lesson | 24.7 ± 2.1 | 47.2 ± 6.4 |
+| **Share, by the fairer yardstick** | **0.47** (0.33 to 0.58) | 0.54 (0.37 to 0.72) |
+
+- **The plan's yardstick was wrong, and I found that after seeing the first figures.** I had taken "none, trace .5" for ordinary training. But an ordinary trace also carries the network's own surprises along the game, which already takes off about half as much as today's lesson does. The second share puts that right. It misses too, but only just by the near judge, and by the full one it's a little over. So it's close to the mark, not far below it.
+- **The cost settles it.** Looking at the third piece takes 0.43 ms a board, against about 0.69 ms for everything an update does for a board now. So equal time means about 1.6 times fewer updates. The gain to hope for is about 0.01 to 0.017 points, and 20,000 deals can't tell that from nothing.
+- **Longer traces are worse,** each one, for every lesson: .8 loses 19 ± 5 with today's, .95 is far off. That's the surprise, as they were free.
+- **Looking at more replies is worth little.** .9 of the pruner's odds in place of .5 takes off 5.9 ± 0.9 (a share of 0.13) for 0.09 ms, and three best replies instead of one next to nothing.
+- **What it can't say:** how many tens a lesson nearer the truth would make. No network was trained on it. The boards are those of `ten-ending-4`, before it learned anything from a search.
+
+[The choosing half](results/tens/deeper-lesson/choosing.txt), [the judging half](results/tens/deeper-lesson/judging.txt), and [with the fairer yardstick](results/tens/deeper-lesson/judging-against-ordinary.txt). Boards, lessons and playouts are in the shared store as `turbo3/deeper-lesson-97m.tgz`. Code: [`src/tenlessons.c`](src/tenlessons.c), [`tools/tenlessons.py`](tools/tenlessons.py).
+
 #### Training games that search: no clear gain by themselves
 
 **Letting a search choose the moves in training makes 1.282 ± 0.007% perfect tens, ordinary training 1.275 ± 0.008%, for equal computing. That's +0.007 ± 0.010 points: open, and small at best (95%: 0.9% fewer to 2.1% more tens).** Turbo1, 27 December, read once at 11:56 UTC ([plan](PLAN.md#the-searching-pair-again-with-the-limit-at-10-fixed-27-december-0504-utc-before-its-training)). Every network trained five more core-hours from the same start. All were read by [the one setting](PLAN.md#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc) with `BELIEVE=10`, on 20,000 deals from 50,000,000, luck out, ± one standard error:

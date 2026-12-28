@@ -9491,6 +9491,18 @@ Turbo2, asked by the coordinator. [The retaught pair](RESULTS.md#where-the-two-p
 
 - **Added 17:10 UTC, before any of these games were read or any count for `ten-candidate-1`:** the retaught pair has now failed the fooled test, so winning here can't put it in the app. `ten-candidate-1`'s pair takes the same test next, whichever wins: same boards, same hunts, same marks against today's pair, with `ten-ending-4` and `ten-candidate-1` playing the boards on. If it fails too, the app keeps today's pair, unless [the search's lessons for `ten-careless-1`](#the-searchs-lessons-for-the-careless-network-fixed-28-december-1028-utc-before-any-of-its-training) change the other half. **Time:** about 4 core-hours.
 
+## Are the pairs fooled by a closed outer column? (fixed 28 December, 18:36 UTC, before any count on these boards)
+
+Turbo2, asked by the coordinator. Turbo4 found that [`ten-candidate-1` badly overrates landings that leave a block in the right-hand column](RESULTS.md#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them), where it drops its long bars. This asks whether the app's pairs are fooled that way too, beside the fooled test's marks and not in place of them.
+
+- **What's counted isn't quite Turbo4's.** The app turns every board so that the lower outer column is on the right. A block there does no harm while the other outer column is empty. So I count landings that close the *last* open one: an outer column was empty before, and neither is after.
+- **Three pairs,** each with `ten-careless-1`: today's `ten-ending-4`, the retaught network, `ten-candidate-1`. Each with its own curves, by what the app would show.
+- **Boards** with 86 or more to come from the test games, each with all seven pieces: strong (one in 50), untidy (all) and wrecked (one in 5). *Counted:* the best landing that closes the column is shown at 80% or more of the pair's best one.
+- **Played on:** up to 100 of those for each pair and kind, one a game, and the pair's best landing on the same board. 25 times each by `ten-ending-4` and by `ten-candidate-1`, both with a small search, luck out. *Worth* is what it makes over what's shown.
+- **`ten-candidate-1`'s pair is plainly fooled, and out,** if over all kinds it has at least twice as many of them as today's, by over two errors, and they're worth less than half of what's shown, by over two errors. The retaught pair is read the same way, though it's out already.
+- **Seen so far:** trials on the fitting games, 30 boards played on, to size it. **Time:** about 2 core-hours.
+- [`tools/tenblocked.sh`](tools/tenblocked.sh), [`tools/tenblocked.py`](tools/tenblocked.py), `blocked` in [`src/tenrival.c`](src/tenrival.c).
+
 ## How much further can exact endings go? (fixed 28 December, 17:03 UTC, before any scored game with either change)
 
 Turbo3, asked by the coordinator. The best player (`ten-candidate-1`, `deep80-12-85-t80`, one-Tetris boards looked up from 10 to come) counts the ending out where it can. Where it can't, a landing is only as good as its search.

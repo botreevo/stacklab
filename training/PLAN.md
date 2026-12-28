@@ -8645,6 +8645,7 @@ Then a candidate for the best player, about 13 core-hours more. **All together a
   - **Drift:** claims on the held-out boards and the empty board are looked at on the way. A run stops if its average claim passes the 1.80% that `deep90` made.
   - **What it can't say:** two starts and one run of each kind from each, on deals used for many choices.
   - **What I expect:** the lessons ahead by about 2%, as twice before.
+  - **Read 28 December, 05:02 UTC, once: [it passes](RESULTS.md#learning-from-the-search-helps-the-larger-network-with-columns-as-much-29-more-perfect-tens).** 1.312 ± 0.006% against 1.275 ± 0.007%, +0.037 ± 0.008, 4.6 errors, both ahead. The networks are at 33,000 updates with lessons and 61,000 without. It's level with Turbo1's ordinary-size lesson pair, +0.003 ± 0.008.
 - **That work is done** (Turbo2, 27 December, 17:52 UTC; no training counted). `tools/tenseek.sh` and `tests/tensearch.sh` take `$SHAPE`, and `tools/tenturn.py` turns the larger network with columns too.
   - *Checked:* training's search plays `src/tentime.c`'s games move for move, 250 games a setting, with seed 7, with seed 8 turned and with `ten-ending-4` in the usual shape. Turned networks play the same 250 games as the original read in the mirror, all four seeds. Both kinds trained for a minute or two from seed 7, stopped and went on.
   - *The well is on the right* in seeds 7 and 10, on the left in 8 and 9. So 7 and 10 need no turning.

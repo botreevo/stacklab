@@ -9382,6 +9382,22 @@ The ordinary pair had all five core-hours: 1.275 ± 0.008%.
 
 [The figures](results/tens/search-lessons/curve-20000.csv), by [`tools/tensturdypair.py`](tools/tensturdypair.py).
 
+#### Learning from the search helps the larger network with columns as much: 2.9% more perfect tens
+
+**From the larger columns networks, seven core-hours of learning from the search make 1.312 ± 0.006% perfect tens, ordinary training 1.275 ± 0.007%: +0.037 ± 0.008 points, 4.6 errors, 2.9 ± 0.6% more tens (95%: 1.7 to 4.1%).** Turbo4, 28 December, read once at 05:02 UTC by [marks fixed beforehand](PLAN.md#proposal-the-searchs-lessons-for-longer-and-on-the-larger-network-turbo7-27-december-nothing-here-is-started-andrew-decides). The one setting with `BELIEVE=10`, 20,000 deals from 50,000,000, luck out, no ending taught, ± one standard error:
+
+| | Updates | From seed 7 | From seed 10 | Pair |
+|---|---:|---:|---:|---:|
+| Larger, learning from the search | 33,000 each | 1.314 | 1.310 | **1.312 ± 0.006%** |
+| Larger, ordinary training | 61,000 each | 1.273 | 1.276 | 1.275 ± 0.007% |
+| Learning from the search less ordinary | | +0.040 ± 0.011 | +0.033 ± 0.011 | **+0.037 ± 0.008** |
+
+- **It passes:** over two errors ahead, both networks ahead of their own partner. It's the third start where the lessons gain, and the gain is about the same each time (+0.026, +0.036, +0.037 on these deals).
+- **The larger network isn't shown to be a better place to learn.** [Turbo1's ordinary-size pair](#learning-from-the-search-helps-our-best-network-too-28-more-perfect-tens-on-two-new-seeds), five core-hours of lessons from `ten-ending-4`, makes 1.309 ± 0.007% on the same deals with the same search: +0.003 ± 0.008 for the larger. Its moves take longer too. But the comparison isn't even: `ten-ending-4` had been taught its ending and these haven't, and the larger ones trained for longer.
+- **No drift:** the average claim on the held-out boards rose from 0.93 to 0.96% to about 1.3% within 4,000 updates and stayed there, where `deep90` made 1.80%.
+- **What it can't say:** one run of each kind from two starts, on deals used for many choices. The ± is the luck of the deals, not of training.
+- [The figures](results/tens/seek/larger-columns-7-10.csv), by [`tensturdypair.py`](tools/tensturdypair.py). Networks and states: `turbo4/tens-columns-big-7-10-lessons-7h.tgz` in the shared store.
+
 #### Learning from the search helps our best network too: 2.8% more perfect tens, on two new seeds
 
 **The gain repeats, and it holds on top of the taught ending. From `ten-ending-4`, five core-hours of learning from the search make 1.309 ± 0.007% perfect tens, ordinary training 1.273 ± 0.008%: +0.036 ± 0.009 points, 3.9 errors, 2.8 ± 0.7% more tens.** Turbo1, 27 December, read once at 18:39 UTC by [marks fixed beforehand](PLAN.md#perfect-tens-does-learning-from-the-search-help-our-best-network-too-fixed-27-december-1202-utc-in-the-trainings-first-minutes-and-before-any-of-its-games). The one setting with `BELIEVE=10`, 20,000 deals from 50,000,000, luck out, ± one standard error:

@@ -9766,6 +9766,30 @@ Chance given up a move, on 996 boards from strong play, with the app's next pair
 
 [Everything by range, cell and kind of board](results/tens/app-new/refit-candidate).
 
+#### All three of the app's pairs overrate landings that close the last open outer column, today's too
+
+Turbo2, 28 December. Turbo4 found that [`ten-candidate-1` badly overrates a block in the column it keeps for its long bars](#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them). The app turns boards so that an open outer column is the one asked about, so I counted landings that close the last open one. [The plan](PLAN.md#are-the-pairs-fooled-by-a-closed-outer-column-fixed-28-december-1836-utc-before-any-count-on-these-boards), read once.
+
+**By the rule fixed beforehand `ten-candidate-1`'s pair isn't out:** it needed twice as many as today's, and has fewer. **But every pair has the fault.** On strong boards such a landing is shown at about 85% of the best one, and makes about a fifth of what's shown.
+
+| 86 or more to come | today's pair | retaught | `ten-candidate-1` |
+|---|---|---|---|
+| Board and piece where it's shown at 80% of the best or more, all | 3.66 ± .15% | 3.06 ± .13% | 3.01 ± .13% |
+| strong | 0.075 ± .011% | 0.113 ± .013% | 0.121 ± .014% |
+| untidy | 0.55 ± .22% | 0.29 ± .16% | 0.29 ± .16% |
+| wrecked | 10.4 ± .4% | 8.7 ± .4% | 8.6 ± .4% |
+| On strong boards it shows | 1.15% | 1.15% | 1.15% |
+| and makes | 0.18% | 0.22% | 0.25% |
+| Worth of what's shown, all | **17 ± 2%** | **20 ± 2%** | **22 ± 2%** |
+| The best landing's worth, on the same boards | 94 ± 2% | 93 ± 2% | 95 ± 2% |
+
+- **The rule was swamped by lost boards.** Nearly all the wrecked ones have a chance near nothing whatever is done, so it doesn't matter there. Looked at afterwards, where the best landing is shown at 0.1% or more there are 62 for today's pair, 99 for the retaught and 107 for `ten-candidate-1`. The new ones do have more where it counts, but still not twice as many.
+- **It's far rarer than the 1 board in 9** Turbo4 found for `ten-candidate-1` alone. Turning the board, and `ten-careless-1`'s half of the average, may be why. I haven't taken them apart.
+- **What a person would see:** early on a good board, about one place in 1,000, the app calls a landing nearly as good as the best when it throws away most of the chance. The fooled test's count of hopeless boards misses these, as it starts at a tenth of what's shown.
+- **Played on by players that keep that column open themselves,** so one that built its Tetrises elsewhere could make more of them.
+
+Counts: [`closed-column.csv`](results/tens/app-new/pairs/closed-column.csv).
+
 #### The retaught pair is fooled more often than today's, so it doesn't go in the app yet
 
 Turbo2, 28 December. Turbo4's retaught network had passed every other mark for `ten-ending-4`'s place in the app's pair. This was [the last one](PLAN.md#is-the-retaught-pair-fooled-more-often-than-todays-fixed-28-december-1445-utc-before-any-count-of-its-test), read once, and it fails.

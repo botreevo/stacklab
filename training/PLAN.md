@@ -9532,6 +9532,7 @@ Turbo2, asked by the coordinator. Turbo4 found that [`ten-candidate-1` badly ove
 - **Played on:** up to 100 of those for each pair and kind, one a game, and the pair's best landing on the same board. 25 times each by `ten-ending-4` and by `ten-candidate-1`, both with a small search, luck out. *Worth* is what it makes over what's shown.
 - **`ten-candidate-1`'s pair is plainly fooled, and out,** if over all kinds it has at least twice as many of them as today's, by over two errors, and they're worth less than half of what's shown, by over two errors. The retaught pair is read the same way, though it's out already.
 - **Seen so far:** trials on the fitting games, 30 boards played on, to size it. **Time:** about 2 core-hours.
+- **Read, 28 December, 18:45 UTC: [`ten-candidate-1`'s pair isn't out by this, but all three pairs have the fault](RESULTS.md#all-three-of-the-apps-pairs-overrate-landings-that-close-the-last-open-outer-column-todays-too).**
 - [`tools/tenblocked.sh`](tools/tenblocked.sh), [`tools/tenblocked.py`](tools/tenblocked.py), `blocked` in [`src/tenrival.c`](src/tenrival.c).
 
 ## How much further can exact endings go? (fixed 28 December, 17:03 UTC, before any scored game with either change)

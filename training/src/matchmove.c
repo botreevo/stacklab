@@ -9,7 +9,11 @@
 #if TWO
 #define NOMAIN
 #include "both.c"
-static void open_(const char *path,double x){initTables();initBasis();readNet(path,&s.target);setPrice(x);build(&s.target,&slow);if(REBORN)refresh();}
+static void open_(const char *path,double x){initTables();initBasis();readNet(path,&s.target);setPrice(x);
+#ifdef TOLD_LEAST // a dial never told less than it was trained for, though it's charged x
+ setPrice(x<TOLD_LEAST?TOLD_LEAST:x);price=x;
+#endif
+ build(&s.target,&slow);if(REBORN)refresh();}
 static float rank(Board *a,int n,double *v,const Board *b){ // each landing's worth without search
  Base base;Cache c;ready(b,&s.target,&slow,&base,&c);
  for(int i=0;i<n;i++){Pair p={0,0};a[i].horizon=b->horizon;if(!a[i].finished)p.points=bothAt(&base,a+i,&s.target,&slow,&p.risk);v[i]=a[i].finished?-INFINITY:a[i].score-b->score+1000.*p.points-price*exp(p.risk);}

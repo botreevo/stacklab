@@ -7462,6 +7462,15 @@ Asked by the coordinator, second to perfect tens: it pauses if cores are wanted 
 
 The search test was moved ahead of seed 2's training, being the cheaper of the two and the one that could end it.
 
+**Changed at 20:51 UTC, by the coordinator, before anything below was read:** no seed 2. What an app could take is this one network, which its own games judge; a second seed would only say whether the recipe repeats, so the recipe has one. What's left of the 40 core-hours goes on seed 1, in this order:
+
+1. 10,000 pieces, and races to 30 and 100, as above. For the wider question only: the app has no 10,000-piece mode.
+2. **A race to ten** with the app's search: 4,000 fresh deals from 10,000,000, beside today's race network on the same ones. The race price times 0.5, 1, 2 or 4, picked on 2,000 other deals with a top-out costing one more race.
+3. **Matches by the app's rule** against its AI, `record-value` told 100 pieces: matches 50,000 to 52,047 of [`matches.py`](tools/matches.py), told 30 Tetrises a top-out, the least it was trained for, and told 30 but charged 6.9, what 100 pieces are worth. Both are read. Level is 50%.
+4. **60% with search** against the 10,000-piece dial at the same rate, replay seeds 171 to 174, both with starts picked by how many spells they give and not by any life.
+5. **The rates between:** the rate each of a dozen prices gives with search, which should fall smoothly, and lives without search at 20, 30 and 50%, two seeds each. It falls apart where a life is under half of what a smooth curve through the others says.
+6. **Packed in 16 bits,** with a third output for the Tetrises to come in 100 pieces fitted at 40%, and the share of the 64,000 stored careless moves over each of the app's four grade limits. They stay if each share is within a tenth of `steady40-61-further`'s, as before.
+
 - **Judged with the app's search,** the best three one piece ahead, every reply, no pruner. The seed with the longer life at 40% without search is the one judged, and the other is played at 40% only.
   - *Endless at 40%:* replay seeds 171 to 178 against the start's [stored lives](results/app-players/further/lives-new.csv), at a rate within 0.3 of a point. **Under 0.8 of the life is a failure.** 20, 30 and 60% on 171 to 174, 60% against the 10,000-piece player and the others for the record.
   - *10,000 pieces:* Tetrises made in 400 races, against the 10,000-piece player as the app has it, on the same deals. The price from three, on other deals.

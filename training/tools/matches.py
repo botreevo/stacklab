@@ -15,13 +15,16 @@ PLAYERS = {'app340': ('race', RECORD, 340), 'app100': ('race', RECORD, 100),
            'ten70': ('dial', 'models/tetris-s24-36-24-96-high-dial-3.bin', 772496),
            # the same, its dial at 340 and at 100 pieces left (1,200 points x the Tetrises to come by results/grown-dial/rate-table-leg-2.csv), and the small one for the app
            'ten340': ('dial', 'models/tetris-s24-36-24-96-high-dial-3.bin', 27870), 'ten100': ('dial', 'models/tetris-s24-36-24-96-high-dial-3.bin', 8290),
-           'tenapp': ('smalldial', 'models/tetris-rc-longer-dial-1.bin', 772496), 'app70': ('race', RECORD, 70)}
+           'tenapp': ('smalldial', 'models/tetris-rc-longer-dial-1.bin', 772496), 'app70': ('race', RECORD, 70),
+           # the every-rate network at the app's size, told its lowest price, 30 Tetrises, and charged that or what 100 pieces left are worth (6.9)
+           'every30': ('everysmall', 'models/tetris-s16-24-16-64-every-rate.bin', 36000), 'every7': ('everysmall', 'models/tetris-s16-24-16-64-every-rate.bin', 8290)}
 DIAL = '-DREBORN=1 -DDISCOUNT=.997 -DDIAL=64 -DDIAL_LOW=3600. -DDIAL_HIGH=72000000. '
+EVERY = '-DREBORN=1 -DDISCOUNT=.99 -DDIAL=64 -DDIAL_LOW=36000. -DDIAL_HIGH=1.2e11 -DTOLD_LEAST=36000. '
 def build(out):
     cc = 'gcc -std=gnu11 -O3 -march=native -mprefer-vector-width=512 -fopenmp-simd -Isrc -DROLL=0 -DSLIDING=0 -DDECAY=0 -DBANDROWS=5 -DSPATIAL=1 -DDELTA=2 -DFAST=1 -DSWIFT=1 '
     two = '-DTWO=1 -DCAP=1 -DSTART=-10 -DLONG_CYCLE=1 -DTETRIS_ONLY=1 '; large = '-DWIDTH=24 -DROWF=36 -DCOLF=24 -DHID=96 '
     for name, f in (('race', '-DWIDTH=16 -DCAP=340 -DEXPECT=1 -DWAYS=1024 '), ('small', two + '-DWIDTH=16 '), ('large', two + large),
-                    ('smalldial', two + '-DWIDTH=16 ' + DIAL), ('dial', two + large + DIAL)):
+                    ('smalldial', two + '-DWIDTH=16 ' + DIAL), ('everysmall', two + '-DWIDTH=16 ' + EVERY), ('dial', two + large + DIAL)):
         subprocess.run(cc + f + f'src/matchmove.c -o {out}/{name} -lm -ldl', shell=True, check=True)
 class Asked:
     def __init__(self, folder, program, net, x): self.p = subprocess.Popen([f'{folder}/{program}', net, str(x)], stdin=-1, stdout=-1, text=True, bufsize=1 << 20)

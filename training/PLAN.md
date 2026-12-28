@@ -9463,6 +9463,14 @@ Turbo2, asked by the coordinator. The app goes by two networks, averaged: `ten-e
 
 **What I expect:** 3 to 5% more tens with no search as part of the pair, and a gain on untidy boards that's about as large. For wrecks I'd give it rather better than even odds.
 
+**How they're judged (fixed 28 December, 18:42 UTC, after the training and before any result of either network):** training ended at 18:15 UTC, 24,000 updates each. The other network in the pair is still `ten-ending-4`, as [the retaught one failed its last test](RESULTS.md#the-retaught-pair-is-fooled-more-often-than-todays-so-it-doesnt-go-in-the-app-yet).
+
+- **The networks** are each run's last, claims divided by 1.65 like the other lessons networks', so none reaches the cap.
+- **Played on,** each seed's pair against today's: 24,000 hunts from untidy boards and 24,000 from wrecked ones, then 12,000 from the empty board. That's half the size of the retaught pair's test for each seed, so as large for both together. Seed 911's are 99,000,000, 99,100,000 and 99,200,000 on, seed 912's 99,300,000, 99,400,000 and 99,500,000 on.
+- **The players** for each landing are the two networks that differ, `ten-careless-1` and the seed's own, averaged.
+- **Mark 1** is read on untidy and wrecked boards with the same number of hunts of each. The strong ones are only reported.
+- **If mark 1 fails, that's the end of it:** the later marks aren't played.
+
 ## Which pair's favourite landings make more tens, played on from boards where they differ? (fixed 28 December, 10:47 UTC, before any result but the size of a pilot's errors)
 
 Turbo2, asked by the coordinator. [Two tests of a lessons network in the app's pair disagree](RESULTS.md#a-lessons-network-in-the-apps-pair-5-more-tens-with-no-search-but-no-fewer-wrong-calls-so-not-yet): 5% more tens with no search, but as many wrong calls by two judges who may share today's pair's mistakes. This one has no judge. Where the two pairs like different landings, both are played on with the same pieces, and what counts is the tens they make.

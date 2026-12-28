@@ -54,4 +54,4 @@ if what=='read':
                 if not p:row+=['']*4;continue
                 v=np.array([float(q[a]) for q in p]);m=np.array([made[B[int(q['to_come']),q[b]]] for q in p]);w=m.sum()/v.sum();row+=['%.5f'%v.mean(),'%.5f'%m.mean(),'%.3f'%w,'%.3f'%(((m-w*v)**2).sum()**.5/v.sum())]
             out.append(row)
-    w=csv.writer(open(sys.argv[3],'w'),lineterminator='\n');w.writerow('pair,kind,places,closed,closed_percent,se,shows_it,it_makes,it_worth,se,shows_best,best_makes,best_worth,se'.split(','));w.writerows(out);print(open(sys.argv[3]).read())
+    f=open(sys.argv[3],'w');w=csv.writer(f,lineterminator='\n');w.writerow('pair,kind,places,closed,closed_percent,se,shows_it,it_makes,it_worth,se,shows_best,best_makes,best_worth,se'.split(','));w.writerows(out);f.close();print(open(sys.argv[3]).read())

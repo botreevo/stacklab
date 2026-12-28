@@ -9327,6 +9327,16 @@ Turbo4, asked by the coordinator. In [the last study](RESULTS.md#where-the-new-b
 - **At a sixth of the errors' variance: 1.8%, weighed.** By the errors' size: 0 at none, 0.7% at a quarter, 1.9% at a half, 4.6% at three quarters, 9.2% at the full fitted size, which the picks checked outright rule out. At a third learned: 3.6%.
 - **I expect less than that,** as `d1` learned the same share and gained 0.7 ± 0.7%. And 1.2% is the least that 20,000 development deals would show with two seeds, so a true gain near 1% would probably be left undecided.
 
+### The pilot: how long should a playout run? (fixed 28 December, 18:36 UTC, before any of its playouts)
+
+A lesson's playout goes *H* pieces by the network alone, luck out, and ends in the network's own value. The old lessons used 6. A longer one is nearer the truth but noisier and slower.
+
+- **Boards:** the 846 judged ones with a choice, right-hand column left out, all their landings. **H is 6, 12, 20 or 30,** each landing 64 times in 8 groups, on other pieces than the judge's, the same for all of a board's landings.
+- **What's read:** for each H, the squared error of the gaps between landings against the 1,600 playouts, by products of separate groups so that no noise is in it; how much of the look's own error it takes off, *S*; the noise of one playout, *N*; and its time, *c*.
+- **The rule:** the lessons cost what 8 playouts a landing cost. The H with the largest S² / (c (S + N/8)) is used, which is how fast lessons bring certainty for the time spent. If none takes off anything by over two errors, it stops there.
+- **The right-hand column is apart:** those landings play to 30 pieces whatever wins, as their claims take 15 to fall.
+- **What I expect:** 12.
+
 ## Where does the new best perfect-ten player still lose the most tens? (fixed 28 December, 15:11 UTC, before any board that counts; 80 were judged to try the program and size it)
 
 **Read on 28 December: [no stretch stands out, and a wider search isn't shown to help](RESULTS.md#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them).** The model's figure below broke on a few landings that were far worse than they looked. Those showed a blind spot for boards with a block in the right-hand column.

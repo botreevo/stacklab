@@ -14,8 +14,9 @@ static void columns(Board*b){memset(b->cols,0,sizeof b->cols);for(int y=0;y<20;y
 static int leads(const Board*from,int p,const Board*to){static Board a[MAXC];int m=choices(from,p,a);for(int j=0;j<m;j++)if(!a[j].finished&&a[j].tetrises==to->tetrises&&!memcmp(a[j].rows,to->rows,sizeof to->rows))return 1;return 0;}
 static int cellsOf(const Board*b){int c=0;for(int y=0;y<20;y++)c+=__builtin_popcount(b->rows[y]);return c;}
 // one way back at random, 0 if none was found. A Tetris comes one time in ten, and when nothing can be taken out
+static int fours=10; // a Tetris one time in so many
 static int wayBack(const Board*b,Board*o){
- int high=maxHeight(b),four=!cellsOf(b)||below(10)==0;
+ int high=maxHeight(b),four=!cellsOf(b)||below(fours)==0;
  for(int tries=0;tries<2000;tries++){
   if(b->tetrises>0&&high<=CEILING-4&&((four&&tries<20)||tries>1900)){int k=below(high+1),c=below(10);*o=*b;for(int y=0;y<20;y++){int up=19-y;o->rows[y]=up<k?b->rows[y]:up<k+4?1023^1<<(9-c):y+4<20?b->rows[y+4]:0;}o->tetrises--;columns(o);if(maxHeight(o)<=CEILING&&leads(o,0,b))return 1;continue;}
   int p=below(7),r=below(FIRST[p*4+3]+1),row=below(high+3)+17-high,col=below(12)-2,ok=1;*o=*b;
@@ -32,6 +33,7 @@ static void shape10(const Board*b,char*s){int h[10],holes=0,over=0,low=0,wells=0
  for(int y=0;y<20;y++)if(b->rows[y]){ready+=__builtin_popcount(b->rows[y])==9;int w=b->rows[y]<<1|0x801;changes+=__builtin_popcount((w^w>>1)&0x7ff);}
  int slab=0;for(int y=0;y<16;y++){int g=1023^b->rows[y];if(__builtin_popcount(g)!=1||b->rows[y+1]!=b->rows[y]||b->rows[y+2]!=b->rows[y]||b->rows[y+3]!=b->rows[y])continue;int k=0;for(int z=y+4;z<20;z++)k+=__builtin_popcount(1023&~b->rows[z]&~g);if(k>slab)slab=k;}
  sprintf(s,"%d,%d,%d,%d,%d,%d,%.1f,%d,%d,%d,%d",holes,over,low+1,d,wells,high,sum/10.,rough,ready,changes,slab);}
+#ifndef TENBACK_PARTS // src/tenproof.c has its own
 int main(int argc,char**argv){
  assert(argc>3);char*mine[3]={0,0,argv[argc-1]};setup(3,mine);tenSetup();searchSetup();tenDepth=10;countUpTo(13,3000);if(getenv("BELIEVE"))believeSetup(atof(getenv("BELIEVE")));char s[200];int pos=getenv("POS")?atoi(getenv("POS")):0;
  if(!strcmp(argv[1],"look")||!strcmp(argv[1],"next")){int next=argv[1][0]=='n';FILE*f=fopen(argv[2],"rb");assert(f);Spot x;printf(next?"board,to_come,best,ratio,%s\n":"board,to_come,claim,exact,%s,rows\n",shapeNames);
@@ -46,3 +48,4 @@ int main(int argc,char**argv){
   while(n<to){Board a[6];double w[6],sum=0;int m=0;for(int i=0;i<(A>0?6:1);i++)if(wayBack(&b,a+m)){w[m]=A>0?pow(worth(a+m,n+1)+1e-12,A):1;sum+=w[m++];}if(!m)break;double u=uniform(&dice)*sum;int i=0;while(i<m-1&&(u-=w[i])>=0)i++;b=a[i];n++;}
   if(n<to){stuck++;continue;}if(!turned(&b)){left++;continue;}x=(Spot){pos+k,(int)(100*A),n,b};assert(fwrite(&x,sizeof x,1,o)==1);k++;}
  fprintf(stderr,"%d made, %ld stuck, %ld with the lower edge on the left\n",want,stuck,left);return fclose(o);}
+#endif

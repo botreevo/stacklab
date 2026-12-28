@@ -24,6 +24,8 @@
    tenrival holed OLD.bin NEW.bin RIVAL EVERY FROM PREFIX...     landings that make a hole. One in EVERY boards with FROM (13 at least) or more to come and an even piece for each: is RIVAL's best landing one that leaves more holes than there were? Then the best that doesn't, too
      prefix,board,to come,piece,holes before,after,its claim x 12.25,the other's (0: there's none),the rows of each as hex. From 20 to come after the landing the claims are the mean over the next piece's best, as `says` has it. Last for a prefix: looked,places,prefix
      A hole: an empty cell that can't be reached from above the stack through empty cells
+   tenrival slips OLD.bin NEW.bin PREFIX OUT SEED               each board of PREFIX with no hole spoiled by one landing: an even piece, and any landing that leaves 1 to 4 cells of hole and keeps the ten possible by height and cells. OUT.claims and OUT.boards. No network is asked
+   tenrival opens OLD.bin NEW.bin RIVAL TRIES SEED PREFIX       TRIES games from each board of PREFIX, led by RIVAL's favourites, no search: board,to come,the mean chance x 12.25,games with any. With PREFIX.holes (src/tenholes.c) only boards with a hole that could open. The pieces depend on SEED, the board's number and the game alone, so players can be set side by side
    SHOWN=6,2,3,4: these rivals in `wild`, `landings` and `jumps` in place of 0, 2, 3 and 4
    Build as src/tenboth.c. TEN_TABLE for all but says */
 #define INSIDE
@@ -61,6 +63,12 @@ int main(int argc,char**argv){
      printf("%s,%ld,%d,%d",argv[p],at,n-1,k);for(int j=0;j<4;j++)printf(",%.3g",u[j]);printf(",%.3g,",most);for(int y=0;y<20;y++)printf("%03x",a[i].rows[y]);puts("");}}}
    fclose(c);fclose(f);}
   printf("looked,%ld\n",looked);return 0;}
+ if(!strcmp(argv[1],"slips")){char name[500];FILE*g[4];const char*end[2]={"claims","boards"};for(int i=0;i<4;i++){snprintf(name,500,"%s.%s",argv[4+i/2],end[i&1]);assert((g[i]=fopen(name,i<2?"rb":"wb")));}
+  float q[3];uint16_t r[20];Pieces d={mix64(atoll(argv[6])+0x511bull)};long in=0,out=0;
+  while(fread(q,4,3,g[0])==3&&fread(r,2,20,g[1])==20){int n=q[0];Board x={0},a[MAXC];for(int y=0;y<20;y++)x.rows[y]=r[y];columns(&x);in++;if(dead(&x,n)||holesIn(&x))continue;int z=choices(&x,nextPiece(&d),a),to=-1,seen=0;
+   for(int i=0;i<z;i++){int h=dead(a+i,n-1)?0:holesIn(a+i);if(h>0&&h<5&&uniform(&d)*++seen<1)to=i;}if(to<0)continue;
+   float w[3]={n-1,0,-1};uint16_t s[20];for(int y=0;y<20;y++)s[y]=a[to].rows[y];assert(fwrite(w,4,3,g[2])==3&&fwrite(s,2,20,g[3])==20);out++;}
+  fclose(g[2]);fclose(g[3]);printf("%ld of %ld boards spoiled\n",out,in);return 0;}
  if(!strcmp(argv[1],"holed")){int w=atoi(argv[4]),every=atoi(argv[5]),from=atoi(argv[6]);assert(from>=13);
   for(int p=7;p<argc;p++){char name[500];snprintf(name,500,"%s.claims",argv[p]);FILE*c=fopen(name,"rb");snprintf(name,500,"%s.boards",argv[p]);FILE*f=fopen(name,"rb");assert(c&&f);float q[3];uint16_t r[20];long places=0,seen=0;
    for(long at=0;fread(q,4,3,c)==3&&fread(r,2,20,f)==20;at++){int n=q[0];if(n<from||n!=q[0]||seen++%every)continue;Board x={0};for(int y=0;y<20;y++)x.rows[y]=r[y];columns(&x);if(dead(&x,n))continue;
@@ -81,6 +89,10 @@ int main(int argc,char**argv){
  if(!strcmp(argv[1],"landings")){
   struct{int h,p;float v,take;Board b;}t;FILE*f=fopen(argv[4],"rb");assert(f);puts("board,landing,first,second,third,fourth");
   for(int k=0;fread(&t,sizeof t,1,f)==1;k++){Board a[MAXC];int m=choices(&t.b,t.p,a);for(int i=0;i<m;i++){printf("%d,%d",k,i);for(int j=0;j<4;j++){float v=0;if(!dead(a+i,t.h-1)&&!(t.h-1<=8&&tenKnown(a+i,t.h-1,&v)&&(v*=12.25f,1)))v=ask(all[j],a+i,t.h-1);printf(",%.5g",v);}puts("");}}
+  return 0;}
+ if(!strcmp(argv[1],"opens")){int w=atoi(argv[4]),tries=atoi(argv[5]);uint64_t seed=atoll(argv[6]);char name[500];snprintf(name,500,"%s.claims",argv[7]);FILE*c=fopen(name,"rb");snprintf(name,500,"%s.boards",argv[7]);FILE*f=fopen(name,"rb");snprintf(name,500,"%s.holes",argv[7]);FILE*h=fopen(name,"rb");assert(c&&f);
+  float q[3];uint16_t r[20];uint8_t v[4]={0,0,0,1};puts("board,to_come,chance,hits");for(long at=0;fread(q,4,3,c)==3&&fread(r,2,20,f)==20;at++){if(h)assert(fread(v,1,4,h)==4);if(v[3]!=1)continue;Board b={0};for(int y=0;y<20;y++)b.rows[y]=r[y];columns(&b);
+   double s=0;int hits=0;for(int i=0;i<tries;i++){double x=playOn(b,q[0],w,seed+at*1000+i);s+=x;hits+=x>0;}printf("%ld,%d,%.6g,%d\n",at,(int)q[0],s/tries,hits);}
   return 0;}
  if(!strcmp(argv[1],"tries")){
   int tries=atoi(argv[4]);char line[900];for(uint64_t at=1;fgets(line,900,stdin);at++){line[strcspn(line,"\n")]=0;int n;char*rows=strrchr(line,',');if(!rows||sscanf(line,"%*[^,],%*d,%d",&n)!=1)continue;Board b={0};for(int y=0;y<20;y++){unsigned v;assert(sscanf(rows+1+3*y,"%3x",&v)==1);b.rows[y]=v;}columns(&b);

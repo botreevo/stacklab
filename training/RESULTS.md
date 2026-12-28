@@ -9896,6 +9896,79 @@ That's 1.1 errors, so by the rule fixed beforehand the retaught one is preferred
 
 Counts: [`retaught-or-candidate.csv`](results/tens/app-new/pairs/retaught-or-candidate.csv).
 
+#### The two networks with mended columns still call too many hopeless boards likely in the app's pair
+
+Turbo4, 28 December, read once at 23:43 UTC. `ten-columns-1` and `-2`, each beside `ten-careless-1`, [pass the closed-column count](#turbo4s-two-networks-taught-on-closed-outer-columns-no-longer-overrate-them-in-the-apps-pair), but not the [fooled test](PLAN.md#mending-the-apps-pair-with-played-out-lessons-step-1-fixed-28-december-2259-utc-before-any-count-of-a-new-pair). **So neither goes into the app as it is.** I expected this, as nothing in their lessons was about such boards.
+
+| Hopeless boards called likely | landings | today's pair | `ten-columns-1` | `ten-columns-2` |
+|---|---|---|---|---|
+| **all kinds** | 5.8 million | 252 | **367** (+115 ± 28) | **370** (+118 ± 28) |
+| strong | 1.50 million | 38 | 61 | 63 |
+| untidy | 1.41 million | 62 | 86 | 87 |
+| lucky | 1.43 million | 107 | 156 | 156 |
+| wrecked | 1.45 million | 45 | 64 | 64 |
+
+± is 95%. `ten-candidate-1`'s pair had 386.
+
+- **Sudden drops** in plain play and when a player changes sides are level with today's. In careless play there are more, 0.63% against 0.44%, but each pair led its own hunts there, and [on the same moves the newer networks drop no more often](#asked-about-the-same-careless-moves-the-pairs-drop-about-equally-often), so that isn't held against them.
+- **About 90% of the boards had been played on already** for `ten-candidate-1`'s pair and keep those results ([`tools/tenfooledkeep.py`](tools/tenfooledkeep.py)).
+
+Counts: [`fooled-columns.csv`](results/tens/app-new/pairs/fooled-columns.csv).
+
+#### The careless network's lessons make 1.7% more tens where the pairs differ, so one of the two goes on
+
+Turbo2, 28 December, read once at 23:44 UTC by [marks fixed beforehand](PLAN.md#the-searchs-lessons-for-the-careless-network-fixed-28-december-1028-utc-before-any-of-its-training). `ten-careless-1`, one half of the app's pair, learned for five hours from what search works out in half-careless games, twice. Each new network stands beside `ten-ending-4` and is set against today's pair. Where the two pairs like different landings, both are played on.
+
+| Added to a hunt's chance, in points | seed 911 | seed 912 | the two averaged |
+|---|---:|---:|---:|
+| Untidy boards, 24,000 hunts each | +0.0025 ± .0058 | +0.0116 ± .0058 | +0.0071 ± .0041 |
+| Wrecked boards, 24,000 hunts each | +0.0028 ± .0061 | +0.0130 ± .0056 | +0.0079 ± .0042 |
+| **The two together, which decides** | +0.0027 ± .0042 | +0.0123 ± .0040 | **+0.0075 ± .0029** |
+| Empty board, 12,000 hunts each (only reported) | +0.0268 ± .0125 | +0.0030 ± .0123 | +0.0149 ± .0088 |
+
+- **Mark 1 is passed,** by 2.6 errors. Neither kind of board is behind. It's about 1.7% more tens on such boards.
+- **It's a small gain and only just shown.** Seed 911 alone shows nothing on these boards.
+- **Seed 912 goes on,** as the one with more tens there. It was picked for its result, so its own +0.0123 is probably too high.
+- **Mark 4 is passed too:** the error with 9 to come and one Tetris to make is 0.0437, where `ten-careless-1`'s is 0.0441. The same measure gives `ten-ending-4` 0.029 and `ten-candidate-1` 0.094, as Turbo4 found.
+- **Still to come for 912:** tens with no search from the empty board, and whether it's fooled more.
+
+[911](results/tens/app-new/pairs/careless-lessons-911.csv) and [912](results/tens/app-new/pairs/careless-lessons-912.csv), and from the empty board [911](results/tens/app-new/pairs/careless-lessons-911-strong.csv) and [912](results/tens/app-new/pairs/careless-lessons-912-strong.csv).
+
+#### What the pairs with Turbo4's column networks show is true, and truer than today's
+
+Turbo2, 28 December, read once at 23:44 UTC. The same two networks as [below](#turbo4s-two-networks-taught-on-closed-outer-columns-no-longer-overrate-them-in-the-apps-pair), each beside `ten-careless-1` with curves of its own, on the test games: 53,800 games and 2.8 million boards. [Marks](PLAN.md#should-a-lessons-network-take-ten-ending-4s-place-in-the-apps-pair-fixed-28-december-0905-utc-before-any-number-of-a-new-pair) from before.
+
+| Happened over shown | strong | untidy | lucky | wrecked |
+|---|---:|---:|---:|---:|
+| all boards, both pairs | 0.991 ± .005 | 0.987 ± .011 | 1.008 ± .010 | 0.980 ± .012 |
+| overhangs, `ten-columns-1` | 0.989 ± .011 | 0.967 ± .021 | 1.051 ± .042 | 0.995 ± .029 |
+| overhangs, `ten-columns-2` | 0.986 ± .011 | 0.963 ± .021 | 1.047 ± .042 | 0.992 ± .029 |
+
+- **Both pass.** Every range of pieces to come is within 2.5%, where 3% was allowed, and overhangs are within 5% or two errors.
+- **Truer than today's pair on all four kinds,** by 7 errors or more on each. The gain is largest on overhangs.
+- **The two can't be told apart by this.**
+
+[Figures](results/tens/app-new/pairs/columns-shown/).
+
+#### Turbo4's two networks taught on closed outer columns no longer overrate them in the app's pair
+
+Turbo2, 28 December, read once at 23:34 UTC by [a mark fixed beforehand](PLAN.md#are-the-pairs-fooled-by-a-closed-outer-column-fixed-28-december-1836-utc-before-any-count-on-these-boards). `ten-columns-1` and `-2` are `ten-candidate-1` taught on from [played-out results](RESULTS.md#played-out-lessons-teach-the-best-perfect-ten-network-a-little-under-our-mark-for-games-but-they-mend-its-blind-spot), some of them on these boards. Each stands beside `ten-careless-1` in `ten-ending-4`'s place. The boards are [the first count's](#all-three-of-the-apps-pairs-overrate-landings-that-close-the-last-open-outer-column-todays-too).
+
+| Landings that close the last open outer column, shown at 80% or more of the pair's best | all places where the best is shown at 0.1% or more | of 63,000 strong places |
+|---|---:|---:|
+| today's pair | 62 | 47 |
+| `ten-candidate-1`'s | 107 | 76 |
+| **`ten-columns-1`'s** | **12** | **9** |
+| **`ten-columns-2`'s** | **13** | **9** |
+
+- **Both pass.** The mark was under half of `ten-candidate-1`'s, by over two errors. They're under half by 8 errors, and under half of today's by 5.
+- **What's left is overrated as much as before:** worth 12 ± 7% of what's shown on strong boards. But it's nine places.
+- **Their best landings on those places** make 93 ± 5% of what's shown, as today's do.
+- **Wrecked boards still have thousands** of such landings, for every pair. They're hopeless boards, where all landings are shown at about nothing.
+- **The two networks aren't in the app by this.** They go on to the pairs' other tests: hopeless boards called likely (Turbo4 is running it), whether what's shown is true, and tens where the pairs differ.
+
+[`closed-column-columns.csv`](results/tens/app-new/pairs/closed-column-columns.csv): col1 and col2 are the two.
+
 #### All three of the app's pairs overrate landings that close the last open outer column, today's too
 
 Turbo2, 28 December. Turbo4 found that [`ten-candidate-1` badly overrates a block in the column it keeps for its long bars](#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them). The app turns boards so that an open outer column is the one asked about, so I counted landings that close the last open one. [The plan](PLAN.md#are-the-pairs-fooled-by-a-closed-outer-column-fixed-28-december-1836-utc-before-any-count-on-these-boards), read once.
@@ -9922,7 +9995,56 @@ Turbo2, 28 December. Turbo4 found that [`ten-candidate-1` badly overrates a bloc
 
 Counts: [`closed-column.csv`](results/tens/app-new/pairs/closed-column.csv).
 
+#### On boards with holes today's pair shows next to nothing, and near the end that's right
+
+Turbo2, 28 December, by [a plan fixed beforehand](PLAN.md#how-true-is-the-shown-chance-on-boards-with-holes-fixed-28-december-2208-utc-before-any-shown-chance-was-set-against-a-result). A hole is an empty cell that no path of empty cells joins to the top. Today's pair is `ten-ending-4` with `ten-careless-1`, by what the app would show.
+
+**No board that's provably lost looks alive. With 9 to 13 to come, 94% of the holed boards that aren't provably lost can't make a ten either, even by the best play. With more to come nobody knows, as every player we have gives up at a hole.**
+
+Every holed board with 9 or more to come in the test games:
+
+| | boards | shown, on average | highest group shown | at 0.1% or more | at 1% or more |
+|---|---:|---:|---|---:|---:|
+| Provably lost | 7,685 | 0.0006% | 21 to 40 to come, 0.0012% | 0 | 0 |
+| Could still open, as far as the proof goes | 154,425 | 0.0005% | 21 to 40 to come, 0.0010% | 6 | 0 |
+| Not settled | 237 | 0.0005% | | 0 | 0 |
+
+By the best play, counted exactly, every such board that could open with 9 to 13 to come:
+
+| | boards | no chance at all | shown | exact chance | highest |
+|---|---:|---:|---:|---:|---:|
+| With a hole | 780 | 736 (94%) | 0.0006% | 0.0037 ± .0012% | 0.51% |
+| With none, same pieces to come | 568 | 35 (6%) | 5.01% | 5.07 ± .17% | 20% |
+
+- **It's too low, but by very little.** What's true is about six times what's shown, on boards worth a thousandth of an ordinary one. Six of the 780 have a chance of 0.1% or more, and those six are shown at under 0.001%.
+- **More to come may mean more hope.** With 13 to come the exact chance averages 0.011 ± .005%, the highest of the five but for 9 to come, where it's one board of 24. Past 13 it can't be counted this way.
+- **Games can't tell us about those.** Parts 1 and 3 of the plan compare what's shown with games played from holed boards, and those made all but nothing: 0.0000% from first holes in 300 careless hunts, 100 games each. But these players rate every landing on such a board alike and, under the search's floor, don't search at all. So it's a lower limit and says nothing about what a player who tried to open the hole could do.
+- **It never prefers a hole on a live board.** Its best landing made a hole in 1,491 of 20,266 places, and not once on a board with a chance worth showing (0.0005% on average in the 300 I looked closer at): it had given the board up already. On 300 of those, neither it nor the best landing without a hole made anything, for the same reason as above.
+- **With 8 or fewer to come** 197 of the games' boards had a hole. None made a ten.
+- **Changed for time:** the boards with no hole are only there for scale. The count of theirs was stopped at 12 to come, with 55 of 149 done, and none at 13. That was decided before any result was read.
+
+By kind and pieces to come: [`holes-games.csv`](results/tens/app-new/pairs/holes-games.csv). Every exact chance, with its board: [`holes-exact.csv`](results/tens/app-new/pairs/holes-exact.csv). Played on: [`holes-played.csv`](results/tens/app-new/pairs/holes-played.csv).
+
+#### Asked about the same careless moves, the pairs drop about equally often
+
+Turbo2, 28 December. In [the](#ten-candidate-1s-pair-is-fooled-more-often-than-todays-too-so-the-app-keeps-todays-pair-for-now) [fooled tests](#the-retaught-pair-is-fooled-more-often-than-todays-so-it-doesnt-go-in-the-app-yet) both new pairs seemed to drop half again as often in careless play. That was my mistake: each pair led its own hunts there, so they were asked about different games. Here all three are asked about every move of 3,000 careless hunts led by today's pair and 3,000 led by the retaught one.
+
+| Moves that leave under a fifth of the chance shown | in today's hunts | in the retaught pair's hunts |
+|---|---:|---:|
+| today's pair | 0.442% | 0.734% |
+| retaught pair | 0.404% (−0.038 ± .010) | 0.673% (−0.060 ± .011) |
+| `ten-candidate-1`'s pair | 0.411% (−0.031 ± .010) | 0.679% (−0.055 ± .011) |
+
+- **The new pairs drop a little less often,** by 3 to 5 errors.
+- **The hunts differ:** a careless landing was any that the leading pair gave a tenth of its best claim, and the retaught pair's rule lets in worse ones.
+- **The verdicts stand** on the hopeless boards alone.
+- **Not finished:** the disputed moves were to be played out too, to see which pair is right. The coordinator dropped that, as there's no gap left to explain.
+
+[`careless-same-moves.csv`](results/tens/app-new/pairs/careless-same-moves.csv), by [`tools/tendrops.sh`](tools/tendrops.sh). a is today's pair, b the retaught one, c `ten-candidate-1`'s.
+
 #### `ten-candidate-1`'s pair is fooled more often than today's too, so the app keeps today's pair for now
+
+**The drop figures for careless play below don't count** (added 28 December, 23:20 UTC). Each pair led its own careless hunts, so the rates come from different games. Asked about the same moves, the new pairs drop a little less often ([above](#asked-about-the-same-careless-moves-the-pairs-drop-about-equally-often)). The verdict stands on the hopeless boards alone.
 
 Turbo2, 28 December, read once at 21:48 UTC. [The retaught pair failed this test](#the-retaught-pair-is-fooled-more-often-than-todays-so-it-doesnt-go-in-the-app-yet), so `ten-candidate-1` with `ten-careless-1` took it too: the same boards, hunts and [marks](PLAN.md#is-the-retaught-pair-fooled-more-often-than-todays-fixed-28-december-1445-utc-before-any-count-of-its-test). It fails the same two.
 
@@ -9945,6 +10067,8 @@ Turbo2, 28 December, read once at 21:48 UTC. [The retaught pair failed this test
 The last three bullets were looked at afterwards. Counts: [`fooled-candidate.csv`](results/tens/app-new/pairs/fooled-candidate.csv), and every board played on: [`fooled-candidate-boards.csv`](results/tens/app-new/pairs/fooled-candidate-boards.csv).
 
 #### The retaught pair is fooled more often than today's, so it doesn't go in the app yet
+
+**The drop figures for careless play below don't count** (added 28 December, 23:20 UTC). Each pair led its own careless hunts, so the rates come from different games. Asked about the same moves, the new pairs drop a little less often ([above](#asked-about-the-same-careless-moves-the-pairs-drop-about-equally-often)). The verdict stands on the hopeless boards alone.
 
 Turbo2, 28 December. Turbo4's retaught network had passed every other mark for `ten-ending-4`'s place in the app's pair. This was [the last one](PLAN.md#is-the-retaught-pair-fooled-more-often-than-todays-fixed-28-december-1445-utc-before-any-count-of-its-test), read once, and it fails.
 

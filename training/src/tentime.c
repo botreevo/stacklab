@@ -19,6 +19,7 @@
    FROM=file (src/tenroofs.c's SPOTS): games go on from its boards. Game 1000 k + d is board k (from 0) with deal SEED + d, so FIRST is 1000 k and GAMES at most 1000: the same pieces for every board and player.
      EACH=n with it: FIRST is the first board and GAMES how many, n games from each: game 1000 k + d with deal SEED + 1000 pos + d, so that boards with one pos share their pieces and others don't.
    TABLE=10: boards with one Tetris to make are looked up in TEN_TABLE from 10 to come, not 8, so no network is asked about them.
+   TWIN=file, with TABLE unset: every game is played on a second time from 20 to come as with TABLE=10, its lines to file and its trace to file.trace. Before that the two are the same game, as no search from there reaches 10 to come.
    TRACE=file: four float32 a move: pieces to come with it, the network's chance before it's dealt, its luck, seconds. A move with 0 to come ends a game. */
 #define TENPLAY_MAIN
 #include "tenplay.c"
@@ -88,10 +89,13 @@ int main(int argc,char**argv){
  const Set*by[RACE_H+1]={0};if(getenv("SPLIT")){most=1;settingsOf(getenv("SETTINGS"));char*s=strdup(getenv("SPLIT"));for(s=strtok(s,",");s;s=strtok(0,",")){int from,c;assert(sscanf(s,"%d:%n",&from,&c)==1);int i=0;while(i<sets&&strcmp(set[i].name,s+c))i++;assert(i<sets&&set[i].top);for(int h=from;h<=RACE_H;h++)by[h]=set+i;}assert(by[11]);}
  FILE*trace=getenv("TRACE")?fopen(getenv("TRACE"),"wb"):0;FILE*bank=getenv("BANK")?fopen(getenv("BANK"),"wb"):0;float over_=bank?atof(getenv("SHARE")):0,least_=getenv("LEAST")?atof(getenv("LEAST")):0;puts("game,left,made,chance,luck,moves,seconds");
  struct{int32_t pos,landing,n;Board b;}start={0,0,RACE_H,{0}};uint64_t deals=0;int each=getenv("EACH")?atoi(getenv("EACH")):0;FILE*spots=0;if(each){spots=fopen(getenv("FROM"),"rb");assert(spots&&each<1000&&!fseek(spots,first*(long)sizeof start,SEEK_SET));first*=1000;games*=1000;}else if(getenv("FROM")){FILE*f=fopen(getenv("FROM"),"rb");assert(f&&games<=1000&&first%1000==0&&!fseek(f,first/1000*(long)sizeof start,SEEK_SET)&&fread(&start,sizeof start,1,f)==1);fclose(f);deals=atoll(getenv("SEED"))-first;}
+ FILE*twin=getenv("TWIN")?fopen(getenv("TWIN"),"w"):0,*twinTrace=0;if(twin){char name[400];snprintf(name,400,"%s.trace",getenv("TWIN"));twinTrace=fopen(name,"wb");assert(twinTrace&&trace&&!getenv("TABLE")&&!getenv("FROM"));fputs("game,left,made,chance,luck,moves,seconds\n",twin);}
  for(int g=first;g<first+games;g++){
   if(each){if(g%1000==0){assert(fread(&start,sizeof start,1,spots)==1);deals=atoll(getenv("SEED"))+1000ull*start.pos-g;}else if(g%1000>=each){g+=999-g%1000;continue;}}
   Pieces r={mix64(deals+g+0x7e4ull)};Board b=start.b;int at=-1,made=0,moves=0;double chance=0,luck=0,spent=0;
-  for(int h=start.n;h>1&&!b.finished&&at<0;h--){
+  struct{Pieces r;Board b;int moves;double luck,spent;}fork={0};static float rows[RACE_H+2][4];int second=0,from=start.n;again:
+  for(int h=from;h>1&&!b.finished&&at<0;h--){
+   if(twin&&h==20&&!second){fork.r=r;fork.b=b;fork.moves=moves;fork.luck=luck;fork.spent=spent;}
    int p=nextPiece(&r);float before=trace?value(b,h)/TENPAY:0,top[7]={0},mean=0;Board a[MAXC];float u[MAXC];int m=choices(&b,p,a),best=0;
    if(bank&&h>11){float v=value(b,h)/TENPAY,take=fminf(1,fmaxf(least_,v/over_));if((mix64(g*131ull+h+0xba4c)>>11)*0x1p-53<take){Taken x={h,p,v,take,b};fwrite(&x,sizeof x,1,bank);}}
    struct timespec t0,t1;clock_gettime(CLOCK_MONOTONIC,&t0);
@@ -106,12 +110,16 @@ int main(int argc,char**argv){
     else if(most)best=searched(a,u,m,h-1,most,within,near);}
    clock_gettime(CLOCK_MONOTONIC,&t1);double took=t1.tv_sec-t0.tv_sec+1e-9*(t1.tv_nsec-t0.tv_nsec);spent+=took;moves++;
    for(int q=0;q<7;q++){if(q==p)top[q]=mine;else{Board c[MAXC];int k=choices(&b,q,c);for(int j=0;j<k;j++){float v=value(c[j],h-1);if(v>top[q])top[q]=v;}}mean+=top[q]/7;}
-   float l=(mine-mean)/TENPAY;luck+=l;if(trace){float x[4]={h,before,l,took};fwrite(x,16,1,trace);}
+   float l=(mine-mean)/TENPAY;luck+=l;if(trace){float x[4]={h,before,l,took};memcpy(rows[moves-1],x,16);if(!second)fwrite(x,16,1,trace);}
    if(!m){at=h-1;made=b.tetrises;break;}
    b=a[best];float known;if(all>=0||tenKnown(&b,h-1,&known)||h<=4){at=h-1;made=b.tetrises;chance=all>=0?all:exact(&b,h-1);}
   }
-  if(trace){float x[4]={0,chance,0,0};fwrite(x,16,1,trace);}
-  printf("%d,%d,%d,%.7g,%.7g,%d,%.5f\n",g,at,made,chance,luck,moves,spent);fflush(stdout);
+  if(second)fwrite(rows,16,moves,twinTrace);
+  if(trace){float x[4]={0,chance,0,0};fwrite(x,16,1,second?twinTrace:trace);}
+  fprintf(second?twin:stdout,"%d,%d,%d,%.7g,%.7g,%d,%.5f\n",g,at,made,chance,luck,moves,spent);fflush(second?twin:stdout);
+  if(second){second=0;tenDepth=8;era++;}
+  else if(twin){second=1;if(fork.moves){r=fork.r;b=fork.b;moves=fork.moves;luck=fork.luck;spent=fork.spent;at=-1;made=0;chance=0;from=20;tenDepth=10;era++;goto again;}
+   fwrite(rows,16,moves,twinTrace);float x[4]={0,chance,0,0};fwrite(x,16,1,twinTrace);fprintf(twin,"%d,%d,%d,%.7g,%.7g,%d,%.5f\n",g,at,made,chance,luck,moves,spent);fflush(twin);second=0;}
  }
- assert(!trace||!fclose(trace));assert(!bank||!fclose(bank));
+ assert(!twin||(!fclose(twin)&&!fclose(twinTrace)));assert(!trace||!fclose(trace));assert(!bank||!fclose(bank));
 }

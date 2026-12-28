@@ -1,0 +1,7 @@
+what,percent_points,se,ci95,errors
+ten-candidate-1,1.3619,0.0085,0.0167,159.94
+looked up,1.3735,0.0085,0.0167,161.06
+looked up less ten-candidate-1,0.0109,0.0021,0.0040,5.26
+taught again,1.3638,0.0085,0.0167,160.15
+taught again less ten-candidate-1,0.0007,0.0086,0.0168,0.08
+taught again less looked up,-0.0107,0.0084,0.0164,-1.27

@@ -7360,7 +7360,7 @@ With the app's search and both rules (never topping out by choice, both ways rou
 
 **The trial's answer, 03:45 UTC: neither. Both got worse at 100 as they learned.** 1,615 ± 5 pieces with restarts for the plain one and 1,655 ± 7 for the bent, against 1,465 ± 9 for today's race network with no training. They play far too safely (0.7 and 2.3% topped out against 9.6%). At ten the bent one is about as good as today's. My guess at the cause: a top-out's cost, from 20 to 2,000 units by the race, was mixed into the one number with the pieces, so long races taught caution to all. It isn't tested.
 
-**The design changed, 04:05 UTC, after that trial and before any run that counts** ([`src/anyrace.c`](src/anyrace.c); the first try is [`src/races.c`](src/races.c)):
+**The design changed, 04:03 UTC, after that trial and before any run that counts** ([`src/anyrace.c`](src/anyrace.c); the first try is [`src/races.c`](src/races.c)):
 
 - **It begins from the small [10,000-piece dial](app/README.md#the-10000-piece-player), `tetris-rc-longer-dial-1`,** not from the race network. That one has two outputs, the points to come and the log of the risk, and is told the price of a life. With no training, told what a top-out costs in Tetrises, it takes 1,473 ± 6 pieces to 100 on 200 races, topped out 1%.
 - **Told the Tetrises to go,** 1 to 29 and then no more, beside the **price** a top-out has from there: this race again and one more, less what's left. So the length of the race comes in by the price alone, and a long race is the endless dial.

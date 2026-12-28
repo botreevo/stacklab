@@ -9766,6 +9766,21 @@ Chance given up a move, on 996 boards from strong play, with the app's next pair
 
 [Everything by range, cell and kind of board](results/tens/app-new/refit-candidate).
 
+#### In the app's pair the retaught network and `ten-candidate-1` make as many tens as each other
+
+Turbo2, 28 December. [Fresh games with no search](PLAN.md#the-retaught-network-or-ten-candidate-1-in-the-apps-pair-fixed-28-december-1452-utc-before-any-of-its-games), each network paired with `ten-careless-1`, the same deals for both, luck out, read once.
+
+| Perfect tens | games each | with `ten-candidate-1` | with the retaught network | retaught less candidate |
+|---|---|---|---|---|
+| Empty board | 120,000 | 0.810% | 0.804% | −0.006 ± .004 |
+| Untidy | 49,085 | 0.494% | 0.492% | −0.003 ± .004 |
+| Wrecked | 43,146 | 0.415% | 0.416% | +0.001 ± .004 |
+| **Average of the three** | | | | **−0.0024 ± .0023** |
+
+That's 1.1 errors, so by the rule fixed beforehand the retaught one is preferred, as its values near the end are right. The 0.022 lead `ten-candidate-1` had in earlier games was mostly luck. It doesn't put the retaught pair in the app: [that one is fooled too often](#the-retaught-pair-is-fooled-more-often-than-todays-so-it-doesnt-go-in-the-app-yet).
+
+Counts: [`retaught-or-candidate.csv`](results/tens/app-new/pairs/retaught-or-candidate.csv).
+
 #### All three of the app's pairs overrate landings that close the last open outer column, today's too
 
 Turbo2, 28 December. Turbo4 found that [`ten-candidate-1` badly overrates a block in the column it keeps for its long bars](#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them). The app turns boards so that an open outer column is the one asked about, so I counted landings that close the last open one. [The plan](PLAN.md#are-the-pairs-fooled-by-a-closed-outer-column-fixed-28-december-1836-utc-before-any-count-on-these-boards), read once.

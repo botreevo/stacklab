@@ -61,4 +61,4 @@ New hunts by the app's kind of player, one piece ahead with no search, 2,000 a l
 
 **Below 0** isn't needed for this hunt, and wasn't part of the marks. From the first check, 2,000 hunts each: tens at -1 are 0.11 ± 0.05%, at -2 0.05 ± 0.03%, and none at -5 and -10. Hunts spend 56, 52, 44 and 66% of the budget, and none goes over. They end after 58, 54, 45 and 32 deals. The full table spends only 10% at -10.
 
-[First check](check-1.csv) and its [jumps](jumps-1.txt), [second](check-2.csv) and its [jumps](jumps-2.txt), [`tools/smallfinal.py`](../../../../tools/smallfinal.py), [`tools/smallcheck.c`](../../../../tools/smallcheck.c). The tables are made by [`tools/smallbudget.c`](../../../../tools/smallbudget.c).
+[First check](check-1.csv) and its [jumps](jumps-1.txt), [second](check-2.csv) and its [jumps](jumps-2.txt), [`tools/smallfinal.py`](../../../../tools/smallfinal.py), [`tools/smallcheck.c`](../../../../tools/smallcheck.c). The tables are made by [`tools/smallbudget.c`](../../../../tools/smallbudget.c). When they were made, step 3's constant was 0.00003 and the solver took its older steps. Making them again gives slightly different numbers.

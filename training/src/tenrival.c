@@ -9,6 +9,7 @@
      kind,to come,the claims x 12.25 of all six,then for TRIES games each led on by A's and by B's favourites: the mean chance x 12.25 and its error, and the rows as hex
    tenrival jumps OLD.bin NEW.bin FIRST GAMES                    does a claim fall when a player changes sides? Hunts at +12, 45 pieces, game % 3 led by 0, 4 or 3; game / 3 % 3: plain, changes sides after 10 to 25 pieces, careless (one landing in ten is any with a tenth of the best claim)
      game,player,kind,to come,the claims x 12.25 of 0, 2, 3 and 4 for every board after a landing
+     KIND=2: only the careless hunts. ROWS=1: the rows as hex last
    tenrival wild OLD.bin NEW.bin EVERY JUDGES.bin,... PREFIX...  hopeless boards called likely: over every landing on one in EVERY boards, 12 or more to come, where 0, 2, 3 or 4 says 1% or more and ten times what the judges (other networks, both ways, the larger) all say
      prefix,board,to come,piece,the claims x 12.25 of 0, 2, 3 and 4,the judges' largest,the rows as hex. Last: landings looked at
      WILD=.003,3: from that claim on, and that many times the judges, in place of .01 and 10
@@ -69,15 +70,16 @@ int main(int argc,char**argv){
   return 0;}
  if(!strcmp(argv[1],"jumps")){
   static const int by[3]={0,4,3};static const double strength[3]={.70464,.7147,.70464};
+  int rows=!!getenv("ROWS"),only=getenv("KIND")?atoi(getenv("KIND")):-1;
   for(int g=atoi(argv[4]),e=g+atoi(argv[5]);g<e;g++){
-   int w=by[g%3],kind=g/3%3;Pieces r={mix64(g+0x7e4ull)};Board b={0};int turn=kind==1?10+(int)(16*uniform(&r)):1000;uniform(&r);
+   int w=by[g%3],kind=g/3%3;if(only>=0&&kind!=only)continue;Pieces r={mix64(g+0x7e4ull)};Board b={0};int turn=kind==1?10+(int)(16*uniform(&r)):1000;uniform(&r);
    for(int h=100;h>55;h--){static Board a[7][MAXC];int m[7],best[7];float top[7];double c[7],t=0,sum=0;
     if(100-h==turn){Board z;mirror(&b,&z);b=z;}
     for(int q=0;q<7;q++)m[q]=choices(&b,q,a[q]),best[q]=pickOf(w,a[q],m[q],h-1,top+q),t=fmax(t,top[q]);
     for(int q=0;q<7;q++)sum+=c[q]=t>0?pow(fmax(top[q]/t,.001),strength[g%3]):1;double x=uniform(&r)*sum;int p;for(p=0;p<6&&(x-=c[p])>=0;p++);
     if(best[p]<0)break;int k=best[p];
     if(kind==2&&uniform(&r)<.1){static float u[MAXC];int n=0;for(int i=0;i<m[p];i++)n+=(u[i]=ask(w,a[p]+i,h-1))>=.1f*top[p];int j=(int)(uniform(&r)*n);for(int i=0;i<m[p];i++)if(u[i]>=.1f*top[p]&&!j--){k=i;break;}}
-    b=a[p][k];printf("%d,%d,%d,%d",g,w,kind,h-1);for(int j=0;j<4;j++)printf(",%.4g",ask(all[j],&b,h-1));puts("");}}
+    b=a[p][k];printf("%d,%d,%d,%d",g,w,kind,h-1);for(int j=0;j<4;j++)printf(",%.4g",ask(all[j],&b,h-1));if(rows){putchar(',');for(int y=0;y<20;y++)printf("%03x",b.rows[y]);}puts("");}}
   return 0;}
  if(!strcmp(argv[1],"hunts")){
   int w=atoi(argv[4]);double push=atof(argv[5]);puts("game,chance,fell");

@@ -9864,6 +9864,36 @@ Turbo2, 28 December. Turbo4 found that [`ten-candidate-1` badly overrates a bloc
 
 Counts: [`closed-column.csv`](results/tens/app-new/pairs/closed-column.csv).
 
+#### On boards with holes today's pair shows next to nothing, and near the end that's right
+
+Turbo2, 28 December, by [a plan fixed beforehand](PLAN.md#how-true-is-the-shown-chance-on-boards-with-holes-fixed-28-december-2208-utc-before-any-shown-chance-was-set-against-a-result). A hole is an empty cell that no path of empty cells joins to the top. Today's pair is `ten-ending-4` with `ten-careless-1`, by what the app would show.
+
+**No board that's provably lost looks alive. With 9 to 13 to come, 94% of the holed boards that aren't provably lost can't make a ten either, even by the best play. With more to come nobody knows, as every player we have gives up at a hole.**
+
+Every holed board with 9 or more to come in the test games:
+
+| | boards | shown, on average | highest group shown | at 0.1% or more | at 1% or more |
+|---|---:|---:|---|---:|---:|
+| Provably lost | 7,685 | 0.0006% | 21 to 40 to come, 0.0012% | 0 | 0 |
+| Could still open, as far as the proof goes | 154,425 | 0.0005% | 21 to 40 to come, 0.0010% | 6 | 0 |
+| Not settled | 237 | 0.0005% | | 0 | 0 |
+
+By the best play, counted exactly, every such board that could open with 9 to 13 to come:
+
+| | boards | no chance at all | shown | exact chance | highest |
+|---|---:|---:|---:|---:|---:|
+| With a hole | 780 | 736 (94%) | 0.0006% | 0.0037 ± .0012% | 0.51% |
+| With none, same pieces to come | 568 | 35 (6%) | 5.01% | 5.07 ± .17% | 20% |
+
+- **It's too low, but by very little.** What's true is about six times what's shown, on boards worth a thousandth of an ordinary one. Six of the 780 have a chance of 0.1% or more, and those six are shown at under 0.001%.
+- **More to come may mean more hope.** With 13 to come the exact chance averages 0.011 ± .005%, the highest of the five but for 9 to come, where it's one board of 24. Past 13 it can't be counted this way.
+- **Games can't tell us about those.** Parts 1 and 3 of the plan compare what's shown with games played from holed boards, and those made all but nothing: 0.0000% from first holes in 300 careless hunts, 100 games each. But these players rate every landing on such a board alike and, under the search's floor, don't search at all. So it's a lower limit and says nothing about what a player who tried to open the hole could do.
+- **It never prefers a hole on a live board.** Its best landing made a hole in 1,491 of 20,266 places, and not once on a board with a chance worth showing (0.0005% on average in the 300 I looked closer at): it had given the board up already. On 300 of those, neither it nor the best landing without a hole made anything, for the same reason as above.
+- **With 8 or fewer to come** 197 of the games' boards had a hole. None made a ten.
+- **Changed for time:** the boards with no hole are only there for scale. The count of theirs was stopped at 12 to come, with 55 of 149 done, and none at 13. That was decided before any result was read.
+
+By kind and pieces to come: [`holes-games.csv`](results/tens/app-new/pairs/holes-games.csv). Every exact chance, with its board: [`holes-exact.csv`](results/tens/app-new/pairs/holes-exact.csv). Played on: [`holes-played.csv`](results/tens/app-new/pairs/holes-played.csv).
+
 #### `ten-candidate-1`'s pair is fooled more often than today's too, so the app keeps today's pair for now
 
 Turbo2, 28 December, read once at 21:48 UTC. [The retaught pair failed this test](#the-retaught-pair-is-fooled-more-often-than-todays-so-it-doesnt-go-in-the-app-yet), so `ten-candidate-1` with `ten-careless-1` took it too: the same boards, hunts and [marks](PLAN.md#is-the-retaught-pair-fooled-more-often-than-todays-fixed-28-december-1445-utc-before-any-count-of-its-test). It fails the same two.

@@ -1,0 +1,15 @@
+what,where,places,shown,made,ratio_or_se,ratio_se
+first hole in a careless hunt,any,300,0.0043,0.0000,0.000,0.000
+first hole in a careless hunt,could open,300,0.0043,0.0000,0.000,0.000
+"best landing, which makes a hole",all,300,0.0005,0.0000,0.000,0.000
+best that does not,all,300,0.0005,0.0000,0.000,0.000
+the hole is worth less by,all,300,,0.0000,0.0000,"clearly worse 0, clearly better 0"
+"best landing, which makes a hole",strong,100,0.0006,0.0000,0.000,0.000
+best that does not,strong,100,0.0006,0.0000,0.000,0.000
+the hole is worth less by,strong,100,,0.0000,0.0000,"clearly worse 0, clearly better 0"
+"best landing, which makes a hole",untidy,100,0.0005,0.0000,0.000,0.000
+best that does not,untidy,100,0.0005,0.0000,0.000,0.000
+the hole is worth less by,untidy,100,,0.0000,0.0000,"clearly worse 0, clearly better 0"
+"best landing, which makes a hole",wrecked,100,0.0004,0.0000,0.000,0.000
+best that does not,wrecked,100,0.0004,0.0000,0.000,0.000
+the hole is worth less by,wrecked,100,,0.0000,0.0000,"clearly worse 0, clearly better 0"

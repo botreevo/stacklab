@@ -111,3 +111,107 @@ all lessons,8e-4,2,48000,ordinary,-9.0,2.4,1.46
 all lessons,8e-4,2,48000,right-hand column,92.9,2.0,8.26
 all lessons,8e-4,2,48164,ordinary,-10.2,2.5,2.43
 all lessons,8e-4,2,48164,right-hand column,93.4,2.0,9.44
+without the column lessons,4e-4,1,0,ordinary,0.0,0.0,0.00
+without the column lessons,4e-4,1,0,right-hand column,0.0,0.0,0.00
+without the column lessons,4e-4,1,4000,ordinary,5.9,0.6,-0.96
+without the column lessons,4e-4,1,4000,right-hand column,0.1,0.1,-1.85
+without the column lessons,4e-4,1,8000,ordinary,7.1,0.5,0.04
+without the column lessons,4e-4,1,8000,right-hand column,4.6,0.1,0.03
+without the column lessons,4e-4,1,12000,ordinary,9.3,0.7,-0.35
+without the column lessons,4e-4,1,12000,right-hand column,-2.0,0.1,-0.78
+without the column lessons,4e-4,1,16000,ordinary,7.9,0.7,-0.86
+without the column lessons,4e-4,1,16000,right-hand column,-0.9,0.1,-0.50
+without the column lessons,4e-4,1,20000,ordinary,10.4,0.5,-0.47
+without the column lessons,4e-4,1,20000,right-hand column,0.7,0.1,-1.21
+without the column lessons,4e-4,1,24000,ordinary,10.3,0.6,0.10
+without the column lessons,4e-4,1,24000,right-hand column,-0.8,0.1,-0.06
+without the column lessons,4e-4,1,28000,ordinary,11.7,0.6,-0.46
+without the column lessons,4e-4,1,28000,right-hand column,0.3,0.1,-0.97
+without the column lessons,4e-4,1,32000,ordinary,12.3,0.6,0.34
+without the column lessons,4e-4,1,32000,right-hand column,-0.7,0.1,0.06
+without the column lessons,4e-4,1,36000,ordinary,12.5,0.7,0.14
+without the column lessons,4e-4,1,36000,right-hand column,2.8,0.1,-0.20
+without the column lessons,4e-4,1,40000,ordinary,12.6,0.6,0.16
+without the column lessons,4e-4,1,40000,right-hand column,2.6,0.1,-0.15
+without the column lessons,4e-4,1,41941,ordinary,12.4,0.5,-0.05
+without the column lessons,4e-4,1,41941,right-hand column,1.8,0.1,-0.28
+without the column lessons,4e-4,2,0,ordinary,0.0,0.0,0.00
+without the column lessons,4e-4,2,0,right-hand column,0.0,0.0,0.00
+without the column lessons,4e-4,2,4000,ordinary,5.3,0.7,0.11
+without the column lessons,4e-4,2,4000,right-hand column,1.7,0.1,0.91
+without the column lessons,4e-4,2,8000,ordinary,7.8,0.7,1.13
+without the column lessons,4e-4,2,8000,right-hand column,-2.3,0.1,0.54
+without the column lessons,4e-4,2,12000,ordinary,8.2,0.7,0.97
+without the column lessons,4e-4,2,12000,right-hand column,-0.1,0.1,1.02
+without the column lessons,4e-4,2,16000,ordinary,8.0,0.6,0.01
+without the column lessons,4e-4,2,16000,right-hand column,1.8,0.7,0.35
+without the column lessons,4e-4,2,20000,ordinary,7.9,0.7,1.30
+without the column lessons,4e-4,2,20000,right-hand column,0.1,0.1,1.10
+without the column lessons,4e-4,2,24000,ordinary,9.8,0.6,-0.18
+without the column lessons,4e-4,2,24000,right-hand column,-0.1,0.2,-0.62
+without the column lessons,4e-4,2,28000,ordinary,11.0,0.8,-0.03
+without the column lessons,4e-4,2,28000,right-hand column,2.3,0.1,-0.34
+without the column lessons,4e-4,2,32000,ordinary,11.7,0.6,-0.16
+without the column lessons,4e-4,2,32000,right-hand column,-0.6,0.1,-0.24
+without the column lessons,4e-4,2,36000,ordinary,11.7,0.5,-0.08
+without the column lessons,4e-4,2,36000,right-hand column,0.3,0.1,-0.28
+without the column lessons,4e-4,2,40000,ordinary,12.2,0.5,-0.16
+without the column lessons,4e-4,2,40000,right-hand column,-0.2,0.1,-0.08
+without the column lessons,4e-4,2,41941,ordinary,12.6,0.6,0.06
+without the column lessons,4e-4,2,41941,right-hand column,0.4,0.1,-0.27
+column lessons at a tenth,4e-4,1,0,ordinary,0.0,0.0,0.00
+column lessons at a tenth,4e-4,1,0,right-hand column,0.0,0.0,0.00
+column lessons at a tenth,4e-4,1,4000,ordinary,1.4,1.7,2.16
+column lessons at a tenth,4e-4,1,4000,right-hand column,77.9,1.7,-2.02
+column lessons at a tenth,4e-4,1,8000,ordinary,3.2,1.0,2.39
+column lessons at a tenth,4e-4,1,8000,right-hand column,84.2,1.8,-2.02
+column lessons at a tenth,4e-4,1,12000,ordinary,2.5,0.8,-0.13
+column lessons at a tenth,4e-4,1,12000,right-hand column,81.6,1.8,-4.42
+column lessons at a tenth,4e-4,1,16000,ordinary,3.7,1.0,0.95
+column lessons at a tenth,4e-4,1,16000,right-hand column,83.9,1.8,-4.10
+column lessons at a tenth,4e-4,1,20000,ordinary,5.8,0.7,-1.98
+column lessons at a tenth,4e-4,1,20000,right-hand column,79.9,1.7,-5.05
+column lessons at a tenth,4e-4,1,24000,ordinary,5.6,1.0,1.06
+column lessons at a tenth,4e-4,1,24000,right-hand column,83.4,1.8,-2.48
+column lessons at a tenth,4e-4,1,28000,ordinary,7.0,1.0,0.91
+column lessons at a tenth,4e-4,1,28000,right-hand column,83.7,1.8,-2.07
+column lessons at a tenth,4e-4,1,32000,ordinary,7.6,1.2,0.79
+column lessons at a tenth,4e-4,1,32000,right-hand column,83.8,1.8,-2.28
+column lessons at a tenth,4e-4,1,36000,ordinary,9.2,0.8,0.81
+column lessons at a tenth,4e-4,1,36000,right-hand column,84.3,1.8,-2.58
+column lessons at a tenth,4e-4,1,40000,ordinary,8.9,0.8,0.34
+column lessons at a tenth,4e-4,1,40000,right-hand column,83.9,1.8,-2.34
+column lessons at a tenth,4e-4,1,44000,ordinary,9.3,0.9,0.43
+column lessons at a tenth,4e-4,1,44000,right-hand column,83.5,1.8,-2.34
+column lessons at a tenth,4e-4,1,48000,ordinary,9.5,0.8,0.63
+column lessons at a tenth,4e-4,1,48000,right-hand column,83.4,1.8,-2.20
+column lessons at a tenth,4e-4,1,48164,ordinary,9.4,0.9,0.47
+column lessons at a tenth,4e-4,1,48164,right-hand column,83.9,1.8,-2.28
+column lessons at a tenth,4e-4,2,0,ordinary,0.0,0.0,0.00
+column lessons at a tenth,4e-4,2,0,right-hand column,0.0,0.0,0.00
+column lessons at a tenth,4e-4,2,4000,ordinary,2.6,0.9,0.63
+column lessons at a tenth,4e-4,2,4000,right-hand column,75.5,1.7,-2.65
+column lessons at a tenth,4e-4,2,8000,ordinary,2.3,1.3,0.61
+column lessons at a tenth,4e-4,2,8000,right-hand column,81.5,1.8,-3.37
+column lessons at a tenth,4e-4,2,12000,ordinary,5.7,0.8,0.05
+column lessons at a tenth,4e-4,2,12000,right-hand column,77.5,1.7,-3.74
+column lessons at a tenth,4e-4,2,16000,ordinary,6.3,0.8,-0.27
+column lessons at a tenth,4e-4,2,16000,right-hand column,80.2,1.7,-3.88
+column lessons at a tenth,4e-4,2,20000,ordinary,4.8,1.1,1.75
+column lessons at a tenth,4e-4,2,20000,right-hand column,84.2,1.8,-2.74
+column lessons at a tenth,4e-4,2,24000,ordinary,6.7,1.0,-1.00
+column lessons at a tenth,4e-4,2,24000,right-hand column,81.6,1.8,-4.81
+column lessons at a tenth,4e-4,2,28000,ordinary,7.6,0.8,0.42
+column lessons at a tenth,4e-4,2,28000,right-hand column,83.4,1.8,-3.09
+column lessons at a tenth,4e-4,2,32000,ordinary,7.6,0.8,0.98
+column lessons at a tenth,4e-4,2,32000,right-hand column,84.3,1.8,-3.15
+column lessons at a tenth,4e-4,2,36000,ordinary,8.5,1.0,1.00
+column lessons at a tenth,4e-4,2,36000,right-hand column,82.7,1.8,-2.48
+column lessons at a tenth,4e-4,2,40000,ordinary,9.0,0.9,0.52
+column lessons at a tenth,4e-4,2,40000,right-hand column,82.9,1.8,-3.10
+column lessons at a tenth,4e-4,2,44000,ordinary,9.6,0.8,0.76
+column lessons at a tenth,4e-4,2,44000,right-hand column,82.9,1.8,-2.79
+column lessons at a tenth,4e-4,2,48000,ordinary,9.3,1.0,0.41
+column lessons at a tenth,4e-4,2,48000,right-hand column,82.9,1.8,-2.95
+column lessons at a tenth,4e-4,2,48164,ordinary,9.4,1.0,0.64
+column lessons at a tenth,4e-4,2,48164,right-hand column,83.0,1.8,-2.85

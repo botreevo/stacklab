@@ -9345,6 +9345,8 @@ Turbo4, asked by the coordinator, target A. `ten-candidate-1` came from `ten-end
 
 ## Can `ten-candidate-1` learn better values from played-out results? On paper first (fixed 28 December, 18:34 UTC, before any of these sums)
 
+**Read on 28 December: [no games, and closed for tens](RESULTS.md#played-out-lessons-teach-the-best-perfect-ten-network-a-little-under-our-mark-for-games-but-they-mend-its-blind-spot).** The best pair learned 12.5% where 13.3% was the mark. With the column's lessons at a tenth, the blind spot is mended on boards as they are, and the ordinary choices still improve.
+
 Turbo4, asked by the coordinator. In [the last study](RESULTS.md#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them) I guessed that better values would have to come from played-out results. This asks whether that could give about 1% more tens for 30 core-hours. **If the sums say no, nothing is trained.**
 
 - **Already known:** [the same kind of lesson](RESULTS.md#the-same-boards-taught-by-playouts-clearly-better-values-but-no-more-perfect-tens-that-we-can-see) taught `d1` 17% of what the playouts would correct, and gave 0.7 ± 0.7% more tens with search. At 340 pieces [all 781,118 labels](RESULTS.md#can-a-network-learn-what-the-playouts-know-a-sixth-of-it-and-slowly) taught a sixth, and doubling them added little.
@@ -9411,6 +9413,8 @@ A lesson's playout goes *H* pieces by the network alone, luck out, and ends in t
 - **If A fails too,** the column isn't the reason, and played-out lessons of this kind don't better this network's ordinary choices. Then it's closed.
 - **Cost:** about 4.5 core-hours, 17 in all by then of the 30. Read about 23:00 UTC.
 - **What I expect:** A learns 5 to 15%, B a little less, so more likely than not no games.
+
+**Read 28 December, 22:53 UTC: both pairs miss the mark, so it's closed for tens.** A learned 12.4 ± 0.5 and 12.6 ± 0.6%, B 9.4 ± 0.9 and 9.4 ± 1.0% (± one standard error), and B has the column's gaps at 83%. *My reading for "if A fails" above was wrong:* A failed the mark, but it learned where the first four lost ground, so the column's lessons were the reason.
 
 ## Where does the new best perfect-ten player still lose the most tens? (fixed 28 December, 15:11 UTC, before any board that counts; 80 were judged to try the program and size it)
 

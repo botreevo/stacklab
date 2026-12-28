@@ -9553,6 +9553,38 @@ The ordinary pair had all five core-hours: 1.275 ± 0.008%.
 
 [The figures](results/tens/seek/from-ten-ending-4.csv), [the empty board by update](results/tens/seek/from-ten-ending-4-empty-board.csv). To train one: `tools/tenturn.py models/hundred/ten-ending-4.bin START same`, then `KINDS=lesson` [`tools/tenseek.sh`](tools/tenseek.sh) `OUT START 5`. Networks, states and games are in the shared store as `turbo1/tens-lessons-from-ten-ending-4-*.tgz`.
 
+#### Played-out lessons teach the best perfect-ten network a little, under our mark for games, but they mend its blind spot
+
+28 December, Turbo4. **Lessons from played-out boards brought `ten-candidate-1`'s ordinary choices 12% nearer the playouts. The mark was 13.3%, so no games were played, and more tens aren't shown. A few lessons on filled outer columns do mend its [blind spot](#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them) there, and the choices still get 9% nearer.** [The plan and its marks](PLAN.md#can-ten-candidate-1-learn-better-values-from-played-out-results-on-paper-first-fixed-28-december-1834-utc-before-any-of-these-sums).
+
+- **The lessons:** 671,066 positions from the player's own 60,000 games, where two or more landings are close by a shallow look. Each landing is played on 8 times for 6 pieces, and the network learns the gaps between them. Another 100,000 positions have a landing the network overrates, as it fills the right-hand column or closes the last open outer one, some of them mirrored. Those are played 30 pieces.
+- **The measure:** how much nearer the network's gaps come to the playouts' on boards from 4,000 games kept out, with the playouts' own noise taken off.
+
+| Taught with | Ordinary choices, nearer by | The filled columns' gaps, nearer by |
+|---|---|---|
+| All lessons alike (4 networks) | **-10%**, so further off | 93% |
+| Without the column lessons (2) | **12.5 ± 1.2%** | 1% |
+| Column lessons at a tenth of the weight (2) | **9.4 ± 2.0%** | 83% |
+
+± is 95%, by the worse of the two seeds.
+
+- **The column lessons had drowned the others.** Their gaps are several times larger. I saw this only after the first four networks failed, so the last two rows are a second try, on the same kept-out boards.
+- **12.5% would be about 1% more tens on paper,** if the network's errors are as large as I think, and that isn't settled. 20,000 games couldn't have shown it. So this is closed by the mark set before, and a small gain isn't ruled out.
+- **`d1` learned 17%** [from the same kind of lesson](#the-same-boards-taught-by-playouts-clearly-better-values-but-no-more-perfect-tens-that-we-can-see), and that brought no more tens we could see.
+
+**The blind spot.** On 2,800 of the player's boards with 86 or more to come, from games no lesson came from, how many have such a landing rated at 80% or more of the network's best:
+
+| Network | Block in the right-hand column | Closes both outer columns | The same, boards mirrored |
+|---|---|---|---|
+| `ten-candidate-1` | 343 | 206 | 276 |
+| Without the column lessons | 364 and 361 | 204 and 206 | 269 and 277 |
+| Column lessons at a tenth | **0 and 0** | **0 and 0** | 118 and 101 |
+
+- **Mended on boards the player's own way round, well under half as common mirrored.** There the networks learned only a third of the gaps (35 ± 16% and 32 ± 16%).
+- **Not shown:** how these two networks play. They've had no games, with search or without.
+
+The two are [`ten-columns-1.bin`](models/hundred/ten-columns-1.bin) and [`ten-columns-2.bin`](models/hundred/ten-columns-2.bin), the well on the right. [Every reading of the fits](results/tens/teach/fits.csv), [the blind spot's counts](results/tens/teach/columns.csv), [the pilot](results/tens/teach/horizon.csv). About 17 core-hours of the 30 allowed.
+
 #### Where the new best perfect-ten player still loses its tens: no one part of the game, and a wider search wouldn't find them
 
 28 December, Turbo4. **The losses are small mistakes spread over the whole game, and they come from the network's values. A much wider search with the same network isn't shown to pick better. On the way I found a blind spot: the network badly overrates some boards with a block in the right-hand column. Today's player never goes there.** [The plan and its marks](PLAN.md#where-does-the-new-best-perfect-ten-player-still-lose-the-most-tens-fixed-28-december-1511-utc-before-any-board-that-counts-80-were-judged-to-try-the-program-and-size-it) came first, but its main figure broke, so part of this was worked out after seeing the results. I say which.

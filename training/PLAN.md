@@ -9734,3 +9734,23 @@ Asked by the coordinator. The app looks one piece ahead only from 20 to come. Be
 - **Time:** about 8 core-hours, 15 at most. [`src/tenearly.c`](src/tenearly.c), [`tools/tenearly.sh`](tools/tenearly.sh), [`tools/tenearly.py`](tools/tenearly.py).
 
 **Read 28 December, 22:47 UTC, once: *kept* is the new best player.** +0.0054 ± 0.0010 points, 5.3 errors, on 60,000 fresh deals, at 1.016 ± 0.002 times the time a move. [The result](RESULTS.md#the-new-best-perfect-ten-player-searches-to-the-end-04-more-tens-in-about-the-same-time).
+
+## Proving that a board can't make ten (fixed 28 December, 23:01 UTC, after trials to build it and before any count below)
+
+Turbo3, asked by the coordinator. The app is to end a hunt at a hole only if the hole provably can't be opened in time, and the app's pairs of networks sometimes call hopeless boards likely. [`src/counted.h`](src/counted.h) has a proof for up to three Tetrises to make, and Turbo2's [`tenholes.c`](src/tenholes.c) carries it on to any number. This makes it stronger and checks that it's never wrong.
+
+**The rule** ([`src/tenproof.h`](src/tenproof.h)). A perfect ten clears lines only four at a time, so every row leaves in a four. Look for an order in which they can go:
+
+1. **The four.** Four rows that touch at that moment go together, with an upright I in a column that's empty in all of them. The I comes from above, so that column is also empty in the next three rows up, and an I can get down there.
+2. **The rest of those rows** was filled before. So a piece could reach every other empty cell in them, sliding and turning past the blocks there are now, with the rows that had gone by then taken out.
+3. **The count.** All the other empty cells are filled by whole pieces. So each area of them that hangs together, counting rows as neighbours once those between them have gone, is a multiple of four.
+
+If no order does all three, the board is lost whatever the pieces. The old proof had 3 and the first half of 1.
+
+- **It must never call a winnable board lost. One such board and it isn't used.** Tried on: over 5 million boards made backwards from finished tens, each step led forward again by the game's own landings; every board in the 120,000 stored games from 96,000,000 whose exact chance in the end was above nothing; and 100,000 small boards against every way to play them, with no rule used in the count. "Not lost" is all it says if it gives up, after 20,000 steps.
+- **What it catches,** beside the old proof, by Tetrises to make: of boards with a hole, and with up to three to make, of boards whose exact chance is nothing. Boards from untidy, lucky and wrecked starts and from strong games, one a game for the errors.
+- **The fooled test:** of the landings that each pair called likely in [the last two tests](RESULTS.md#ten-candidate-1s-pair-is-fooled-more-often-than-todays-too-so-the-app-keeps-todays-pair-for-now), how many are proven lost. *It removes most* if that's over half of the hopeless ones for every pair. The marks those pairs failed aren't changed by it: a new test would have to be fixed first.
+- **Time a board,** in C on one core, the mean and the worst.
+- **The best player:** on paper first, how much of its search goes to landings that are proven lost, and what share of the chance the network gives them. It's played only if that says over 0.3% more tens at equal time.
+- **Seen so far:** in trials, none of 250,000 winnable boards was called lost, and 2,078 of 2,104 small lost ones were. No count on real boards. **Time:** up to 15 core-hours.
+- [`src/tenproof.c`](src/tenproof.c).

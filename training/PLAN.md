@@ -9154,6 +9154,8 @@ The second judge says the same. With over 20 to come, level only leaves the rati
 
 ## Two follow-ups to the lessons: an average of two networks, and the larger one with its ending (fixed 28 December, 05:05 UTC, before any game of either)
 
+**Both read on 28 December, and neither goes further:** [the average](RESULTS.md#averaging-the-two-lessons-networks-into-one-gains-nothing) is -0.009 ± 0.007 points from its pair, and [the larger one](RESULTS.md#the-larger-lessons-network-with-its-ending-isnt-ahead-of-our-best-at-equal-time) -0.010 ± 0.011 from `ten-candidate-1` at equal time.
+
 Turbo4, asked by the coordinator, target A. The larger columns networks at 140,000 updates are no longer set against ordinary ones at 200,000: with the lessons [the larger size isn't shown to add anything](RESULTS.md#learning-from-the-search-helps-the-larger-network-with-columns-as-much-29-more-perfect-tens), so the answer would change little.
 
 **1. The mean of the weights of Turbo1's two lessons networks,** seeds 903 and 904 at five core-hours. Both started from `ten-ending-4`.

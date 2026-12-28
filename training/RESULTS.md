@@ -9416,6 +9416,21 @@ The ordinary pair had all five core-hours: 1.275 ± 0.008%.
 - **What it can't say:** one run of each kind from two starts, on deals used for many choices. The ± is the luck of the deals, not of training.
 - [The figures](results/tens/seek/larger-columns-7-10.csv), by [`tensturdypair.py`](tools/tensturdypair.py). Networks and states: `turbo4/tens-columns-big-7-10-lessons-7h.tgz` in the shared store.
 
+#### The larger lessons network with its ending isn't ahead of our best at equal time
+
+**The larger network with columns, after lessons from the search and with its ending taught, makes 1.353 ± 0.008% perfect tens where `ten-candidate-1` makes 1.362 ± 0.009%: -0.010 ± 0.011 points, one error behind (95%: -0.031 to +0.011, or 2.3% fewer tens to 0.8% more). It had to be two errors ahead to go to fresh deals, so it stops here.** Turbo4, 28 December, read once at 08:55 UTC by [marks fixed beforehand](PLAN.md#two-follow-ups-to-the-lessons-an-average-of-two-networks-and-the-larger-one-with-its-ending-fixed-28-december-0505-utc-before-any-game-of-either). 20,000 deals from 50,000,000, luck out, ± one standard error, each with `deep80-12-85` trimmed until a move takes no longer than `ten-ending-4`'s:
+
+| | Near ties, as wide | Time a move, over `ten-ending-4`'s | Perfect tens |
+|---|---:|---:|---:|
+| `ten-candidate-1`, 51,898 weights | .8 | 0.953 ± 0.009 | 1.362 ± 0.009% |
+| Larger, seed 7, 80,632 weights | .6 | 0.961 ± 0.015 | 1.353 ± 0.008% |
+
+- **The larger size pays for its slower boards with a narrower search.** At .8 as wide, where the candidate fits, it takes 1.124 ± 0.017 times as long as `ten-ending-4`.
+- **So there's no case for the larger size for perfect tens as things stand.** With equal search it was [level after the lessons](#learning-from-the-search-helps-the-larger-network-with-columns-as-much-29-more-perfect-tens), and it's no better at equal time.
+- **The ending was taught as usual:** the error on held-out late boards fell from 0.112 to 0.025. What it added to the tens wasn't measured.
+- **What it can't say:** one network, on deals that chose both. The candidate was the best of four here, mine the better of two, so both figures are likely a little high. A gain under about 0.8% isn't ruled out.
+- [The figures](results/tens/seek/larger-7-equal-time.csv), [the times](results/tens/seek/larger-7-trim-times.csv). In the shared store: `turbo4/tens-larger-7-lessons-ending.tgz` and both sides' games, `turbo4/tens-larger-7-lessons-ending-t60-games-50m.tgz` and `turbo4/tens-candidate-1-t80-games-50m.tgz`.
+
 #### Averaging the two lessons networks into one gains nothing
 
 **The mean of the weights of Turbo1's two lessons networks, seeds 903 and 904, makes 1.301 ± 0.009% perfect tens where the two make 1.309 ± 0.007%: -0.009 ± 0.007 points, 1.2 errors behind (95%: -0.023 to +0.005).** Turbo4, 28 December, read once at 06:48 UTC by [marks fixed beforehand](PLAN.md#two-follow-ups-to-the-lessons-an-average-of-two-networks-and-the-larger-one-with-its-ending-fixed-28-december-0505-utc-before-any-game-of-either). The one setting with `BELIEVE=10`, 20,000 deals from 50,000,000, luck out, ± one standard error:

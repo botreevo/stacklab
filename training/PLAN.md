@@ -7449,6 +7449,8 @@ Asked by the coordinator, second to perfect tens: it pauses if cores are wanted 
 | Half of the long leg, a copy finished over 5,000 more | 50,000 | 6 | 0.65 |
 | The whole of it, the rate falling over the last 25,000 | 100,000 | 5 | 0.8 of it, for a second seed to be trained |
 
+**Changed at 15:58 UTC, before any training: lives at 60% are now counted in ordinary play, 12 million pieces a seed, and small networks' replays at 40% start from a log risk of -10, not -13.** The 10,000-piece player's risk hardly ever falls to -8.5, where its replays began, so all 8,590 played on to a top-out. That took over three core-hours for part of one seed and put the training back 76 minutes. The start was measured again at 40% the new way; the marks stand.
+
 - **Judged with the app's search,** the best three one piece ahead, every reply, no pruner. The seed with the longer life at 40% without search is the one judged, and the other is played at 40% only.
   - *Endless at 40%:* replay seeds 171 to 178 against the start's [stored lives](results/app-players/further/lives-new.csv), at a rate within 0.3 of a point. **Under 0.8 of the life is a failure.** 20, 30 and 60% on 171 to 174, 60% against the 10,000-piece player and the others for the record.
   - *10,000 pieces:* Tetrises made in 400 races, against the 10,000-piece player as the app has it, on the same deals. The price from three, on other deals.

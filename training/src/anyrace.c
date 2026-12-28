@@ -76,10 +76,19 @@ static Pair best(const Board *b,int piece,int go,int span,Board *to){
   k=pick;}
  if(to)*to=a[k];return p[k];
 }
+// PARTNER=x: every other piece is a weaker partner's, which lands it at random among the landings within x thousand points of the best by this network alone, always told a top-out costs 22 Tetrises (300 pieces, a race to ten and 150),
+// so that it's the same partner whatever the player is told. The player searches as if it had the next piece too.
+static float partner;
+static int partners(const Board *b,int piece,unsigned r,Board *to){
+ int spot=Near*Steps+1+(int)(log(22/Low)/log(High/Low)*(Steps-1)+.5),n,m=0;Board a[MAXC],x=*b;float u[MAXC],top=-INFINITY;x.score=x.linesCleared=x.tetrises=x.finished=0;x.horizon=1;n=choices(&x,piece,a);
+ if(!n){*to=*b;to->finished=1;to->tetrises=0;return 0;}
+ for(int j=0;j<n;j++){u[j]=a[j].finished?empty[spot]-1.2f*life[spot]:worth(heard(a+j,spot),spot)+(a[j].tetrises>0?1.2f:0);if(u[j]>top)top=u[j];}
+ for(int j=0;j<n;j++)m+=u[j]>=top-partner;r%=m;for(int j=0;j<n;j++)if(u[j]>=top-partner&&!r--){*to=a[j];break;}return n;
+}
 static FILE *dump;static int starts;static struct {int go;Board b;} *from;
 static Board board60(const char *r){Board b={0};for(int y=0;y<20;y++){int v;assert(sscanf(r+3*y,"%3x",&v)==1);for(int x=0;x<10;x++)if(v>>(9-x)&1)flip(&b,y,x);}return b;}
 static void settings(void){
- if(getenv("PRICED"))over=atof(getenv("PRICED"));if(getenv("FLAT"))flat=atof(getenv("FLAT"));if(getenv("SCALE"))scale=atof(getenv("SCALE"));ahead=getenv("LOOK")?atoi(getenv("LOOK")):0;odd=getenv("ODD")!=0;both=getenv("BOTH")!=0;safe=getenv("SAFE")!=0;if(getenv("EVERY"))every=atoi(getenv("EVERY"));
+ if(getenv("PRICED"))over=atof(getenv("PRICED"));if(getenv("PARTNER"))partner=atof(getenv("PARTNER"));if(getenv("FLAT"))flat=atof(getenv("FLAT"));if(getenv("SCALE"))scale=atof(getenv("SCALE"));ahead=getenv("LOOK")?atoi(getenv("LOOK")):0;odd=getenv("ODD")!=0;both=getenv("BOTH")!=0;safe=getenv("SAFE")!=0;if(getenv("EVERY"))every=atoi(getenv("EVERY"));
  if(getenv("DUMP"))assert(dump=fopen(getenv("DUMP"),"wb"));
  if(getenv("FROM")){FILE *f=fopen(getenv("FROM"),"r");assert(f);char r[80];int k;from=malloc(sizeof *from*1000000);while(fscanf(f,"%d %60s",&k,r)==2){from[starts].go=k;from[starts++].b=board60(r);}fclose(f);assert(starts);}
 }
@@ -92,7 +101,7 @@ static void play1(int span,long first,int games){
   Pieces p={(unsigned)(first+g)*2654435761u+1};Board b={0};int k=span,t=0,other=0,cells=0,dead=0;careless=0;
   if(endless){int outs=0,made=0;for(;t<endless;t++){Board a;best(&b,nextPiece(&p),span,span,&a);if(a.finished){outs++;b=(Board){0};continue;}if(a.tetrises)made++;else other+=a.linesCleared;b=a;}printf("%ld,%d,%d,%d,%d\n",first+g,t,outs,made,other);continue;}
   if(from){b=from[(first+g)%starts].b;k=from[(first+g)%starts].go;}int began=k,high=maxHeight(&b),mark[3]={0};
-  while(k>stop&&!dead&&t<2000000){Board a;int piece=nextPiece(&p);best(&b,piece,k,span,&a);t++;dead=a.finished;
+  while(k>stop&&!dead&&t<2000000){Board a;int piece=nextPiece(&p);if(partner&&((first+g+t)&1)){unsigned r=(p.state^(p.state>>15))*2246822519u;partners(&b,piece,(r^(r>>13))>>4,&a);}else best(&b,piece,k,span,&a);t++;dead=a.finished;
    if(odd&&dead){Board z[MAXC];Pair w[MAXC];float u[MAXC];int n=landings(&b,piece,k,span,z,w,u);for(int j=0;j<n;j++)if(!z[j].finished){careless++;break;}}
    if(a.tetrises){k--;for(int j=0;j<3;j++)if(began-k==(int[]){10,25,50}[j])mark[j]=t;}else other+=a.linesCleared;b=a;if(dump&&k&&!dead&&(first+g+t)%every==0)keep(&b,first+g,t,k,span);}
   for(int y=0;y<20;y++)cells+=__builtin_popcount(b.rows[y]);

@@ -1,0 +1,8 @@
+games 5000 tens (plain chance) 6.0175695
+moves onto a proven lost board 793 chance before: sum 0.058795914 = % of tens 0.9770708 claimed after 0.010271084 0.1706849
+0 8 5 0.015% claims after 0.0000%
+9 13 227 0.720% claims after 0.1021%
+14 30 437 0.242% claims after 0.0685%
+31 100 124 0.000% claims after 0.0000%
+share of all boards 0.006783188652515347 of claims at 14 or more to come 1.5360954e-05
+us a board 73.86572 [ 23.74600029 495.41465393] 59573.535

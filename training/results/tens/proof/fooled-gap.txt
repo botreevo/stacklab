@@ -1,0 +1,4 @@
+fooled as it was [252 404] 152.0 +-15.2
+fooled without proven lost [148 222] 74.0 +-9.8
+fooled2 as it was [254 386] 132.0 +-13.9
+fooled2 without proven lost [146 211] 65.0 +-9.6

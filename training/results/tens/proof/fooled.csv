@@ -1,0 +1,5 @@
+test,pair,called_likely,hopeless,hopeless_proven_old,hopeless_proven_new,hopeless_with_hole,never_won,never_won_proven_new,proven_new_but_not_hopeless,left_after_proof
+retaught,today,1340,252,104,104,6,262,125,21,148
+retaught,other,2019,404,181,182,6,415,210,28,222
+candidate,today,1341,254,108,108,7,260,125,17,146
+candidate,other,1969,386,174,175,6,402,206,31,211

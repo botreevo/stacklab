@@ -5,6 +5,7 @@
    anyrace train PLAYER SEED UPDATES OUT   self-play: OUT.bin, the running average of the last updates
    PLAYER is a network file. One of both.c's shape is taken with the new inputs at 0.
    In the environment, as in totens.c: LOOK=n, BOTH=1, SAFE=1, FROM=FILE, ODD=1; DUMP=FILE, EVERY=n: int32 game, pieces so far, to go, span; the hidden sums, the output and the log risk.
+   SCALE=x: the network is told x times the price.
    PRICED=x: a top-out costs x more races than the one it starts over (1), at least x x 150 pieces. ENDLESS=n: see races.c. STOP=k ends games with k to go, and HAND=FILE
    writes the boards they end on, as FROM reads them, so that another player can go on
 
@@ -16,12 +17,17 @@
 #include <stddef.h>
 enum {Near=30,Steps=64};
 _Static_assert(CAP==(Near+1)*Steps&&INPUTS==32,"see the build line");
-static const float Low=3,High=6e4,Keep=.997f;static float Pace=14.f;
-static float over=1,wonAt,empty[CAP+1],life[CAP+1]; // life: the price in Tetrises at each spot
+#ifndef RACE_LOW // the dial's ends in Tetrises a life and what a later piece counts: the 10,000-piece dial's, unless the network was trained with others
+#define RACE_LOW 3
+#define RACE_HIGH 6e4
+#define RACE_KEEP .997f
+#endif
+static const float Low=RACE_LOW,High=RACE_HIGH,Keep=RACE_KEEP;static float Pace=14.f;
+static float scale=1,over=1,wonAt,empty[CAP+1],life[CAP+1]; // life: the price in Tetrises at each spot
 static int ahead,both,safe,every=8,odd,careless;
 static int spotOf(int k,int span){ // k: 1 or more
  static int kept[256][3];int *m=kept[(k*31+span)&255];if(m[0]==k&&m[1]==span)return m[2];
- float all=span+.6f,here=k+.6f,extra=over*fmaxf(150/Pace,all),p=all-here+extra;p=p<Low?Low:p>High?High:p;
+ float all=span+.6f,here=k+.6f,extra=over*fmaxf(150/Pace,all),p=scale*(all-here+extra);p=p<Low?Low:p>High?High:p;
  m[0]=k;m[1]=span;return m[2]=(k<=Near?k-1:Near)*Steps+1+(int)(log(p/Low)/log(High/Low)*(Steps-1)+.5);
 }
 static void inputs(void){
@@ -71,7 +77,7 @@ static Pair best(const Board *b,int piece,int go,int span,Board *to){
 static FILE *dump;static int starts;static struct {int go;Board b;} *from;
 static Board board60(const char *r){Board b={0};for(int y=0;y<20;y++){int v;assert(sscanf(r+3*y,"%3x",&v)==1);for(int x=0;x<10;x++)if(v>>(9-x)&1)flip(&b,y,x);}return b;}
 static void settings(void){
- if(getenv("PRICED"))over=atof(getenv("PRICED"));ahead=getenv("LOOK")?atoi(getenv("LOOK")):0;odd=getenv("ODD")!=0;both=getenv("BOTH")!=0;safe=getenv("SAFE")!=0;if(getenv("EVERY"))every=atoi(getenv("EVERY"));
+ if(getenv("PRICED"))over=atof(getenv("PRICED"));if(getenv("SCALE"))scale=atof(getenv("SCALE"));ahead=getenv("LOOK")?atoi(getenv("LOOK")):0;odd=getenv("ODD")!=0;both=getenv("BOTH")!=0;safe=getenv("SAFE")!=0;if(getenv("EVERY"))every=atoi(getenv("EVERY"));
  if(getenv("DUMP"))assert(dump=fopen(getenv("DUMP"),"wb"));
  if(getenv("FROM")){FILE *f=fopen(getenv("FROM"),"r");assert(f);char r[80];int k;from=malloc(sizeof *from*1000000);while(fscanf(f,"%d %60s",&k,r)==2){from[starts].go=k;from[starts++].b=board60(r);}fclose(f);assert(starts);}
 }

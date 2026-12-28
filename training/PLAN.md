@@ -7408,6 +7408,9 @@ With the app's search and both rules (never topping out by choice, both ways rou
 - **An honest number of pieces to go** for it, by [`tools/anytrue.py`](tools/anytrue.py): fitted on development deals, checked on new ones (races to 100 from 10,100,000, to 30 from 10,110,000, and careless boards 52,001 on and 54,001 on of seed 91). Mark as before: within 3 pieces, 2% or three errors, for each count 1 to 10 and for 11–20, 21–50 and 51–100.
 - **A higher price,** 4 and 15 more races for a top-out in place of 1, on the fresh deals to 100, for games that a top-out ends. For information.
 - **The dial question by play,** the untrained dial beside the trained network.
+- **Can the endless network for every rate play races too?** (Asked by the coordinator, added 10:20 UTC, after four trial races of each and before any that count.) `every-rate-low-half` (30 to 100 million Tetrises a life, 115,670 weights) is told nothing but the price of a top-out, beside `high-dial-3` of the same size, trained for 3 to 60,000. Both with the search used here. Below 30 it's told 30, which matters in races to under 30.
+  - *What price:* it discounts more (.99 a piece against .997), so the same price can mean a different rate. Each network plays 400 races to 100 from 9,300,000 told 1 and 2 times the price, and keeps the one with fewer priced pieces.
+  - *The test:* the fresh deals from 10,000,000, once: 1,000 races to 100, 1,500 to 30 and 4,000 to 10. The small untrained dial plays the 4,000 to 10 too, to fill its gap beside today's race network. For information, with no marks.
 
 **The marks at 100 change too, for a reason the untrained players showed.** With restarts alone, 9.6% topped out and 2% cost the same number of pieces (1,465 and 1,466). Counted as the networks are trained, with one more race for a top-out, they're 1,605 and about 1,500, and in a match a top-out is worse still. So:
 

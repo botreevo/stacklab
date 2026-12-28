@@ -1,0 +1,14 @@
+what,where,looked_at,a,b,b_less_a,se
+called likely,lucky,1433080,498,740,242,21.1
+hopeless,lucky,1433080,110,180,70,10.4
+called likely,strong,1504510,376,616,240,19.9
+hopeless,strong,1504510,38,62,24,7.1
+called likely,untidy,1412297,262,368,106,12.0
+hopeless,untidy,1412297,59,91,32,6.0
+called likely,wrecked,1453036,204,295,91,10.5
+hopeless,wrecked,1453036,45,71,26,6.0
+called likely,all,5802923,1340,2019,679,33.1
+hopeless,all,5802923,252,404,152,15.2
+drops_percent,plain,131481,0.0129,0.0223,0.0094,0.0054
+drops_percent,changes sides,127883,0.1587,0.1336,-0.0251,0.0159
+drops_percent,careless,113623,0.4418,0.6732,0.2314,0.0331

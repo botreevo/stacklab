@@ -4376,7 +4376,7 @@ From SWIFT=2 (16 bits). [Every move](results/endless-danger-ceiling.csv), [every
 
 - **More low-rate games fixed 40%.** The network it started from had 0.77 of the parent's life there with search, and this one has 1.16. Without search it lives 1.44 times (1.25–1.65) as long at 40% as that start, and 1.06 times (0.97–1.16) at 60%. It also had 50,000 more updates, so the mix doesn't get all the credit. The guess beforehand was a little under an even chance of passing at 40%.
 - **20% is a rough number.** The parent's stored lives there rest on 12 to 16 deaths a seed, and this network's errors are about 50% a seed. It says "not worse", not "2.4 times".
-- **15 and 50% weren't played.** It does reach 15%: 11.75% Tetrises at a life worth 75M Tetrises and 20.18% at 50M.
+- **15 and 50%, played afterwards for the Endless page** (28 December, 02:04 UTC, settings fixed first, the same four replay seeds): 112M Tetrises a life at 14.8% (67M to 189M, 20 deaths seen) and 11.9M at 49.9% (10.7M to 13.2M). There's no reference on the same seeds. The parent's stored lives, two seeds each, are 49M and 11.2M. Settings: a life worth 65.9M with -16 and -12, and 950,000 with -11 and -9.7, the low pruner for both.
 - **One training seed,** so the ranges are replay luck and not how such trainings vary. The references are older players' stored lives on the same replay seeds, except the parent's at 30%, played beside it.
 - **At 60% it plays a quarter of a point below the reference's rate,** worth about 4% of a life.
 

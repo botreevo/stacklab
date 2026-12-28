@@ -9689,3 +9689,24 @@ A game takes about 700 ms. At 12 to come none of the searches changed the sum. C
 - **Without taking the luck out** *kept* is +0.006 ± 0.003 and *counted* +0.002 ± 0.008. *Counted* plays 2,047 games differently, *kept* 307.
 - **The time was taken twice.** By turns on 1,600 whole games from 56,001,000 it was 1.01 ± 0.04 and 1.09 ± 0.06, too rough to go by. So I took 1,600 more from 56,003,000 move by move: before 12 to come all three do the same work, and only the rest is set against each other. That leaves 45, 55 and 130 ms a game for the last 12 pieces, beside about 590 before.
 - **The fresh match** of *kept* on 96,000,000 started at 19:39 UTC. Forked traces are the same as whole ones too, on 50 deals.
+
+## Search early in a hunt, on a phone: truer chances and hints? (fixed 28 December, 22:51 UTC, before any count on the test games)
+
+Asked by the coordinator. The app looks one piece ahead only from 20 to come. Before that it shows what the pair (`ten-ending-4` and `ten-careless-1`) says at once, and so [shows a landing that closes the last open outer column at 1.15% beside a best of 1.35%, when it makes 0.2%](RESULTS.md#all-three-of-the-apps-pairs-overrate-landings-that-close-the-last-open-outer-column-todays-too). Would one piece of search from 99 down to 21 to come mend that, at a cost a phone can bear? Research only.
+
+- **Searched:** the mean over the next piece's best landing, by the same pair, every landing, no pruner. That's what the app shows from 20 down.
+- **What the app would do.** The chance shown for a board, and for the landing a person makes, is always the searched one. The *best* landing, for hints and grades, is the best searched one among the K that the pair likes best at once: K of 2, 3, 5 or all. Limits are counted in landings and boards, never in time.
+- **A curve of its own:** Turbo2's advice, as searched numbers aren't on the scale of the ones at once. Fitted as the app's are, on the fitting games, 21 or more to come. The one at once is refitted on the same boards too, so that a gain can't come from fresh fitting.
+
+**Four tests, on the test games.** K = 3 is the one judged, the others are for the cost. *Now* is what the app shows today.
+
+1. **Closed columns:** Turbo2's boards and count, 86 or more to come, a closing landing shown at 80% or more of the best. Judged where the best is shown at 0.1% or more, since nearly all the others are lost whatever is done. *Better* if there are under half as many as now, by over two errors. Up to 100 a kind for each way of showing are played on, both landings, 25 times each by `ten-ending-4` and `ten-candidate-1`.
+2. **Hopeless boards called likely:** Turbo2's fooled test, the same boards, with 21 or more to come: shown at 1% or more and ten times what an unrelated network says, and made a tenth of that or less in 40 games each by the same two players. *Not worse* if no more, by two errors. **Sudden drops:** the same 9,000 hunts, led without search, both ways asked about the same moves. Counted for each kind of hunt, and 100 that only one way has, for each way, played on to see whether the board really fell that far.
+3. **How true:** the score used for the app's curves, by kind of board, against now. *Better* if truer on strong boards by over two errors, and not behind on untidy, lucky or wrecked ones by over two.
+4. **Tens made when the hints are followed:** 8,000 hunts from 110,000,000 by the hints alone, with none, 2, 3 and 5 landings searched above 20 to come, and 2,000 with all. From 20 down all are as the app is now. Luck out. *Better* if more by over two errors.
+
+**It's worth offering to Andrew** if 1 and 3 are better and 2 isn't worse. Test 4 is reported beside it. The cheapest K that's within two errors of K = 5 on 1 and 4 is the one I'd suggest.
+
+- **Cost:** boards asked about a move, typical and most. The phone's time is an estimate: 21.7 µs a board for the pair without SIMD, from [the search timed on a server about as fast as a Pixel 8 Pro](RESULTS.md#looking-one-piece-further-nearly-halves-the-wrong-mistake-warnings), and six times that for an old phone. No phone is timed.
+- **Seen so far, on the fitting games only:** searched is truer by 0.115 ± 0.013, 0.16 ± 0.05 and 0.17 ± 0.04 on strong, untidy and lucky boards. On 26,250 strong places five closing landings are shown at 80% now and none with K of 2 or more. On untidy ones it doesn't fall (67 now, 84 to 91), without curves and mostly where next to nothing is left, which is why test 1 is judged from 0.1% up. In 400 hunts each, 0.76 ± 0.10%, 0.82 ± 0.08% and 0.70 ± 0.05% for none, 2 and 5: too few to say anything. A landing takes about 146 boards to search.
+- **Time:** about 8 core-hours, 15 at most. [`src/tenearly.c`](src/tenearly.c), [`tools/tenearly.sh`](tools/tenearly.sh), [`tools/tenearly.py`](tools/tenearly.py).

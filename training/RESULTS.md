@@ -148,6 +148,30 @@ What's worth keeping for next time:
 
 [The plan and every reading](PLAN.md#the-race-to-ten-tetrises-a-network-of-its-own-fixed-25-december-2210-utc-before-its-training-and-before-any-game-of-either-test), [empty](results/race-to-ten/fourth-test-empty.csv), [careless](results/race-to-ten/fourth-test-careless.csv), [move costs](results/race-to-ten/costs-by-output.csv).
 
+## Races to 30 and 100 Tetrises: no new network needed, the 10,000-piece one told a lower price is the best we have
+
+**The endless dial we already have, told what a top-out costs in this race, takes 1,479 ± 3 pieces to 100 Tetrises and tops out in 0.75% of races. A network trained for races of every length for about an hour more isn't better than it at 100, and is slightly worse than today's race network at ten.** Fresh games, each read once, 28 December, 10:14 UTC. All with the app's search. "Restarts": a top-out starts the race over and costs nothing else.
+
+| | To 10 | Topped out | To 30 | Topped out | To 100 | Topped out |
+|---|---:|---:|---:|---:|---:|---:|
+| Today's race network | **146.0 ± 0.2** | 0.7% | | | | |
+| The same, each Tetris past the tenth worth the tenth | | | 429.5 ± 1.0 | 2.8% | 1,465 ± 7 | 9.4% |
+| [`tetris-rc-longer-dial-1`](models/tetris-rc-longer-dial-1.bin), untrained | | | 439.0 ± 0.9 | 0.9% | **1,479 ± 3** | **0.75%** |
+| That until ten are left, today's race network after | | | 435.9 ± 1.0 | 1.6% | 1,482 ± 4 | 1.6% |
+| Trained for every length | 146.9 ± 0.2 | 0.8% | 437.6 ± 0.9 | 0.9% | 1,485 ± 4 | 1.7% |
+
+20,000, 4,000 and 2,000 races from an empty board. [Every reading, and careless boards](results/races/fresh.csv), where the order is the same.
+
+- **The trained network missed its marks.** At ten it's 0.9 ± 0.2 pieces behind today's, and 1.6 ± 0.3 on careless boards with 1 to 10 to go. With 100 to go and a top-out costing one more race, it's 19 ± 9 behind the untrained dial.
+- **Pieces alone hide the top-outs.** Between 0.75% and 9.4% topped out, races to 100 take the same pieces within 1% if a top-out only starts the race over. Where it ends the game, the top-outs decide.
+- **Swapping to the race network for the last ten doesn't help a long race.** It takes the same pieces and 0.85 ± 0.21 points more top out, as it prices a top-out for a race to ten.
+- **The price:** what's been made so far + one whole race, in Tetrises, at least 10.7 for the second part. That's 100 at the start of a race to 100 and 200 at its end, where the 10,000-piece player is told 644.
+- **How the training went:** its picking games had the network level at ten (-0.3 ± 0.6) and 6 ± 9 pieces ahead at 100. A second seed was no better. Training only the new inputs for the Tetrises to go, at rate .001, ruined the play.
+- **The first design was worse:** one number, pieces to go, for everything. The network got slower at 100 as it learned (1,615 and 1,655 pieces), as a top-out of a long race is a cost ten times the size of anything else it learns.
+- **A limit:** the careless boards were made by a network and not by people.
+
+[The plan and every reading](PLAN.md#races-of-1-to-100-tetrises-and-beyond-by-one-network-written-28-december-0223-utc-before-any-of-its-code-training-or-games), [program](src/anyrace.c), [the runs](results/races/fresh.sh).
+
 ## The 10,000-piece player loses to the app's AI in its matches
 
 **The app's matches are short, about 60 pieces each, and care doesn't pay in them.** The 10,000-piece player packaged for the app wins 35.7 ± 1.5% against the app's present AI. The larger one wins 40.3 ± 1.5%. Turned down to play as if 340 or 100 pieces were left, the larger one is level, so its care looks like the whole reason. The app's own network does a little better told that 100 pieces are left, not 340: 52.4 ± 0.8%.

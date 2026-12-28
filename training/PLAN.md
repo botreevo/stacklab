@@ -7401,6 +7401,14 @@ With the app's search and both rules (never topping out by choice, both ways rou
 - **At 100 the lead over the untrained dial is less than its error,** so the mark there, three errors on fresh games, is likely to be missed.
 - **Two changes to the fresh games:** the 20,000 new races to 3 are dropped, as nothing needs them now, and today's race network with each Tetris past the tenth counted as the tenth (`OLD=1` in `src/races.c`) plays at 30 and 100 too, from empty and careless boards. It needs no training and no more download.
 
+**The fresh tests, read 10:14 UTC: missed.** [Results](RESULTS.md#races-to-30-and-100-tetrises-no-new-network-needed-the-10000-piece-one-told-a-lower-price-is-the-best-we-have). At ten 0.94 ± 0.22 slower, where the 95% range had to stay under 1.0; careless 1.60 ± 0.27, where it had to stay under 1.5, and 8 to go is 3.9 ± 0.9 slower, over three errors; at 100 behind the untrained dial, not ahead. No network goes to the app from this.
+
+**So the remaining time goes to the untrained dial (added 10:15 UTC, after reading the above):**
+
+- **An honest number of pieces to go** for it, by [`tools/anytrue.py`](tools/anytrue.py): fitted on development deals, checked on new ones (races to 100 from 10,100,000, to 30 from 10,110,000, and careless boards 52,001 on and 54,001 on of seed 91). Mark as before: within 3 pieces, 2% or three errors, for each count 1 to 10 and for 11–20, 21–50 and 51–100.
+- **A higher price,** 4 and 15 more races for a top-out in place of 1, on the fresh deals to 100, for games that a top-out ends. For information.
+- **The dial question by play,** the untrained dial beside the trained network.
+
 **The marks at 100 change too, for a reason the untrained players showed.** With restarts alone, 9.6% topped out and 2% cost the same number of pieces (1,465 and 1,466). Counted as the networks are trained, with one more race for a top-out, they're 1,605 and about 1,500, and in a match a top-out is worse still. So:
 
 - **Race to 100, from empty: priced pieces** fewer than the best untrained player's by over three errors, and with restarts alone not slower by over two. The same two for careless boards, where priced pieces need only not be behind by over two errors.

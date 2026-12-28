@@ -9575,6 +9575,7 @@ Turbo2, asked by the coordinator. [The retaught pair](RESULTS.md#where-the-two-p
 
 - **Read, 28 December, 20:00 UTC: [within two errors, so the retaught one](RESULTS.md#in-the-apps-pair-the-retaught-network-and-ten-candidate-1-make-as-many-tens-as-each-other).**
 - **Added 17:10 UTC, before any of these games were read or any count for `ten-candidate-1`:** the retaught pair has now failed the fooled test, so winning here can't put it in the app. `ten-candidate-1`'s pair takes the same test next, whichever wins: same boards, same hunts, same marks against today's pair, with `ten-ending-4` and `ten-candidate-1` playing the boards on. If it fails too, the app keeps today's pair, unless [the search's lessons for `ten-careless-1`](#the-searchs-lessons-for-the-careless-network-fixed-28-december-1028-utc-before-any-of-its-training) change the other half. **Time:** about 4 core-hours.
+  - **Done, 21:48 UTC:** [it fails too](RESULTS.md#ten-candidate-1s-pair-is-fooled-more-often-than-todays-too-so-the-app-keeps-todays-pair-for-now), by the same two marks.
 
 ## Are the pairs fooled by a closed outer column? (fixed 28 December, 18:36 UTC, before any count on these boards)
 

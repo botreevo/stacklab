@@ -27,6 +27,8 @@ static float q=12.9f,guess[Spans][Most+1],more[Spans],lost[Spans],add[Spans][Kno
 static float mid[Spans][Most+1],bent; // mid: an empty board's word at the start
 static float bend(float x){return !bent||x>-bent?x:-bent*expf(fminf(-x/bent-1,12));}
 static float slope_(float x){return !bent||x>-bent?1:expf(fminf(-x/bent-1,12));}
+static float life; // NET.bin:dP: a dial network of the 10,000-piece kind (both.c), a life priced at P Tetrises
+static void dialAt(double tetrises,float *x){double u=2*log(tetrises/3)/log(2e4)-1;memset(x,0,16*sizeof *x);x[0]=u;for(int j=0;j<9;j++){double d=(u-(j-4)/4.)*4;x[1+j]=exp(-.5*d*d);}x[15]=1;}
 static int old,counts,ahead,both,safe,every=8,odd,careless;static float tenth;
 static int toldPieces(int k){return k<=20?10*k+40:(int)(240+100*log(k/20.)/log(5)+.5);}
 static int place_(int span){int i=0;while(i<Spans&&spans[i]!=span)i++;assert(i<Spans);return i;}
@@ -44,6 +46,8 @@ static float table[Spans][Most+1];
 static void levels(void){for(int i=0;i<Spans;i++){for(int k=1;k<=Most;k++)table[i][k]=levelAt(k,i);more[i]=0;}}
 static float says(Board b,int spot){Cache c;b.horizon=spot;return cached(&b,&s.target,&c);}
 static float heard(const Board *b,int spot){float y=says(*b,spot);return both?fmaxf(y,says(flipped(*b),spot)):y;}
+static float dialled(Board b){Cache c;b.horizon=1;float y=cached(&b,&s.target,&c);return y-1.2f*life*expf(logit(&s.target,&c));} // in thousands of points
+static float empty;
 static float worthNow(const Board *b,int k,int i){ // -pieces to come / q
  if(!k)return 0;
  if(old)return heard(b,spotOf(k<10?k:10,0))-table[0][k<10?k:10]-(k>10?(k-10)*tenth:0);
@@ -63,7 +67,7 @@ static void readNet_(const char *name,Net *n){
 }
 static void oldRule(const char *name,float *base){FILE *f=fopen(name,"r");int t;assert(f&&fscanf(f,"%f",&q)==1);for(int k=1;k<=10;k++)assert(fscanf(f,"%d %f",&t,base+k)==2&&t==10*k+40);fclose(f);}
 static void player(const char *text){
- char t[900];snprintf(t,sizeof t,"%s",text);char *c=strchr(t,':');assert(c);*c++=0;readNet_(t,&s.target);counts=strspn(c,"0123456789")==strlen(c)?atoi(c):0;
+ char t[900];snprintf(t,sizeof t,"%s",text);char *c=strchr(t,':');assert(c);*c++=0;readNet_(t,&s.target);if(*c=='d'){life=atof(c+1);dialAt(life,basis[1]);build(&s.target,&slow);Board b={0};empty=cached(&b,&s.target,&(Cache){});return;}counts=strspn(c,"0123456789")==strlen(c)?atoi(c):0;
  if(counts){old=0;for(int n=1;n<=340;n++){memset(basis[n],0,sizeof basis[0]);clockAt(n,340,basis[n]);}}else inputs();
  build(&s.target,&slow);
  if(old){oldRule(c,guess[0]);tenth=guess[0][10]-guess[0][9];Board b={0};tenth-=says(b,spotOf(10,0))-says(b,spotOf(9,0));}
@@ -72,9 +76,10 @@ static void player(const char *text){
 }
 static void ruleOut(const char *name,const float (*a)[Knots]){FILE *f=fopen(name,"wb");assert(f&&fwrite(&q,4,1,f)==1&&fwrite(guess,sizeof guess,1,f)==1&&fwrite(a,sizeof add,1,f)==1&&fwrite(mid,sizeof mid,1,f)==1&&fwrite(&bent,4,1,f)==1&&!fclose(f));}
 static int left; // pieces the counting network is told: the same for every board looked at in one move, but one less a piece on
-static float gone(int k,int i){return counts?0:lost[i]-(old==1&&k>10?(k-10)*tenth:0);} // a top-out with k to go. OLD=1 prices it as a race to ten does with ten to go
+static float gone(int k,int i){if(life)return empty-1.2f*life;return counts?0:lost[i]-(old==1&&k>10?(k-10)*tenth:0);} // a top-out with k to go. OLD=1 prices it as a race to ten does with ten to go
 static float landing(const Board *a,int k,int i){ // k: to make before it
  if(counts)return .001f*a->score+(a->finished?0:heard(a,left));
+ if(life)return .001f*a->score+(a->finished?gone(k,i):both?fmaxf(dialled(*a),dialled(flipped(*a))):dialled(*a));
  return a->finished?gone(k,i):worthNow(a,k-(a->tetrises>0),i);
 }
 static int landings(const Board *b,int piece,int k,int i,Board *a,float *u){
@@ -90,7 +95,7 @@ static float best(const Board *b,int piece,int go,int span,Board *to){
   float top=-INFINITY;int pick=k;
   left--;for(int c=0;c<ahead&&c<n;c++){int i=0;for(int j=1;j<n;j++)if(u[j]>u[i])i=j;if(u[i]==-INFINITY)break;u[i]=-INFINITY;
    float v=0;int then=go-(a[i].tetrises>0);
-   if(a[i].finished)v=gone(go,span);else{for(int p=0;p<7;p++)v+=best(a+i,p,then,span,0)/7;v+=counts?.001f*a[i].score:-1/q;}
+   if(a[i].finished)v=gone(go,span);else{for(int p=0;p<7;p++)v+=best(a+i,p,then,span,0)/7;v=life?.997f*v+.001f*a[i].score:v+(counts?.001f*a[i].score:-1/q);}
    if(v>top){top=v;pick=i;}}
   k=pick;}
  if(to)*to=a[k];return u[k];
@@ -106,7 +111,7 @@ static void keep(const Board *b,int g,int t,int k,int i){
  int spot=spotOf(k,i);Cache c;Board x=*b;if(both&&says(flipped(x),spot)>says(x,spot))x=flipped(x);x.horizon=spot;float y=forward(&x,&s.target,&slow,&c);int h[4]={g,t,k,spans[i]};fwrite(h,4,4,dump);fwrite(c.sum,4,D,dump);fwrite(&y,4,1,dump);
 }
 static void play1(int span,long first,int games){
- int i=old||counts?0:place_(span),endless=getenv("ENDLESS")?atoi(getenv("ENDLESS")):0;
+ int i=old||counts||life?0:place_(span),endless=getenv("ENDLESS")?atoi(getenv("ENDLESS")):0;
  if(old==2){Board b={0};float all=-q*worthNow(&b,span,0);lost[0]=-(all+fmaxf(150,all))/q;}
  for(int g=0;g<games;g++){
   Pieces p={(unsigned)(first+g)*2654435761u+1};Board b={0};int k=span,t=0,other=0,cells=0,dead=0;careless=0;

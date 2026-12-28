@@ -7358,6 +7358,21 @@ With the app's search and both rules (never topping out by choice, both ways rou
 
 **One choice to make by a trial, 02:29 UTC, before the runs that count: how the network says that a board is dangerous.** In 200 updates to try the program its errors were 3 to 5 units (a unit is 12.9 pieces), against under 1 in the race to ten, as a top-out costs 214 units in a race to 100 and 2,100 in one to 1,000. The bent scale leaves a board up to 5 units behind an empty one as it is, and beyond that the network's word counts as an exponent. Two runs of 4,000 updates, seed 901, plain and bent, played with the app's search on development deals from 9,500,000: 1,000 races to 100 and 4,000 to 10. The one with fewer pieces to a finish at 100 is used, unless it's over two errors slower at 10.
 
+**The trial's answer, 03:45 UTC: neither. Both got worse at 100 as they learned.** 1,615 ± 5 pieces with restarts for the plain one and 1,655 ± 7 for the bent, against 1,465 ± 9 for today's race network with no training. They play far too safely (0.7 and 2.3% topped out against 9.6%). At ten the bent one is about as good as today's. My guess at the cause: a top-out's cost, from 20 to 2,000 units by the race, was mixed into the one number with the pieces, so long races taught caution to all. It isn't tested.
+
+**The design changed, 04:05 UTC, after that trial and before any run that counts** ([`src/anyrace.c`](src/anyrace.c); the first try is [`src/races.c`](src/races.c)):
+
+- **It begins from the small [10,000-piece dial](app/README.md#the-10000-piece-player), `tetris-rc-longer-dial-1`,** not from the race network. That one has two outputs, the points to come and the log of the risk, and is told the price of a life. With no training, told what a top-out costs in Tetrises, it takes 1,473 ± 6 pieces to 100 on 200 races, topped out 1%.
+- **Told the Tetrises to go,** 1 to 29 and then no more, beside the **price** a top-out has from there: this race again and one more, less what's left. So the length of the race comes in by the price alone, and a long race is the endless dial.
+- **The price is exact outside the network:** a board is worth points - price x risk, so nothing has to learn it.
+- **A second trial** of 4,000 updates: rates .0002 and .0001, seeds 901 and 902 each, 800 races to 100 and 4,000 to 10 on development deals. The rate with fewer priced pieces at 100, mean of two seeds, goes on, unless it's over two errors behind at 10. **If neither beats the untrained dial at 100, the long run is for the end of the race alone,** and I look at that again before it starts.
+
+**The marks at 100 change too, for a reason the untrained players showed.** With restarts alone, 9.6% topped out and 2% cost the same number of pieces (1,465 and 1,466). Counted as the networks are trained, with one more race for a top-out, they're 1,605 and about 1,500, and in a match a top-out is worse still. So:
+
+- **Race to 100, from empty: priced pieces** fewer than the best untrained player's by over three errors, and with restarts alone not slower by over two. The same two for careless boards, where priced pieces need only not be behind by over two errors.
+- **The best untrained player** is now chosen with this dial among them, by priced pieces.
+- **1 to 10 keep their marks,** in pieces with restarts, against today's race network as the app plays it.
+
 **Told apart from the first draft:** in training, half the boards played at once are races to 1 to 10, two fifths of those to 10 and a tenth to 3, three eighths to 12 to 200, an eighth to 300 to 1,000, and a game over ten Tetrises is cut after 300 pieces, so that all counts are met. The 340 network, if it's the best untrained, keeps to itself in the last ten too, told 10 for each + 40.
 
 **What could go wrong:** the small network may lose some of its play at ten to make room; values over 1,300 pieces may drift, as nothing is discounted, so I watch the claim for an empty board against play every 2,000 updates and stop if they part by over 5%; top-outs are rare at these rates, so the chance of one may be learned slowly. The careless boards are made by a network and not by people.

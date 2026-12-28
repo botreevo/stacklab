@@ -9227,9 +9227,10 @@ Turbo4, asked by the coordinator, target A. `ten-candidate-1` came from `ten-end
 **So there are two ways to put that right (fixed 09:46 UTC, before any game of either):**
 
 - **Taught:** the ending again, as above. It may cost some of what the lessons brought elsewhere, so its misses on the same 518 boards are given too.
+  - **Taught by 10:04 UTC, and it took:** the error with 9 to come is 0.028, on late boards from games 0.0109, both a little better than `ten-ending-4`'s. The misses on the 518 boards are the same as before to within 0.008% in every row.
 - **Looked up:** the network as it is, and `TABLE=10` in [`tentime.c`](src/tentime.c), so the search takes boards with one Tetris to make from the table at 9 and 10 to come as well, not from the network. It's exact and changes nothing else, so it also shows about the most that a better ending of that kind can give.
 
-Both are played and read together. That's two tries on these deals, which is one more reason for fresh ones after a lead.
+**If both lead about equally, the table is preferred,** as it leaves the network alone. A lead goes to 92,000,000 to 92,059,999, both sides played fresh (the coordinator, 09:56 UTC). Both are played and read together. That's two tries on these deals, which is one more reason for fresh ones after a lead.
 
 **The games:** 20,000 deals from 50,000,000, luck out, against the stored games of `ten-candidate-1` with `deep80-12-85-t80`, with whatever of the two is left. First 1,000 games from 56,000,000 for time alone, by turns: if a move takes over 1.02 times as long as `ten-candidate-1`'s, near ties are narrowed until it doesn't. **Over two errors ahead, about 1.6% more tens, it goes to fresh deals.** Otherwise it stops and I give the range.
 

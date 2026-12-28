@@ -8515,6 +8515,21 @@ Turbo3, asked by the coordinator. Second to target A: it stops if work for that 
 
 **If it goes on,** the route, its marks and cost come here before anything is trained, and go to the coordinator first if it's over about 10 core-hours.
 
+**Read 28 December, 03:57 UTC: it goes on.** [2.80 times (2.25 to 3.50)](RESULTS.md#with-the-apps-own-search-the-large-endless-network-lives-28-times-as-long-as-the-apps).
+
+### Training the app's small endless network on
+
+Fixed 28 December, 03:59 UTC, after 1,000 updates with another seed to time them, and before any of this run.
+
+**The route: the app's network itself, 80,000 more updates, still held at a 40% rate.** It has had 19,500. In the large shape 50,000 to 100,000 updates made [1.28 and 1.57 times the life](RESULTS.md#one-stage-from-random-weights-held-at-a-40-tetris-rate) in two starts. The app needs one rate, so there's no dial to learn or fold in, and the large network's lead at 40% over the long-trained one held at 40% is only 1.16.
+
+- **Training:** [`endless40.sh`](tools/endless40.sh)'s settings on the same shape (16/24/16/64), from the finished network with `RAMP=200`, seed 61, the price starting at its own 915,568,813 points and moving to hold 40%. The rate falls over the last 20,000. One run, only the last network judged.
+- **Price in play:** found by the app's search on 2 million pieces of replay seed 170, to a rate within 0.3 of a point of the present network's 40.4%.
+- **Lives:** the app's search, replay seeds 171 to 178, 2 million pieces each. The present network plays 175 to 178 as well. Read once, when all are played.
+- **Better** if it lives at least 1.2 times as long with the 95% range all above 1. Then the third output is fitted ([`appforecast.py`](tools/appforecast.py)) and it's offered for the app, which is Andrew's to decide. **If not,** the present one stays, and teaching the small shape from the large network is the other route, with marks of its own.
+- **What I expect:** 1.5 times.
+- **Cost:** 9 core-hours to train, about 4 to judge. It stops for target A.
+
 ## Would a deeper lesson teach the perfect-ten network more? (fixed 27 December, 23:33 UTC, before any error was worked out)
 
 Turbo3, asked by the coordinator, target A. Turbo7's lesson values a board by looking one piece further than ordinary training does, and is worth [2.8 ± 0.7% more tens](RESULTS.md#learning-from-the-search-helps-our-best-network-too-28-more-perfect-tens-on-two-new-seeds) from `ten-ending-4`. **Do lessons that reach further teach more, in the same core-hours?**

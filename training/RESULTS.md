@@ -4392,6 +4392,22 @@ Settings, in Tetrises a life, with the log risk above which it looks two ahead. 
 
 Network: `models/tetris-s24-36-24-96-every-rate-low-half.bin`. [Every life, time and the training log](results/every-rate/low-half/), by [`lowratelong.sh`](tools/lowratelong.sh).
 
+
+##### With the app's own search the large endless network lives 2.8 times as long as the app's
+
+**With the app's search, at 40%, the network for every rate makes 27.0M Tetrises a life and the app's Endless network 9.6M: 2.80 times (2.25 to 3.50).** Turbo3, 28 December, read once at 03:57 UTC by [marks fixed beforehand](PLAN.md#a-small-endless-network-for-the-app-is-there-anything-to-gain-fixed-28-december-0016-utc-before-any-of-its-games). The best three landings, one piece ahead, every reply, no pruner, replay seeds 171 to 174 for both:
+
+| | Weights | Tetris rate | Seeds, millions | Together |
+|---|---:|---:|---|---:|
+| `every-rate-low-half` | 115,670 | 39.99% | 31.3, 32.7, 26.7, 21.4 | **27.0M** |
+| The app's, `s16-24-16-64-steady40-61-short` | 51,898 | 40.38% | 10.9, 10.6, 8.3, 8.9 | 9.6M |
+
+- **So there's something to gain in the small shape,** and [training it on](PLAN.md#training-the-apps-small-endless-network-on) is the next step.
+- **Not all of the 2.8 is size.** The app's network had 19,500 updates, the large one about 200,000 in all.
+- **The app's plays 0.4 of a point more Tetrises,** which costs it a few percent of a life.
+
+[Every life](results/every-rate/app-search/).
+
 ##### One network for every rate from 15 to 64%: short at 40%
 
 **It misses its mark. One network trained at every price makes 29.1M Tetrises a life at a 40% rate (27.0–31.4M), against 37.7M for the network trained for 40% alone: 0.77 times (0.69–0.87).** The [mark set beforehand](PLAN.md#one-endless-network-for-every-tetris-rate-from-15-to-64) was a whole 95% range above 0.87. Same time a move (0.984), same pruner, replay seeds 131 to 140 for both, rates 39.98 and 39.97%.

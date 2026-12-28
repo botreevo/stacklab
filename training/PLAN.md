@@ -9125,7 +9125,7 @@ The second judge says the same. With over 20 to come, level only leaves the rati
 
 **So one fit, by size, against today's.** It's put forward if it's truer than today's on the test games (mark 4), keeps marks 1 and 3, and its wrong calls on the judged boards aren't more than today's by over two errors at any of the four lines, by both judges. If it fails only the last, I give both sides and the coordinator decides. The other marks are reported as before.
 
-## Two follow-ups to the lessons: an average of two networks, and the larger one with its ending (fixed 28 December, 05:15 UTC, before any game of either)
+## Two follow-ups to the lessons: an average of two networks, and the larger one with its ending (fixed 28 December, 05:05 UTC, before any game of either)
 
 Turbo4, asked by the coordinator, target A. The larger columns networks at 140,000 updates are no longer set against ordinary ones at 200,000: with the lessons [the larger size isn't shown to add anything](RESULTS.md#learning-from-the-search-helps-the-larger-network-with-columns-as-much-29-more-perfect-tens), so the answer would change little.
 

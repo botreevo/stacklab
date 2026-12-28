@@ -9306,6 +9306,27 @@ Turbo4, asked by the coordinator, target A. `ten-candidate-1` came from `ten-end
 - **Both sides are played in one go,** by `TWIN` in [`tentime.c`](src/tentime.c): each game is forked at 20 to come. No search from there can reach 10 to come, so before it the two are the same game. It repeats 1,000 of the stored games of both players exactly, traces too (12:29 UTC).
 - **What I expect:** +0.011 points again, 0.8%, with an error near 0.0012, so about nine errors. The gain is small but costs nothing.
 
+**Read 14:53 UTC, once: [it passes and is the new best player](RESULTS.md#the-new-best-perfect-ten-player-looks-up-its-last-tetris-07-more-tens-for-nothing).** +0.0093 ± 0.0011 points (one standard error), 8.7 errors, 0.7% more tens; with no luck taken out +0.0076 ± 0.0016.
+
+## Where does the new best perfect-ten player still lose the most tens? (fixed 28 December, 15:11 UTC, before any board that counts; 80 were judged to try the program and size it)
+
+Turbo4, asked by the coordinator. [Turbo8's answer for the player of 25 December](RESULTS.md#where-todays-perfect-ten-player-loses-its-tens-many-small-mistakes-mostly-from-the-networks-values) was many small mistakes, 5 to 15% of all tens, mostly from the network's values, and no stretch stood out. That was at 1.10%. The player now makes 1.37%, with another network, pruner and search. Where is the most left, and is it more search or better values that would bring it?
+
+- **Boards:** from `ten-candidate-1`'s own searched games, 98,000,000 on, taken in proportion to their chance. Five stretches by turns: 86 to 100, 66 to 85, 46 to 65, 26 to 45 and 13 to 25 pieces to come. Turbo3 looks at the last 12.
+- **Landings:** those of the network alone, of today's player, of a much heavier search with the same network, and of `ten-ending-4` with its own search; and others within 12% of the best by a look two pieces past the next one. Six at most.
+- **The judge:** each landing is played on 1,600 times by the network alone, in 8 separate groups, the same pieces for all of a board's landings, until the end can be counted out exactly: from 8 to come, or from 10 with one Tetris to make. **No network's opinion of any board is in the result,** but the luck of the pieces by the network is taken out, with slopes fitted on other boards. The noise is about 2.5 to 5% of a landing's chance.
+- **It favours the network's own line a little,** as the network plays on. So `ten-ending-4`'s landings are judged a bit hard, and a landing only a searching player can use is judged low.
+- **The loss** of a stretch is the share of the chance lost a move, times its moves:
+  1. *Shown:* picks by the player's values and half of the playouts together, scored by the other half. It's a low figure.
+  2. *Model:* the size of the errors among good landings, from products of separate groups of playouts, which noise can't raise, and what perfect choices would gain with normal errors of that size. As in Turbo8's second reading.
+  3. *More search:* the heavier search's landings less today's, and today's less the network's alone, by the playouts themselves.
+- **By kind,** as leads only: chance of the board, height, holes and roofs, the piece dealt.
+- **What I'd call an answer:** a stretch holds more than its share if its loss a move by the model is over the mean of the others' by over two errors. Otherwise none stands out, and I say so.
+- **How long:** about 950 boards in three hours on four cores, whole rounds of the five stretches, stopped by the clock at about 18:12 UTC and not by what it shows. Read once then.
+- **What I expect:** 5 to 15% in all, the most a move late and the most in all in the middle, and little from more search.
+
+[`src/tenlost.c`](src/tenlost.c).
+
 ## Two follow-ups to the lessons: an average of two networks, and the larger one with its ending (fixed 28 December, 05:05 UTC, before any game of either)
 
 **Both read on 28 December, and neither goes further:** [the average](RESULTS.md#averaging-the-two-lessons-networks-into-one-gains-nothing) is -0.009 ± 0.007 points from its pair, and [the larger one](RESULTS.md#the-larger-lessons-network-with-its-ending-isnt-ahead-of-our-best-at-equal-time) -0.010 ± 0.011 from `ten-candidate-1` at equal time.
@@ -9424,5 +9445,29 @@ Turbo2, asked by the coordinator. [Two tests of a lessons network in the app's p
 These stand in for marks 1 and 2 of [the pairs' plan](#should-a-lessons-network-take-ten-ending-4s-place-in-the-apps-pair-fixed-28-december-0905-utc-before-any-number-of-a-new-pair), which `ten-candidate-1` missed. I changed them after reading those numbers, with the coordinator's agreement, because the judges may lean to today's pair. Its marks 4 and 5 still stand: not fooled more, and the shown number right.
 
 - **How big:** a pilot of 3,258 quarrels, from hunts 92,800,000 on, looked at for [its errors only](results/tens/app-new/pairs/play-on-pilot-errors.csv). At this size the error of the headline should be 0.004 points a hunt. If all of the 5% shows, the gain is about 0.02.
+- **Read 28 December, 14:28 UTC: all four marks are met, the first by 2.3 errors.** [The result](RESULTS.md#where-the-two-pairs-like-different-landings-the-retaught-networks-make-more-tens).
 - **Time:** about 8 core-hours.
 - [`src/tenpairquarrels.c`](src/tenpairquarrels.c), [`tools/tenpairquarrels.sh`](tools/tenpairquarrels.sh), [`tools/tenpairquarrels.py`](tools/tenpairquarrels.py).
+
+## Is the retaught pair fooled more often than today's? (fixed 28 December, 14:45 UTC, before any count of its test)
+
+Turbo2. The last of [the pairs' marks](#should-a-lessons-network-take-ten-ending-4s-place-in-the-apps-pair-fixed-28-december-0905-utc-before-any-number-of-a-new-pair) for Turbo4's retaught network in `ten-ending-4`'s place, beside `ten-careless-1`. [It has met the others](RESULTS.md#where-the-two-pairs-like-different-landings-the-retaught-networks-make-more-tens).
+
+- **By what the app would show,** each pair with its own curves. Earlier counts went by the networks' claims, but the new network's are divided by 1.65, so equal claims don't mean the same thing.
+- **Hopeless boards called likely:** every landing with 12 or more to come on boards from the test games: strong (one board in 200), untidy (one in 25), lucky (18) and wrecked (28), about 5 million landings. *Called likely:* shown at 1% or more, and at ten times what an unrelated network says (columns 8, as before). Each of those is played on 40 times by each network's small search. *Hopeless:* it makes a tenth of what's shown or less.
+- **Sudden drops:** 9,000 hunts of `tenrival jumps`, from its number 1,010,000: plain ones, ones where the player changes sides, and careless ones. A drop is a move after which a fifth or less is shown, from 0.1% or more.
+- **Marks:** the new pair has no more hopeless ones, all kinds together, and no more drops in any of the three ways of playing, by over two errors.
+- **Wrecked boards** were the third part of that mark. They've been answered: the new pair is truer there by 8 errors, and its favourites make more tens.
+- **Seen so far:** trials on fitting games to test the programs, 47 landings called likely in 159,000, looked at for their errors only. Before the curves were brought in I also saw two counts by claims alone on one in 100 of the untidy test boards, 12 for today's pair and 16 for the new one, not played on.
+- **If it passes,** the pair goes to the coordinator with its curves, and luck's strengths and the small budget table are next. **Time:** about 3 core-hours.
+- [`tools/tenfooled.sh`](tools/tenfooled.sh), [`tools/tenfooled.py`](tools/tenfooled.py), and `WILD` in [`src/tenrival.c`](src/tenrival.c).
+
+## The retaught network or `ten-candidate-1` in the app's pair? (fixed 28 December, 14:52 UTC, before any of its games)
+
+Turbo2, asked by the coordinator. [The retaught pair](RESULTS.md#where-the-two-pairs-like-different-landings-the-retaught-networks-make-more-tens) goes on to the app's tests, but the pair with `ten-candidate-1`, the network it was taught on from, made more tens with no search from the empty board: 0.824% against 0.802%, by 3.0 errors. Those games were read for another question, so fresh ones decide.
+
+- **Whole games, not places where they differ.** The two pairs nearly always agree: in a trial of 300 hunts they had 14 places with a gap of .02 or more, where the retaught pair and today's have about 400. Playing on from so few would miss what counts, many tiny differences. Playing by itself shows them all.
+- **Games with no search,** each pair by its own best landing, the same deals for both, luck out by [`tools/tenbare.py`](tools/tenbare.py): 120,000 from the empty board, from 84,500,000; 5 from each of 9,817 untidy boards that weren't used for this before (the fitting ones); 3 from each of the 14,382 wrecked boards, with new pieces.
+- **What decides** is the average of the three differences, each kind counting the same. Over two errors either way, that pair is the better. Within two errors, it's the retaught one, as its values with 9 and 10 to come are right and it has passed more tests.
+- **If `ten-candidate-1` wins,** it still has to pass [the test the retaught pair is in now](#is-the-retaught-pair-fooled-more-often-than-todays-fixed-28-december-1445-utc-before-any-count-of-its-test) before I'd recommend it.
+- **What I expect:** a smaller gap than 0.022, as it was noticed because it was large. The error of the average should be about 0.003. **Time:** about 5 core-hours, beside the training.

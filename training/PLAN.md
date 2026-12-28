@@ -9343,7 +9343,7 @@ Turbo4, asked by the coordinator, target A. `ten-candidate-1` came from `ten-end
 
 **Read 14:53 UTC, once: [it passes and is the new best player](RESULTS.md#the-new-best-perfect-ten-player-looks-up-its-last-tetris-07-more-tens-for-nothing).** +0.0093 ± 0.0011 points (one standard error), 8.7 errors, 0.7% more tens; with no luck taken out +0.0076 ± 0.0016.
 
-## Mending the app's pair with played-out lessons (step 1 fixed 28 December, 23:03 UTC, before any count of a new pair)
+## Mending the app's pair with played-out lessons (step 1 fixed 28 December, 22:59 UTC, before any count of a new pair)
 
 Turbo4, asked by the coordinator. [Played-out lessons on filled outer columns](RESULTS.md#played-out-lessons-teach-the-best-perfect-ten-network-a-little-under-our-mark-for-games-but-they-mend-its-blind-spot) mended `ten-candidate-1` there. The app's pair, `ten-ending-4` and `ten-careless-1`, has the same fault, and other boards it's fooled by. Can such lessons mend those too?
 

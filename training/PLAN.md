@@ -9510,3 +9510,9 @@ A game takes about 700 ms. At 12 to come none of the searches changed the sum. C
 - **Time a move** is reported beside it. In 500 trial games from 56,000,000, read for time only, a game took 0.58 s and 0.65 s against 0.55 s, partly from different games being played.
 - **Checked:** without the new options the program repeats 250 stored games exactly.
 - [`src/tenedge.c`](src/tenedge.c), [`tools/tenedge.sh`](tools/tenedge.sh), [`tools/tenedge.py`](tools/tenedge.py), [figures](results/tens/edge/on-paper.txt), [counts](results/tens/edge/counts.csv).
+
+**If one passes: the fresh match (fixed 28 December, 17:28 UTC, before either player's games were read).** The coordinator gave 96,000,000 to 96,059,999. The player that goes on meets the best player with its table on 60,000 whole games each, luck out by `tensturdypair.py`, read once when all are in.
+
+- **New best** if it's over three errors ahead **and** its time a move is within 1.05 of today's best, known to about 0.02 and timed by turns on the same deals.
+- **If *counted* earns its place on tens but is slower than that, *kept* goes on instead,** and I give both figures.
+- **Forked where they can first differ,** at 12 pieces to come: the first part of each game is played once (`TWINSPLIT` in `src/tentime.c`). On 500 deals from 56,000,000 both players' forked games were the same as whole ones, to every figure kept.

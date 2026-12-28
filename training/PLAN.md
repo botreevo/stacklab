@@ -9628,6 +9628,8 @@ Turbo2, asked by the coordinator, and done before [the careless drops](#are-the-
 
 ## Are the extra drops in careless play right? (fixed 28 December, 21:53 UTC, before any count but a trial's)
 
+**Stopped, 28 December, 23:20 UTC, by the coordinator:** [on the same moves the new pairs drop a little less often](RESULTS.md#asked-about-the-same-careless-moves-the-pairs-drop-about-equally-often), so there are no extra drops to explain. The first reading is done, the second was never played to the end or read.
+
 Turbo2, asked by the coordinator. The retaught pair and `ten-candidate-1`'s [failed the fooled test](RESULTS.md#ten-candidate-1s-pair-is-fooled-more-often-than-todays-too-so-the-app-keeps-todays-pair-for-now) partly because what they show collapses more often in careless play. A careless move can really ruin a board, so some of those drops may be right. This doesn't reopen the verdict: the hopeless boards fail both pairs without it.
 
 - **A flaw in the fooled test, found while writing this:** each pair led its own careless hunts, so the two rates came from different games. One landing in ten was any the pair gave a tenth of its best claim, and equal claims don't mean the same for two pairs.

@@ -9894,7 +9894,26 @@ By the best play, counted exactly, every such board that could open with 9 to 13
 
 By kind and pieces to come: [`holes-games.csv`](results/tens/app-new/pairs/holes-games.csv). Every exact chance, with its board: [`holes-exact.csv`](results/tens/app-new/pairs/holes-exact.csv). Played on: [`holes-played.csv`](results/tens/app-new/pairs/holes-played.csv).
 
+#### Asked about the same careless moves, the pairs drop about equally often
+
+Turbo2, 28 December. In [the](#ten-candidate-1s-pair-is-fooled-more-often-than-todays-too-so-the-app-keeps-todays-pair-for-now) [fooled tests](#the-retaught-pair-is-fooled-more-often-than-todays-so-it-doesnt-go-in-the-app-yet) both new pairs seemed to drop half again as often in careless play. That was my mistake: each pair led its own hunts there, so they were asked about different games. Here all three are asked about every move of 3,000 careless hunts led by today's pair and 3,000 led by the retaught one.
+
+| Moves that leave under a fifth of the chance shown | in today's hunts | in the retaught pair's hunts |
+|---|---:|---:|
+| today's pair | 0.442% | 0.734% |
+| retaught pair | 0.404% (−0.038 ± .010) | 0.673% (−0.060 ± .011) |
+| `ten-candidate-1`'s pair | 0.411% (−0.031 ± .010) | 0.679% (−0.055 ± .011) |
+
+- **The new pairs drop a little less often,** by 3 to 5 errors.
+- **The hunts differ:** a careless landing was any that the leading pair gave a tenth of its best claim, and the retaught pair's rule lets in worse ones.
+- **The verdicts stand** on the hopeless boards alone.
+- **Not finished:** the disputed moves were to be played out too, to see which pair is right. The coordinator dropped that, as there's no gap left to explain.
+
+[`careless-same-moves.csv`](results/tens/app-new/pairs/careless-same-moves.csv), by [`tools/tendrops.sh`](tools/tendrops.sh). a is today's pair, b the retaught one, c `ten-candidate-1`'s.
+
 #### `ten-candidate-1`'s pair is fooled more often than today's too, so the app keeps today's pair for now
+
+**The drop figures for careless play below don't count** (added 28 December, 23:20 UTC). Each pair led its own careless hunts, so the rates come from different games. Asked about the same moves, the new pairs drop a little less often ([above](#asked-about-the-same-careless-moves-the-pairs-drop-about-equally-often)). The verdict stands on the hopeless boards alone.
 
 Turbo2, 28 December, read once at 21:48 UTC. [The retaught pair failed this test](#the-retaught-pair-is-fooled-more-often-than-todays-so-it-doesnt-go-in-the-app-yet), so `ten-candidate-1` with `ten-careless-1` took it too: the same boards, hunts and [marks](PLAN.md#is-the-retaught-pair-fooled-more-often-than-todays-fixed-28-december-1445-utc-before-any-count-of-its-test). It fails the same two.
 
@@ -9917,6 +9936,8 @@ Turbo2, 28 December, read once at 21:48 UTC. [The retaught pair failed this test
 The last three bullets were looked at afterwards. Counts: [`fooled-candidate.csv`](results/tens/app-new/pairs/fooled-candidate.csv), and every board played on: [`fooled-candidate-boards.csv`](results/tens/app-new/pairs/fooled-candidate-boards.csv).
 
 #### The retaught pair is fooled more often than today's, so it doesn't go in the app yet
+
+**The drop figures for careless play below don't count** (added 28 December, 23:20 UTC). Each pair led its own careless hunts, so the rates come from different games. Asked about the same moves, the new pairs drop a little less often ([above](#asked-about-the-same-careless-moves-the-pairs-drop-about-equally-often)). The verdict stands on the hopeless boards alone.
 
 Turbo2, 28 December. Turbo4's retaught network had passed every other mark for `ten-ending-4`'s place in the app's pair. This was [the last one](PLAN.md#is-the-retaught-pair-fooled-more-often-than-todays-fixed-28-december-1445-utc-before-any-count-of-its-test), read once, and it fails.
 

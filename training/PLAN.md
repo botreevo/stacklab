@@ -9192,6 +9192,31 @@ The second judge says the same. With over 20 to come, level only leaves the rati
 
 **So one fit, by size, against today's.** It's put forward if it's truer than today's on the test games (mark 4), keeps marks 1 and 3, and its wrong calls on the judged boards aren't more than today's by over two errors at any of the four lines, by both judges. If it fails only the last, I give both sides and the coordinator decides. The other marks are reported as before.
 
+## The ending and the pruner of the new best player (fixed 28 December, 09:05 UTC, before the pruner's check and before any game)
+
+Turbo4, asked by the coordinator, target A. `ten-candidate-1` came from `ten-ending-4` by lessons from the search, and still uses two things fitted to `ten-ending-4`: the ending it was taught before the lessons, and the pruner. **Do they still fit?** First without games.
+
+**1. The ending has slipped, clearly (09:00 UTC).** The error on held-out boards with one Tetris to make, as [`endfit.c`](src/endfit.c) counts it, both networks with the well on the right:
+
+| | 9 to come | Late boards from games |
+|---|---:|---:|
+| `ten-ending-4` | 0.029 | 0.0114 |
+| `ten-candidate-1` | 0.094 | 0.0367 |
+| Seed 904's lessons network | 0.100 | 0.0388 |
+
+- **Why:** the lessons never show boards with one Tetris to make and 10 or fewer to come, as the training looks those up in the table. So nothing holds those values in place.
+- **Why it can matter in play:** `tentime` counts out boards with 8 or fewer to come but asks the network at 9 and 10, so its searches from 10 to about 14 to come end in those values.
+- **So the ending is taught again** by [`tenending.sh`](tools/tenending.sh), begun 09:01. It has to come back under 0.031, as was asked of `ten-ending-4`'s kin.
+- **Beside it:** how far both are from the counted chance on boards with two or three Tetrises to make and 9 to 14 to come, by [`tenstale.c`](src/tenstale.c), where that can be counted. This decides nothing, as the teaching is already begun.
+
+**2. The pruner: how often does the old one drop the best reply?** On boards from 4,000 searched games by each player (deals from 98,000,000, no result read), after the network's best landing: for each next piece, is the reply that's best by two more pieces of search, nothing pruned, still there with .80 and .85 of the odds kept? Weighed by chance.
+
+- **A new one is taught only if** the old one loses more of the chance on `ten-candidate-1`'s boards than on `ten-ending-4`'s, by over two errors, at .80 or at .85. Otherwise it stops there.
+
+**The games:** 20,000 deals from 50,000,000, luck out, against the stored games of `ten-candidate-1` with `deep80-12-85-t80`, with whatever of the two is left. First 1,000 games from 56,000,000 for time alone, by turns: if a move takes over 1.02 times as long as `ten-candidate-1`'s, near ties are narrowed until it doesn't. **Over two errors ahead, about 1.6% more tens, it goes to fresh deals.** Otherwise it stops and I give the range.
+
+- **What I expect:** 0 to 1% more, so level by the marks is likelier than not.
+
 ## Two follow-ups to the lessons: an average of two networks, and the larger one with its ending (fixed 28 December, 05:05 UTC, before any game of either)
 
 **Both read on 28 December, and neither goes further:** [the average](RESULTS.md#averaging-the-two-lessons-networks-into-one-gains-nothing) is -0.009 ± 0.007 points from its pair, and [the larger one](RESULTS.md#the-larger-lessons-network-with-its-ending-isnt-ahead-of-our-best-at-equal-time) -0.010 ± 0.011 from `ten-candidate-1` at equal time.

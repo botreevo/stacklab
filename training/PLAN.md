@@ -8810,6 +8810,8 @@ By Turbo2, asked by the coordinator. The best solve is now the one rule for luck
 4. **Hunts that reach the end use the budget:** 90% of it or more, all of them together, from +1 to +10. At +15 and +20 they may use less, if at least 98% make their ten.
 5. **No jump between levels:** with the level in steps of 0.01 from -10 to +20, on one in 100 of the boards of these hunts, no piece's odds move by more than 0.05 in a step. Boards whose best q is under 0.00001 don't count, as their ten is gone, but are reported.
 
+**The check runs from 0 to +20, 00:34 UTC, with the hunts started and none read.** Andrew says bad luck doesn't matter for this hunt and mustn't hold anything up. The marks are for 0 and up. The hunts below 0 are already on their way, so they're reported for interest. Level 0 joins with 2,000 of the same hunts, and one more mark: **6. at 0 the deal is exactly fair,** every x 0 and nothing spent.
+
 ## Perfect tens: .85 in deep80-12's last 25 pieces (fixed 27 December, 17:21 UTC, before any timing or game)
 
 By Turbo2: the question Turbo6's handover left open. `deep80-12` looks at the next pieces' landings until .80 of the pruner's odds are covered, but .90 with 25 or fewer to come. **Does .85 there keep its tens and save time?** The new player is `deep80-12-85` in [`tentime.txt`](tools/tentime.txt), with `PRUNE=8,.85`.

@@ -2,7 +2,9 @@
 
 Notes to pick the work up from, 25 December, 07:00 UTC. A perfect ten is ten Tetrises in 100 pieces, the last one a perfect clear. Everything here is with even odds and the game's own ending: the last piece is an I, the second-last keeps the ten possible, and the third-last is an even draw from four types, the ones that keep it possible and others to make four, so it can still end it ([more](RESULTS.md#playing-for-a-perfect-ten)). With plain random pieces to the end, tens are 85.75 times rarer: 1.338% is about 0.0156%, 1 in 6,400.
 
-**The strongest player, 28 December, 08:47 UTC: `ten-candidate-1`, 1.357 ± 0.010% (95%), [1.8 ± 1.1% more tens](RESULTS.md#the-new-best-perfect-ten-player-18-more-tens-in-no-more-time) than `ten-ending-4` with `deep80-12-85` on the same 60,000 deals, in no more time.** It's `deep80-12-85-t80` in [`tentime.txt`](tools/tentime.txt), with `BELIEVE=10`.
+**The strongest player, 28 December, 14:53 UTC: 1.370 ± 0.010% (95%), `ten-candidate-1` with `TABLE=10`, [0.7 ± 0.2% more tens](RESULTS.md#the-new-best-perfect-ten-player-looks-up-its-last-tetris-07-more-tens-for-nothing) than without it on the same 60,000 deals, in no more time.** Boards with one Tetris to make are looked up from 10 pieces to come, not 8. Otherwise it's the one below.
+
+**The one it replaces, 28 December, 08:47 UTC: `ten-candidate-1`, 1.357 ± 0.010% (95%), [1.8 ± 1.1% more tens](RESULTS.md#the-new-best-perfect-ten-player-18-more-tens-in-no-more-time) than `ten-ending-4` with `deep80-12-85` on the same 60,000 deals, in no more time.** It's `deep80-12-85-t80` in [`tentime.txt`](tools/tentime.txt), with `BELIEVE=10`.
 
 **The one it replaces, in half the time, 27 December, 11:35 UTC: 1.344 ± 0.012% (95%) at 7.8 ms a move, [level with `deep90`](RESULTS.md#as-many-perfect-tens-as-the-strongest-player-in-half-the-time-1344-at-78-ms-a-move), below (+0.007 ± 0.008 on the same 60,000 deals).** It's `deep80-12` in [`tentime.txt`](tools/tentime.txt). [How to play it](PLAN.md#handover-searching-for-perfect-tens-turbo6-27-december), with what's closed and what's open.
 
@@ -163,7 +165,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 90,000,000 | Kept for the next candidate for best player against `ten-ending-4`, 60,000 whole games each with `deep80-12-85`'s search and `BELIEVE=10`, to 90,059,999. Played and read 28 December: `ten-candidate-1` against `ten-ending-4`. Used |
 | 84,210,000 | Turbo7: 139 landings the app's candidates call likely, 800 games each, to 84,210,138 |
 | 91,000,000 | Turbo2: the re-match at equal time, 60,000 whole games each, to 91,059,999. `ten-ending-4` with `deep80-12-85` first, kept unread, then `ten-candidate-1` with its search trimmed. Played and read 28 December. Used |
-| 92,000,000 | Turbo4: `ten-candidate-1` with boards with one Tetris to make looked up from 10 to come against the same player as it is, 60,000 whole games each, to 92,059,999, read once |
+| 92,000,000 | Turbo4: `ten-candidate-1` with boards with one Tetris to make looked up from 10 to come against the same player as it is, 60,000 whole games each, to 92,059,999. Played, read once at 14:53 UTC on 28 December |
 | 84,500,000 | Turbo2: no-search games of the retaught pair and `ten-candidate-1`'s for the app, to 84,619,999, read once |
 | 93,000,000 | Turbo2: hunts with no search for the app's pairs, 24,000 from here, 48,000 from 93,100,000 and 48,000 from 93,200,000. The pilot was 92,800,000 to 92,804,799. Read 28 December. Used |
 | 94,000,000 | Turbo6: games played on from boards made backwards, to 95,999,999 |

@@ -9304,6 +9304,8 @@ Turbo4, asked by the coordinator, target A. `ten-candidate-1` came from `ten-end
 - **Both sides are played in one go,** by `TWIN` in [`tentime.c`](src/tentime.c): each game is forked at 20 to come. No search from there can reach 10 to come, so before it the two are the same game. It repeats 1,000 of the stored games of both players exactly, traces too (12:29 UTC).
 - **What I expect:** +0.011 points again, 0.8%, with an error near 0.0012, so about nine errors. The gain is small but costs nothing.
 
+**Read 14:53 UTC, once: [it passes and is the new best player](RESULTS.md#the-new-best-perfect-ten-player-looks-up-its-last-tetris-07-more-tens-for-nothing).** +0.0093 ± 0.0011 points (one standard error), 8.7 errors, 0.7% more tens; with no luck taken out +0.0076 ± 0.0016.
+
 ## Two follow-ups to the lessons: an average of two networks, and the larger one with its ending (fixed 28 December, 05:05 UTC, before any game of either)
 
 **Both read on 28 December, and neither goes further:** [the average](RESULTS.md#averaging-the-two-lessons-networks-into-one-gains-nothing) is -0.009 ± 0.007 points from its pair, and [the larger one](RESULTS.md#the-larger-lessons-network-with-its-ending-isnt-ahead-of-our-best-at-equal-time) -0.010 ± 0.011 from `ten-candidate-1` at equal time.

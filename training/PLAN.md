@@ -8593,6 +8593,8 @@ Fixed 28 December, 08:29 UTC, before any of these moves were played. **Changed a
 
 **Read 28 December, 08:45 UTC: [both pass](app/README.md#the-endless-player-trained-further).** What came was 0.96 ± 0.06 of what F said. At the app's four limits the new network's share is 1.015 to 1.024 times the present one's, so the limits stay. 15% of moves change grade.
 
+**A general rule, from Andrew by way of the coordinator, 28 December:** "We don't hold back stronger ais because of changes to past recommendations." A stronger player goes in even when it changes earlier advice. The app is to take this network.
+
 ## Would a deeper lesson teach the perfect-ten network more? (fixed 27 December, 23:33 UTC, before any error was worked out)
 
 Turbo3, asked by the coordinator, target A. Turbo7's lesson values a board by looking one piece further than ordinary training does, and is worth [2.8 ± 0.7% more tens](RESULTS.md#learning-from-the-search-helps-our-best-network-too-28-more-perfect-tens-on-two-new-seeds) from `ten-ending-4`. **Do lessons that reach further teach more, in the same core-hours?**
@@ -8626,6 +8628,44 @@ That would be about +0.010 points, where a reading on 20,000 deals has an error 
 - **Turbo4's lessons on the larger columns network come first.** It's the one step left that adds two gains already seen, about 2% each. If it passes, that network is the next to confirm on fresh deals with the deeper player.
 - **Then, only if that passes: lessons from the start.** So far they've been given to finished networks for five core-hours, and [the gain levels off within 10,000 updates](RESULTS.md#learning-from-the-search-for-longer-no-sign-that-its-still-growing-after-34000-updates). Whether a network that has them from random weights ends up higher isn't known. It would take about 40 core-hours for two seeds beside the stored ordinary ones, so it needs marks of its own, and a stop part-way.
 - **Not again:** deeper lessons, longer traces, averages of networks.
+
+## The search's lessons from 12,000 updates on, not only at the end: does a perfect-ten network end up higher? (fixed 28 December, 09:01 UTC, before any of this training)
+
+Turbo3, asked by the coordinator, target A. Our best recipe trains the ordinary way from random weights for 66,000 updates, then gives five core-hours of [lessons from the search](RESULTS.md#learning-from-what-the-search-works-out-2-more-perfect-tens-confirmed-on-fresh-deals). The gain is about the same from every start and levels off within 10,000 to 20,000 updates. **Is that the most lessons can do, or does a network that has them nearly from the start end up higher for the same core-hours?**
+
+- **Shape:** ordinary columns, 51,898 weights. It has the best stored runs by far: Turbo4's and Turbo8's seeds 7 to 10, a network every 1,000 updates, with their games by the one setting at 66,000 and 140,000. **No control needs training or playing.**
+- **The runs:** the same four networks at 12,000 updates of tens, a fifth of the way to 66,000, go on with lessons, one core each, by [`tools/tenearly.sh`](tools/tenearly.sh), deals 907 to 910. Everything else is as in `KINDS=lesson` [`tenseek.sh`](tools/tenseek.sh), `BELIEVE=10`. So each run and its control share their whole beginning. 7, 9 and 10 have their wells on the left and are turned round exactly, for the pruner.
+- **Why 12,000 and not random weights:** a network that knows nothing calls every board lost, and has nothing to teach by searching. At 12,000 they made 0.44 to 0.46% without search, where 66,000 made 0.775%. It's also the earliest that's stored for all four.
+- **Not quite from nothing:** the training search uses the pruner taught on `ten-ending-4`'s boards, as the late lessons did.
+
+**Equal cost.** An update with lessons takes 2.13 times an ordinary one: 0.504 s against 0.237, two of each side by side, 250 and 750 updates. Turbo1's pairs at five hours give 2.13 as well. The stored ordinary runs used a build half as fast, so their hours don't count, only their updates.
+
+| Lessons from 12,000 on, updates | Costs as much as ordinary training to | Core-hours in all |
+|---:|---:|---:|
+| 25,000 | 65,000 | 5 |
+| **60,000** | **140,000** | **10** |
+| Late lessons: 34,000 from 66,000 | 138,000 | 10 |
+| Late lessons on the taught ending: 26,000 from `ten-ending-4` | 121,000, and an hour for the ending | 9 to 10 |
+
+**Reading 1, at 25,000 updates: may it go on?** The first 10,000 deals from 50,000,000 by [the one setting](#the-one-setting-for-reading-perfect-ten-networks-with-search-26-december-1830-utc) with `BELIEVE=10`, against the same four seeds' stored games at 66,000, luck out, paired by deal. **It stops there if the four's mean is behind by over two errors.** Otherwise it goes on, and nothing else is decided by it. The error should be about 0.010 points.
+
+**Reading 2, at 60,000, once:** all 20,000 deals from 50,000,000, the same setting.
+
+- **Against the best recipe, the one that counts:** the mean of the four late-lessons networks (901 and 902 at 34,000, 903 and 904 at 26,000), 1.300 and 1.309% as pairs. **Lessons from early on end up higher** if the new four's mean is over two errors ahead, with at least three of the four ahead of that mean. **They're worse** if it's over two errors behind. Between those it's level as far as this can show, and I give the range. The error should be about 0.007 points, so the mark is about 1.1% more tens.
+- **Against ordinary training at equal cost:** the same seeds at 140,000. The lessons pay from early on if the mean is over two errors ahead and at least three are ahead of their own partner.
+- **If they end up higher,** what follows (the ending, longer training, fresh deals) gets marks of its own. If they're level, early lessons aren't worth a new recipe, and what limits these networks isn't when the lessons come.
+
+**Checks:**
+
+- The stored games were played with `BELIEVE=1.5` and these need 10. All eight ordinary networks (7 to 10 at 66,000 and 140,000) played their first 500 deals again with 10: the same games, every one. So they stand.
+- My build repeats Turbo7's run 901 number for number over its first 60 updates.
+- Claims on the 20,000 held-out boards ([`tenclaims.py`](tools/tenclaims.py)) at 2,000, 5,000, 10,000, 25,000 and 40,000 updates. A run stops if its average passes the 1.80% that `deep90` made of them.
+
+**What I expect:** well ahead of ordinary training, and level with the late lessons. One chance in four that it passes the mark that counts. For it: the lessons take away a share of the errors in every update, not only the last ones. Against it: the late gain stops growing within a few hours whatever the start, which looks like the size of the network or the kind of lesson setting the limit.
+
+**What it can't say:** the four late networks all come from one training start, columns 7, and two of them had their ending taught. The errors are the luck of the deals, not of training. The deals have been used for many choices.
+
+**Cost:** 34 core-hours of training and 12 of games. The runs keep their state every 1,000 updates, about 8 minutes, and each can be stopped alone by a file.
 
 **If it goes on:** the picked lesson in place of today's and nothing else changed: `ten-ending-4` turned, seeds 903 and 904, `BELIEVE=10`, rate and average as before. As many updates as cost the same core time as Turbo1's 26,000, by the two programs' times an update by turns on this machine. Read by the one setting with `BELIEVE=10` on the 20,000 deals from 50,000,000, luck out, paired with Turbo1's stored lesson pair (1.309 ± 0.007%), once.
 

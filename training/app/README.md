@@ -15,7 +15,7 @@ This folder is for whoever puts newer networks into the app ([voltrevo/turbostac
 | `endless-value.weights` | [The endless player](#the-endless-player), at a 40% Tetris rate: for judging and playing with no last piece in sight. |
 | `endless-value16.weights` | The same in 16-bit numbers, 104 KB. |
 | `endless-examples.json` | Five boards with its answers, and the landing it picks. |
-| `endless-further-value.weights`, `endless-further-value16.weights`, `endless-further-examples.json` | [The endless player trained further](#the-endless-player-trained-further): lives 1.44 times as long, the same in every other way. Not in the app: Andrew decides. |
+| `endless-further-value.weights`, `endless-further-value16.weights`, `endless-further-examples.json` | [The endless player trained further](#the-endless-player-trained-further): lives 1.44 times as long, the same in every other way. It's the one the app is to use. |
 | `long-value.weights`, `long-value16.weights`, `long-examples.json` | [The 10,000-piece player](#the-10000-piece-player), at a 66% Tetris rate, in the same form. For matches. |
 | `race-value16.weights`, `race-examples.json` | [The race to ten Tetrises](#the-race-to-ten-tetrises): one network, two outputs, in 16-bit numbers, 104 KB; the tables of numbers beside it, and 40 test boards. |
 | `race.py` | Made both. |
@@ -303,7 +303,7 @@ How it was measured: [`src/appgame.c`](../src/appgame.c) plays the app's game, a
 
 ## The endless player trained further
 
-**`endless-further-value16.weights` can take the place of `endless-value16.weights`. It lives 1.44 times as long (1.25 to 1.67) at the same 40% rate, the same size and the same time a move:** 12.4M Tetrises a life against 8.6M with the app's search ([results](../RESULTS.md#trained-further-the-apps-small-endless-network-lives-144-times-as-long)). It's the same network after 80,000 more updates, `models/tetris-s16-24-16-64-steady40-61-further.bin`. Whether the app takes it is Andrew's to decide.
+**`endless-further-value16.weights` can take the place of `endless-value16.weights`. It lives 1.44 times as long (1.25 to 1.67) at the same 40% rate, the same size and the same time a move:** 12.4M Tetrises a life against 8.6M with the app's search ([results](../RESULTS.md#trained-further-the-apps-small-endless-network-lives-144-times-as-long)). It's the same network after 80,000 more updates, `models/tetris-s16-24-16-64-steady40-61-further.bin`. **The app is to take it** (Andrew, 28 December, by way of the coordinator: "We don't hold back stronger ais because of changes to past recommendations").
 
 The shape, the names, the three outputs and the way to use them don't change. Two numbers do:
 

@@ -9520,3 +9520,16 @@ A game takes about 700 ms. At 12 to come none of the searches changed the sum. C
 - **New best** if it's over three errors ahead **and** its time a move is within 1.05 of today's best, known to about 0.02 and timed by turns on the same deals.
 - **If *counted* earns its place on tens but is slower than that, *kept* goes on instead,** and I give both figures.
 - **Forked where they can first differ,** at 12 pieces to come: the first part of each game is played once (`TWINSPLIT` in `src/tentime.c`). On 500 deals from 56,000,000 both players' forked games were the same as whole ones, to every figure kept.
+
+**Read 28 December, 19:08 UTC, once: both pass, and *kept* goes on because *counted* is too slow.** ± one standard error, 20,000 deals from 50,000,000 ([figures](results/tens/edge/development.txt), [times](results/tens/edge/time.txt)):
+
+| | Perfect tens | Over today's best | On the 12,000 deals not used to pick settings | Time a move, over today's best |
+|---|---:|---:|---:|---:|
+| Today's best, with its table | 1.374 ± 0.009% | | | 1 |
+| *Kept* | 1.380 ± 0.009% | **+0.006 ± 0.002, 3.5 errors** | +0.005 ± 0.002 | **1.016 ± 0.002** |
+| *Counted* | 1.384 ± 0.008% | +0.010 ± 0.003, 3.0 errors | +0.010 ± 0.004 | 1.135 ± 0.009 |
+
+- ***Counted* is 1.06 errors ahead of *kept*** (+0.003 ± 0.003), just over what it needed, but 1.05 was the most a move could take.
+- **Without taking the luck out** *kept* is +0.006 ± 0.003 and *counted* +0.002 ± 0.008. *Counted* plays 2,047 games differently, *kept* 307.
+- **The time was taken twice.** By turns on 1,600 whole games from 56,001,000 it was 1.01 ± 0.04 and 1.09 ± 0.06, too rough to go by. So I took 1,600 more from 56,003,000 move by move: before 12 to come all three do the same work, and only the rest is set against each other. That leaves 45, 55 and 130 ms a game for the last 12 pieces, beside about 590 before.
+- **The fresh match** of *kept* on 96,000,000 started at 19:39 UTC. Forked traces are the same as whole ones too, on 50 deals.

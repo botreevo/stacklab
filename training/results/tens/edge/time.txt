@@ -1,0 +1,3 @@
+now before 584.3 ms, last 12 pieces 45.1 ms a game time a move over now 1.000 +- 0.000 (whole games 1.000)
+kept before 599.5 ms, last 12 pieces 55.1 ms a game time a move over now 1.016 +- 0.002 (whole games 1.040)
+counted before 592.2 ms, last 12 pieces 129.7 ms a game time a move over now 1.135 +- 0.009 (whole games 1.149)

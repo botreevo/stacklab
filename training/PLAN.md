@@ -8426,12 +8426,15 @@ Turbo1, asked by the coordinator. [Turbo7's lessons](#perfect-tens-learning-from
 - It started before step 1 is read, as the cores were free. If step 1 says the gain comes early, that's no reason to stop it: it was measured from the other start.
 - **What I expect:** 0 to 1% more than at five hours, so most likely open.
 
+**Read once at 01:16 UTC, 28 December: no sign that longer pays, and the lessons still pay.** The lessons pair makes 1.303 ± 0.007% at ten hours, -0.006 ± 0.008 points against itself at five. It's still +0.023 ± 0.009 ahead of the ordinary pair at ten (2.5 errors), both seeds ahead of that pair's mean. No run broke down or was stopped. [Full result](RESULTS.md#twice-as-long-adds-nothing-we-can-see).
+
 **A candidate for best player from these (fixed 27 December, before any ten-hour game is played).** One network plays `ten-ending-4` on 60,000 fresh deals, 90,000,000 to 90,059,999, both with `deep80-12-85`'s search (`PRUNE=8,.85`; first written as `deep80-12`, changed at the coordinator's word at 18:54 UTC, before any game), the same pruner and `BELIEVE=10`. `ten-ending-4`'s side may be played first, by Turbo2, and is kept unread. The line for both, agreed with Turbo2: `BELIEVE=10 FLOOR=1e-6 SCRATCH=columns PRUNE=8,.85 PRUNER_NET=models/pruner/ten-ending-4-by-chance-1.net MODEL=... tools/tentime.sh OUT deep80-12-85 90000000 60000 4`. Read once, when all are in, luck out, paired by deal.
 
 - **Which one goes:** first the age, five or ten hours, whose lessons pair makes more on 50,000,000, whether or not the lead is over two errors. Then the higher seed of that pair. Nothing else is looked at.
 - **It's a new best** if it's over three errors ahead, as asked of the earlier ones, at no more than 1.05 times the time a move on 200 games by turns. The error should be near 0.0075 points, so that takes about 1.7% more tens. Two to three errors ahead stays open.
 - **Picking the best of four flatters its figure on 50,000,000,** so that figure isn't quoted for it and isn't pooled. The fresh deals played no part in the choice, and one network plays there, so the reading needs no correction. The size given is that block's alone.
 - **What I expect:** 1.5 to 2.5% ahead: less than the 2.8% seen, as a stronger search leaves less to gain.
+- **Picked at 01:16 UTC, 28 December: seed 903 at five hours,** 26,000 updates. The five-hour pair makes more (1.309 against 1.303%), and 903 is its higher seed. In the store as `turbo1/ten-candidate-1.bin`, sha256 `1172c6b0…`, its well on the right, so no `m:`. Turbo1 plays 90,000,000 to 90,029,999 and Turbo2 the rest. Nobody has read `ten-ending-4`'s side, which is all in.
 
 ## A small endless network for the app: is there anything to gain? (fixed 28 December, 00:16 UTC, before any of its games)
 

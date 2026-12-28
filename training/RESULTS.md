@@ -9385,6 +9385,22 @@ The ordinary pair had all five core-hours: 1.275 ± 0.008%.
 
 [The figures](results/tens/seek/from-ten-ending-4.csv), [the empty board by update](results/tens/seek/from-ten-ending-4-empty-board.csv). To train one: `tools/tenturn.py models/hundred/ten-ending-4.bin START same`, then `KINDS=lesson` [`tools/tenseek.sh`](tools/tenseek.sh) `OUT START 5`. Networks, states and games are in the shared store as `turbo1/tens-lessons-from-ten-ending-4-*.tgz`.
 
+#### Twice as long adds nothing we can see
+
+**Ten core-hours of learning from the search are no better than five: 1.303 ± 0.007% perfect tens against 1.309 ± 0.007%, -0.006 ± 0.008 points. They're still ahead of ten hours of ordinary training, by +0.023 ± 0.009.** Turbo1, 28 December, read once at 01:16 UTC by [marks fixed beforehand](PLAN.md#perfect-tens-does-learning-from-the-search-help-our-best-network-too-fixed-27-december-1202-utc-in-the-trainings-first-minutes-and-before-any-of-its-games). The same four networks went on from their saved states, and played the same 20,000 deals with the same setting:
+
+| Pair | Five hours | Ten hours | Ten less five |
+|---|---:|---:|---:|
+| Learning from the search | 1.309 ± 0.007% | 1.303 ± 0.007% | -0.006 ± 0.008 |
+| Ordinary training | 1.273 ± 0.008% | 1.280 ± 0.008% | +0.007 ± 0.008 |
+| Difference | **+0.036 ± 0.009** | **+0.023 ± 0.009** | |
+
+- **Train five hours, not ten.** A gain of over about 0.010 points (0.8%) from the second five is unlikely; less than that isn't ruled out. Turbo2 found the same from the other start.
+- **By seed at ten hours:** 1.310 and 1.295 with the lessons, 1.279 and 1.281 without. Both lessons networks are ahead of the ordinary pair, by 2.9 and 1.5 errors.
+- **58,000 updates each** with the lessons, 122,000 each without. No breakdowns, and no drift in what they claim.
+
+[The figures](results/tens/seek/from-ten-ending-4-ten-hours.csv). Networks, states and games are in the shared store as `turbo1/tens-lessons-from-ten-ending-4-10h-*.tgz`; of the two with the networks, take the one named `with-states`.
+
 #### Would a deeper lesson teach it more? Nearer the truth, but not by enough to train on
 
 **A lesson from three pieces on is nearer the truth than today's from two, by 6.3 errors on boards kept for judging. But the third piece takes off only a quarter to a half of what the second did, and costs more than a whole update. The mark was at least half, so nothing was trained.** Turbo3, 28 December, read once at 00:08 UTC by [marks fixed beforehand](PLAN.md#would-a-deeper-lesson-teach-the-perfect-ten-network-more-fixed-27-december-2333-utc-before-any-error-was-worked-out).

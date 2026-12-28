@@ -150,7 +150,7 @@ What's worth keeping for next time:
 
 ## Races to 30 and 100 Tetrises: no new network needed, the 10,000-piece one told a lower price is the best we have
 
-**The endless dial we already have, told what a top-out costs in this race, takes 1,479 ± 3 pieces to 100 Tetrises and tops out in 0.75% of races. A network trained for races of every length for about an hour more isn't better than it at 100, and is slightly worse than today's race network at ten.** Fresh games, each read once, 28 December, 10:14 UTC. All with the app's search. "Restarts": a top-out starts the race over and costs nothing else.
+**The endless dial we already have, told what a top-out costs in this race, takes 1,479 ± 3 pieces to 100 Tetrises and tops out in 0.75% of races. A network trained further for races of every length, for about an hour and a half, isn't better than it at 100, and is slightly worse than today's race network at ten.** Fresh games, each read once, 28 December, 10:14 UTC. All with the app's search. "Restarts": a top-out starts the race over and costs nothing else.
 
 | | To 10 | Topped out | To 30 | Topped out | To 100 | Topped out |
 |---|---:|---:|---:|---:|---:|---:|
@@ -160,7 +160,7 @@ What's worth keeping for next time:
 | That until ten are left, today's race network after | | | 435.9 ± 1.0 | 1.6% | 1,482 ± 4 | 1.6% |
 | Trained for every length | 146.9 ± 0.2 | 0.8% | 437.6 ± 0.9 | 0.9% | 1,485 ± 4 | 1.7% |
 
-20,000, 4,000 and 2,000 races from an empty board. [Every reading, and careless boards](results/races/fresh.csv), where the order is the same.
+20,000, 4,000 and 2,000 races from an empty board. [Every reading, and careless boards](results/races/fresh.csv), where the trained network isn't ahead either.
 
 - **The trained network missed its marks.** At ten it's 0.9 ± 0.2 pieces behind today's, and 1.6 ± 0.3 on careless boards with 1 to 10 to go. With 100 to go and a top-out costing one more race, it's 19 ± 9 behind the untrained dial.
 - **Pieces alone hide the top-outs.** Between 0.75% and 9.4% topped out, races to 100 take the same pieces within 1% if a top-out only starts the race over. Where it ends the game, the top-outs decide.

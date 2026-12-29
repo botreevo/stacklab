@@ -24,7 +24,8 @@ def places(now,new): # every place kept: kind, game, to come, piece, whether it'
     out=[];looked={}
     for f in sorted(glob.glob(O+'/land/*')):
         kind=os.path.basename(f).split('-')[0]
-        if f.endswith('.t') or kind not in KINDS:continue;rows=[r for r in csv.reader(open(f))]
+        if f.endswith('.t') or kind not in KINDS:continue
+        rows=[r for r in csv.reader(open(f))]
         for r in rows:
             if r[0]=='looked':looked[kind]=looked.get(kind,0)+int(r[1])
         rows=[r for r in rows if r[0]!='looked'];n=[int(r[3]) for r in rows];u,v=sh(n,[r[7] for r in rows],now),sh(n,[r[8] for r in rows],new);G=games(rows[0][1]);P={}
@@ -57,6 +58,7 @@ def drops(now,new):
     T=list(csv.reader(open(O+'/jumps/moves.csv')));a=np.concatenate([np.fromfile(f'{O}/jumps/part{i}.ahead','f4').reshape(-1,4) for i in range(4)]).astype(float);assert len(T)==len(a)
     n=a[:,1];p=np.stack([sh(n,a[:,2],now),sh(n,a[:,3],new)],1);hunt=np.array([int(t[0]) for t in T]);kind=np.array([int(t[1]) for t in T]);z=(hunt[1:]==hunt[:-1])[:,None]&(p[:-1]>1e-3);return T,n,p,hunt,kind,z,z&(p[1:]<.2*p[:-1])
 def played(name,m): # what each board makes, luck out, the two players averaged
+    if not m:return np.zeros(0)
     S=[]
     for x in 'EC':
         G=np.array([(int(r['game'])//1000,12.25*float(r['chance']),12.25*float(r['luck'])) for f in glob.glob(f'{O}/play/{name}-{x}-*.csv') for r in csv.DictReader(open(f))]);i=G[:,0].astype(int);k=np.bincount(i,minlength=m);assert len(k)==m and k.min()>0,(name,x,len(k),m)

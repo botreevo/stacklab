@@ -235,6 +235,43 @@ What's worth keeping for next time:
 
 [The plan and every reading](PLAN.md#the-race-to-ten-tetrises-a-network-of-its-own-fixed-25-december-2210-utc-before-its-training-and-before-any-game-of-either-test), [empty](results/race-to-ten/fourth-test-empty.csv), [careless](results/race-to-ten/fourth-test-careless.csv), [move costs](results/race-to-ten/costs-by-output.csv).
 
+## Co-op to a hundred Tetrises: ready to port, and nearly every strong game finishes
+
+**One network of 46.4 KB plays co-op to any goal up to 100. Two strong seats finish 99.85% of games to 100, in 1,531 pieces on average.** It says how many pieces are still needed at every count, and today's luck table works with it unchanged. Turbo2, 29 December, read once at 11:30 UTC. [Plan and marks](PLAN.md#co-op-to-a-hundred-tetrises-fixed-29-december-0907-utc-before-any-fit-or-test-game), [everything for a port](app/coop/README.md). Strong play only, with the app's search. A top-out ends the game.
+
+**Which network for which goal.** Each cell: games finished, then the pieces a finished game took. In brackets, all pieces played per game finished, as if a lost game were started again.
+
+| Goal | This network | The same, told a top-out costs 150 Tetrises, not 644 | Today's race network | This one, then the race network for the last ten |
+|---|---:|---:|---:|---:|
+| 15 | **100%**, 236 (236) | 99.9%, 228 (228) | 98.3%, 214 (**217**) | 99.2%, 221 (222) |
+| 25 | **99.95%**, 388 (388) | 99.9%, 374 (374) | 98.4%, 353 (**357**) | 99.4%, 374 (375) |
+| 50 | **99.9%**, 770 (770) | 99.4%, 740 (743) | 95.3%, 697 (**716**) | 98.7%, 754 (764) |
+| 100 | **99.85%**, 1,531 (1,532) | 98.8%, 1,470 (**1,481**) | 90.3%, 1,389 (1,465) | 98.7%, 1,516 (1,535) |
+
+2,000 games a cell, 1,000 for the race network to 50 and 100 and for the last column, the same pieces for all. [Every figure with its error](results/races/coop/players.csv).
+
+- **By the rule I'd fixed, today's race network wins at 15, 25 and 50,** and the cheaper price at 100. The rule was the fewest pieces per game finished, with the surer player taken when within 2%.
+- **I'd still use this network for every goal over ten. That's a judgement made after seeing the games.** The rule treats a lost game as pieces to play again. To two people 400 pieces into a game to 50, it's the end of it, and the race network loses 1 in 21 of those against 1 in 1,000. The price is 9% more pieces to 15 and 10% to 100. The race network also has no count of pieces beyond ten, which luck and the display need.
+- **If speed matters more,** the price of 150 is the better trade: 3 to 4% fewer pieces, and 1 game in 80 lost to 100. It would need its own fit and file.
+- **Changing networks for the last ten isn't worth it.**
+
+**The marks:**
+
+| | | |
+|---|---|---|
+| The count of pieces still needed | **Met** | On fresh games it's within two pieces up to 50 to go and 0.5% beyond, in all 13 groups |
+| The packed file plays the same | **Met** | 1.0 ± 2.5 pieces more to 100 over 1,000 games, 999 finished by each |
+| No seat over its luck budget | **Met** | 5.2 million deals, all the same when worked out again from the boards alone |
+| Above 0 a seat spends 80% of its push | **Met** | 86 to 99% |
+| More luck never takes more pieces | **Met** | To 100: 3,068 at -5, 1,538 at 0, 1,312 at +2, 1,128 at +5, 1,021 at +10 |
+| Near the goal a deal spends half to twice its share | **Met** | 0.77 to 1.84 |
+| One Tetris fewer to go moves the odds by under a quarter | **Missed** | 0.74 to 0.81 at the last Tetris, 0.22 to 0.30 at the one before. Under a tenth with four or more to go |
+
+- **The miss looks right to me, and I'd leave the rule alone.** After the last Tetris nothing counts, so only the piece that ends the game matters. Turbo3 measured [the rule for goals to ten](src/luckcoop.c) and it does the same, by 0.30 to 0.66. The count is right there too: over six groups of boards with one to go it's within a piece, but for the best sixth, where it says 5.8 and 7.5 came.
+- **Bad luck ends some long games.** With both seats at -5, 95% of games to 15 finish, 93% to 25, 90% to 50 and 85% to 100. At 0 and above, 99.7 to 100% do. [All cells](results/races/coop/luck.csv), 300 games each.
+- **The count is for play with the search.** The same network picking at once takes 9% more pieces than it says. [Every group](results/races/coop/needs.csv).
+- **The size:** at the app's usual packing setting it would be 51.4 KB to download. One notch coarser it's 46.4, and what it says of a board moves by 0.0004 Tetrises typically. With the table of counts it adds 46.8 KB.
+
 ## Races to 30 and 100 Tetrises: no new network needed, the 10,000-piece one told a lower price is the best we have
 
 **The endless dial we already have, told what a top-out costs in this race, takes 1,479 ± 3 pieces to 100 Tetrises and tops out in 0.75% of races. A network trained further for races of every length, for about an hour and a half, isn't better than it at 100, and is slightly worse than today's race network at ten.** Fresh games, each read once, 28 December, 10:14 UTC. All with the app's search. "Restarts": a top-out starts the race over and costs nothing else.

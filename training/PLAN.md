@@ -9831,6 +9831,7 @@ Turbo2, for Andrew by way of the coordinator. Co-op stops at ten today, as its n
    - **The odds don't jump as the goal nears.** With each count from 10 to 1 to go, the mean push of a deal is between half and twice the level's share. And on the same board with the same savings, one Tetris fewer to go changes the seven x by less than a quarter of their usual size on average, at each count from 1 to 30.
 - **Then a folder** with a README and exact examples. Nothing goes into the app without Andrew's yes.
 - **What I expect:** the race network best at 15 and this one at 50 and 100, with 25 close. The forecast is hardest with one or two to go, where one number for all counts can't be right.
+- **Read, 29 December, 11:30 UTC:** [all marks met but one, the odds at the last Tetris](RESULTS.md#co-op-to-a-hundred-tetrises-ready-to-port-and-nearly-every-strong-game-finishes). By the rule in 3 the race network wins at 15, 25 and 50 and the price of 150 at 100. I advise this network all the same, and say why there.
 - **Time:** two and a half hours. [`src/coopfar.c`](src/coopfar.c). It repeats `anyrace.c`'s games exactly, and 23 of 25 of `races.c`'s with the race network, the others parting at a near tie.
 
 ## Opening holes, the longer run (fixed 29 December, 02:25 UTC, before any of its training)

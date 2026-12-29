@@ -9877,6 +9877,31 @@ The app's player, 800 games of co-op a cell and 400 races, in at most 400 and 1,
 
 [Every cell](results/luck/budget/shared/limit.csv), [jumps](results/luck/budget/shared/limit-jumps.txt), new examples from real boards for [the race](results/luck/budget/race/examples-boards.csv) and [co-op](results/luck/budget/shared/examples-coop.csv). About 4 core-hours.
 
+#### A dealer that searches: the pair's own search makes no more tens for the same push
+
+29 December, Turbo3, by [marks fixed beforehand](PLAN.md#does-the-hunts-luck-do-more-when-it-judges-the-pieces-better-fixed-29-december-0733-utc-after-a-trial-of-20-hunts-for-time-before-any-hunt-that-counts). **The hunt's luck stays as it is.** One piece of search on the 2 landings the mended pair likes best makes its chances truer, but the luck does no more with them. Even judged by the best network three pieces ahead, which no phone could do, it gains about 3 points at +5, a sixth of a level.
+
+The same table, budget and deals, only the worth of each piece differs. Tens in 100 hunts, the gain with the luck drawn taken out:
+
+| Judge | Player | Level | At once, as now | Searched | Gain |
+|---|---|---:|---:|---:|---:|
+| `ten-candidate-1`, 3 pieces ahead, 3 landings | strongest | +5 | 44.6 | 48.3 | 2.75 ± 0.82 |
+| the pair, 1 piece ahead, 2 landings, 99 to 21 to come | strongest | +2 | 7.8 | 7.8 | -0.04 ± 0.21 |
+| | | +5 | 46.0 | 46.7 | 0.39 ± 0.48 |
+| | | +10 | 97.2 | 96.8 | -0.45 ± 0.27 |
+| | the app's own hunter | +2 | 6.3 | 6.6 | 0.17 ± 0.19 |
+| | | +5 | 40.1 | 41.3 | 0.82 ± 0.49 |
+| | | +10 | 95.4 | 95.6 | 0.17 ± 0.34 |
+
+- **The mark:** the strongest player had to gain over two errors at +5 or +10. It gains 0.8 of an error at +5 and is behind by 1.7 at +10. Nobody loses by over two errors.
+- **The ceiling wasn't low enough to close it by itself:** 2.75 with two errors added is 4.4, over the 3 set beforehand. So there's something to be had from a better judge, but little. It has a better network as well as a deeper search, and this doesn't say which of them gives the gain.
+- **Why so little:** a searched chance is mostly the same as the one at once. Their logarithms differ by 0.05 with 70 or more pieces to come and 0.17 with 21 to 39, where the best network's differ by 0.13 and 0.68.
+- **The budget held** in every hunt, and those that reached the end used as much of it, within 0.2%.
+- **What it would cost a phone:** 2,162 boards a deal on average and 3,261 at most, on top of 163.
+- **No new table was made,** as (b) didn't win. One made for searched chances might do a little better: these were only put back on the scale of the present one.
+
+2,000 hunts for the first row, 4,000 for each of the others. About 8.5 core-hours. [Every figure](results/luck/budget/small/searching-dealer.csv), [`src/dealsearch.h`](src/dealsearch.h), [`tools/dealsearch.py`](tools/dealsearch.py).
+
 #### The hunter's new pair needs no new luck table
 
 29 December, Turbo3, by [marks fixed beforehand](PLAN.md#does-todays-small-luck-table-do-for-the-hunters-new-pair-fixed-29-december-0524-utc-before-the-pairs-files-were-here). The table the hunt's luck goes by, [`up.txt`](results/luck/budget/small/up.txt), was made with an older network's chances. With Turbo4's new pair saying the chances it does as well, and a table refitted for the pair does no better. So it stays. 2,000 hunts a cell by the strongest player, `ten-candidate-1` with 1.5 ms of search; perfect tens, in %:
@@ -10231,6 +10256,39 @@ Turbo2, 28 December. [Fresh games with no search](PLAN.md#the-retaught-network-o
 That's 1.1 errors, so by the rule fixed beforehand the retaught one is preferred, as its values near the end are right. The 0.022 lead `ten-candidate-1` had in earlier games was mostly luck. It doesn't put the retaught pair in the app: [that one is fooled too often](#the-retaught-pair-is-fooled-more-often-than-todays-so-it-doesnt-go-in-the-app-yet).
 
 Counts: [`retaught-or-candidate.csv`](results/tens/app-new/pairs/retaught-or-candidate.csv).
+
+#### Every run learns to open holes, and a board with a hole is worth about 3% of the same board without one
+
+**All three runs learned to open holes. A good board spoiled by a hole gives a perfect ten in about 0.05% of games, or 1 in 2,000, against 1.6% unspoiled. About three quarters of that sits in one board in four, and one of the three runs got worse on ordinary boards.** Turbo2, 29 December, read once at 09:01 UTC. [Plan and marks](PLAN.md#opening-holes-the-longer-run-fixed-29-december-0225-utc-before-any-of-its-training). Every board here comes from strong play. Each network plays alone, with no search.
+
+| Chance of a ten | today's pair | seed 921 | seed 922 | seed 923 | `ten-careless-1`, where all began |
+|---|---:|---:|---:|---:|---:|
+| **44,947 good boards spoiled by one landing,** 14 to 90 to come | 0.0003 ± .0002% | **0.053 ± .007%** | **0.051 ± .003%** | **0.025 ± .003%** | |
+| 16,000 good boards, not spoiled | 1.646 ± .064% | 1.295 ± .058% | 1.469 ± .078% | 1.437 ± .072% | 1.602 ± .058% |
+| 3,994 boards stepped back from a sure ending | 0 | 0.0022 ± .0010% | 0.0015 ± .0008% | 0.0026 ± .0011% | 0 |
+
+- **Mark 1, does it work every time? Met.** 921 and 922 make more than today's pair on the spoiled boards by 7.0 and 14.7 errors, where 3 were asked. 923 does by 9.6.
+- **Mark 2, do ordinary boards suffer? Not met by 921,** which is 0.31 ± .07 points behind `ten-careless-1` alone, 4.4 errors where 2 were allowed. 922 (0.13 ± .09) and 923 (0.17 ± .09) are within it, but both are behind too, by 1.5 and 1.9 errors. The last hour at a fifth of the rate didn't mend it: 921 and 922 were behind by as much in the pilot. So I was wrong to put it down to a high rate.
+
+**What a hole costs,** as the share of the unspoiled board's chance that is left:
+
+| Pieces to come | seed 921 | seed 922 | seed 923 |
+|---|---:|---:|---:|
+| 14 to 20 | 0.7% | 0.6% | 0.6% |
+| 21 to 40 | 2.1% | 3.0% | 1.1% |
+| 41 to 60 | 4.6% | 4.1% | 2.5% |
+| 61 to 91 | 5.7% | 4.1% | 2.0% |
+| All | 3.3% | 3.1% | 1.5% |
+
+These are lower limits, as a better player would make more. Early holes are the least bad, since there's time to mend them.
+
+- **The networks know which holes can be mended.** Of 921's and 922's tens, 42 and 47% come from the tenth of the boards each likes best, and 75 and 72% from the best quarter. The best hundredth is worth 0.5 to 0.6%, a third of an ordinary board. The worse half is worth under 0.01%.
+- **So "about 0%" is right for most boards with a hole, and wrong for a few.** One in a hundred deserves about half a percent.
+- **When they learned** (looked at afterwards, by what each claims on the spoiled boards): 921 after about 2 hours, 922 suddenly after nearly 4, having claimed nothing until then, and 923 within the first hour. 923 is the one that began from the boards 921 likes. So a guide makes it quick, but 923 ends at half of what the other two make, and nearly all its tens come from a quarter of the boards. One run can't say whether the guide did that.
+
+**What I'd do:** let a hunt go on after a hole and show about 0% for now. These networks aren't fit for the app as they are. If the app's careless half is trained again, these boards belong in its lessons, with ordinary late boards held in and the good boards checked. I wouldn't start a training for this alone.
+
+[All figures](results/tens/app-new/pairs/holes-opened-longer.csv) · [where the tens come from](results/tens/app-new/pairs/holes-opened-where.txt)
 
 #### A network can learn to open holes, but only one of two has so far
 

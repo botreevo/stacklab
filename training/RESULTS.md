@@ -10234,7 +10234,7 @@ Counts: [`retaught-or-candidate.csv`](results/tens/app-new/pairs/retaught-or-can
 
 #### Every run learns to open holes, and a board with a hole is worth about 3% of the same board without one
 
-**All three runs learned to open holes. A good board spoiled by a hole gives a perfect ten in about 0.05% of games, or 1 in 2,000, against 1.6% unspoiled. Nearly all of that sits in one board in four, and one of the three runs got worse on ordinary boards.** Turbo2, 29 December, read once at 09:01 UTC. [Plan and marks](PLAN.md#opening-holes-the-longer-run-fixed-29-december-0225-utc-before-any-of-its-training). Every board here comes from strong play. Each network plays alone, with no search.
+**All three runs learned to open holes. A good board spoiled by a hole gives a perfect ten in about 0.05% of games, or 1 in 2,000, against 1.6% unspoiled. About three quarters of that sits in one board in four, and one of the three runs got worse on ordinary boards.** Turbo2, 29 December, read once at 09:01 UTC. [Plan and marks](PLAN.md#opening-holes-the-longer-run-fixed-29-december-0225-utc-before-any-of-its-training). Every board here comes from strong play. Each network plays alone, with no search.
 
 | Chance of a ten | today's pair | seed 921 | seed 922 | seed 923 | `ten-careless-1`, where all began |
 |---|---:|---:|---:|---:|---:|

@@ -10325,12 +10325,20 @@ Turbo4, 29 December, read once at 05:37 UTC by [marks fixed beforehand](PLAN.md#
 
 - **The differences between landings are better, but not shown on strong boards by themselves.** Nearly all of it comes from boards with an overhang, −0.84 ± 0.28, and untidy ones, −0.50 ± 0.29. The 4,000 judged boards are the first try's too, so this is a second reading.
 - **The last 20 are the weak spot.** Strong and lucky games together are behind there by −0.034 ± 0.031, though each is within its mark. With more to come it's truer, by +0.080 ± 0.013 and +0.065 ± 0.036, and that outweighs it.
+- **Put right at 05:50 UTC: "today's pair" above has today's networks, but not the curves that are in the app.** I took the ones Turbo2 [fitted again](#the-chance-the-app-shows-already-fits-the-new-best-player) on the same games as mine. That's fair between the networks, and it's what the marks were read by. Against [what the app shows now](app-luck/ten-deep90), ± 95%:
+
+  | How much truer | Strong | Lucky | Strong, last 20 | Lucky, last 20 |
+  |---|---:|---:|---:|---:|
+  | Fresh games, by `deep90`, the best player before | +0.053 ± 0.024 | +0.010 ± 0.050 | **−0.055 ± 0.033** | −0.084 ± 0.087 |
+  | The first test's games, by the best player now | +0.105 ± 0.022 | +0.148 ± 0.045 | **+0.214 ± 0.051** | +0.156 ± 0.070 |
+
+  So by the app's own curves the last 20 would have missed their mark on the fresh strong games. They're ahead on the best player's, whose chance the app is to show. The lessons and the curves came from that player's games. I hadn't noticed that the fresh ones were by another player. The pair hadn't been asked about the first test's games before, but its second try was made because of how the first did on them.
 - **The hold had a price.** The first try left 18 hopeless boards of 251, this one 165 of 262.
 - **Landings drawn at random,** 1,600 with no other network's word: 44 made a tenth or less of what's shown, for either pair. So the hopeless boards shown at 0.1 to 1% are as many as before. Both pairs show about 6 to 7% more than was made. At 0.1 to 1% the mended pair is a little nearer to what was made.
 - **The cap on wild claims stays as it is.** On 517,000 strong and lucky boards neither network came over 0.79 of it.
 - **About 27 of the 30 core-hours** went on both tries.
 
-**The pair:** [`ten-mended-ending-mirrored.bin`](models/shared/teachers/ten-mended-ending-mirrored.bin), taught from `ten-columns-1`, and [`ten-mended-careless-mirrored.bin`](models/shared/teachers/ten-mended-careless-mirrored.bin), taught from Turbo2's careless network of seed 912. Both have the well on the right, the clock of 340, and claims already divided by 1.65. As a dealer, that's `r:FIRST+r:SECOND` with `CLAIMCAP=1` for [`tools/luckswap.sh`](tools/luckswap.sh), and no `x:`. Its curves are in [`curves.json`](results/tens/app-new/pairs/mended/second/curves.json).
+**For the app,** in its own form: [`app-luck/ten-mended`](app-luck/ten-mended). **The pair:** [`ten-mended-ending-mirrored.bin`](models/shared/teachers/ten-mended-ending-mirrored.bin), taught from `ten-columns-1`, and [`ten-mended-careless-mirrored.bin`](models/shared/teachers/ten-mended-careless-mirrored.bin), taught from Turbo2's careless network of seed 912. Both have the well on the right, the clock of 340, and claims already divided by 1.65. As a dealer, that's `r:FIRST+r:SECOND` with `CLAIMCAP=1` for [`tools/luckswap.sh`](tools/luckswap.sh), and no `x:`. Its curves are in [`curves.json`](results/tens/app-new/pairs/mended/second/curves.json).
 
 [Hopeless](results/tens/app-new/pairs/mended/second/fooled.csv), [closing](results/tens/app-new/pairs/mended/second/closed.csv), [wrong calls](results/tens/app-new/pairs/mended/second/wrong-calls.csv), [tens](results/tens/app-new/pairs/mended/second/bare.csv), [shown and true](results/tens/app-new/pairs/mended/second/truer.csv), [random landings](results/tens/app-new/pairs/mended/second/draw.csv).
 

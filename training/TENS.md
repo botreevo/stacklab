@@ -182,6 +182,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 100,000,000 | Turbo1: Turbo4's faster-lessons networks against `ten-candidate-1` at the best player's setting, 40,000 whole games each, to 100,039,999. 100,040,000 to 100,079,999: the same at the quick setting, 2.8 ms. The rest, to 100,099,999, is unplayed. Both read once 29 December, 17:19 and 18:40 UTC. Used |
 | 101,000,000 | Turbo3: 18,000 games of Turbo4's twice-through network at the best player's setting, to 101,017,999, only for the boards they pass through (a second round of played-out lessons), and 1,000 for practice from 101,900,000. No result of theirs is read. No player is to be compared there |
 | 102,000,000 | Turbo4: 4,000 games of the best player, to 102,003,999, saved at 25 to come and played on from there with other searches. Every player that uses them is compared on the same boards |
+| 103,000,000 | Turbo1: twice through Turbo4's faster lessons, both seeds, against `ten-candidate-1` at the quick setting, 120,000 whole games each, to 103,119,999, played when cores are idle and read once at the end. Started 29 December |
 
 **The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.
 

@@ -9624,6 +9624,14 @@ Turbo4, asked by the coordinator, target A. On paper, no games. [Played-out less
 
 **Points 3 and 4 read 29 December, 18:40 UTC, once: no new best player.** Seed 2 makes 1.389 ± 0.006%, +0.014 ± 0.007 points on `ten-candidate-1`. The two seeds' mean is +0.012 ± 0.007, 1.7 errors where the mark was over two. The finer way of taking the luck out gives +0.013 ± 0.007, just under two as well, and wasn't to decide. [What came of the lessons](RESULTS.md#lessons-from-played-out-landings-learned-faster-perhaps-1-more-perfect-tens-but-not-shown), [figures](results/tens/lost/faster-lessons/fresh-games.csv).
 
+**One last quick match, only with cores that would be idle (fixed 29 December, 18:45 UTC, before any game there; asked for by the coordinator).** Both seeds of twice through against `ten-candidate-1` with `taught85` and the settings above, as a gain of 1% would cost no time a move.
+
+- **Deals:** 103,000,000 to 103,119,999, 120,000 whole games each, never used. The coordinator suggested 80,000. At a true lead of 0.012 points that passes the mark about two times in three, and 120,000 about four in five.
+- **Luck out by stretches** (`STRETCHES=1` in [`tools/tensturdypair.py`](tools/tensturdypair.py)) decides this one. I expect an error near 0.004 points.
+- **Better quick player** if the two seeds' mean is over two errors ahead on these deals alone. The earlier matches aren't added in. If it is, the player is seed 1, the one ahead on the first quick deals. Their time a move is settled: 1.01 ± 0.04 and 1.03 ± 0.05 of `ten-candidate-1`'s.
+- **One reading,** when all three have all 120,000. The three go side by side, lot by lot. If it has to end early, it's read on the lots all three have, and the reason for ending mustn't be the scores, which nobody looks at.
+- **It says nothing about the best player with the full search.** About 24 core-hours, and it stops for any other job.
+
 **The four-times fits read 29 December, 15:35 UTC, once: no better than twice through, so twice goes on.** On the quick deals seed 1 leads `ten-candidate-1` by 0.035 ± 0.012 points and seed 2 by 0.010 ± 0.012, so 0.023 ± 0.011 together. Twice through had 0.028 ± 0.011. Four times less twice is -0.006 ± 0.008. They had learned 26% of the lessons and not 21%, so more of the lessons brought no more tens here. **The quick player's match is therefore between twice through, both seeds, and `ten-candidate-1`,** and Turbo2 and Turbo1 finish seed 2 of it at the full setting.
 
 **Said 29 December, 16:58 UTC, before any of these games is opened:** Turbo4 has added a finer way of taking the luck out (`STRETCHES=1` in `tools/tensturdy.py` and `tools/tensturdypair.py`: six stretches of the game counted apart). The marks above were set with the old way, so for both the quick player's match and the two seeds at the full setting **the old way decides**. The finer one is given beside it and changes no verdict.

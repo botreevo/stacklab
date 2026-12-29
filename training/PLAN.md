@@ -9787,6 +9787,7 @@ Turbo2, asked by the coordinator, after [the pilot](RESULTS.md#a-network-can-lea
 - **What I expect:** 922 finds it too. Shares of 2 to 5% on average, nearly all of it in one board in ten.
 - **Not part of this:** the app's pair. If it works, these lessons join Turbo4's in one careless half.
 - **Time:** six hours of training on three cores, then about an hour and a half of judging. `TRAIN_RATE` in [`src/pool.c`](src/pool.c).
+- **Read, 29 December, 09:01 UTC:** [mark 1 met by all three runs, mark 2 missed by 921](RESULTS.md#every-run-learns-to-open-holes-and-a-board-with-a-hole-is-worth-about-3-of-the-same-board-without-one).
 
 ## Can a network learn to open a hole? The pilot (fixed 28 December, 23:24 UTC, before any of its training)
 
@@ -10192,3 +10193,17 @@ Turbo3, asked by the coordinator. The pieces a board still needs are read from w
 - **Games:** those of [the last test](#luck-on-rough-boards-in-the-race-and-co-op-without-the-limit-at-an-empty-board-fixed-29-december-0616-utc-after-a-look-at-the-forecast-before-any-of-these-games) again, by the average: the same levels, deals, two strong players and counts. Today's rule has played them already, so it isn't played again.
 - **It takes the present rule's place if** that test's four marks hold with the present rule in place of the limit: nothing over budget and every replay exact, under 1 deal in 1,000 exactly even, luck helps or hurts no less, and no jump by level. If it's behind, the rule stays.
 - **If it wins,** new worked examples in the same two files. **Time:** at most 3 core-hours, after the hunts above.
+
+## Does the mended pair underrate a kind of good board? (fixed 29 December, 08:47 UTC, before any of its hunts)
+
+Turbo1, asked by the coordinator, 5 core-hours at most. On five boards picked by hand the old pair showed 1.3 to 1.7% and the mended one 0.5 to 0.6% on three, and about 1% ended in ten. Underrating some good boards could also be why its luck makes [3 points fewer tens at +10](RESULTS.md#luck-in-hunts-by-the-mended-pair-the-push-is-right-but-at-10-it-makes-3-points-fewer-tens-than-the-present-pair). Only the best player plays.
+
+- **Boards:** 12,000 new hunts by `ten-candidate-1` with 1.5 ms of search: 4,000 with even pieces from 1,760,000, and 4,000 from 1,764,000 at +10 dealt by each pair with its own strength. Every board with 9 to 85 to come is asked about, before its piece is dealt.
+- **The rule:** each pair's number *at once*, by its own curve, since luck goes by claims at once. Where the higher shows 0.5% or more, the 100 boards where the two are the most times apart, one a hunt, for each of the three kinds of hunt, 9 to 20 and 21 to 85 to come, and each way round. Beside them 150 plain ones, drawn evenly from the same boards. 2,100 in all.
+- **Played on** 60 times each with even pieces by the best player as it is now (`deep80-12-85-t80-last`), luck out. If that takes over 4 core-hours, fewer games a board, set by time alone.
+1. **Which is nearer?** The app's score on the 1,200 boards furthest apart, the same number each way. *Nearer* is better by over two errors.
+2. **Does the mended one underrate?** On those the old pair shows higher, what's made over what the mended one shows, and the same for the old pair where the mended one is higher. *Underrates* is over 1 by two errors. Picked for being far apart, both should be somewhat wrong, so the two are set side by side.
+3. **A kind of board:** seven things, fixed now, each split at its median: Tetrises made, height, roughness, covered cells, whether the outer column is empty, how much lower the lowest outer column is than the highest, and depth of wells. The split with the clearest underrating in hunts with even numbers is tried once on those with odd ones. It's *a kind* if over 1 there by two errors.
+4. **Does early search cure it?** The same numbers with the mended pair's searched number, 21 to 85 to come by [the new table](app-luck/ten-early/README.md) and 9 to 20 as the app already does. *Cured* if within two errors of 1 where it wasn't at once. The boards are picked by the numbers at once, which favours the searched one a little.
+5. **At +10:** is the mended pair's number still right on the plain boards of those hunts? This is about the 3 points, but can't prove their cause.
+- [`tools/tenunder.sh`](tools/tenunder.sh), [`tools/tenunder.py`](tools/tenunder.py).

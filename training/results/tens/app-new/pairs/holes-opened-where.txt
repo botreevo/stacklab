@@ -1,0 +1,51 @@
+921 44947 claims median 0.00013292284 mean 0.00037713544 mean made 0.052968299241328676
+  top    1% holds 11% of the tens, chance 0.596 ± .0.113; claims at least 0.00426, mean 0.0054
+  top    5% holds 29% of the tens, chance 0.306 ± .0.032; claims at least 0.00155, mean 0.0031
+  top   10% holds 42% of the tens, chance 0.220 ± .0.021; claims at least 0.00088, mean 0.0021
+  top   25% holds 75% of the tens, chance 0.158 ± .0.029; claims at least 0.00041, mean 0.0012
+  top   50% holds 95% of the tens, chance 0.101 ± .0.015; claims at least 0.00013, mean 0.0007
+  lower half 0.0053660551303728755
+  holes 1 1 25837 0.0495 ± 0.0125
+  holes 2 2 10469 0.0391 ± 0.0050
+  holes 3 4 8641 0.0801 ± 0.0082
+  blocks over 1 1 18728 0.0658 ± 0.0172
+  blocks over 2 2 19138 0.0439 ± 0.0038
+  blocks over 3 3 6930 0.0432 ± 0.0085
+  blocks over 4 9 150 0.0656 ± 0.0467
+  blocks over 10 99 1 0.0000 ± 0.0000
+922 44947 claims median 0.00011943317 mean 0.00033412242 mean made 0.05062714265690702
+  top    1% holds 10% of the tens, chance 0.498 ± .0.084; claims at least 0.00386, mean 0.0049
+  top    5% holds 34% of the tens, chance 0.345 ± .0.041; claims at least 0.00136, mean 0.0028
+  top   10% holds 47% of the tens, chance 0.236 ± .0.023; claims at least 0.00075, mean 0.0019
+  top   25% holds 72% of the tens, chance 0.145 ± .0.012; claims at least 0.00036, mean 0.0011
+  top   50% holds 92% of the tens, chance 0.093 ± .0.007; claims at least 0.00012, mean 0.0006
+  lower half 0.008453936415413367
+  holes 1 1 25837 0.0403 ± 0.0038
+  holes 2 2 10469 0.0454 ± 0.0077
+  holes 3 4 8641 0.0879 ± 0.0099
+  blocks over 1 1 18728 0.0498 ± 0.0052
+  blocks over 2 2 19138 0.0547 ± 0.0050
+  blocks over 3 3 6930 0.0428 ± 0.0103
+  blocks over 4 9 150 0.0000 ± 0.0000
+  blocks over 10 99 1 0.0000 ± 0.0000
+923 44947 claims median 2.3297987e-07 mean 0.00017921074 mean made 0.024579473713484772
+  top    1% holds 23% of the tens, chance 0.577 ± .0.103; claims at least 0.00375, mean 0.0053
+  top    5% holds 58% of the tens, chance 0.287 ± .0.039; claims at least 0.00097, mean 0.0025
+  top   10% holds 77% of the tens, chance 0.188 ± .0.023; claims at least 0.00046, mean 0.0016
+  top   25% holds 98% of the tens, chance 0.096 ± .0.010; claims at least 0.00000, mean 0.0007
+  top   50% holds 99% of the tens, chance 0.049 ± .0.005; claims at least 0.00000, mean 0.0004
+  lower half 0.0005561982735605589
+  holes 1 1 25837 0.0164 ± 0.0026
+  holes 2 2 10469 0.0098 ± 0.0025
+  holes 3 4 8641 0.0669 ± 0.0101
+  blocks over 1 1 18728 0.0194 ± 0.0026
+  blocks over 2 2 19138 0.0315 ± 0.0051
+  blocks over 3 3 6930 0.0188 ± 0.0043
+  blocks over 4 9 150 0.0506 ± 0.0302
+  blocks over 10 99 1 0.0000 ± 0.0000
+[[1.         0.89559689 0.38471902]
+ [0.89559689 1.         0.37664081]
+ [0.38471902 0.37664081 1.        ]]
+921 ranked by the others: top tenth holds 26%, 0.136
+922 ranked by the others: top tenth holds 26%, 0.131
+923 ranked by the others: top tenth holds 57%, 0.139

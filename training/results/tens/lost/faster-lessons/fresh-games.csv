@@ -1,0 +1,4 @@
+what,percent_points,se,ci95,errors
+ten-candidate-1,1.3747,0.0060,0.0118,228.23
+"twice through, seed 1",1.3842,0.0062,0.0121,224.04
+"twice through, seed 1, less ten-candidate-1",0.0091,0.0072,0.0141,1.26

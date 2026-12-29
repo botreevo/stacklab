@@ -10003,3 +10003,21 @@ Turbo3, asked by the coordinator for Andrew. Can matches and co-op use the rule 
   6. A seat's push at +5 and -5 moves by at most 5 points between a partner at 0 and one at the same level.
 - **Seen in trials:** at +5 it spent 92% over 150 pieces of a match, and 90% in co-op to three, which took 37.4 pieces against 38.1 for exactly the level's push at every deal. 91% at -5. +5 beside -5 spent 97 and 76%, so mark 6 is a real question. **Time:** about 6 core-hours.
 - **Read 29 December, 05:03 UTC, once, with every game done:** marks 1, 2, 4 and 5 hold. 3 holds in matches and in co-op above 0, and misses in co-op at -2. 6 misses, narrowly at +5 and by 2 points at -5 to three. [The result](RESULTS.md#the-endless-games-luck-table-in-matches-and-co-op-it-keeps-its-budget-and-beats-todays-rule-above-0-but-misses-two-of-six-marks).
+
+## Luck in co-op: skipped pieces, and why the table was behind at -2 (fixed 29 December, 05:06 UTC, before any of these games)
+
+Turbo3, asked by the coordinator, after [the check of the table in co-op](RESULTS.md#the-endless-games-luck-table-in-matches-and-co-op-it-keeps-its-budget-and-beats-todays-rule-above-0-but-misses-two-of-six-marks). Up to 3 core-hours. Nothing is changed whatever comes out.
+
+**Skips.** A skip passes the same piece to the next seat, and whoever places it, the seat after them is dealt the next. My rule: the seat a piece was dealt to has paid for it, and a skip adds and takes nothing. Two seats, the app's AI, to three and to ten, 400 games from 1,220,000, at +5 for both, -5 for both, +5 beside 0, and +5 beside -5. Turns are passed on: never; with a chance of 1 in 5 and of a half, again and again; each one on and back; so that the first seat is dealt every piece; and so that whichever seat has more saved is dealt the next.
+
+1. No seat is ever over its budget, which is its level's push for each piece dealt to it.
+2. Gone over again from the boards and who each piece was dealt to, every x, cost and amount saved is the same to the last bit, in all these games.
+3. Passing a piece on and back changes nothing: the games are the same to the last digit.
+4. With both at +5 no way of passing makes a game quicker by more than two errors, paired with the same games without a skip.
+
+With unequal levels, passing so that the luckier seat is dealt more pieces does help, as each piece brings its own seat's push. It's so today too. That's reported, not marked.
+
+**At -2.** Looked at first, on the old games: of those that reach the goal under both rules, the table's are no quicker (0.3 ± 0.9 pieces to three, 9.7 ± 2.0 slower to ten). But today's rule tops out more, 11 games against 3 of 400 to three and 56 against 19 to ten, and a game that tops out counts as 400 pieces. **So I expect:** it's real, not noise, and it's all in the top-outs. The dealer counts a top-out as an empty board with the whole goal to make, so it doesn't seek them.
+
+- New games from 1,230,000, 3,000 to three and 3,000 to ten, both seats at -1, -2 and -3, for the table and for today's rule at the same push. For -1 and -2 its strengths are those already found, and for -3 found on 1,240,000 on.
+- **It's real** if the table is behind at -2 by over two errors in both lengths, with top-outs as 400. **It's the top-outs** if the table also has fewer of them by over two errors, and isn't quicker by over two errors among the games that reach the goal under both.

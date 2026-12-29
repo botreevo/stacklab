@@ -3,7 +3,7 @@
                                                                 even    every deal spends its seat's push for one piece, on the fewest pieces still needed (by the race network's second output)
                                                                 purse:FILE  src/luckpurse.h's table for the endless game, on the same over 14.5, the pieces a Tetris takes. Each seat saves for itself
    A line a game: game, pieces, 1 if the goal was reached, Tetrises still to make; then for each seat its deals, the push spent (sum of the mean squares of x), the most in a deal, the most it was ever over what its deals had added
-   MODEL, RULE_FILE, HONEST, NES as src/luckrace.c's. Players, both seats alike: LOOK=n the best n landings judged one piece further (3, as the app); SLIP=.05 that share of moves is any landing at all; CARELESS=t a landing with odds e^(value / t pieces), no search. CHECK=1: each game is gone over again from its boards alone. EXAMPLES=n with it: prints one deal in n instead: rows from the top, Tetrises to make, level, the other seat's, push there is, seven worths, seven x, cost
+   MODEL, RULE_FILE, HONEST, NES as src/luckrace.c's. Players, both seats alike: LOOK=n the best n landings judged one piece further (3, as the app); SLIP=.05 that share of moves is any landing at all; CARELESS=t a landing with odds e^(value / t pieces), no search. SKIPS=p a turn is passed on with that chance, again and again; SKIPS=twice each is passed on and back; SKIPS=first the second seat is never dealt a piece; SKIPS=rich the seat with more saved is dealt the next. The piece passed on is the same one, and the seat it was dealt to has paid. CHECK=1: each game is gone over again from its boards alone. EXAMPLES=n with it: prints one deal in n instead: rows from the top, Tetrises to make, level, the other seat's, push there is, seven worths, seven x, cost
    Built as src/luckrace.c */
 #define main totensMain
 #include "totens.c"
@@ -35,18 +35,21 @@ static double oddsOn(const Board*b,int go,int even,const Purse*u,double level,do
 int main(int argc,char**argv){
  assert(argc==7);initTables();initBasis();char t[900];snprintf(t,sizeof t,"%s:%s",getenv("MODEL"),getenv("RULE_FILE"));player(t);assert(racer);both=safe=1;ahead=getenv("LOOK")?atoi(getenv("LOOK")):3;extra=150;emptyWorth();
  FILE*f=fopen(getenv("HONEST"),"rb");assert(f&&fread(also,8,74,f)==74);fclose(f);nesOpen(getenv("NES"));if(getenv("GOAL"))goal=atoi(getenv("GOAL"));{float y;Board z={0};again=needs(&z,goal,&y);}
- if(getenv("TIMES"))times=atof(getenv("TIMES"));int purse=!strncmp(argv[1],"purse:",6),even=purse||!strcmp(argv[1],"even"),check=!!getenv("CHECK");static Purse U;if(purse)purseRead(&U,argv[1]+6);static Board past[4096];static double given[4096][9];static int to[4096];long same=0;assert(atoi(argv[6])<=4096);double level[2]={atof(argv[2]),atof(argv[3])},slip=getenv("SLIP")?atof(getenv("SLIP")):0,loose=getenv("CARELESS")?atof(getenv("CARELESS")):0;int pieces=atoi(argv[6]);
+ if(getenv("TIMES"))times=atof(getenv("TIMES"));int purse=!strncmp(argv[1],"purse:",6),even=purse||!strcmp(argv[1],"even"),check=!!getenv("CHECK");static Purse U;if(purse)purseRead(&U,argv[1]+6);static Board past[4096];static double given[4096][9];static int to[4096],by[4096];const char*skips=getenv("SKIPS");double pass=skips?atof(skips):0;long same=0;assert(atoi(argv[6])<=4096);double level[2]={atof(argv[2]),atof(argv[3])},slip=getenv("SLIP")?atof(getenv("SLIP")):0,loose=getenv("CARELESS")?atof(getenv("CARELESS")):0;int pieces=atoi(argv[6]);
  for(int g=atoi(argv[4]),end=g+atoi(argv[5]);g<end;g++){
-  int go=goal,n=0;LongPieces r={mix64(g+0xc00bull)};Pieces own={(uint32_t)g*2654435761u^0x51a95e11u};Board b={0};double spent[2]={0},most[2]={0},over[2]={-1e9,-1e9},left[2]={0};int deals[2]={0},out=0;
+  int go=goal,n=0;LongPieces r={mix64(g+0xc00bull)};Pieces own={(uint32_t)g*2654435761u^0x51a95e11u};Board b={0};double spent[2]={0},most[2]={0},over[2]={-1e9,-1e9},left[2]={0};int deals[2]={0},out=0,turn=0;
   while(n<pieces&&go&&!out){
-   int k=n&1;double x[7],p[7],add=.0425*.0425*level[k]*level[k],m=oddsOn(&b,go,even,purse?&U:0,level[k],left+k,x);
-   if(check)past[n]=b,to[n]=go,memcpy(given[n],x,56),given[n][7]=m,given[n][8]=left[k];
+   int k=turn;double x[7],p[7],add=.0425*.0425*level[k]*level[k],m=oddsOn(&b,go,even,purse?&U:0,level[k],left+k,x);
+   if(check)past[n]=b,to[n]=go,by[n]=k,memcpy(given[n],x,56),given[n][7]=m,given[n][8]=left[k];
    spent[k]+=m;deals[k]++;most[k]=fmax(most[k],m);over[k]=fmax(over[k],-left[k]);
    purseOdds(x,p);uint64_t z=mix64(r.state+=0x9e3779b97f4a7c15ull);double u=(z>>11)*0x1p-53;int q=0;for(;q<6&&(u-=p[q])>=0;q++);
+   // who places it: whoever it's passed on to. Whoever comes after them is dealt the next
+   if(skips){if(!strcmp(skips,"twice"))turn^=1,turn^=1;else if(!strcmp(skips,"first"))turn=1;else if(!strcmp(skips,"rich"))turn=left[1]>left[0]?0:left[0]>left[1]?1:turn;else while(uniform(&own)<pass)turn^=1;}
+   turn^=1;
    Board a;if(loose>0||(slip>0&&uniform(&own)<slip)){Board c[MAXC];float v[MAXC];int m=landings(&b,q,go,0,c,v),j=0;if(!m){a=b;a.finished=1;}else{
       if(loose>0){double e[MAXC],sum=0;float top=-INFINITY;for(int i=0;i<m;i++)top=fmaxf(top,v[i]);for(int i=0;i<m;i++)sum+=e[i]=c[i].finished&&top>lost?0:exp((v[i]-top)*each/loose);double h=uniform(&own)*sum;for(;j<m-1&&(h-=e[j])>=0;j++);}else j=uniform(&own)*m;a=c[j];}}
    else best(&b,q,go,0,&a);
    n++;out=a.finished;if(!out&&a.tetrises)go--;b=a;}
-  if(check){double had[2]={0};for(int i=0;i<n;i++){double x[7];Board from={0};memcpy(from.rows,past[i].rows,sizeof from.rows);memcpy(from.cols,past[i].cols,sizeof from.cols);double m=oddsOn(&from,to[i],even,purse?&U:0,level[i&1],had+(i&1),x);assert(m==given[i][7]&&had[i&1]==given[i][8]&&!memcmp(x,given[i],56));same++;if(getenv("EXAMPLES")&&i%atoi(getenv("EXAMPLES"))==3){for(int y=0;y<20;y++)printf("%03x",from.rows[y]);printf(",%d,%g,%g",to[i],level[i&1],level[~i&1]);printf(",%.17g",had[i&1]+m);for(int p=0;p<7;p++)printf(",%.17g",worthOf[p]);for(int p=0;p<7;p++)printf(",%.17g",x[p]);printf(",%.17g\n",m);}}}
+  if(check){double had[2]={0};for(int i=0;i<n;i++){double x[7];Board from={0};memcpy(from.rows,past[i].rows,sizeof from.rows);memcpy(from.cols,past[i].cols,sizeof from.cols);double m=oddsOn(&from,to[i],even,purse?&U:0,level[by[i]],had+by[i],x);assert(m==given[i][7]&&had[by[i]]==given[i][8]&&!memcmp(x,given[i],56));same++;if(getenv("EXAMPLES")&&i%atoi(getenv("EXAMPLES"))==3){for(int y=0;y<20;y++)printf("%03x",from.rows[y]);printf(",%d,%g,%g",to[i],level[by[i]],level[!by[i]]);printf(",%.17g",had[by[i]]+m);for(int p=0;p<7;p++)printf(",%.17g",worthOf[p]);for(int p=0;p<7;p++)printf(",%.17g",x[p]);printf(",%.17g\n",m);}}}
   if(!getenv("EXAMPLES")){printf("%d,%d,%d,%d",g,n,!go,go);for(int k=0;k<2;k++)printf(",%d,%.6f,%.6f,%.3g",deals[k],spent[k],most[k],over[k]);puts("");}}
- if(check)fprintf(stderr,"%ld deals gone over again from their boards and whose turn it was: every x, cost and what each seat had left the same to the last bit\n",same);return 0;}
+ if(check)fprintf(stderr,"%ld deals gone over again from their boards and who each piece was dealt to: every x, cost and what each seat had left the same to the last bit\n",same);return 0;}

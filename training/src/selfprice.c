@@ -334,6 +334,9 @@ int main(int argc,char **argv){
   if(aim){double keep=exp2(-1./Recent);lately.pieces=lately.pieces*keep+Clean;lately.tetrises=lately.tetrises*keep+m.tetrises-before;}
   if(r%100)continue;
   if(adapt)adjust();
+#if LUCKY
+  if(ownJudge)judgeNow(); // at the new price, as a run carried on from here begins
+#endif
   fprintf(log,"%ld,%.1f,%.2f,%.3f,%.3f,%.0f,%.0f,%.3f,%.5f,%.0f,%ld,%ld,%ld",r,now()-start,heightSum/1e5,sqrt(pointsError/1e5),sqrt(riskError/1e5),
    price/1200,worth()/1200,calibration(),m.points/1200/m.pieces,m.pieces/m.risk,m.total,m.died,m.tetrises);
 #if LUCKY

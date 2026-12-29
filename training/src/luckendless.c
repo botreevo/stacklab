@@ -14,6 +14,7 @@
                   odds after 0, 10, 100 and 1,000 more pieces. A line each on stderr
    MARKS=file     every 500 pieces of every game: game, pieces, push spent so far, saved
    JUDGE=file JUDGE_LIB=lib JUDGE_PRICE=p JUDGE_HEAD=file       with WORTH=look: the dealer judges by this network, whoever plays (luckjudge.c)
+   FORECAST=file  instead of games: GAMES episodes from seed FIRST, in the records tools/appforecast.py fits a third output to (WORTH=look)
    KEEP=file      every deal: int32 game and piece number, float32 the push left before it, its push, then int32 the piece dealt, float32 seven worths of each kind, 24 numbers and one more, 1 if the piece topped out */
 #define main endlessMain
 #include "endlessapp.c"
@@ -57,6 +58,23 @@ static void lands(const Board*b,int piece,Board*o){
  Board c[MAXC];int n=choices(b,piece,c);if(!n){*o=*b;o->finished=1;return;}if(!(loose>0)){*o=c[(int)(dieRoll()*n)];int out=o->finished;*o=clean(*o);o->finished=out;return;}
  double v[MAXC],top=-INFINITY,sum=0;for(int i=0;i<n;i++){double l=0,t,d;v[i]=0;if(!c[i].finished){double y=seen(c+i,&l,&d);Board m=turnedRound(c+i);if(seen(&m,&t,&d)>y)l=t;v[i]=l+(c[i].score>b->score);}top=fmax(top,v[i]);}for(int i=0;i<n;i++)sum+=v[i]=exp((v[i]-top)/loose);
  double u=dieRoll()*sum;int k=0;for(;k<n-1&&(u-=v[k])>=0;k++);*o=c[k];int out=o->finished;*o=clean(*o);o->finished=out;}
+// endlessapp.c's `forecast`, records and all, with every piece dealt by the rule: what the third output is fitted on for a player who meets this dealer
+static void follow100Lucky(const Purse*t,double level,double add,int seed,long episodes,const char*name){
+ enum{After=200,Marks=12};static const int mark[Marks]={0,1,2,4,7,12,20,30,45,60,80,100};
+ FILE*f=fopen(name,"wb");assert(f);Pieces luck={(uint32_t)seed*2654435761u};Board b=clean((Board){0});double left=0;
+ for(long e=0;e<episodes;e++){
+  int spoil=e%4?(int)(uniform(&luck)*17):0,m=0,made[After+1]={0},died=After+1;float record[Marks][9+D];if(e%4==0)b=clean((Board){0}),left=0;
+  for(int n=-spoil;n<After;n++){
+   double w[7],x[7],p[7];if(judgeWorth)judgeWorth(b.rows,b.cols,w);else for(int i=0;i<7;i++)w[i]=worthsOf(&b,i,2).look;
+   left+=add;left-=purseDeal(t,w,left,level,x);purseOdds(x,p);double u=uniform(&luck);int q=0;for(;q<6&&(u-=p[q])>=0;q++);
+   if(n<0){Board c[MAXC];int k=choices(&b,q,c);if(!k){n=-1;continue;}Board o=c[(int)(uniform(&luck)*k)];if(o.finished){n=-1;continue;}b=clean(o);continue;}
+   if(m<Marks&&mark[m]==n){float*r=record[m++];Cache c;float v,l;valueOf(&b,&v,&l,&c);r[0]=e;r[1]=n;r[2]=maxHeight(&b);r[3]=0;for(int y=0;y<20;y++)r[3]+=__builtin_popcount(b.rows[y]);r[4]=buried(&b);r[5]=v;r[6]=l;memcpy(r+9,c.sum,D*sizeof(float));}
+   Board o;moveOn(&b,q,&o);if(o.finished){died=n;for(int k=n+1;k<=After;k++)made[k]=made[n];b=clean((Board){0});left=0;break;}
+   int cells=0;for(int y=0;y<20;y++)cells+=__builtin_popcount(o.rows[y])-__builtin_popcount(b.rows[y]);made[n+1]=made[n]+(cells==-36);b=o;
+  }
+  for(int k=0;k<m;k++){int n=mark[k];record[k][7]=made[n+100]-made[n];record[k][8]=died<n+100;fwrite(record[k],sizeof(float),9+D,f);}
+ }
+ fclose(f);}
 int main(int argc,char**argv){
  assert(argc==4&&getenv("PRICE")&&getenv("HEAD"));initTables();initBasis();FILE*f=fopen(getenv("MODEL"),"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);build(&s.target,&slow);
  setPrice(atof(getenv("PRICE")));refresh();deeper();f=fopen(getenv("HEAD"),"rb");assert(f&&fread(head,4,D+1,f)==D+1);fclose(f);if(getenv("SEARCH"))keepBest=atoi(getenv("SEARCH"));nesOpen(getenv("NES"));
@@ -67,6 +85,7 @@ int main(int argc,char**argv){
   static Net other_;float third[D+1];f=fopen(getenv("JUDGE"),"rb");assert(f&&fread(&other_,sizeof other_,1,f)==1&&fgetc(f)==EOF);fclose(f);f=fopen(getenv("JUDGE_HEAD"),"rb");assert(f&&fread(third,4,D+1,f)==D+1);fclose(f);
   ((void(*)(const void*,double,const float*))dlsym(lib,"judgeSet"))(&other_,atof(getenv("JUDGE_PRICE")),third);judgeWorth=(void(*)(const uint16_t*,const uint32_t*,double*))dlsym(lib,"judgeWorth");}
  static Purse t;int tab=getenv("TABLE")!=0;if(tab)purseRead(&t,getenv("TABLE"));FILE*keep=getenv("KEEP")?fopen(getenv("KEEP"),"wb"):0;int kinds=keep?3:k?2:1;long pieces=atol(argv[3]);
+ if(getenv("FORECAST")){follow100Lucky(&t,level,add,atoi(argv[1]),atol(argv[2]),getenv("FORECAST"));return 0;}
  for(int g=atoi(argv[1]),e=g+atoi(argv[2]);g<e;g++){
   LongPieces r={mix64(g+0x51d3ull)};Board b=clean((Board){0});long n=0;int made=0,other=0,out=0;dice=mix64(g*7919ull+17);double usual=purseUsual(&t,level),fair=usual;double spent=0,most=0,over=-1e9,left=start;
   while(n<pieces&&!out){

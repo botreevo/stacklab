@@ -10093,3 +10093,4 @@ Turbo3, asked by the coordinator after the app's coordinator found it. No board 
   3. It does as well: averaged over the levels above 0, and over those below, luck helps, or hurts, no less by over two errors, in each of the three kinds of game and for each player. And nowhere less by over three errors. Pieces are counted with a co-op game that tops out as 400, and a race cut off as 1,000.
   4. On one in 100 of its deals no piece's odds move by more than 0.05 when the level moves by 0.01, from -20 to +20, with what was saved then.
 - **If so,** new worked examples for both modes. **Time:** about 4 core-hours.
+- **Changed at 06:34 UTC, with 17 of 240 batches played and none read:** going over every deal again took longer than the games. One batch in four is gone over, a quarter of every cell. The games are the same.

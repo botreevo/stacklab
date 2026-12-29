@@ -9402,6 +9402,40 @@ Turbo4, asked by the coordinator. [Played-out lessons on filled outer columns](R
 - **What I expect:** 1 and 2 pass, 3 and 4 level. On 5 I don't know.
 - **Cost:** lessons about 8 core-hours, fits 1, tests 5. The cap is 30, with 3 used by now.
 
+### Read 29 December, 03:04 UTC, once: four marks passed and mark 3 failed, by the last 20 pieces
+
+| Mark | Today's pair | Taught pair | |
+|---|---|---|---|
+| 1. Hopeless boards called likely | 251 | 18 (−233 ± 19) | passed |
+| 2. Closing landings overrated | 62 | 0 | passed |
+| 3. As true on ordinary boards | | strong −0.041 ± 0.007, untidy −0.014 ± 0.021, lucky −0.160 ± 0.022, wrecked −0.059 ± 0.024 | **failed** |
+| 4. Tens with no search | 0.794% | 0.821% (luck out +0.035 ± 0.009) | passed |
+| 5. Wrong calls | 6.62% | 6.25% (−0.37 ± 0.07 by one judge, −0.37 ± 0.08 by the other) | passed |
+
+± is one standard error here. With over 20 to come the taught pair is truer on all four kinds, by 0.07 to 0.13. With 9 to 20 it's 0.71 to 0.88 worse.
+
+**The random landings:** what both pairs show is 6% more than was made, on 1,600. 38 of them made a tenth or less of what a pair showed, in 40 games each. Played again 400 times each on fresh deals, 31 are hopeless. *They're liked as much by the taught pair as by today's*, 31 against 31, at 0.1 to 1%. So mark 1's 251 to 18 is about the boards an unrelated network can point out at 1% and over, not all hopeless ones. Turbo3's proof calls none of the 1,600 lost.
+
+### A second try, on the last 20 pieces only (fixed 29 December, 03:14 UTC, before its fit; the coordinator allowed it, up to the 14 core-hours left)
+
+- **It isn't scale.** On halves of the fitting games, curves with a bend at every number of pieces from 9 to 20 leave the last 20 at −0.87 where they were at −0.91 on strong boards, and much the same on the others. Nearly all of it is with 9 to 13 to come.
+- **It's forgetting.** The networks this pair started from are truer than today's in the last 20 (+0.26 ± 0.04, +0.17 ± 0.04 and +0.24 ± 0.04 on strong, untidy and lucky fitting games). Every lesson had 13 or more to come but the *lost* ones, which only push down, so nothing held the networks there.
+- **So one kind of lesson is added:** *late* boards, about 48,000 landings from the fitting games with 7 to 20 to come, not proved lost, one a board. Each is held where the network had it before its lessons. All else is as before: the same lessons, starts, seed 1, weights and passes over them.
+- **How hard to hold,** by the fitting games only: at a weight of 1 and of 4. The lighter goes on if it's no worse than today's pair with 9 to 20 to come on strong, untidy and lucky fitting games, or else the heavier. If neither is, it stops and I ask.
+- **Fresh test games,** none of which any pair here has been asked about: 30,000 strong ones by `deep90` from 79,000,000, about 8,800 untidy and 5,000 lucky from [new starts](TENS.md), 10,000 wrecked. Mark 5's 4,000 judged boards are the same as before, as judging new ones costs too much. So that mark is a second reading.
+- **The marks:** the same five, for all but the fifth on fresh games, and **6, the last 20 pieces by themselves:** not behind today's pair by over two errors on any of the four kinds. The random landings are drawn again beside them.
+- **What I expect:** all six pass. The hopeless boards at 0.1 to 1% stay as they are.
+- **Chosen 29 December, 03:24 UTC, before any fresh game was looked at: the lighter hold, 1.** On the fitting games, how much truer than today's pair, ± one standard error:
+
+  | 9 to 20 to come | Strong | Untidy | Lucky |
+  |---|---|---|---|
+  | untaught | +0.256 ± 0.042 | +0.169 ± 0.040 | +0.239 ± 0.040 |
+  | taught, nothing held (the first try) | −0.900 ± 0.069 | −0.943 ± 0.097 | −0.862 ± 0.069 |
+  | **held at 1** | **+0.150 ± 0.036** | **+0.061 ± 0.039** | **+0.142 ± 0.037** |
+  | held at 4 | +0.212 ± 0.038 | +0.118 ± 0.040 | +0.200 ± 0.038 |
+
+  With over 20 to come all of them are level with each other and truer than today's. The hold costs part of the lesson on doubted and lost boards: on the kept-out ones the first half learned 78% of what the plays would correct, where it was 89%. At 4 it's 66%. The other three taught pairs of the first try lost the last 20 in the same way, by 0.78 to 1.09, so it wasn't one network's fault.
+
 ## Can `ten-candidate-1` learn better values from played-out results? On paper first (fixed 28 December, 18:34 UTC, before any of these sums)
 
 **Read on 28 December: [no games, and closed for tens](RESULTS.md#played-out-lessons-teach-the-best-perfect-ten-network-a-little-under-our-mark-for-games-but-they-mend-its-blind-spot).** The best pair learned 12.5% where 13.3% was the mark. With the column's lessons at a tenth, the blind spot is mended on boards as they are, and the ordinary choices still improve.
@@ -9928,6 +9962,7 @@ Turbo1, asked by the coordinator for Andrew. A level is its push, 0.0425 x level
   4. Fewer pieces at each higher level.
   5. On 300 or more deals from races at all levels, at the amounts saved that races really have, no piece's odds move by over 0.05 in 0.01 of a level. Python gives the C's x's to six places.
   6. Gone over again from its boards alone, every race gives each worth, x and amount saved to the last bit.
+- **Added 03:07 UTC, before any race of it and before the check was read, at the coordinator's request:** the endless game's own table, unchanged, on the same races. A piece's worth is less the fewest pieces still needed, over 14.5, as [Turbo3 does in co-op](#the-endless-games-luck-table-in-matches-and-co-op-fixed-29-december-0303-utc-after-trials-before-any-game-of-the-check). If it's level or nearly so, one table for every mode but hunts is simpler and is the one to take. I call it level if it needs at most 1 piece more above 0, or 1% fewer below, and every player spends at least 85%.
 - **Seen in trials:** everyone spends 100% from +5 up. The first table had to be mended twice. Its row for -10 was made where no race ends, so saved push was worth nothing and the odds jumped; -5's row now does for all levels below. And it thought a race could take less than one more piece, so with much saved it sometimes preferred another piece to the one that ends the race.
 
 - [`src/tenscreen.c`](src/tenscreen.c), [`src/tenown.c`](src/tenown.c), [`src/tenscreenfit.c`](src/tenscreenfit.c).

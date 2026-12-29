@@ -10170,6 +10170,30 @@ Each new pair changes one of the app's two networks. The first four put a newer 
 
 [Hopeless boards](results/tens/app-new/pairs/fooled-careless-912.csv), [closed columns](results/tens/app-new/pairs/closed-column-careless-912.csv), [shown and true](results/tens/app-new/pairs/careless-912-shown/).
 
+#### Played-out lessons mend the app's pair on hopeless boards and closed columns, but it forgets the last 20 pieces
+
+Turbo4, 29 December, read once at 03:04 UTC by [marks fixed beforehand](PLAN.md#step-2-lessons-for-both-halves-of-the-pair-fixed-28-december-2344-utc-after-a-trial-on-fitting-games-and-before-any-lesson-that-counts). Both halves of the pair, `ten-columns-1` and Turbo2's careless network of seed 912, learned from boards played on to the end. **It passes four marks of five and fails the third, so it doesn't go into the app.** A second try is under way.
+
+| Mark | Today's pair | Taught pair | |
+|---|---:|---:|---|
+| Hopeless boards called likely, 5.8 million landings | 251 | 18 (−233 ± 37) | passed |
+| Landings that close the last open outer column, overrated where the best is shown at 0.1% or more | 62 | 0 | passed |
+| Wrong calls between landings, 4,000 judged boards | 6.62% | 6.25% (−0.37 ± 0.15) | passed |
+| Tens with no search, 40,000 deals | 0.794% | 0.821% (+0.027 ± 0.034; luck out +0.035 ± 0.018) | passed |
+| What's shown is as true, on strong games | | −0.041 ± 0.014 | **failed** |
+| on untidy ones | | −0.014 ± 0.041 | level |
+| on lucky ones | | −0.160 ± 0.043 | **failed** |
+| on wrecked ones | | −0.059 ± 0.047 | **failed** |
+
+± is 95%. The last four rows are the score of [the app's curves](PLAN.md#the-chance-the-app-shows-fitted-again-to-the-best-player-fixed-26-december-2220-utc-before-any-test-game-was-read), where more is truer.
+
+- **It's only the last 20 pieces.** With more to come the taught pair is truer on all four kinds, by 0.07 to 0.13. With 9 to 20 it's 0.71 to 0.88 worse. No lesson showed it an ordinary board that late, so it forgot them. The untaught networks were truer than today's there.
+- **Wrong calls fall most on boards with an overhang,** 5.62% against 6.52% (−0.90 ± 0.28). On wrecked boards they're level, +0.05 ± 0.29.
+- **Not all hopeless boards are mended.** The first row counts boards that an unrelated network can point out, shown at 1% or more. So I also drew 1,600 landings at random by what a pair shows, with no other network's word, and played them on. Both pairs show about 6% more than was made. 31 of the 1,600 are truly hopeless, with 400 more games on each, nearly all shown at 0.1 to 1%. *Both pairs like them the same.* Many need two or three I pieces for separate gaps, or have gaps under a roof. [Turbo3's proof](PLAN.md#proving-that-a-board-cant-make-ten-fixed-28-december-2301-utc-after-trials-to-build-it-and-before-any-count-below) calls none of them lost.
+- **Sudden drops** in careless play, 0.61% against 0.44%, again with each pair leading its own hunts, so they aren't held against it.
+
+[Hopeless](results/tens/app-new/pairs/mended/first/fooled.csv), [closing](results/tens/app-new/pairs/mended/first/closed.csv), [wrong calls](results/tens/app-new/pairs/mended/first/wrong-calls.csv), [tens](results/tens/app-new/pairs/mended/first/bare.csv), [shown and true](results/tens/app-new/pairs/mended/first/truer.csv), [random landings](results/tens/app-new/pairs/mended/first/draw.csv) and [the 38 played again](results/tens/app-new/pairs/mended/first/random-again.csv).
+
 #### The two networks with mended columns still call too many hopeless boards likely in the app's pair
 
 Turbo4, 28 December, read once at 23:43 UTC. `ten-columns-1` and `-2`, each beside `ten-careless-1`, [pass the closed-column count](#turbo4s-two-networks-taught-on-closed-outer-columns-no-longer-overrate-them-in-the-apps-pair), but not the [fooled test](PLAN.md#mending-the-apps-pair-with-played-out-lessons-step-1-fixed-28-december-2259-utc-before-any-count-of-a-new-pair). **So neither goes into the app as it is.** I expected this, as nothing in their lessons was about such boards.

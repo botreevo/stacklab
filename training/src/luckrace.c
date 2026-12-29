@@ -6,7 +6,7 @@
          least    less the fewest pieces still needed after any of its landings, by the network's second output; a top-out leaves an empty board with all to make
          pick     less those needed after the landing it would play at once
    SLIP=p         any landing at all on that share of moves. LOOSE=t: landings at odds e^(-pieces still needed / t), by the network at once
-   PULL=s, TABLE=file LEVEL=l START=n as src/luckendless.c. PLAIN=file: a table of luckpurse.h's instead of luckrace.h's
+   PULL=s, TABLE=file LEVEL=l START=n as src/luckendless.c. PLAIN=file: a table of luckpurse.h's instead of luckrace.h's, for worths over PER (1; 14.5 pieces make a Tetris)
    REPLAY=1       at the end of each race its boards alone, and where it topped out, are gone over again, and every worth, x and amount saved compared, to the last bit. Then from half-way with nothing saved: the largest change in any odds from there, and after 10, 100 and 1,000 more pieces. To stderr
    KEEP=file      every deal: int32 race and piece number, float32 the push left before it, its push, then int32 the piece dealt, float32 seven worths of each kind and 1 if it topped out, 2 if the race was won */
 #define main totensMain
@@ -43,14 +43,14 @@ int main(int argc,char**argv){
  FILE*f=fopen(getenv("HONEST"),"rb");assert(f&&fread(also,8,74,f)==74);fclose(f);nesOpen(getenv("NES"));if(getenv("GOAL"))goal=atoi(getenv("GOAL"));
  const char*kind=getenv("WORTH")?getenv("WORTH"):"nes";int k=!strcmp(kind,"nes")?0:!strcmp(kind,"least")?1:2,any=getenv("ANY")!=0;double pull=getenv("PULL")?atof(getenv("PULL")):0,level=getenv("LEVEL")?atof(getenv("LEVEL")):0,add=.0425*.0425*level*level,start=getenv("START")?atof(getenv("START"))*add:0;
  static Purse plain;static RacePurse tab;int by=0;if(getenv("PLAIN"))purseRead(&plain,getenv("PLAIN")),by=1;if(getenv("TABLE"))racePurseRead(&tab,getenv("TABLE")),by=2;
- slip=getenv("SLIP")?atof(getenv("SLIP")):0;loose=getenv("LOOSE")?atof(getenv("LOOSE")):0;
+ double per=getenv("PER")?atof(getenv("PER")):1;slip=getenv("SLIP")?atof(getenv("SLIP")):0;loose=getenv("LOOSE")?atof(getenv("LOOSE")):0;
  FILE*keep=getenv("KEEP")?fopen(getenv("KEEP"),"wb"):0;int kinds=keep?3:k?2:1;long pieces=atol(argv[3]);
  for(int g=atoi(argv[1]),e=g+atoi(argv[2]);g<e;g++){
   int to=any?1+g%10:goal,go=to,outs=0;long n=0;LongPieces r={mix64(g+0x51d3ull)};Board b={0};dice=mix64(g*7919ull+17);double spent=0,most=0,over=-1e9,left=start;{float y;Board z={0};again=needs(&z,to,&y);}
   while(n<pieces&&go){
    double w[3][7],o[3],x[7],p[7],m=0,mean=0;for(int i=0;i<7;i++){worthsOf(&b,i,go,kinds,o);for(int j=0;j<3;j++)w[j][i]=o[j];}
    left+=add;double had=left;
-   if(by==1)m=purseDeal(&plain,w[k],left,level,x);else if(by==2)m=racePurseDeal(&tab,w[k],left,level,x);
+   if(by==1){double y[7];for(int i=0;i<7;i++)y[i]=w[k][i]/per;m=purseDeal(&plain,y,left,level,x);}else if(by==2)m=racePurseDeal(&tab,w[k],left,level,x);
    else{for(int i=0;i<7;i++)mean+=w[k][i]/7;for(int i=0;i<7;i++)x[i]=pull*(w[k][i]-mean),m+=x[i]*x[i]/7;}
    purseOdds(x,p);left-=m;spent+=m;most=fmax(most,m);over=fmax(over,-left);
    if(getenv("REPLAY")){if(!n)pasts=0;if(pasts==room_)past=realloc(past,(room_=2*room_+1024)*sizeof*past);Past*a=past+pasts++;a->b=b;a->out=0;a->left=had;memcpy(a->x,x,sizeof x);memcpy(a->w,w[k],sizeof a->w);}

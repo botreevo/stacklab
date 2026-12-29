@@ -9677,6 +9677,29 @@ Turbo4, asked by the coordinator. The quick setting turned out a poor guide: twi
 - **I expect** +0.005 to +0.015 points, so most likely between nothing and the middle.
 - **Cost:** 7 core-hours.
 
+### Is the network too small to hold more of the lessons? (fixed 29 December, 16:43 UTC, before any reading in it)
+
+Turbo4, asked by the coordinator, target A. [The lessons could take over half off the search's error and took an eighth](RESULTS.md#longer-lessons-dont-pay-for-a-deep-search-either-12-pieces-find-all-it-has-wrong-but-at-equal-time-theyre-worth-half-of-6), and more of them doesn't help. Would a larger network take more?
+
+**What's known about size for perfect tens:** [larger columns](RESULTS.md#the-larger-lessons-network-with-its-ending-isnt-ahead-of-our-best-at-equal-time) (80,632 weights against 51,898) were level after the search's lessons at equal search, 1.312 against 1.309%, and 0.010 ± 0.011 points behind `ten-candidate-1` at equal time with the ending taught. They never had the played-out lessons.
+
+**1. Can the error after the search say which network is better?** First, on networks whose games are known.
+
+- **The networks:** all 18 I can find that played the 20,000 deals from 50,000,000 by the one setting, `taught90` with `BELIEVE=10`, luck out: `ten-ending-4`, the lessons and ordinary networks from it at five and ten core-hours (eight), the average, the larger columns with lessons and ordinary training (four), and Turbo7's four from the older start. For each the squared error after the search, as above, on the same 844 boards.
+- **`ten-candidate-1` is left out of the sums,** as the boards are from its games and it plays them on.
+- **It can decide if both hold:** its correlation with the perfect tens over the other 17 is -0.6 or stronger (the games' own luck, about 0.009 points each, would keep a perfect yardstick to about -0.9), **and** it isn't unfair to size: the two larger lessons networks, level in games with the ordinary ones, aren't behind the three ordinary lessons networks from `ten-ending-4` by over two errors, nor ahead.
+- **If either fails it doesn't decide anything about size,** and I say so. The lean to expect is against the larger ones, which aren't relatives of the judge.
+- **For information:** the glance's error in the same place, and the networks played at the full setting.
+
+**2. The first test, only if step 1 holds: the same twice-through lessons for the larger network** (`les7-ending`, seed 7 with lessons from the search and its ending taught).
+
+- **The fit:** as twice through was: all the first round's lessons, weight 200, rate .0004, 83,882 steps of 16, seed 1. The value each board is held to is the larger network's own, worked out anew. The playouts stay as they are, so they end in `ten-candidate-1`'s values.
+- **Equal time:** the larger one searches at `t60`, the small at `t80`, as they were timed then. A landing's value is that of the last round it gets to with those near ties, so a narrower search shows in the error.
+- **The mark, "clearly below":** its error, read that way, is under twice-through seed 1's by 0.5 or more (about what twice through took off `ten-candidate-1`, which was worth 0.009 ± 0.014 points at the full setting), and by over two errors, boards drawn afresh. Then seed 2, a time check, and I ask before games. **Otherwise size is closed for these lessons.**
+- **Also read:** how much the lessons take off the larger network's own error, against the small one's 0.54. If the larger one takes off no more, size isn't what holds the lessons back.
+- **Cost:** about 0.3 core-hours for new values, 2.3 for the fit, 0.2 to read. Under the 4 allowed. It starts when the games of twice through, seed 2, are done.
+- **What I expect:** step 1 holds, at about one in two. Step 2 fails, at about four in five: size was level twice before.
+
 ### What lessons would teach what a deep search doesn't already see? (29 December; closed)
 
 **Read 29 December, 16:38 UTC: [closed](RESULTS.md#longer-lessons-dont-pay-for-a-deep-search-either-12-pieces-find-all-it-has-wrong-but-at-equal-time-theyre-worth-half-of-6).** 12 pieces, the best of the longer ones, are worth 0.50 (0.37 to 0.73) of 6 at equal time, against a mark of 2.

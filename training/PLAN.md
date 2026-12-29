@@ -9578,6 +9578,17 @@ Turbo4, asked by the coordinator, target A. On paper, no games. [Played-out less
 - **Kept-out boards split from here on:** settings are chosen on lots 56 and 57, and what's quoted for the chosen one is lots 58 and 59. Every choice so far used all four, so 58 and 59 aren't quite clean for "200" either.
 - **To the games:** the better setting of the two long fits' and the two "twice through" by lots 56 and 57, the mean of both seeds. Turbo1 looks at drift before each.
 
+**The looser two, read 12:32 UTC,** once through at .0004, seed 1, against 200's (± 95%):
+
+| Gaps' weight | Learned, all four lots | Lots 56 and 57, to choose on | Lots 58 and 59, to quote |
+|---:|---:|---:|---:|
+| 200 | 18.0% | 18.8% | 17.3% |
+| 600 | 17.7% | 19.5%, 0.8 ± 0.7 ahead | 16.0%, -1.3 ± 4.0 |
+| 2,000 | 17.6% | 20.1%, 1.4 ± 1.1 ahead | 15.0%, -2.3 ± 5.9 |
+
+- **On the choosing half both are over two errors ahead, but only by about a point,** and the other half doesn't bear it out.
+- **One board makes the quoted half so wide:** 0.9 and 1.4 points of loss come from a single one, which 200 costs next to nothing once through and 0.2 twice through in seed 1. On most boards the looser fits are a little nearer, and on a rare one far off. That's what pulling too little would look like, so I wouldn't go on with them: twice the steps bring over 3 points at 200.
+
 **The games, by Turbo1 for the coordinator, marks agreed with Turbo4 (fixed 10:16 UTC, before any game that counts).** Do the faster lessons make a better player, or do boards outside the lessons drift?
 
 - **Setting:** `taught85` with `TABLE=10 LASTDEEP=1 BELIEVE=10 FLOOR=1e-6 PRUNE=8,.85`, as in the quick games of the mended networks. A network over 3% slower than `ten-candidate-1`, by turns on 46,900,000 to 46,900,399, gets the widest of `taught85-n1` to `-n4` within 3%.

@@ -10601,6 +10601,8 @@ Turbo3, asked by the coordinator, target A. Turbo4's twice-through network, seed
 
 ## An endless player trained for −5 luck, against a fixed dealer and against its own (fixed 29 December, 12:31 UTC, after 300 updates to time it and two lives of today's player, before any training or game that counts)
 
+**Read 29 December, 22:21 UTC: [met for A, not for B](RESULTS.md#trained-for-5-luck-an-endless-player-makes-17-times-as-many-tetrises-a-life-if-its-dealer-goes-by-todays-network-trained-against-a-dealer-that-goes-by-itself-it-makes-fewer).** Under the frozen dealer A makes 1.68 times today's Tetrises a life (1.24 to 2.35), both seeds ahead. B1 makes 0.62 times and B2 0.15. B1's dealer isn't sound: today's player lives 14.7 times as long under it.
+
 Asked by Andrew, by way of the coordinator: how much better can an endless model do at −5 luck than the current one, if it's trained there? Once with the dealer judging by the current model, and once with it judging by the network being trained. Turbo3. An experiment: nothing goes to the app.
 
 - **Starts from** `steady-value` (`models/tetris-s16-24-16-64-steady40-61-further.bin`), which plays Endless in the app. Shape, search and time a move stay the same for everyone.

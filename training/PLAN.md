@@ -9787,6 +9787,7 @@ Turbo2, asked by the coordinator, after [the pilot](RESULTS.md#a-network-can-lea
 - **What I expect:** 922 finds it too. Shares of 2 to 5% on average, nearly all of it in one board in ten.
 - **Not part of this:** the app's pair. If it works, these lessons join Turbo4's in one careless half.
 - **Time:** six hours of training on three cores, then about an hour and a half of judging. `TRAIN_RATE` in [`src/pool.c`](src/pool.c).
+- **Read, 29 December, 09:01 UTC:** [mark 1 met by all three runs, mark 2 missed by 921](RESULTS.md#every-run-learns-to-open-holes-and-a-board-with-a-hole-is-worth-about-3-of-the-same-board-without-one).
 
 ## Can a network learn to open a hole? The pilot (fixed 28 December, 23:24 UTC, before any of its training)
 

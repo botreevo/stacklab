@@ -10232,6 +10232,39 @@ That's 1.1 errors, so by the rule fixed beforehand the retaught one is preferred
 
 Counts: [`retaught-or-candidate.csv`](results/tens/app-new/pairs/retaught-or-candidate.csv).
 
+#### Every run learns to open holes, and a board with a hole is worth about 3% of the same board without one
+
+**All three runs learned to open holes. A good board spoiled by a hole gives a perfect ten in about 0.05% of games, or 1 in 2,000, against 1.6% unspoiled. Nearly all of that sits in one board in four, and one of the three runs got worse on ordinary boards.** Turbo2, 29 December, read once at 09:01 UTC. [Plan and marks](PLAN.md#opening-holes-the-longer-run-fixed-29-december-0225-utc-before-any-of-its-training). Every board here comes from strong play. Each network plays alone, with no search.
+
+| Chance of a ten | today's pair | seed 921 | seed 922 | seed 923 | `ten-careless-1`, where all began |
+|---|---:|---:|---:|---:|---:|
+| **44,947 good boards spoiled by one landing,** 14 to 90 to come | 0.0003 ± .0002% | **0.053 ± .007%** | **0.051 ± .003%** | **0.025 ± .003%** | |
+| 16,000 good boards, not spoiled | 1.646 ± .064% | 1.295 ± .058% | 1.469 ± .078% | 1.437 ± .072% | 1.602 ± .058% |
+| 3,994 boards stepped back from a sure ending | 0 | 0.0022 ± .0010% | 0.0015 ± .0008% | 0.0026 ± .0011% | 0 |
+
+- **Mark 1, does it work every time? Met.** 921 and 922 make more than today's pair on the spoiled boards by 7.0 and 14.7 errors, where 3 were asked. 923 does by 9.6.
+- **Mark 2, do ordinary boards suffer? Not met by 921,** which is 0.31 ± .07 points behind `ten-careless-1` alone, 4.4 errors where 2 were allowed. 922 (0.13 ± .09) and 923 (0.17 ± .09) are within it, but both are behind too, by 1.5 and 1.9 errors. The last hour at a fifth of the rate didn't mend it: 921 and 922 were behind by as much in the pilot. So I was wrong to put it down to a high rate.
+
+**What a hole costs,** as the share of the unspoiled board's chance that is left:
+
+| Pieces to come | seed 921 | seed 922 | seed 923 |
+|---|---:|---:|---:|
+| 14 to 20 | 0.7% | 0.6% | 0.6% |
+| 21 to 40 | 2.1% | 3.0% | 1.1% |
+| 41 to 60 | 4.6% | 4.1% | 2.5% |
+| 61 to 91 | 5.7% | 4.1% | 2.0% |
+| All | 3.3% | 3.1% | 1.5% |
+
+These are lower limits, as a better player would make more. Early holes are the least bad, since there's time to mend them.
+
+- **The networks know which holes can be mended.** Of 921's and 922's tens, 42 and 47% come from the tenth of the boards each likes best, and 75 and 72% from the best quarter. The best hundredth is worth 0.5 to 0.6%, a third of an ordinary board. The worse half is worth under 0.01%.
+- **So "about 0%" is right for most boards with a hole, and wrong for a few.** One in a hundred deserves about half a percent.
+- **When they learned** (looked at afterwards, by what each claims on the spoiled boards): 921 after about 2 hours, 922 suddenly after nearly 4, having claimed nothing until then, and 923 within the first hour. 923 is the one that began from the boards 921 likes. So a guide makes it quick, but 923 ends at half of what the other two make, and nearly all its tens come from a quarter of the boards. One run can't say whether the guide did that.
+
+**What I'd do:** let a hunt go on after a hole and show about 0% for now. These networks aren't fit for the app as they are. If the app's careless half is trained again, these boards belong in its lessons, with ordinary late boards held in and the good boards checked. I wouldn't start a training for this alone.
+
+[All figures](results/tens/app-new/pairs/holes-opened-longer.csv) · [where the tens come from](results/tens/app-new/pairs/holes-opened-where.txt)
+
 #### A network can learn to open holes, but only one of two has so far
 
 **The pilot passes its mark by 3.1 errors where 3 were asked, and all of it is one seed's.** Seed 921 makes a ten from good boards spoiled by a hole 0.0173 ± .0048% of the time, about 20 times as often as today's pair. That's 1.1% of what the same boards are worth unspoiled. Seed 922 never made one, in 59,824 games. Turbo2, 29 December, read once at 02:12 UTC. [Plan and mark](PLAN.md#can-a-network-learn-to-open-a-hole-the-pilot-fixed-28-december-2324-utc-before-any-of-its-training).

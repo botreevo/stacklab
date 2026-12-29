@@ -9375,7 +9375,18 @@ Turbo4, asked by the coordinator. [Played-out lessons on filled outer columns](R
 - **Which start goes on,** by the kept-out fitting boards only: the one whose pairs come nearer the playouts on rivals, both seeds together, unless it's behind on the doubted boards by over two errors. Its seed with the better rivals takes the test.
 - **Added 23:56 UTC, before the lessons were finished or any fit: a fourth kind, *lost*.** Landings the pair gives 0.3% or more that [Turbo3's proof](#proving-that-a-board-cant-make-ten-fixed-28-december-2301-utc-after-trials-to-build-it-and-before-any-count-below) says can't make ten, with 10 to 29 to come, from every untidy and lucky fitting board and one in four strong ones. What they make is 0, with no playing on and no other network's word. On a sample the unrelated network gave most of them nearly as much as the pair does, so the doubted ones miss these. Same weight as the doubted, and counted with them on the kept-out boards.
 - **Added 23:52 UTC, asked by the coordinator, before the lessons were finished or any fit: a second start for the careless half,** [Turbo2's network taught by its own searches](RESULTS.md#the-careless-networks-lessons-make-17-more-tens-where-the-pairs-differ-so-one-of-the-two-goes-on), seed 912, two seeds like the others. That makes four kinds of pair, each start of one half with each of the other. The same rule picks among them: the kind nearest the playouts on rivals, both seeds together, unless it's behind the best kind on the doubted boards by over two errors, and then the next. If 912 isn't here when the fits start it's taught afterwards, and if that would hold up the test by over an hour it's left out.
-- **Added 29 December, 01:57 UTC, while the fits ran and before I'd seen any pair compared: a check on what each pair likes itself.** Turbo2 found that seed 912 calls 566 hopeless boards likely where today's pair calls 251. My doubted boards were picked by what today's pair and `ten-columns-1` like, so they can't show a fault that only 912 has. So each of the eight pairs is asked about the kept-out last eighth of the fitting games: of the landings it gives 0.3% or more, how many does Turbo3's proof say can't make ten? No playing on, and no other network's word. A kind of pair where that share is higher than today's pair's by over two errors, both seeds together, is out. If all four are out, the rule above picks among them and I say so.
+- **Added 29 December, 01:56 UTC, while the fits ran and before I'd seen any pair compared: a check on what each pair likes itself.** Turbo2 found that seed 912 calls 566 hopeless boards likely where today's pair calls 251. My doubted boards were picked by what today's pair and `ten-columns-1` like, so they can't show a fault that only 912 has. So each of the eight pairs is asked about the kept-out last eighth of the fitting games: of the landings it gives 0.3% or more, how many does Turbo3's proof say can't make ten? No playing on, and no other network's word. A kind of pair where that share is higher than today's pair's by over two errors, both seeds together, is out. If all four are out, the rule above picks among them and I say so.
+- **Chosen 29 December, 02:05 UTC, before any test: `ten-columns-1` and seed 912, both taught, seed 1.** On the kept-out boards, squared error ± one standard error, both seeds together:
+
+  | Starts of the two halves | Rivals | Closing | Doubted and lost | Liked landings proved lost |
+  |---|---|---|---|---|
+  | *today's pair, untaught* | 0.0140 | 0.107 | 0.162 | 0.186% |
+  | `ten-ending-4`, `ten-careless-1` | 0.0127 | 0.024 | 0.079 | 0.0014% |
+  | `ten-columns`, `ten-careless-1` | 0.0121 | 0.019 | 0.079 | 0.0012% |
+  | `ten-ending-4`, seed 912 | 0.0123 | 0.014 | 0.075 | 0.0013% |
+  | **`ten-columns`, seed 912** | **0.0120** | **0.012** | **0.075** | **0.0036%** |
+
+  No kind is out, and the first by rivals is also first on the doubted. Its lead on rivals over `ten-columns` with `ten-careless-1` is far inside the error, so that was close to a coin toss. Seed 912 untaught, beside `ten-ending-4`, has 0.242% proved lost against today's 0.186%, so this check does see its fault. The teaching used the same proof, so this last column says the lesson was learned, not that hopeless boards of other kinds are mended. All of it: [`pick.csv`](results/tens/app-new/pairs/mended/pick.csv), [`proved-lost.csv`](results/tens/app-new/pairs/mended/proved-lost.csv).
 
 **The marks, for one pair, read once on the test games,** against today's pair:
 
@@ -9660,7 +9671,23 @@ Turbo2, asked by the coordinator. Under the approved rule a level's push depends
 - **One mark, for the solver:** no hunt goes over its budget.
 - **What I expect:** the solver never goes over, and hunts that reach the end use nearly all of it up to +10 whoever plays, less at +20. Players who lose the ten early leave more unspent. The approved rule gives the loose player about 1.4 times the level's push and the slipping one about 0.8 times, as [seen before](RESULTS.md#why-one-weaker-player-gets-too-little-push-and-another-too-much-the-kind-of-mistake) with an older network.
 - **Seen so far:** 60 trial hunts from 610,000 a player at +10, to time them.
+- **Read, 29 December, 02:19 UTC:** [no hunt went over, and the approved rule went far over with the loose player](RESULTS.md#the-hunts-luck-solver-keeps-every-hunt-within-its-levels-budget-whoever-plays-the-approved-rule-gives-a-loose-player-far-more).
 - **Time:** about two core-hours, after the careless network's tests. [`tools/luckplayers.sh`](tools/luckplayers.sh), [`tools/luckplayers.py`](tools/luckplayers.py).
+
+## Opening holes, the longer run (fixed 29 December, 02:25 UTC, before any of its training)
+
+Turbo2, asked by the coordinator, after [the pilot](RESULTS.md#a-network-can-learn-to-open-holes-but-only-one-of-two-has-so-far) passed its mark on one seed's strength alone. Three questions: does it work every time? What are boards with a hole and 14 or more to come worth, as a share of the same boards without one? And does an ordinary board have to suffer for it?
+
+- **Three runs, a core each, 18 core-hours.** The pilot's 921 and 922 go on for five hours as they were. A new seed, 923, takes five hours from `ten-careless-1`, and three tenths of its boards with a hole are spoiled ones that seed 921 now likes best, the top tenth of each ten pieces to come. If a guide helps, 923 finds in five hours what 921 took nearly two to find and 922 hasn't found.
+- **Then an hour more each at a fifth of the rate,** as ordinary boards got worse in the pilot. I think that's the noise of a high rate, and this should show it.
+- **Judged on fresh boards and pieces:** each of the 16,000 held-back good boards spoiled three times more, about 45,000, 4 games each. The good boards themselves again with other pieces, 4 games. The boards stepped back, 10 games. Each run's last network alone, no search, and today's pair. `ten-careless-1` alone on the good ones.
+- **Marks:**
+  1. **It works every time** if 921 and 922 each make more than today's pair on the spoiled boards by over three errors. 923 by the same mark says whether a guide does too.
+  2. **Ordinary boards don't suffer** if a run isn't behind `ten-careless-1` alone by over two errors on the good ones.
+- **What a hole costs,** no mark: by 14 to 20, 21 to 40, 41 to 60 and 61 to 91 to come, what the runs that found it make of the spoiled boards, as a share of what today's pair makes of the good ones with one more to come. Beside that, how much of it sits in the few boards the network likes best. It's a lower limit, as a better player would make more.
+- **What I expect:** 922 finds it too. Shares of 2 to 5% on average, nearly all of it in one board in ten.
+- **Not part of this:** the app's pair. If it works, these lessons join Turbo4's in one careless half.
+- **Time:** six hours of training on three cores, then about an hour and a half of judging. `TRAIN_RATE` in [`src/pool.c`](src/pool.c).
 
 ## Can a network learn to open a hole? The pilot (fixed 28 December, 23:24 UTC, before any of its training)
 
@@ -9676,6 +9703,7 @@ Turbo2, asked by the coordinator. [Every player we have gives a hunt up at the f
 - **Ordinary boards** aren't judged in the pilot, only reported: 14,956 of those same good boards by each seed. A network for the app would have to pass every test of the pair's.
 - **Seen so far:** 1,500 trial games of today's pair from spoiled fitting boards: one ended with a chance. That's how the number of games was set. A training trial of 500 updates showed its speed.
 - **Added 28 December, 23:54 UTC, during training and before any judged game:** the reader and its judging script are written and tried on 150 fitting boards only ([`tools/tenopens.sh`](tools/tenopens.sh), [`tools/tenopens.py`](tools/tenopens.py)). The good boards are all 16,000 drawn, not 14,956 of them. The spoiled boards' worth is a share of what today's pair makes of good boards with one more piece to come, matched piece by piece.
+- **Read, 29 December, 02:12 UTC:** [passed by 3.1 errors, all of it seed 921's](RESULTS.md#a-network-can-learn-to-open-holes-but-only-one-of-two-has-so-far).
 - **What I expect:** the boards stepped back pass easily. For the spoiled ones, better than even odds to pass, at a few percent of the unspoiled boards' chance at most.
 - **Time:** four core-hours of training once the careless networks' test is done, one of games. `slips` and `opens` in [`src/tenrival.c`](src/tenrival.c), [`tools/tenopenstarts.py`](tools/tenopenstarts.py).
 
@@ -9874,6 +9902,18 @@ Turbo1, asked by the coordinator for Andrew. A level is its push, 0.0425 x level
 - **Time:** about 3 core-hours so far, 5 for this. The race to ten, matches and co-op come after, 40 in all.
 
 **Held 29 December, 01:40 UTC, at the coordinator's request.** The price of push here hardly depends on what's saved, so how hard a deal leans is still nearly fixed for each level, and set on one player's boards. A player whose pieces differ less would leave push unspent for ever. The games were played and meet the marks for the player they were made with, but the rule isn't done until the price settles to whoever plays.
+
+**The price settles now: fixed 29 December, 02:26 UTC, before any game of this check.** Everything above stands but the table. When it's solved, a Tetris a piece later now counts 0.99 as much, which is how far the endless network itself looks. What's saved is then worth less the more there is, as it takes longer to spend, so the price falls until spending meets income, whoever plays.
+
+- **Seen in trials** (+5 and -5, games of up to 10,000 pieces, the table made only from the app's player): the app's player, the strongest endless one, one that takes any landing on 1 move in 20 and one that's often a little careless all spend 94 to 100% of the budget. The held table's four spent 64 to 100%, and up to 826 pieces' worth was left at the end. The Tetrises are the same. Counting .98 or .995 instead changes little. Two others were tried: a price that goes as the root of what's saved, and worths counted by how much the game's own deals differ. Neither did better.
+- **Four players,** nothing refitted: *app* (the endless network, the app's search), *strongest* (`steady40-61-long`, 115,670 weights, the same search), *slips* (any landing at all on 1 move in 20, else *app*), *loose* (landings at odds e^(Tetrises made and forecast / 0.06), by the network at once). At -10, -5, +5, +10 and +20: 4 games of 10,000 pieces for the first two, 16 and 60 for the others, from 700,000. The rule until now at its own strengths beside it.
+- **Marks:**
+  1. No game is ever over its budget.
+  2. *App* spends at least 95% at every level, and the other three at +5, +10 and +20.
+  3. *App* spends at least 80% over the first 200 pieces at every level.
+  4. At the same push it's not behind the held table, nor the rule until now, in Tetrises, by two errors anywhere: 40 games of 2,500 from 100,000, as above.
+  5. More Tetrises at each higher level. No piece's odds move by over 0.02 in 0.01 of a level. Python gives the C's x's to six places.
+  6. Gone over again from its boards alone, a game of 100,000 pieces gives every worth, x and amount saved to the last bit.
 
 - [`src/tenscreen.c`](src/tenscreen.c), [`src/tenown.c`](src/tenown.c), [`src/tenscreenfit.c`](src/tenscreenfit.c).
 - *00:08 UTC, 29 December:* the fit is now in C, as the first one in Python would have taken 20 times the time allowed. To try it out I taught it on lots 0 to 2 and judged on lot 3, all lots to learn from: *plain* 8.0%, *everything* 10.7%, and 1.5% with the counts taken from other landings. So a second look alone teaches more than I expected. The marks stay. No lot from 4 up has been read.

@@ -9510,6 +9510,19 @@ A lesson's playout goes *H* pieces by the network alone, luck out, and ends in t
 
 **Read 28 December, 22:53 UTC: both pairs miss the mark, so it's closed for tens.** A learned 12.4 ± 0.5 and 12.6 ± 0.6%, B 9.4 ± 0.9 and 9.4 ± 1.0% (± one standard error), and B has the column's gaps at 83%. *My reading for "if A fails" above was wrong:* A failed the mark, but it learned where the first four lost ground, so the column's lessons were the reason.
 
+## Do the mended networks make the best perfect-ten player better? (fixed 29 December, 05:55 UTC, before any choice or game of theirs with search but 40 games each for the time)
+
+Turbo4, asked by the coordinator, target A. [The mended pair](RESULTS.md#with-late-boards-held-in-place-the-mended-pair-passes-every-mark-truer-chances-and-about-9-more-perfect-tens-without-search) was made for the app's chances and makes 0.854% with no search. `ten-candidate-1` with its search makes [1.38%](RESULTS.md#the-new-best-perfect-ten-player-searches-to-the-end-04-more-tens-in-about-the-same-time). Does *ending* (`ten-mended-ending`), *careless* (`ten-mended-careless`) or the pair of them do better in that search at equal time?
+
+- **The same for all:** `TABLE=10 LASTDEEP=1 BELIEVE=10 FLOOR=1e-6 SCRATCH=columns PRUNE=8,.85`, the pruner `ten-ending-4-by-chance-1`. The mended ones need `SHAPE=-DCLOCK=340`. That build plays 40 games of `ten-ending-4` as the ordinary one does, line for line.
+- **1. Time.** Average ms a move by turns, on 400 deals from 46,900,000 at the quick setting (`taught85`). A player over 3% slower than `ten-candidate-1` gets the widest of `taught85-n1` to `-n4` that's within 3%. The pair took about 1.5 times as long on 40 games. No score is read.
+- **2. Choices, for information.** The landing each picks with the best player's own setting, untrimmed, on [the 1,402 played-out boards](results/tens/lost/landings.csv.gz) of `ten-candidate-1`'s games. Landings not played there are played now in the same way, 1,600 times. *This can't decide:* its noise is about 0.2% a move, so about 15% of the tens in a game. It also favours `ten-candidate-1`, which plays the boards on.
+- **3. Quick games, which decide.** 20,000 fresh deals from 46,800,000, the same for all four, at equal time, luck out. The best of the three goes on if it's ahead of `ten-candidate-1` by one error or more. One error should be about 0.7% of the tens. Otherwise it's closed, with the range.
+- **4. The best player's setting, only for the one that goes on.** The 20,000 development deals from 50,000,000 against the best player's stored games there, its search trimmed to equal time by time alone. Over two errors ahead: I ask for fresh deals to confirm it. Otherwise closed. Taking the best of three flatters it a little, and those deals also helped choose the present best player.
+- **Not a mark:** anything about games by weakened players.
+- **Cost:** time 0.5 core-hours, choices 0.7, quick games 4.5, the last step 4 to 5. The cap is 12.
+- **What I expect:** all three behind. `ten-candidate-1` learned from the search itself, and these two learned to be right about boards that such a search mostly avoids. I'd give one of them getting past step 3 about 1 in 6.
+
 ## Where does the new best perfect-ten player still lose the most tens? (fixed 28 December, 15:11 UTC, before any board that counts; 80 were judged to try the program and size it)
 
 **Read on 28 December: [no stretch stands out, and a wider search isn't shown to help](RESULTS.md#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them).** The model's figure below broke on a few landings that were far worse than they looked. Those showed a blind spot for boards with a block in the right-hand column.

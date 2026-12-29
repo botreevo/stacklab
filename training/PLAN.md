@@ -9614,6 +9614,7 @@ Turbo4, asked by the coordinator, target A. On paper, no games. [Played-out less
    **Which of the two it is:** the one ahead on the quick deals, fixed before the fresh games are read. Its own figure is given beside the mean.
 - **Allowing for the choosing:** the length and the seed are picked on other deals, so the fresh ones owe nothing to it. The quick deals' own leads are flattered, and aren't added in. There are two looks at the fresh deals, but only the last can make a new best.
 - **Speed:** one machine for all, by turns for the time.
+- **Added 13:37 UTC, with nothing read on the fresh deals:** Turbo4 plays the far half of seed 1's games and Turbo2 all of seed 2's, once each machine has replayed stored games exactly. Times come from Turbo1's machine alone. **Seed 2 stops only if seed 1 is behind by one error or more** on the 40,000. That can only end in "no new best", so it flatters nothing.
 
 ## Can the app's pair learn its lessons faster too? (fixed 29 December, 11:36 UTC, before any of these fits)
 

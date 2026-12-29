@@ -9729,6 +9729,30 @@ The readings at 1,000 and 3,000 were added after the hour's was in, to see how f
 
 About 4 core-hours. [The figures](results/tens/teach/both-lessons.csv).
 
+#### The same played-out lessons teach twice as much with looser pulls and more steps: 26% nearer, from 12%
+
+29 December, Turbo4. **`ten-candidate-1`'s ordinary choices come 26% nearer the playouts, where [yesterday's fit](#played-out-lessons-teach-the-best-perfect-ten-network-a-little-under-our-mark-for-games-but-they-mend-its-blind-spot) of the very same 671,066 positions got 12%. More positions weren't what was missing.** This is on paper. Turbo1 plays the games, and whether it makes a better player is settled on fresh deals. [The plan and marks](PLAN.md#do-more-played-out-lessons-keep-paying-fixed-29-december-0713-utc-before-any-of-these-fits).
+
+| Weight of the lessons' gaps | Rate | Times through | Nearer the playouts | Without 56 wild boards |
+|---:|---:|---:|---:|---:|
+| 20 (yesterday) | .0004 | 1 | 12.4, 12.6% | 11.6% |
+| 20 | .0004 | 2 | 14.8% | 13.8% |
+| 200 | .0004 | 1 | 18.0% | 16.8% |
+| 200 | .0008 | 1 | 19.3, 19.7% | 18.4, 18.7% |
+| 200 | .0004 | 2 | 21.3, 21.2% | 19.9, 20.1% |
+| **200** | .0008 | **4** | **26.6, 26.2%** | **25.0, 24.7%** |
+
+Two figures are two seeds. One standard error is about 1.1 to 1.5 points, but between two fits, board by board, about .3 to .6 without the wild boards.
+
+- **Positions hardly matter at equal steps:** a quarter of them learned 12.2 and 12.0%, a half 12.6 and 12.3%, all 12.4%. A quarter gone through four times does learn some of its own boards by heart (28.7% on them, where the other seed's quarter learned 12.9%).
+- **What held it back was the fit itself.** Beside the lessons it holds every board near its old value, and at a weight of 20 those pulls were too strong.
+- **No sign of learning the noise yet:** the four passes were still gaining a little at the end. They got there by a rough road: at the high rate the first seed stood at 7.7% after a third of the way.
+- **600 and 2,000 are about a point better than 200** once through, 0.6 ± 0.3 and 1.0 ± 0.5 (95%, without the wild boards), on both halves of the kept-out boards.
+- **The wild boards:** on a few, the playouts' own luck correction ran away, up to -68 times the board's mean, and their two halves contradict each other. 56 of 48,313 made the errors two to three times as wide. They're picked by the playouts' noise alone, not by any network. The size of "nearer" shifts by a point or two with where that line is drawn, the order never does.
+- **The best of many is flattered** by a point or so, as about 20 fits were read on these boards. After 11:06 UTC settings were chosen on one half; on the other, the four-times fits learned 26.3 and 25.4%.
+
+About 18 core-hours. [Every fit](results/tens/teach/faster.csv), [every reading on the way](results/tens/teach/faster-steps.csv). Code: [`fitted/tenleaffit.c`](fitted/tenleaffit.c), [`tools/tenlearned.py`](tools/tenlearned.py) (`WILD=.05`). The networks are in the shared store: `turbo4/ten-candidate-1-lessons-gap200-*.bin`.
+
 #### Played-out lessons teach the best perfect-ten network a little, under our mark for games, but they mend its blind spot
 
 28 December, Turbo4. **Lessons from played-out boards brought `ten-candidate-1`'s ordinary choices 12% nearer the playouts. The mark was 13.3%, so no games were played, and more tens aren't shown. A few lessons on filled outer columns do mend its [blind spot](#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them) there, and the choices still get 9% nearer.** [The plan and its marks](PLAN.md#can-ten-candidate-1-learn-better-values-from-played-out-results-on-paper-first-fixed-28-december-1834-utc-before-any-of-these-sums).

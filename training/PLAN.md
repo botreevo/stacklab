@@ -9589,6 +9589,10 @@ Turbo4, asked by the coordinator, target A. On paper, no games. [Played-out less
 - **On the choosing half both are over two errors ahead, but only by about a point,** and the other half doesn't bear it out.
 - **One board makes the quoted half so wide:** 0.9 and 1.4 points of loss come from a single one, which 200 costs next to nothing once through and 0.2 twice through in seed 1. On most boards the looser fits are a little nearer, and on a rare one far off. That's what pulling too little would look like, so I wouldn't go on with them: twice the steps bring over 3 points at 200.
 
+**Four times through, read 14:21 UTC: 26.6 and 26.2% learned,** and 26.3 and 25.4% on lots 58 and 59. That's 5.3 ± 1.3 and 5.1 ± 1.2 points more than the same seed twice through. No pass ended over two errors worse than the one before. Both go to Turbo1.
+
+**A correction, 14:22 UTC, to what I made of 600 and 2,000 above.** The "rare board they get far wrong" is one whose own playouts contradict each other, not a fault of theirs. Without the 56 boards of 48,313 whose playouts ran wild, picked by their noise alone, both are ahead of 200 on both halves: 0.6 ± 0.3 and 1.0 ± 0.5 points in all (95%). That's still small beside what more steps bring. [Results](RESULTS.md#the-same-played-out-lessons-teach-twice-as-much-with-looser-pulls-and-more-steps-26-nearer-from-12).
+
 **The games, by Turbo1 for the coordinator, marks agreed with Turbo4 (fixed 10:16 UTC, before any game that counts).** Do the faster lessons make a better player, or do boards outside the lessons drift?
 
 - **Setting:** `taught85` with `TABLE=10 LASTDEEP=1 BELIEVE=10 FLOOR=1e-6 PRUNE=8,.85`, as in the quick games of the mended networks. A network over 3% slower than `ten-candidate-1`, by turns on 46,900,000 to 46,900,399, gets the widest of `taught85-n1` to `-n4` within 3%.

@@ -10776,7 +10776,7 @@ Same deals for both, 75,000,000 on, each led by its own favourite landings witho
 - **I don't know why.** The mended pair is truer about single boards and makes more tens by itself, without luck. Under strong luck another thing counts: how far apart it puts the seven pieces, deal after deal.
 - **Strengths** are 6% over the present pair's at +1, 5% at +5, 3% at +10 and 2% at +20. There are none below 0.
 - **The pair is asked as `r:FIRST+r:SECOND`,** which gives the same chances as two other programs to within 4 parts in a million.
-- **Only the approved rule.** Whether the budget rule loses tens with this pair as well isn't measured here.
+- **Under the budget rule there's no such drop:** [96.6 against 96.9% at +10 and 99.9 against 99.8% at +20](#the-hunters-new-pair-needs-no-new-luck-table) for the mended pair and the present one, by Turbo3, 2,000 hunts each. So the 3 points belong to the approved rule. With so few hunts lost there, a loss in the same proportion as here, about half a point at +10, would be too small to see.
 
 [For the app](app-luck/ten-mended/README.md), [strengths and first piece](app-luck/ten-mended/strengths.csv), [how they were fitted](results/luck/strengths/ten-mended/hunts.csv), [every level](results/luck/strengths/ten-mended/levels.csv), [the tens compared](results/luck/strengths/ten-mended/tens.csv).
 

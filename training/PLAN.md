@@ -10075,6 +10075,7 @@ Turbo1, asked by the coordinator. [The mended pair](RESULTS.md#with-late-boards-
 - **How:** [`tools/luckfit.sh`](tools/luckfit.sh) as for the present pair, above level 0 only (`DOWN=`): 16 strengths, 3,000 hunts each from 750,000, the same curve, then fresh hunts from 760,000, 4,000 at +5, +7 and +12 and 1,000 at the others. The player is `ten-ending-4` with 1.5 ms of search, as before, so only the pair has changed.
 - **Mark:** push within 3% of 0.0425 x level, or two errors, at every level from +1 to +20. Tens are reported beside the present pair's on the same hunts and decide nothing.
 - **Checked first:** the pair as `r:FIRST+r:SECOND` gives the same chances in the hunts' own dealer, in `tensays` and in `tenrival says`, a program of its own: within 0.000004 of each other as a share, on 800 played boards and 754 deals.
+- **Read 29 December, 06:18 UTC: every level passes,** all within 1.5%. Tens from +8 up came out lower than the present pair's on the same hunts by 1 to 4 points in most levels, so I play 4,000 more for each pair at +10, +12 and +20, from 764,000, fixed 06:18 UTC before any of them. Tens still decide nothing about the strengths.
 
 ## Luck on rough boards in the race and co-op: without the limit at an empty board (fixed 29 December, 06:16 UTC, after a look at the forecast, before any of these games)
 

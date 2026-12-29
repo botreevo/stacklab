@@ -9753,6 +9753,8 @@ Asked by the coordinator. The best player, `ten-candidate-1` with `deep80-12-85-
 - **A weakness:** half the noise is shared with the reading above, which is known and over zero. So the two readings aren't independent.
 - **Read once,** at the end, luck taken out. **+0.5% or more with the interval over zero: route 1 goes on. Otherwise it's closed.**
 
+**Read 29 December, 20:58 UTC: [+0.98 ± 0.94%](RESULTS.md#nineteen-times-the-search-over-the-last-25-pieces-gives-about-1-more-perfect-tens-just-over-the-mark). It passes, just.** The error is nearly twice what I expected. The coordinator had said before the reading (18:39 and 18:45 UTC) that if it passed, route 2 comes before route 1, as route 1 can't pay for that much time.
+
 #### Four times the search over the other stretches (written 29 December, 20:45 UTC, before any score is read; not started, the coordinator sees the cost first)
 
 The last 25 pieces gave +0.29 ± 0.27%. Is there more to find earlier?

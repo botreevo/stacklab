@@ -9765,6 +9765,23 @@ About 4 core-hours. [The figures](results/tens/teach/both-lessons.csv).
 
 Under 1 core-hour. [Every network](results/tens/teach/left-ranks.csv). Code: [`tools/tenrank.py`](tools/tenrank.py).
 
+#### Nineteen times the search over the last 25 pieces gives about 1% more perfect tens, just over the mark
+
+29 December, Turbo4. **With 19 times the time over the last 25 pieces the best player makes 0.98 ± 0.94% more perfect tens (95%, a share of its tens).** [The mark](PLAN.md#sixteen-times-fixed-29-december-1842-utc-before-any-score-of-it-is-read) was +0.5% with the interval over zero, so it passes, by a hair: the interval starts at +0.04%.
+
+| Over the last 25 pieces, the same 4,000 games | Seconds a game | More perfect tens, luck out | Luck left in |
+|---|---:|---:|---:|
+| today's search | 0.41 | | |
+| 3.7 times its time | 1.53 | +0.16 ± 0.37% ([+0.29 ± 0.27%](#nearly-four-times-the-search-over-the-last-25-pieces-gives-only-03-more-perfect-tens) on all 8,000) | +0.51 ± 0.89% |
+| 19 times its time | 7.89 | **+0.98 ± 0.94%** | +1.83 ± 2.06% |
+
+- **There's probably something left in that stretch, but it's anywhere from nothing to 2%.** I expected ± 0.5% and got nearly twice that.
+- **It isn't a player to use:** 7.9 s a game there against 0.4. It was meant to take 15 to 16 times the time and took 19. Practice games ran beside it, which may be part of that.
+- **It isn't a ceiling for better values.** Until 12 pieces to come about 99% of what this search ends on is still the network's own estimate, counted on 8 practice games. The exact table only knows boards with one Tetris to make.
+- **Not independent of the reading below:** half its games are these.
+
+[Every game](results/tens/last/nineteen-times.csv.gz).
+
 #### Nearly four times the search over the last 25 pieces gives only 0.3% more perfect tens
 
 29 December, Turbo4. **With 3.7 times the time over the last 25 pieces, the best player makes 0.29 ± 0.27% more perfect tens (95%).** That's a share of its tens, not points: at 1.38% it would be about 1.384%. The mark was 0.5%, so it isn't reached, and by [the plan](PLAN.md#four-times-the-search-over-the-last-25-pieces-fixed-29-december-1722-utc-before-any-score-is-read) 16 times the time is next.

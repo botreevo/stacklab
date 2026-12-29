@@ -103,7 +103,8 @@ static void measure(void){
 #else
   Board b=m.b[g],a;b.horizon=1;Base base;Cache c;ready(&b,&s.target,&slow,&base,&c);
 #if LUCKY
-  double odds[7],left=luckOdds(&b,odds);int piece=luckDeal(odds);
+  if(!g)ask(m.b,Streams,0,Games,Games);
+  double odds[7],left=luckOdds(&b,asked[Streams+g],odds);int piece=luckDeal(odds);
   Pair x=seek(&b,piece,&base,&a);a.saved=left;watch(Streams+g,&b,a.score>b.score,a.finished,0);
 #else
   Pair x=seek(&b,nextLongPiece(m.rng+g),&base,&a);

@@ -1,0 +1,5 @@
+network,deals,ms_a_move,ten_candidate_1_ms,ratio,se
+twice through seed 1,1600,2.516,2.488,1.011,0.037
+twice through seed 2,1600,2.561,2.488,1.029,0.049
+four times through seed 1,1600,2.469,2.488,0.992,0.042
+four times through seed 2,1600,2.488,2.488,1.000,0.045

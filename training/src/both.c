@@ -359,7 +359,8 @@ static void collectBoth(void){
   if(b.budget){modOdds(&b,odds);for(int p=0;p<7;p++)odds[p]*=7;}
 #endif
 #if LUCKY
-  luckLeft=luckOdds(&b,odds);int dealt=luckDeal(odds);for(int p=0;p<7;p++)odds[p]*=7;
+  if(i%Streams==0)ask(live,0,j,N-i<Streams?N-i:Streams,Streams);
+  luckLeft=luckOdds(&b,asked[j],odds);int dealt=luckDeal(odds);for(int p=0;p<7;p++)odds[p]*=7;
 #endif
   for(int p=0;p<7;p++){
 #if THREADS>1

@@ -9590,6 +9590,44 @@ Turbo4, asked by the coordinator, target A. On paper, no games. [Played-out less
 
 **The one-pass network read 29 December, 10:33 UTC, once: not drifted, and ahead.** It makes 1.325 ± 0.008% tens against 1.299 ± 0.008%, +0.026 ± 0.011 points with the luck out, so 2.4 errors (± is one). That's 2.0 ± 0.8% more tens. A move takes 0.93 ± 0.02 of the time, and it calls the empty board 0.965% where `ten-candidate-1` says 0.931%, so nothing was scaled. By the marks it isn't a new best player: these deals had been read before, and one seed made it. [The figures](results/tens/lost/faster-lessons/games.csv).
 
+**The longer fit read 29 December, 11:21 UTC, once: over two errors ahead, so I ask for fresh deals.** Turbo4's better one, 200 twice through, seed 1 (21.3% learned), makes 1.329 ± 0.009% tens, +0.030 ± 0.011 points on `ten-candidate-1` with the luck out: 2.75 errors, 2.3 ± 0.9% more tens. A move takes 0.98 ± 0.06 of the time. It's level with the one-pass network, +0.005 ± 0.008. The two aren't separate evidence: they're one seed on the same deals.
+
+**The fresh match at the best player's own setting (fixed 29 December, 11:24 UTC, before any game there; the coordinator gave the deals and up to 28 core-hours).** All play `deep80-12-85-t80-last` with `TABLE=10 LASTDEEP=1 BELIEVE=10 FLOOR=1e-6 PRUNE=8,.85`, on the same 40,000 deals from 100,000,000.
+
+1. **`ten-candidate-1`,** kept unread until something is there to set beside it.
+2. **Twice through, seed 1.** Read once when both are there: does the gain survive the full search? *It does* if over two errors ahead. This alone makes no new best player, and it changes nothing below.
+3. **Which length goes on** is settled on the quick deals only: twice through or four times, by the mean of its two seeds there, after the drift check. If they're within one error of each other, twice through, since half of it is then played already. Both seeds of that length are played, however each did.
+4. **A new best player:** the two seeds' mean over two errors ahead of `ten-candidate-1` on the 40,000, luck out by `tensturdy.py`, game by game, and neither over 3% slower a move by turns on 46,900,000 on. A slower one gets a narrower `t70` or `t60`, by time alone and before its games.
+   **Which of the two it is:** the one ahead on the quick deals, fixed before the fresh games are read. Its own figure is given beside the mean.
+- **Allowing for the choosing:** the length and the seed are picked on other deals, so the fresh ones owe nothing to it. The quick deals' own leads are flattered, and aren't added in. There are two looks at the fresh deals, but only the last can make a new best.
+- **Speed:** one machine for all, by turns for the time.
+
+## Can the app's pair learn its lessons faster too? (fixed 29 December, 11:36 UTC, before any of these fits)
+
+Turbo2, asked by the coordinator. Turbo4 [found today](#can-the-same-lessons-be-learned-faster-fixed-29-december-0850-utc-before-any-of-these-fits-not-in-the-coordinators-brief-but-inside-its-12-core-hours) that `ten-candidate-1` learns played-out lessons faster when the gaps between landings weigh 200 and not 20. [The mended pair](RESULTS.md#with-late-boards-held-in-place-the-mended-pair-passes-every-mark-truer-chances-and-about-9-more-perfect-tens-without-search) was taught with 20. It learned 8.5 and 8.6% of what the playouts would correct between good landings. Another change of pair is only worth it if it's **clearly better** than the mended one. No games by weakened players are played, and none decide.
+
+**1. Trial, on lessons and games already used.** Same starts, same lessons, seed 1.
+
+- **First the mended fit again,** which should give the same 8.5 and 8.6%.
+- **Three settings:** *a*, gaps 200, late boards held at 10, closed and doubted boards at .002, so that everything but the two loose pulls stays as strong as it was. *b*, the same for twice the steps. *c*, gaps 600, late boards at 30, the others at .00067.
+- **Looked at in this order,** beside the mended pair, with curves fitted to each pair on the same fitting games: the last 20 pieces on strong and lucky fitting games, then the share learned on the kept-back lessons, then tens with no search on the 40,000 deals from 84,100,000, which have been read before.
+- **It goes on** with the setting that makes most tens, if it makes 5% more than the mended pair with the luck out, by over two errors, and the last 20 aren't behind by over two errors on either kind. **Otherwise it stops there.** The mended pair made about 9% more than the pair before it, and early search already brings more than that, so less than 5% isn't worth another change.
+- **Then seed 2** of that setting. The two seeds aren't chosen between: seed 1 is the pair tested, and seed 2 has to show that it isn't one lucky fit.
+
+**2. The test, on fresh games, read once.** Turbo4's six marks against the mended pair, set higher where "clearly better" asks it. All must pass:
+
+1. *Tens with no search,* 40,000 fresh deals, luck out: 5% more or better, over two errors ahead, and seed 2 over two errors ahead as well.
+2. *Tens with the early search from 85,* 40,000 fresh hunts, luck out: 3% more or better and over two errors ahead.
+3. *Hopeless boards called likely:* no more than the mended pair by over two errors, strong and lucky games.
+4. *Closing the last open outer column:* no more than 2 overrated landings in the strong games, where the mended pair has none.
+5. *Wrong calls* on the 986 strong judged boards: not behind by over two errors.
+6. *Shown chances,* at once and with early search, on strong and on lucky games: not behind by over two errors, over all and in the last 20 by themselves.
+
+**Beside the marks:** the late boards [the mended pair underrates](RESULTS.md#the-mended-pair-underrates-some-late-boards-by-about-a-quarter-but-the-pair-before-it-is-much-further-off-the-other-way-round), and tens at +10 under the approved luck rule, where it makes 3 points fewer than the pair before it.
+
+- **Cost:** about 3 core-hours for the trial and 10 for the test. The limit is 20.
+- **What I expect:** 14 to 18% learned and a few per cent more tens with no search. I'd give it 1 in 4 to pass the 5%, and less to pass everything.
+
 ## Do the mended networks make the best perfect-ten player better? (fixed 29 December, 05:48 UTC, before any choice or game of theirs with search but 40 games each for the time)
 
 **Read 29 December, 07:08 UTC, once: [closed](RESULTS.md#the-mended-networks-dont-make-the-best-perfect-ten-player-better-each-half-is-level-with-it-and-the-pair-is-4-behind).** The halves are level with `ten-candidate-1`, +0.001 ± 0.027 and +0.001 ± 0.028 points, and the pair is behind, -0.049 ± 0.028 (95%).
@@ -9821,6 +9859,7 @@ Turbo2, for Andrew by way of the coordinator. Co-op stops at ten today, as its n
    - **The odds don't jump as the goal nears.** With each count from 10 to 1 to go, the mean push of a deal is between half and twice the level's share. And on the same board with the same savings, one Tetris fewer to go changes the seven x by less than a quarter of their usual size on average, at each count from 1 to 30.
 - **Then a folder** with a README and exact examples. Nothing goes into the app without Andrew's yes.
 - **What I expect:** the race network best at 15 and this one at 50 and 100, with 25 close. The forecast is hardest with one or two to go, where one number for all counts can't be right.
+- **Read, 29 December, 11:30 UTC:** [all marks met but one, the odds at the last Tetris](RESULTS.md#co-op-to-a-hundred-tetrises-ready-to-port-and-nearly-every-strong-game-finishes). By the rule in 3 the race network wins at 15, 25 and 50 and the price of 150 at 100. I advise this network all the same, and say why there.
 - **Time:** two and a half hours. [`src/coopfar.c`](src/coopfar.c). It repeats `anyrace.c`'s games exactly, and 23 of 25 of `races.c`'s with the race network, the others parting at a near tie.
 
 ## Opening holes, the longer run (fixed 29 December, 02:25 UTC, before any of its training)
@@ -10277,3 +10316,4 @@ Turbo3, asked by the coordinator, target A. Learning from the search in self-pla
 - **What it can't say:** the kept-out boards have been read for about 20 networks, and they're ordinary boards from good games.
 - **I expect** most of it to be lost: self-play pulls every value towards what its own search says, and the search from these values sees only a few pieces ahead.
 - **Time:** about 3 hours on four cores with the ending.
+- **Read 29 December, 11:31 UTC, after one hour: it stops.** 1.0 and 1.5 points are kept, where 6 were needed. [The result](RESULTS.md#the-two-kinds-of-lesson-dont-add-up-self-play-undoes-the-played-out-ones-within-the-hour).

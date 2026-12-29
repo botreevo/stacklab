@@ -10523,6 +10523,31 @@ Each new pair changes one of the app's two networks. The first four put a newer 
 
 [Hopeless boards](results/tens/app-new/pairs/fooled-careless-912.csv), [closed columns](results/tens/app-new/pairs/closed-column-careless-912.csv), [shown and true](results/tens/app-new/pairs/careless-912-shown/).
 
+#### Played-out lessons with ten times the weight on the gaps teach the app's pair more, but give only 3% more tens, so the mended pair stays
+
+Turbo2, 29 December, read once at 12:36 UTC by [a mark fixed beforehand](PLAN.md#can-the-apps-pair-learn-its-lessons-faster-too-fixed-29-december-1136-utc-before-any-of-these-fits). **The best of three new pairs makes 3.3 ± 1.8% more perfect tens with no search than [the mended pair](#with-late-boards-held-in-place-the-mended-pair-passes-every-mark-truer-chances-and-about-9-more-perfect-tens-without-search). The mark was 5%, so it stopped there and no fresh games were played.** The networks started from the same place and had the same lessons as the mended pair's. Only the weights changed.
+
+| | Mended pair | *a*: gaps 200 | *b*: 200, twice the steps | *c*: gaps 600 |
+|---|---:|---:|---:|---:|
+| Learned of what the playouts would correct between good landings, first half / second half | 8.5 / 8.6% | 11.5 / 11.8% | 12.8 / 12.9% | 11.8 / 12.1% |
+| The same for boards that are probably hopeless | 78 / 25% | 51 / 17% | 55 / 18% | 35 / 11% |
+| Perfect tens with no search, luck out | 0.848% | 0.876% | 0.869% | 0.875% |
+| More than the mended pair | | **+3.3 ± 1.8%** | +2.5 ± 1.9% | +3.2 ± 1.9% |
+| Chances shown, how much truer, strong games | | +0.010 ± 0.002 | +0.011 ± 0.004 | +0.012 ± 0.004 |
+| the same, only the last 20 pieces | | +0.069 ± 0.014 | +0.067 ± 0.014 | +0.081 ± 0.018 |
+
+± is 95%. The tens are on 40,000 deals that had been read before, the same for all four. The chances are on the games the curves were fitted to. One seed each.
+
+- **3.3% is a little flattered,** as it's the best of three.
+- **It learns less from the heavier weight than `ten-candidate-1` did.** That went from 12% to 21%, this from 8.5% to at most 13%.
+- **The gain has a price.** The new pairs learn less about hopeless boards, which is what the mended pair was made for. I didn't count hopeless boards called likely, as the trial stopped before that.
+- **The late boards the mended pair underrates get better, but aren't cured.** On [the 300 late boards](#the-mended-pair-underrates-some-late-boards-by-about-a-quarter-but-the-pair-before-it-is-much-further-off-the-other-way-round) where the pair before it says more, what was made over what's shown at once is 1.40 for the mended pair, and 1.22, 1.24 and 1.18 for the new ones (each ± 0.04 to 0.05). Plain boards stay right, within 1%. Those boards were picked for the mended pair being far off, so any other pair would look somewhat better on them.
+- **Tens at +10 under the approved luck rule weren't tried,** as the trial stopped first.
+- **The mended fit repeats:** the same lessons and weights gave its figures again.
+- **About 4 core-hours** of the 20 allowed.
+
+[Learned](results/tens/app-new/pairs/heavier-gaps/learned.csv), [tens](results/tens/app-new/pairs/heavier-gaps/tens.csv), [late boards](results/tens/app-new/pairs/heavier-gaps/late-boards.csv). The networks and curves are in the shared store as `turbo2/pair-heavier-gaps.tgz`.
+
 #### With late boards held in place, the mended pair passes every mark: truer chances and about 9% more perfect tens without search
 
 Turbo4, 29 December, read once at 05:37 UTC by [marks fixed beforehand](PLAN.md#a-second-try-on-the-last-20-pieces-only-fixed-29-december-0314-utc-before-its-fit-the-coordinator-allowed-it-up-to-the-14-core-hours-left). The same lessons as [the first try](#played-out-lessons-mend-the-apps-pair-on-hopeless-boards-and-closed-columns-but-it-forgets-the-last-20-pieces), and 48,000 ordinary late boards held where the networks had them. **It passes all six marks, on fresh games for all but the wrong calls. It isn't in the app: that's Andrew's to decide, and the hunt's luck has to be checked with it first.** It's the same size as today's pair.

@@ -9641,6 +9641,8 @@ Turbo2, asked by the coordinator. Turbo4 [found today](#can-the-same-lessons-be-
 - **Cost:** about 3 core-hours for the trial and 10 for the test. The limit is 20.
 - **What I expect:** 14 to 18% learned and a few per cent more tens with no search. I'd give it 1 in 4 to pass the 5%, and less to pass everything.
 
+**Trial read 29 December, 12:36 UTC, once: [it stops](RESULTS.md#played-out-lessons-with-ten-times-the-weight-on-the-gaps-teach-the-apps-pair-more-but-give-only-3-more-tens-so-the-mended-pair-stays).** The best setting, *a*, makes 3.3 ± 1.8% more tens than the mended pair (95%), under the 5%. No seed 2, no fresh games. About 4 core-hours.
+
 ## Do the mended networks make the best perfect-ten player better? (fixed 29 December, 05:48 UTC, before any choice or game of theirs with search but 40 games each for the time)
 
 **Read 29 December, 07:08 UTC, once: [closed](RESULTS.md#the-mended-networks-dont-make-the-best-perfect-ten-player-better-each-half-is-level-with-it-and-the-pair-is-4-behind).** The halves are level with `ten-candidate-1`, +0.001 ± 0.027 and +0.001 ± 0.028 points, and the pair is behind, -0.049 ± 0.028 (95%).

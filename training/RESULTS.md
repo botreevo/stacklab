@@ -9892,7 +9892,7 @@ Mean pieces to the goal with luck above 0, the strongest player, 800 games of co
 | Race to ten | +5 | 113.4 | 115.4 | 2.0 ± 0.6 |
 | | +20 | 101.3 | 102.7 | 1.3 ± 0.1 |
 
-- **The mark missed:** averaged over the levels above 0 it's behind by over two errors in five of the six pairs of game and player, and by over three errors in ten single cells. Below 0 nothing is clear either way. The app's player shows the same.
+- **The mark missed:** averaged over the levels above 0 it's behind by over two errors in five of the six pairs of game and player, and by over three errors in 11 single cells. Below 0 nothing is clear either way. The app's player shows the same.
 - **The other marks:** no game over its budget, all 743,922 deals gone over again the same to the last bit, and 0.05% of deals exactly even. The jumps by level weren't checked, as the rule had already lost.
 - **Why, probably:** the network likes the better side because it reads it right. The average mixes in the side it reads worse. That wasn't checked by itself.
 

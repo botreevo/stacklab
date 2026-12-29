@@ -213,7 +213,33 @@ What's worth keeping for next time:
 - **A race to ten: 3.0 ± 0.5 pieces, 2%,** behind the network trained for it, though that one is half the size. The end is so near there that the Tetrises to go matter by themselves. A network for ten of the larger size might be further ahead; there isn't one.
 - **Endless play: nothing.** It lives at least as long as our best at every rate tested from 20 to 64% ([Turbo3's test](#one-network-for-every-rate-from-15-to-64-with-more-low-rate-games-it-passes-everywhere)).
 - **So "Tetrises to go" is mostly the same dial as the Tetris rate.** A longer race is a dearer top-out. Only within about the last ten Tetrises is it a dial of its own.
-- **Limits:** one network, one training seed. Races over 100 are only on paper. The price each of the two larger networks is told was picked from two on 400 other races. No network of the app's size has been trained for every rate, so what size costs there isn't known.
+- **Limits:** one network, one training seed. Races over 100 are only on paper. The price each of the two larger networks is told was picked from two on 400 other races. [One of the app's size](#at-the-apps-size-one-network-for-every-rate-matches-the-ones-for-long-play-and-loses-the-two-short-jobs) came later.
+
+### At the app's size, one network for every rate matches the ones for long play, and loses the two short jobs
+
+**No: a network of 51,898 weights told only the price of a top-out can't do the app's three jobs without a loss.** It's at least as good as the endless network, and level with or ahead of the 10,000-piece player, but 3.3% slower in a race to ten Tetrises and wins only 44% of matches against the app's AI. 28 December, all with the app's search (the best three landings, one piece ahead), 95% ranges. **One network from one seed:** nothing here says how often the recipe does this.
+
+| Job | This network | The one it would replace | Difference |
+|---|---:|---:|---:|
+| **In the app** | | | |
+| Endless at 40%: Tetrises a life | 14.6M | 12.4M, `steady-value` | **1.18 times (1.02 to 1.36)** |
+| Race to 10: pieces | 150.5 | 146.0, `swift-value` | **4.8 ± 1.0 slower, 3.3%** |
+| Matches by the app's rule | wins 44.5 ± 2.2% | `record-value` told 100 pieces | **5.5 points under level** |
+| **Not in the app: the 10,000-piece player** | | | |
+| Endless at 60%: Tetrises a life | 544,000 | 287,000 | **1.89 times (1.68 to 2.14)** |
+| Tetrises in 10,000 pieces | 649.1 | 651.0 | -0.3 ± 1.5% |
+| Race to 30: pieces | 439.2 | 439.0 | +1.2 ± 3.5 |
+| Race to 100: pieces | 1,471.7 | 1,479.4 | -5.9 ± 8.6 |
+
+- **Why the short jobs:** the end of a race to ten, and a match of about 60 pieces, are close enough that what's left to play matters by itself, and this network is never told that. [The large one](#one-network-told-only-the-price-of-a-top-out-covers-races-and-endless-play) lost 2% to ten as well. I haven't tested the reason.
+- **Matches:** told 30 Tetrises a top-out, the least it was trained for, it won 44.0 ± 2.2%. Told 30 but charged 6.9, what 100 pieces are worth, 44.5%. After 100 pieces it's 0.13 to 0.14 ± 0.06 of a Tetris behind.
+- **It tops out more often than the 10,000-piece player** where they're level: 4.0% of the 10,000-piece games against 1.75%, 1.6% of races to 100 against 0.75%. The scores have that in them.
+- **At 60% its rate was 59.9 against 60.2%,** which favours its life a little. At 40% it was 40.37 against 40.40%.
+- **The rates between hold up.** With search the rate falls smoothly as the price rises, from 70% at 30 Tetrises to 34% at 5 million and 17% at 20 million. Without search it lives 3.1M Tetrises at 20%, 2.0M at 30%, about 1.1M at 40% and 0.45M at 50%, two or four seeds each. **It falls apart only at its last price:** told 100 million it made no Tetrises at all.
+- **Not done, as there's no case for the app:** its third output (the Tetrises to come in 100 pieces, which `steady-value` has and this network would have to be taught), its size in 16 bits and the app's grade limits. It has the same shape as the app's networks, so its file should be about their size.
+- **Cost:** about 35 core-hours, 5 of them lost to replays that never got back to a safe board.
+
+[The plan and its marks](PLAN.md#one-network-for-every-rate-at-the-apps-size-written-28-december-1349-utc-before-any-of-its-training) · [everything measured](results/races/every-small) · the network: [`tetris-s16-24-16-64-every-rate.bin`](models/tetris-s16-24-16-64-every-rate.bin), told a price from 30 to 100 million Tetrises.
 
 ## The 10,000-piece player loses to the app's AI in its matches
 

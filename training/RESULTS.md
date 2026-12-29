@@ -126,6 +126,53 @@ The late deaths cost the student about 19 points a race and may be gambles worth
 - Each uses a pruner made for [its well side](#pruning-the-searchs-replies): today's for the left (4.9% of best replies lost), the 5x network's for the right (4.8%). The search tables are the confirmed player's. [Every race](results/averaged-search-races.csv).
 - **The best player's borrowed pruner is nearly as good as its own.** On 60,000 held-out boards of its own games, at 80%, the borrowed one loses 4.9% of best replies and keeps 1.87. Its own, fitted by the same recipe, loses 4.6% and keeps 1.80. Twice the labels and fitting time give 3.9% and 1.72. A pruner for the wrong side loses 18.8%. None has been raced, and one fit of each doesn't say how much is luck. [Every rule](results/averaged-pruner-screen.csv).
 
+## Luck from a budget for the endless game: the same push whoever plays
+
+**Until now a level's push depended on who was playing. In the endless game the app's own player got a quarter of the push squared meant at -5, and twice what was meant at +20. The new rule gives every player their level's push and never more, and each level is worth more to strong play for the same push.** New games, 29 December, 02:50 UTC. Its six marks were [fixed first](PLAN.md#luck-from-a-budget-in-every-mode-the-endless-game-first-fixed-29-december-0100-utc-after-trials-to-build-it-and-before-any-game-of-the-check). It meets five, and narrowly misses part of one. The app hasn't got it.
+
+**Push squared really spent, as a share of what the level means.** Games of up to 10,000 pieces. Nothing was fitted to any of these players but the first.
+
+| Level | Rule | The app's player | The strongest endless one | Any landing at all, 1 move in 20 | Often a little careless |
+|---:|---|---:|---:|---:|---:|
+| -10 | until now | 24% | 19% | 28% | 90% |
+| | **budget** | 98% | 97% | 87%, topped out after 167 pieces | 91%, after 57 |
+| -5 | until now | 26% | 21% | 33% | 78% |
+| | **budget** | 100% | 100% | 93%, after 473 | 93%, after 97 |
+| +5 | until now | 108% | 88% | 131% | 203% |
+| | **budget** | 100% | 100% | 100% | 100% |
+| +10 | until now | 144% | 128% | 180% | not finished |
+| | **budget** | 100% | 100% | 100% | 100% |
+| +20 | until now | 212% | 187% | 276% | not finished |
+| | **budget** | 100% | 100% | 100% | 100% |
+
+**Tetrises per 100 pieces by the app's player at the same push,** 40 games of 2,500. All three columns are read at the push the budget spent. The middle one changes only the network the luck goes by.
+
+| Level | Budget | One strength for the level, by the endless forecast | One strength, by `nes-value` as until now |
+|---:|---:|---:|---:|
+| -10 | 0.09 ± 0.03 | 0.12 | 0.36 |
+| -5 | 1.40 ± 0.07 | 1.33 | 1.68 |
+| -1 | 3.51 ± 0.10 | | 3.60 |
+| 0 | 4.09 ± 0.10 | 4.09 | 4.09 |
+| +1 | 4.74 ± 0.08 | | 4.69 |
+| +2 | 5.30 ± 0.09 | | 5.16 |
+| +5 | 7.02 ± 0.08 | 6.97 | 6.55 |
+| +10 | 8.95 ± 0.05 | 8.80 | 8.30 |
+| +20 | 9.91 ± 0.01 | 9.82 | 9.31 |
+
+- **Two steps, two gains.** Going by the endless network's own forecast gives most of the extra Tetrises. The budget keeps them, adds a little from +10 up, and makes the push right for everyone.
+- **What changes for a player at the same level:** -5 and -10 get much harder, since they had only a quarter of their push. For the app's player -5 goes from 2.9 Tetrises per 100 pieces to 1.4, and -10 from 1.8 to under 0.1. +5 to +20 get a little more from less push.
+- **Nobody goes over,** at any deal. The first 200 pieces already spend 96 to 99% of their share.
+- **The largest push in one deal** is smaller than until now, 1.5 against 5.8 at +20. At +5 a typical game's largest is 0.64, three times the level's, and over ten deals in a row 0.37, 1.7 times. At -5 it's 0.67 and 0.37, at -10 0.94 and 0.63.
+- **What's saved stays small:** 4 to 9 pieces' worth on average for the app's player.
+- **Starting with 100 pieces' worth in advance isn't worth it:** 0.1 more Tetrises in the first 200 pieces at +5 and +10, with an earlier table that was slower to start than this one.
+- **No jumps.** With the level in steps of 0.01, no piece's odds move by more than 0.0032 in a step, on 364 boards with five amounts saved.
+- **A game can be gone over from its boards alone.** 100,000 pieces gave every worth, x and amount saved again to the last bit. Rounding never grew past 2 in 10^13 of a piece's worth. Started half-way with nothing saved, it was dealing the same odds within 10 pieces. In three shorter games that took at most 1,000.
+- **The mark it misses, at one level.** An earlier table, whose price hardly fell, makes about 0.14 ± 0.07 more at +10 for the same push. It's the cost of a price that settles: that table left push unspent for tidier players, 64 to 100% spent at ±5. Nowhere else is there a difference.
+- **How much a later Tetris counts isn't delicate:** 0.98 and 0.995 did about as well as 0.99.
+- At -10 the comparison with `nes-value` reaches past the strengths tried, so it's rough.
+
+[The rule and its table](results/luck/budget/endless/README.md), [every player](results/luck/budget/endless/players.csv), [every run](results/luck/budget/endless/check.csv), [`src/luckendless.c`](src/luckendless.c), [`tools/luckpurse.c`](tools/luckpurse.c).
+
 ## The race to ten Tetrises: a network of its own
 
 **It finishes from an empty board in 146.2 ± 0.2 pieces, 1.9 ± 0.2 fewer than the 340-piece network told a good number of pieces left. From careless boards it takes 120.7 ± 0.4 against 138.4.** The first to ten Tetrises wins and a top-out loses. 20,000 fresh games of each kind, 26 December, 02:57 UTC. The network is [`longer-2.bin`](models/race/longer-2.bin), and [how to run it](app/README.md#the-race-to-ten-tetrises) is with the app's files.

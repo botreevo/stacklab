@@ -1,25 +1,28 @@
-# far.py TRACES_DIR PREFIX GRID.json|parts OUT.csv: the live % for more than 20 to come against what happened, from tentime's traces
-import sys,glob,json,numpy as np
-d,pre,grid,out=sys.argv[1:5];sys.path.insert(0,sys.argv[5]) # tools
-import os;os.environ.setdefault('FIT','');os.environ.setdefault('TEST','')
-import tenbasis as T
-J=json.load(open(grid));J=J.get('shown',J);T.N=np.array(J['left'],float);T.L=np.array(J['ln'],float);W=np.array(J.get('far') or J['curve']).ravel()
-R=[]
-for f in sorted(glob.glob(f'{d}/{pre}-*.trace')):
-    x=np.fromfile(f,'f4').reshape(-1,4).astype(float);end=np.flatnonzero(x[:,0]==0);assert len(end)==250;g=np.searchsorted(end,np.arange(len(x)));fut=np.cumsum(x[::-1,2])[::-1];after=np.append(fut,0)[end[g]] # luck from this move on
-    k=x[:,0]>=21;R.append(np.stack([x[k,0],x[k,1],x[end[g[k]],1],(fut-after)[k],g[k]+250*len(R)],1))
-R=np.concatenate(R);n,q,c,l,g=R.T;q=q*12.25;c=np.minimum(1,c*12.25) if 0 else c*12.25;l=l*12.25;G=int(g.max())+1;alive=q>0;print(G,'games',len(n),'boards; mean chance %.4f%%'%(100*np.bincount(g.astype(int),c*(n==n[0])).mean() if 0 else 0))
-s=T.apply(W,n,np.where(alive,q,1e-300))*alive;half=g%2
-def one(k):
-    S=np.bincount(g[k].astype(int),s[k],G);H=np.bincount(g[k].astype(int),c[k],G);L=np.bincount(g[k].astype(int),l[k],G);h=np.arange(G)%2;adj=np.zeros(G)
-    for a in(0,1):o=h!=a;m=h==a;slope=np.cov(H[o],L[o])[0,1]/max(L[o].var(ddof=1),1e-30);adj[m]=H[m]-slope*L[m]
-    r=[]
-    for Y in(adj,H):t=Y.sum()/S.sum();r+=[t,np.sqrt(((Y-t*S)**2).sum())/S.sum()]
-    return [int(k.sum()),100*s[k].mean(),100*q[k].mean(),100*H.sum()/k.sum(),100*adj.sum()/k.sum()]+r
-o=open(out,'w');o.write('pieces_from,pieces_to,shown_from,shown_to,boards,shown_percent,network_percent,happens_percent,happens_luck_out_percent,ratio_luck_out,se,ratio_plain,plain_se\n')
-for lo,hi in((86,100),(66,85),(46,65),(31,45),(21,30)):
-    for a,b in((0,9),(0,.0003),(.0003,.001),(.001,.003),(.003,.01),(.01,.03),(.03,.1),(.1,9)):
-        k=(n>=lo)&(n<=hi)&(s>=a)&(s<b)&alive
-        if k.sum()<500 or c[k].sum()==0:continue
-        v=one(k);o.write(','.join(map(str,[lo,hi,a,min(b,1)]))+','+','.join('%.5g'%x for x in v)+'\n')
-        if b-a>8 or abs(v[5]-1)>3*v[6]:print(lo,hi,a,b,'boards',v[0],'shows %.4f network %.4f plain %.4f luckout %.4f'%tuple(v[1:5]),'ratio %.3f +- %.3f plain %.3f +- %.3f'%tuple(v[5:]),'' if b-a>8 else '<-- off')
+"""Which length of playout finds what the search has wrong, at equal time (PLAN.md, "What lessons would teach what a deep search doesn't already see?", step 2)
+   RIGHT=runs-ten/lost/right.csv python3 tools/tenfar.py LANDINGS FOLDER cand LESSONS...    the first three as tools/tenleft.py's, LESSONS: src/tenfar.c's lines
+   On a board, e is what the 1,600 playouts say is wrong with the search's gaps and s what a lesson says. Worth: cov(e,s)^2 / (var(e) (var(s) + noise)), with noise that of as many playouts as take the time of 8 of 6 pieces. The two sets of playouts are separate, and variances are products of separate groups, so no noise is in them."""
+import sys,numpy as np
+files=sys.argv[4:];sys.argv=sys.argv[:4];sys.path.insert(0,'tools');import tenleft as A
+NAME=A.names[0];L=(6,12,18,24,99);G=A.G;D={};EACH=int(__import__('os').environ.get('EACH',8))
+for f in files:
+    for l in open(f):x=l.split(',');D[int(x[0]),int(x[2]),int(x[3])]=np.array(x[4:],float)
+P=[p for p in A.P if all((p['k'],j,q) in D for j in p['at'] for q in L)];n=len(P);W=np.array([p['w'] for p in P]);C=np.zeros((n,5));S=np.zeros((n,5));N=np.zeros((n,5));T=np.zeros((n,5));E=np.zeros(n);LE=np.zeros((n,5))
+cross=lambda d:((d.sum(1)**2-(d*d).sum(1))/(G*(G-1))).mean()
+for i,q in enumerate(L):
+    for lo,hi in A.T.ST:
+        J=[k for k in range(n) if P[k]['st']==(lo,hi)];z={k:np.array([D[P[k]['k'],j,q][1:] for j in P[k]['at']]) for k in J};w={k:P[k]['w']/P[k]['v'] for k in J}
+        f=sum(w[k]*P[k]['y'].mean() for k in J)/sum(w[k]*z[k].mean() for k in J)
+        for k in J:
+            p=P[k];c=lambda d:d-d.mean(0);v=p[NAME,3][:,None];y=c(p['y'])/p['size'];x=f*c(z[k])/p['size'];u=c(v)/p['size'];e=u-y;s=u-x
+            C[k,i]=(e.mean(1)*s.mean(1)).mean();S[k,i]=cross(s);N[k,i]=EACH*x.var(1,ddof=1).mean();T[k,i]=np.mean([D[p['k'],j,q][0] for j in p['at']]);E[k]=cross(e);LE[k,i]=cross(np.concatenate([x-y.mean(1)[:,None]],1))-y.var(1,ddof=1).mean()/G
+def figures(i):
+    w=W[i][:,None];a=lambda x:(w*x[i]).sum(0)/w.sum();c,s,z,t=a(C),a(S),a(N),a(T);e=(W[i]*E[i]).sum()/W[i].sum();m=8*t[0]/t;return np.maximum(c,0)**2/(e*np.maximum(s+z/m,1e-12)),c/e,s,z,t,a(LE),e
+odd=np.array([p['k']%2 for p in P]);R=np.random.default_rng(2)
+def show(name,I):
+    f=figures(I);B=np.array([figures(R.choice(I,len(I)))[0] for _ in range(4000)]);print(f'{name}: {len(I)} boards, error of the search {1e4*f[6]:.2f}');print('length,worth_percent,low,high,share_of_the_error_a_perfect_pupil_takes_off,error_of_the_lesson,noise_a_playout,ms')
+    for j,q in enumerate(L):print(q if q<99 else 'end',*(f'{x:.3f}' for x in(100*f[0][j],*np.percentile(100*B[:,j],(2.5,97.5)),1-f[5][j]/f[6],1e4*f[5][j],1e4*f[3][j],1e3*f[4][j])),sep=',')
+    return f[0],B
+if __name__=='__main__':
+    a,_=show('even boards, to choose on',np.flatnonzero(odd==0));j=1+int(np.argmax(a[1:]));print('chosen:',L[j])
+    b,B=show('odd boards, to read',np.flatnonzero(odd==1));d=B[:,j]-B[:,0];print(f'{L[j]} against 6 there: {b[j]/b[0]:.2f} times ({np.percentile(B[:,j]/B[:,0],2.5):.2f} to {np.percentile(B[:,j]/B[:,0],97.5):.2f}), ahead by {(b[j]-b[0])/d.std():.1f} errors')
+    show('all, for information',np.arange(n))

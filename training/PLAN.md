@@ -9705,6 +9705,10 @@ Turbo4, asked by the coordinator. The quick setting turned out a poor guide: twi
 - **Step 2.** New playouts of those landings, from other seeds: 6, 12, 18 and 24 pieces, ending in the network's own value, and played to the countable end. What a lesson says is wrong with the search is the search's value less the lesson's. A length's worth is the squared correlation, over boards and landings, of that with what the 1,600 playouts say is wrong with it (their noise taken out), **at equal time for all lengths**: the time of 8 playouts of 6 pieces.
 - **One chance only at the mark.** The longer length is chosen on the boards with even numbers: the best of 12, 18, 24 and the end. On the odd ones that one alone is set against 6. **It goes on if it's worth at least twice what 6 is there, and ahead by over two errors.** The other lengths are given as information.
 - **The bound on the luck correction** is chosen on other boards, before step 2, and written here.
+- **Step 1 read, 15:46 UTC: it passes, narrowly.** The search leaves 4.5 (3.5 to 5.6) of its glance's 16.7 (14.1 to 19.8), so 26.7% (21.7 to 31.9%, 95%), against a mark of 25%.
+- **The bound, chosen 16:14 UTC on 311 other boards by noise alone: 3** ([`src/tenfar.c`](src/tenfar.c)). Bounds of 1.25 to 2 made playouts noisier; 3 is level with none (544 and 541 squared %, the geometric mean over the lengths), and none of those boards ran wild. I take 3 as a guard that costs nothing. A first trial of 238 boards had only late ones by my mistake, and there 2 and 3 were a little better than none.
+- **Step 2 plays 128 a landing and length,** 8 groups of 16. The shorter lengths are the beginnings of the same playouts.
+- **What the noise already says:** a playout of 24 pieces has 15 times the noise of 6 and takes 4 times as long. So the longer ones must find far more to win.
 - **A lean I can't remove:** the judge plays as "to the end" does, so that one has no error of its own by it, only noise.
 
 ## Do the mended networks make the best perfect-ten player better? (fixed 29 December, 05:48 UTC, before any choice or game of theirs with search but 40 games each for the time)

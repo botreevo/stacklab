@@ -9877,6 +9877,40 @@ The app's player, 800 games of co-op a cell and 400 races, in at most 400 and 1,
 
 [Every cell](results/luck/budget/shared/limit.csv), [jumps](results/luck/budget/shared/limit-jumps.txt), new examples from real boards for [the race](results/luck/budget/race/examples-boards.csv) and [co-op](results/luck/budget/shared/examples-coop.csv). About 4 core-hours.
 
+#### Luck in the race and co-op: averaging both sides of the board makes it do less, so the rule stays
+
+29 December, Turbo3, by [marks fixed beforehand](PLAN.md#luck-in-the-race-and-co-op-the-forecast-from-both-sides-of-the-board-fixed-29-december-0905-utc-after-a-trial-of-30-races-on-how-often-it-matters-before-any-game-by-the-new-rule-is-compared). A board's pieces still needed are read from the way round the race network likes better. When the two are nearly level, two copies of the network can pick different ones and deal by different odds. **Taking the average of both can't do that, but luck then helps less at the same level, though it spends more push. The rule stays as it is.**
+
+Mean pieces to the goal with luck above 0, the strongest player, 800 games of co-op and 400 races a cell on the same deals (a lower number is more help):
+
+| Game | Level | Better side, as now | Average | Behind by |
+|---|---:|---:|---:|---:|
+| Co-op to three | +5 | 37.6 | 38.1 | 0.5 ± 0.2 |
+| | +20 | 31.5 | 32.5 | 1.0 ± 0.1 |
+| Co-op to ten | +5 | 113.8 | 115.2 | 1.3 ± 0.4 |
+| | +20 | 101.4 | 102.6 | 1.2 ± 0.1 |
+| Race to ten | +5 | 113.4 | 115.4 | 2.0 ± 0.6 |
+| | +20 | 101.3 | 102.7 | 1.3 ± 0.1 |
+
+- **The mark missed:** averaged over the levels above 0 it's behind by over two errors in five of the six pairs of game and player, and by over three errors in ten single cells. Below 0 nothing is clear either way. The app's player shows the same.
+- **The other marks:** no game over its budget, all 743,922 deals gone over again the same to the last bit, and 0.05% of deals exactly even. The jumps by level weren't checked, as the rule had already lost.
+- **Why, probably:** the network likes the better side because it reads it right. The average mixes in the side it reads worse. That wasn't checked by itself.
+
+**How often a tie matters today: seldom.** The strongest player's games, all three kinds together. One side's score is moved by .01 either way, a guess at how far a copy might be off. These are the deals where a piece's odds move by more than that many points:
+
+| Level | Deals | Over 1 point | Over 5 | Over 20 | Most |
+|---:|---:|---:|---:|---:|---:|
+| -10 | 46,671 | 0.71% | 0.28% | 0.04% | 42 |
+| -5 | 29,295 | 0.11% | 0.01% | none | 8 |
+| +2 | 16,041 | 0.02% | none | none | 3 |
+| +5 | 14,180 | 0.08% | none | none | 3 |
+| +20 | 12,315 | 0.45% | 0.20% | 0.09% | 71 |
+
+- **So worked examples should be compared with the same network, or the few ties left out.** As one copy deals a whole game, a replay isn't touched.
+- **Not tried:** the lower of the two forecasts. It has no such step either, but it's another rule and needs a test of its own.
+
+About 2.2 core-hours. [Every cell](results/luck/budget/shared/both-sides.csv), [ties](results/luck/budget/shared/both-sides-ties.csv). `SIDES` and `TIES` in [`src/luckcoop.c`](src/luckcoop.c) and [`src/luckrace.c`](src/luckrace.c).
+
 #### A dealer that searches: the pair's own search makes no more tens for the same push
 
 29 December, Turbo3, by [marks fixed beforehand](PLAN.md#does-the-hunts-luck-do-more-when-it-judges-the-pieces-better-fixed-29-december-0733-utc-after-a-trial-of-20-hunts-for-time-before-any-hunt-that-counts). **The hunt's luck stays as it is.** One piece of search on the 2 landings the mended pair likes best makes its chances truer, but the luck does no more with them. Even judged by the best network three pieces ahead, which no phone could do, it gains about 3 points at +5, a sixth of a level.

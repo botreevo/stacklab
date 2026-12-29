@@ -10223,6 +10223,7 @@ Turbo3, asked by the coordinator. The pieces a board still needs are read from w
 - **Games:** those of [the last test](#luck-on-rough-boards-in-the-race-and-co-op-without-the-limit-at-an-empty-board-fixed-29-december-0616-utc-after-a-look-at-the-forecast-before-any-of-these-games) again, by the average: the same levels, deals, two strong players and counts. Today's rule has played them already, so it isn't played again.
 - **It takes the present rule's place if** that test's four marks hold with the present rule in place of the limit: nothing over budget and every replay exact, under 1 deal in 1,000 exactly even, luck helps or hurts no less, and no jump by level. If it's behind, the rule stays.
 - **If it wins,** new worked examples in the same two files. **Time:** at most 3 core-hours, after the hunts above.
+- **Read 29 December, 10:16 UTC, once: the rule stays.** With the average, luck above 0 helps less in both modes, by over two errors in five of six pairs of game and player. [The result](RESULTS.md#luck-in-the-race-and-co-op-averaging-both-sides-of-the-board-makes-it-do-less-so-the-rule-stays).
 
 ## Does the mended pair underrate a kind of good board? (fixed 29 December, 08:47 UTC, before any of its hunts)
 

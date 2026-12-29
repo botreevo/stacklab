@@ -3,7 +3,7 @@
                                                                 even    every deal spends its seat's push for one piece, on the fewest pieces still needed (by the race network's second output)
                                                                 purse:FILE  src/luckpurse.h's table for the endless game, on the same over 14.5, the pieces a Tetris takes. Each seat saves for itself
    A line a game: game, pieces, 1 if the goal was reached, Tetrises still to make; then for each seat its deals, the push spent (sum of the mean squares of x), the most in a deal, the most it was ever over what its deals had added
-   MODEL, RULE_FILE, HONEST, NES as src/luckrace.c's. Players, both seats alike: LOOK=n the best n landings judged one piece further (3, as the app); SLIP=.05 that share of moves is any landing at all; CARELESS=t a landing with odds e^(value / t pieces), no search
+   MODEL, RULE_FILE, HONEST, NES as src/luckrace.c's. Players, both seats alike: LOOK=n the best n landings judged one piece further (3, as the app); SLIP=.05 that share of moves is any landing at all; CARELESS=t a landing with odds e^(value / t pieces), no search. CHECK=1: each game is gone over again from its boards alone. EXAMPLES=n with it: prints one deal in n instead: rows from the top, Tetrises to make, level, the other seat's, push there is, seven worths, seven x, cost
    Built as src/luckrace.c */
 #define main totensMain
 #include "totens.c"
@@ -23,11 +23,12 @@ static void worthsOf(const Board*b,int piece,int go,int kinds,double*o){
  o[1]=-few;o[2]=-pick;}
 static const double STRENGTH[41]={-8.6455,-8.2263,-7.8129,-7.4048,-7.0012,-6.6013,-6.2046,-5.8101,-5.4169,-5.0241,-4.6306,-4.235,-3.836,-3.4315,-3.0195,-2.5969,-2.1594,-1.7003,-1.2079,-.65721,0,.89465,2.0426,3.4283,5.0504,6.903,8.9824,11.285,13.805,16.536,19.469,22.593,25.895,29.36,32.97,36.707,40.552,44.483,48.478,52.516,56.573};
 /* One deal's x for each piece, and what it costs: known before the piece is drawn, from the board, the Tetrises to make, the level of the seat whose turn it is, and what that seat has saved */
+static double worthOf[7]; // the last deal's
 static double times=1; // today's strengths times this, for a fair comparison (TIMES)
 static double oddsOn(const Board*b,int go,int even,const Purse*u,double level,double*left,double*x){
  double w[7],o[3],m=0,mean=0,add=.0425*.0425*level*level;memset(x,0,56);if(!level)return 0;*left+=add;
  for(int i=0;i<7;i++){worthsOf(b,i,go,even?2:1,o);w[i]=o[even];mean+=w[i]/7;}
- if(u){for(int i=0;i<7;i++)w[i]/=14.5;purseDeal(u,w,*left,level,x);}
+ if(u){for(int i=0;i<7;i++)w[i]/=14.5;memcpy(worthOf,w,56);purseDeal(u,w,*left,level,x);}
  else if(even){if(level<0)for(int i=0;i<7;i++)w[i]=-w[i];tiltFor(w,add,x);}
  else{int l=lrint(level)+20;assert(l>=0&&l<=40);for(int i=0;i<7;i++)x[i]=times*STRENGTH[l]*(w[i]-mean);}
  for(int i=0;i<7;i++)m+=x[i]*x[i]/7;*left-=m;return m;}
@@ -46,6 +47,6 @@ int main(int argc,char**argv){
       if(loose>0){double e[MAXC],sum=0;float top=-INFINITY;for(int i=0;i<m;i++)top=fmaxf(top,v[i]);for(int i=0;i<m;i++)sum+=e[i]=c[i].finished&&top>lost?0:exp((v[i]-top)*each/loose);double h=uniform(&own)*sum;for(;j<m-1&&(h-=e[j])>=0;j++);}else j=uniform(&own)*m;a=c[j];}}
    else best(&b,q,go,0,&a);
    n++;out=a.finished;if(!out&&a.tetrises)go--;b=a;}
-  if(check){double had[2]={0};for(int i=0;i<n;i++){double x[7];Board from={0};memcpy(from.rows,past[i].rows,sizeof from.rows);memcpy(from.cols,past[i].cols,sizeof from.cols);double m=oddsOn(&from,to[i],even,purse?&U:0,level[i&1],had+(i&1),x);assert(m==given[i][7]&&had[i&1]==given[i][8]&&!memcmp(x,given[i],56));same++;}}
-  printf("%d,%d,%d,%d",g,n,!go,go);for(int k=0;k<2;k++)printf(",%d,%.6f,%.6f,%.3g",deals[k],spent[k],most[k],over[k]);puts("");}
+  if(check){double had[2]={0};for(int i=0;i<n;i++){double x[7];Board from={0};memcpy(from.rows,past[i].rows,sizeof from.rows);memcpy(from.cols,past[i].cols,sizeof from.cols);double m=oddsOn(&from,to[i],even,purse?&U:0,level[i&1],had+(i&1),x);assert(m==given[i][7]&&had[i&1]==given[i][8]&&!memcmp(x,given[i],56));same++;if(getenv("EXAMPLES")&&i%atoi(getenv("EXAMPLES"))==3){for(int y=0;y<20;y++)printf("%03x",from.rows[y]);printf(",%d,%g,%g",to[i],level[i&1],level[~i&1]);printf(",%.17g",had[i&1]+m);for(int p=0;p<7;p++)printf(",%.17g",worthOf[p]);for(int p=0;p<7;p++)printf(",%.17g",x[p]);printf(",%.17g\n",m);}}}
+  if(!getenv("EXAMPLES")){printf("%d,%d,%d,%d",g,n,!go,go);for(int k=0;k<2;k++)printf(",%d,%.6f,%.6f,%.3g",deals[k],spent[k],most[k],over[k]);puts("");}}
  if(check)fprintf(stderr,"%ld deals gone over again from their boards and whose turn it was: every x, cost and what each seat had left the same to the last bit\n",same);return 0;}

@@ -4,7 +4,7 @@
                                                                even      the level's push at every deal, by the tricks to come
                                                                purse:FILE  src/luckpurse.h's table: what saved push is worth, on the tricks made and to come (record-value)
                                                                FILE      a trial table of src/luckprice.h
-   The player goes by record-value told 100: the 3 best landings judged one piece ahead (SEARCH=1: no search). CHECK=1: each game is gone over again from its boards alone. TIMES=today's strength times this (1). START=pieces' worth of push saved at the start (0). SLIP=.05: that share of its moves is any landing at all. CARELESS=.05: it picks a landing with odds e^(value / .05 tricks), without search. DEEP=1: the best 3 of 8 judged one piece ahead are judged two pieces ahead
+   The player goes by record-value told 100: the 3 best landings judged one piece ahead (SEARCH=1: no search). CHECK=1: each game is gone over again from its boards alone. EXAMPLES=n with it: prints one deal in n instead: rows from the top, level, push there is, seven worths, seven x, cost TIMES=today's strength times this (1). START=pieces' worth of push saved at the start (0). SLIP=.05: that share of its moves is any landing at all. CARELESS=.05: it picks a landing with odds e^(value / .05 tricks), without search. DEEP=1: the best 3 of 8 judged one piece ahead are judged two pieces ahead
    Out, for each game: float pieces landed; then PIECES+1 floats, the score (tricks, and those to come in 100 pieces, tenths) before each piece; PIECES floats, the push spent (mean square of x); 7 x PIECES floats with WORTHS=1
    gcc -std=gnu11 -O3 -march=native -ffast-math -w -Isrc src/luckmatch.c -lm */
 #define APPLUCK_PARTS
@@ -69,7 +69,7 @@ static Board past[4096];static double given[4096][9];assert(N<=4096);float*out=m
     else for(int i=0;i<m;i++)if(got[i]>top)top=got[i],best=used[i];}
    Board to=a[k][best];if(slip>0&&uniform(&s)<slip)to=a[k][(int)(uniform(&s)*c[k])];
    b=to;out[2+n]=b.tetrises+round(10*come(&b))/10;n++;if(b.finished)break;}
-  if(check){memset(nesRows,0,sizeof nesRows);memset(nesCols,0,sizeof nesCols);memset(recRows,0,sizeof recRows);memset(recCols,0,sizeof recCols);double left=start*unit;for(int i=0;i<n;i++){double w[7],x[7]={0},e;int c[7],at[7];Board from={0};memcpy(from.rows,past[i].rows,sizeof from.rows);memcpy(from.cols,past[i].cols,sizeof from.cols);e=oddsOn(&from,level,&left,w,x,c,at);assert(e==given[i][7]&&left==given[i][8]&&!memcmp(x,given[i],56));same++;}}
-  out[0]=n;for(int i=n;i<N;i++)out[2+i]=b.tetrises;fwrite(out,4,2+2*N+(worths?7*N:0),stdout);}
+  if(check){memset(nesRows,0,sizeof nesRows);memset(nesCols,0,sizeof nesCols);memset(recRows,0,sizeof recRows);memset(recCols,0,sizeof recCols);double left=start*unit;for(int i=0;i<n;i++){double w[7],x[7]={0},e;int c[7],at[7];Board from={0};memcpy(from.rows,past[i].rows,sizeof from.rows);memcpy(from.cols,past[i].cols,sizeof from.cols);e=oddsOn(&from,level,&left,w,x,c,at);assert(e==given[i][7]&&left==given[i][8]&&!memcmp(x,given[i],56));same++;if(getenv("EXAMPLES")&&i%atoi(getenv("EXAMPLES"))==3){for(int y=0;y<20;y++)printf("%03x",from.rows[y]);printf(",%g",level);printf(",%.17g",left+e);for(int p=0;p<7;p++)printf(",%.17g",w[p]);for(int p=0;p<7;p++)printf(",%.17g",x[p]);printf(",%.17g\n",e);}}}
+  out[0]=n;for(int i=n;i<N;i++)out[2+i]=b.tetrises;if(!getenv("EXAMPLES"))fwrite(out,4,2+2*N+(worths?7*N:0),stdout);}
  if(check)fprintf(stderr,"%ld deals gone over again from their boards alone: every x, cost and what was left the same to the last bit\n",same);
 }

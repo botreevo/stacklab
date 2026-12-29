@@ -9894,6 +9894,20 @@ Asked by the coordinator. The app looks one piece ahead only from 20 to come. Be
 
 **Tests 3 and 4 read 29 December, 06:56 UTC: both *better*.** Truer by 0.116 ± 0.006 on strong boards and 0.174 ± 0.019 on lucky ones, all of it from 85 to come down. Hints with 2 landings searched make 0.913% tens against 0.749%, +0.163 ± 0.028, and are 0.039 ± 0.021 behind 5. [How true](results/tens/early-search/how-true.csv), [tens](results/tens/early-search/tens.csv). Tests 1 and 2 are still running, after a slip in my script stopped them at 06:53 UTC. These are for the present pair, which [the mended one](RESULTS.md#with-late-boards-held-in-place-the-mended-pair-passes-every-mark-truer-chances-and-about-9-more-perfect-tens-without-search) is replacing.
 
+## Search early in a hunt with the mended pair (fixed 29 December, 06:58 UTC, before any of its hunts or test boards)
+
+Turbo1, asked by the coordinator. [The mended pair](RESULTS.md#with-late-boards-held-in-place-the-mended-pair-passes-every-mark-truer-chances-and-about-9-more-perfect-tens-without-search) is what's being ported, so the old pair's tests 1 and 2 are stopped, unread, and all four are done with this one. Boards, deals, judge and players are [those of the study above](#search-early-in-a-hunt-on-a-phone-truer-chances-and-hints-fixed-28-december-2251-utc-before-any-count-on-the-test-games), strong play and lucky games only. *Now* is the mended pair with its own curves. The searched number gets a curve of its own from the fitting games.
+
+- **Ways to search:** the hints look at 2 or 3 of the landings liked best, from 99 to 21 to come, and 2 from 85 to 21 only. 8,000 hunts each, and none searched beside them.
+1. **Closed columns,** strong games: not more than now by two errors. The mended pair shows next to none.
+2. **Hopeless boards called likely and sudden drops:** not more than now by two errors.
+3. **How true, 21 to 100 to come:** better on strong games by over two errors, and not behind on lucky ones by over two.
+4. **Tens made when the hints are followed:** better than with none by over two errors, luck out.
+5. **The last 20 pieces.** What's shown there is as now, since the app searches there already. The boards that early search leads to are new, though. So in the hint-led hunts, with 20 to come: what happened over what's shown is within two errors of the same without early search. The best player's test boards with 9 to 20 to come, and lucky ones, are given beside it.
+- **What I'd suggest:** searching only from 85 if it's within two errors of the whole range on 4, and if 3 shows no gain above 85, and the fewest landings that are within two errors of 3.
+- **Cost:** boards asked about in a searched move, on average and at most.
+- **Not fresh:** the test games were read once for the old pair, where 3 and 4 were both better, so I expect the same here, perhaps less. The hunts from 110,000,000 are the same deals.
+
 ## Proving that a board can't make ten (fixed 28 December, 23:01 UTC, after trials to build it and before any count below)
 
 Turbo3, asked by the coordinator. The app is to end a hunt at a hole only if the hole provably can't be opened in time, and the app's pairs of networks sometimes call hopeless boards likely. [`src/counted.h`](src/counted.h) has a proof for up to three Tetrises to make, and Turbo2's [`tenholes.c`](src/tenholes.c) carries it on to any number. This makes it stronger and checks that it's never wrong.

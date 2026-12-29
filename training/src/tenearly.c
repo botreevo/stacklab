@@ -6,7 +6,7 @@
      tenearly wild A.bin B.bin EVERY JUDGE.bin LEAST PREFIX... every landing on one in EVERY boards with 21 or more to come after it: those with LEAST at once are searched, and kept if either number is .003 or more and 3 times the judge (another network, both ways, the larger)
        prefix,board,to come,piece,at once,searched,judge,rows. Last: looked,landings
      tenearly hunts A.bin B.bin KEEP FIRST GAMES               hunts with even pieces that follow the hints: the best at once, or of the KEEP best at once the best searched (0: no search) while 21 or more are to come after the landing, then every landing searched, as the app does now. 8 or fewer: exact
-       game,chance x 12.25,luck (by what the pair says at once of the seven pieces),pieces placed when it was lost,boards asked about with 21 or more to come,moves there,the most in one move
+       game,chance x 12.25,luck (by what the pair says at once of the seven pieces),pieces placed when it was lost,boards asked about with 21 or more to come,moves there,the most in one move,moves searched,the chance searched with 20 to come,the luck from there. TOP=85: no search with more than that to come after the landing
    Build as src/tenrival.c. TEN_TABLE for hunts */
 #define INSIDE_EARLY
 #include "tenrival.c"
@@ -37,13 +37,13 @@ int main(int argc,char**argv){
       capped=0;mirror(a+l,&m);float j=fmaxf(says(a+l,n-1,&judge,&judged),says(&m,n-1,&judge,&judged));if(t<3*j)continue;printf("%s,%ld,%d,%d,%.5g,%.5g,%.3g,",argv[p],at,n-1,k,u,v,j);hex(a+l);puts("");}}}
    shut();}
   printf("looked,%ld\n",looked);return 0;}
- assert(!strcmp(argv[1],"hunts"));tenSetup();tenDepth=8;int keep=atoi(argv[4]);puts("game,chance,luck,fell,asked,moves,most");
- for(int g=atoi(argv[5]),e=g+atoi(argv[6]);g<e;g++){Pieces r={mix64(g+0x7e4ull)};Board b={0};double got=0,luck=0;int fell=0,moves=0;long many=0,most=0;
+ assert(!strcmp(argv[1],"hunts"));tenSetup();tenDepth=8;int keep=atoi(argv[4]);puts("game,chance,luck,fell,asked,moves,most,looks,at20,luck20");int top=getenv("TOP")?atoi(getenv("TOP")):99;
+ for(int g=atoi(argv[5]),e=g+atoi(argv[6]);g<e;g++){Pieces r={mix64(g+0x7e4ull)};Board b={0};double got=0,luck=0;int fell=0,moves=0,looks=0;double at20=0,luck20=0;long many=0,most=0;
   for(int h=100;h>0;h--){static Board a[7][MAXC];static float u[MAXC];int p=nextPiece(&r),m=0,best=-1;float tops[7];double mean=0;
    for(int q=0;q<7;q++){int c=choices(&b,q,a[q]);tops[q]=0;if(q==p)m=c;for(int i=0;i<c;i++){float v,t=0;if(!dead(a[q]+i,h-1))t=h-1<=8&&tenKnown(a[q]+i,h-1,&v)?12.25f*v:ask(4,a[q]+i,h-1);if(q==p)u[i]=t;if(t>tops[q]){tops[q]=t;if(q==p)best=i;}}mean+=tops[q]/7;}
-   luck+=tops[p]-mean;if(best<0){fell=101-h;break;}
-   int k=h-1>20?keep:h-1>8?MAXC:0;long was=asked;if(k){float top=-1;for(int j=0;j<k;j++){int i=-1;for(int l=0;l<m;l++)if(u[l]>0&&(i<0||u[l]>u[i]))i=l;if(i<0)break;u[i]=0;float v=oneOn(a[p]+i,h-1);if(v>top)top=v,best=i;}}
-   if(h-1>20){moves++;many+=asked-was;if(asked-was>most)most=asked-was;}
-   b=a[p][best];float v;if(tenKnown(&b,h-1,&v)){got=12.25*v;if(!v)fell=101-h;break;}}
-  printf("%d,%.6g,%.6g,%d,%ld,%d,%ld\n",g,got,luck,fell,many,moves,most);fflush(stdout);}
+   luck+=tops[p]-mean;if(h<=20)luck20+=tops[p]-mean;if(best<0){fell=101-h;break;}
+   int k=h-1>top?0:h-1>20?keep:h-1>8?MAXC:0;long was=asked;if(k){float top=-1;for(int j=0;j<k;j++){int i=-1;for(int l=0;l<m;l++)if(u[l]>0&&(i<0||u[l]>u[i]))i=l;if(i<0)break;u[i]=0;float v=oneOn(a[p]+i,h-1);if(v>top)top=v,best=i;}}
+   if(h-1>20){moves++;looks+=k>0;many+=asked-was;if(asked-was>most)most=asked-was;}
+   b=a[p][best];if(h-1==20)at20=oneOn(&b,20);float v;if(tenKnown(&b,h-1,&v)){got=12.25*v;if(!v)fell=101-h;break;}}
+  printf("%d,%.6g,%.6g,%d,%ld,%d,%ld,%d,%.6g,%.6g\n",g,got,luck,fell,many,moves,most,looks,at20,luck20);fflush(stdout);}
 }

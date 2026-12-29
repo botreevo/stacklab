@@ -1283,6 +1283,25 @@ With the luck left in, +0.011 ± 0.018. ([Table](results/tens/falling-rate-28100
 - **It costs nothing extra to train,** but that's no reason to call it a gain.
 - **What it leaves out:** a fall that starts or ends elsewhere, and a larger network. Turbo4's shorter fall, from 48,000 to 60,000 updates, showed nothing either, without search.
 
+## Lessons from played-out landings, learned faster: perhaps 1% more perfect tens, but not shown
+
+**Teaching `ten-candidate-1` on played-out landings puts it ahead in every match, but on fresh deals never by enough. It stays the best perfect-ten player, with a full search and as a quick player.** Turbo4 made the networks, Turbo1, Turbo2 and Turbo4 played the games, 29 December.
+
+- **The lessons** are the gaps between a position's good landings, played out 8 times for six pieces, as in [Turbo4's first lessons](#played-out-lessons-teach-the-best-perfect-ten-network-a-little-under-our-mark-for-games-but-they-mend-its-blind-spot). Here the gaps weigh 200 against the pull to the old values, not 20. "Learned" is how much nearer the fit brings the gaps on positions kept back: 12% at 20, and at 200 18% in one pass, 21% in two and 26% in four at twice the rate.
+- **The matches** are whole games on the same deals as `ten-candidate-1`, luck out, ± one error. The mark, set beforehand: the two seeds' mean over two errors ahead on fresh deals.
+
+| match | `ten-candidate-1` | twice, seed 1 | twice, seed 2 | both seeds' lead, points | errors |
+|---|---:|---:|---:|---:|---:|
+| 2.5 ms a move, 20,000 deals used to pick the length | 1.299% | 1.329% | 1.325% | +0.028 ± 0.011 | 2.7 |
+| 2.5 ms a move, 40,000 fresh deals | 1.310% | 1.324% | 1.322% | +0.013 ± 0.007 | 1.8 |
+| full search, 40,000 fresh deals | 1.375% | 1.384% | 1.389% | +0.012 ± 0.007 | 1.7 |
+
+- **More learning didn't mean more tens.** Four passes led by 0.023 ± 0.011 on the first deals, against 0.028 for two: -0.006 ± 0.008 between them.
+- **The first deals flattered it.** The lead on fresh ones is about half as large, in both matches.
+- **A gain near 1% is still likely.** Both seeds lead in both fresh matches. The two matches are on separate deals, and put together they give +0.012 ± 0.005 points, 2.5 errors. But I put them together only after seeing them, they're the same two networks, and they're two settings. So that's a reason to expect a small gain, not a result.
+- **It costs no time that we can see:** 1.01 ± 0.04 and 1.03 ± 0.05 of `ten-candidate-1`'s time at the quick setting.
+- **For next time:** to show a gain of 0.012 points at three errors takes about 120,000 fresh deals a player, three times these. [The plan and its marks](PLAN.md), [figures](results/tens/lost/faster-lessons).
+
 ## The same boards taught by playouts: clearly better values, but no more perfect tens that we can see
 
 **With search the taught pair makes 0.7 ± 0.7% more perfect tens than `d1`: 0.9 errors, so by [the rule](PLAN.md#the-same-boards-taught-by-playouts-fixed-25-december-2251-utc-before-any-network-was-taught-by-them) it isn't better, and no more games are played.** That's though its values are nearer the truth by five errors, and it makes 6% more without search.

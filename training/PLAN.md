@@ -9734,6 +9734,15 @@ Asked by the coordinator. The best player, `ten-candidate-1` with `deep80-12-85-
 | zero or less, and the interval all under +0.5% | route 1 is closed |
 | anything else | 16 times the time is played, on the same boards |
 
+**Read 29 December, 18:38 UTC: [+0.29 ± 0.27%](RESULTS.md#nearly-four-times-the-search-over-the-last-25-pieces-gives-only-03-more-perfect-tens), so 16 times is next.**
+
+#### Sixteen times (fixed 29 December, 18:42 UTC, before any score of it is read)
+
+- **Player:** 15 times today's time by the practice boards: 16 landings, `.97` of the odds, eight replies, wider near ties and a fourth round (`d16` in [`ways.txt`](results/tens/last/ways.txt)).
+- **Games:** 4,000, every second one of the 8,000 above, same boards and same pieces, against today's player's games there. About 7 core-hours. I expect about ± 0.5%.
+- **A weakness:** half the noise is shared with the reading above, which is known and over zero. So the two readings aren't independent.
+- **Read once,** at the end, luck taken out. **+0.5% or more with the interval over zero: route 1 goes on. Otherwise it's closed.**
+
 ### Is the network too small to hold more of the lessons? (fixed 29 December, 16:41 UTC, before any reading in it)
 
 **Step 1 read 29 December, 16:53 UTC: [it fails](RESULTS.md#the-error-left-after-the-search-doesnt-tell-which-perfect-ten-network-plays-better-so-it-cant-be-used-to-choose-one).** The correlation is +0.18, not -0.6 or stronger. So by this plan step 2 isn't run: its mark would be read with a yardstick that doesn't work.

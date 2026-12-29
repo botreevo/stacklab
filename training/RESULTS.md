@@ -9746,6 +9746,22 @@ About 4 core-hours. [The figures](results/tens/teach/both-lessons.csv).
 
 Under 1 core-hour. [Every network](results/tens/teach/left-ranks.csv). Code: [`tools/tenrank.py`](tools/tenrank.py).
 
+#### Nearly four times the search over the last 25 pieces gives only 0.3% more perfect tens
+
+29 December, Turbo4. **With 3.7 times the time over the last 25 pieces, the best player makes 0.29 ± 0.27% more perfect tens (95%).** That's a share of its tens, not points: at 1.38% it would be about 1.384%. The mark was 0.5%, so it isn't reached, and by [the plan](PLAN.md#four-times-the-search-over-the-last-25-pieces-fixed-29-december-1722-utc-before-any-score-is-read) 16 times the time is next.
+
+| Over the last 25 pieces | Seconds a game | More perfect tens, luck out | Luck left in |
+|---|---:|---:|---:|
+| today's search | 0.41 | | |
+| 3.7 times its time | 1.51 | +0.29 ± 0.27% | +0.50 ± 0.62% |
+
+- **How:** the best player played 4,000 new games. In 1,869 it still had a chance with 25 pieces to come, and 8,000 games went on from there, 1,570 boards used, better ones more often. Both players got the same pieces.
+- **Few games change.** 94% end with exactly the same chance.
+- **So search changes can be compared far more cheaply this way:** ± 0.27% for 5 core-hours. Whole games at this setting need about 58 core-hours a side for ± 0.3% between two networks. That's for a different search with the same network; two networks part more often, and I haven't measured that.
+- **What it doesn't say:** how much a better search would give in the *same* time.
+
+[Every game](results/tens/last/four-times.csv.gz), [the settings](results/tens/last/ways.txt), [`tenlast.c`](src/tenlast.c) plays and [`tenlast.py`](tools/tenlast.py) reads.
+
 #### Longer lessons don't pay for a deep search either: 12 pieces find all it has wrong, but at equal time they're worth half of 6
 
 29 December, Turbo4. **After its full search `ten-candidate-1` still keeps about a quarter of its values' error. Playouts of 6 pieces see a little over half of that and playouts of 12 see about all, but 12 are so much noisier and slower that at equal time they teach half as much. So no longer lessons are made.** [The plan and marks](PLAN.md#what-lessons-would-teach-what-a-deep-search-doesnt-already-see-29-december-closed). 844 boards whose close landings were played on 1,600 times to where the end can be counted, so no network's opinion is in the judge.

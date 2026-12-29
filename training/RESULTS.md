@@ -10232,6 +10232,17 @@ A level's budget is 98 deals' worth of its push. It counts push squared, so 4 ti
 
 **Keep today's pair for now.** Each of the five new pairs is better than today's at something, but all of them call 1.5 to 2.3 times as many hopeless boards likely. Turbo2, 29 December, asked by the coordinator.
 
+**On boards from strong play alone, which is what counts, the answer is the same** (added 29 December, 05:19 UTC). The rest of the table includes boards from careless play and is only for information.
+
+| Strong play only | today's | retaught `ten-ending-4` | `ten-candidate-1` | `ten-columns-1` | `ten-columns-2` | careless, seed 912 |
+|---|---:|---:|---:|---:|---:|---:|
+| **Hopeless boards called likely,** of 1.5 million | 35 to 39 | **62** | **64** | **61** | **63** | **100** |
+| more than today's in the same test | | +24 ± 7 | +25 ± 7 | +23 ± 7 | +25 ± 7 | +65 ± 13 |
+| Landings overrated that close the last open outer column, of 63,000 places | 47 | 71 | 76 | 9 | 9 | 0 |
+| Wrong warnings and grades | 6.1% | level | level | level | level | level |
+
+So nobody is worse on warnings and grades by this, and what's said below about wrecked boards is no reason against a pair.
+
 Each new pair changes one of the app's two networks. The first four put a newer network in `ten-ending-4`'s place, the last one puts [the careless lessons network, seed 912](#the-careless-network-with-its-lessons-hardly-ever-closes-the-last-column-but-is-fooled-the-most) in `ten-careless-1`'s.
 
 | | today's | retaught `ten-ending-4` | `ten-candidate-1` | `ten-columns-1` | `ten-columns-2` | careless, seed 912 |

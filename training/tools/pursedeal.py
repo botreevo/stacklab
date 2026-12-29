@@ -1,7 +1,7 @@
 """Luck from a budget that grows with the game, in plain Python, to port it from and to check a port against. The same as src/luckpurse.h (a game with no end) and src/luckrace.h (one that ends).
 usage: python3 tools/pursedeal.py endless|race EXAMPLES.csv     makes the examples again
 Each piece adds c = (.0425 x level)^2 to what's saved, from nothing. deal() gives the seven x and what they cost, the mean of their squares; a piece's odds go as e^x. What it costs comes off what's saved.
-worths: a piece's best landing, more is better for the player. Endless: Tetrises it makes and those expected in the next 100 pieces. A race: less the pieces still needed after it."""
+worths: a piece's best landing, more is better for the player. Endless: Tetrises it makes and those expected in the next 100 pieces. A race: less the pieces still needed after it, 0 if it ends the race, else at least 1."""
 import math,sys,os,csv,random
 PUSH=.0425
 def slopes(x,y): # at each knot, so that the curve never overshoots (Fritsch and Carlson)
@@ -30,11 +30,11 @@ class Race: # u[level][needed] and g[level][needed][saved], in pieces
         a=[float(v) for v in open(file).read().split()];n,k,m=int(a[0]),int(a[1]),int(a[2]);s.L=a[3:3+n];s.W=a[3+n:3+n+k];s.S=a[3+n+k:3+n+k+m];v=iter(a[3+n+k+m:]);s.u=[];s.g=[]
         for i in range(n): s.u.append([next(v)/1e3 for _ in range(k)]);s.g.append([[next(v)/1e3 for _ in range(m)] for _ in range(k)])
     def curves(s,worths,level):
-        a,f=between(s.L,level);way=1 if level>0 else -1;need=[max(0.,-w) for w in worths];mix=lambda p,q:[(1-f)*x+f*y for x,y in zip(p,q)]
-        y=mix(s.u[a],s.u[a+1]);d=slopes(s.W,y);u=[-way*curve(s.W,y,d,w)[0] for w in need];out=[[] for _ in need]
+        a,f=between(s.L,level);way=1 if level>0 else -1;need=[max(1.,-w) for w in worths];over=[-w<.5 for w in worths];mix=lambda p,q:[(1-f)*x+f*y for x,y in zip(p,q)]
+        y=mix(s.u[a],s.u[a+1]);d=slopes(s.W,y);u=[0. if z else -way*curve(s.W,y,d,w)[0] for w,z in zip(need,over)];out=[[] for _ in need]
         for j in range(len(s.S)):
             y=mix([r[j] for r in s.g[a]],[r[j] for r in s.g[a+1]]);d=slopes(s.W,y)
-            for o,w in zip(out,need): o.append(abs(level)*curve(s.W,y,d,w)[0])
+            for o,w,z in zip(out,need,over): o.append(0. if z else abs(level)*curve(s.W,y,d,w)[0])
         return [(b,o,slopes(s.S,o)) for b,o in zip(u,out)]
 def deal(table,worths,saved,level): # saved: with this piece's c added already
     x=[0.]*7;m=0.;c=(PUSH*level)**2
@@ -52,7 +52,8 @@ def main():
         for n in (1,1.3,3,10,40,150,400):
             saved=float(f'{n*(PUSH*level)**2:.9g}')
             if kind=='endless': top=rng.uniform(.5,9);worths=[round(max(0,top-(0 if i==2 else abs(rng.gauss(0,.15)))),4) for i in range(7)]
-            else: top=math.exp(rng.uniform(1.5,5));worths=[-round(top+(0 if i==2 else abs(rng.gauss(0,2.5))),3) for i in range(7)]
+            else: top=math.exp(rng.uniform(1.5,5));top=min(top,8) if n==10 else top;worths=[-round(top+(0 if i==2 else abs(rng.gauss(0,2.5))),3) for i in range(7)]
             if n in(3,40): worths[5]=0. if kind=='endless' else -145.
+            if n==10 and kind=='race': worths[1]=0. # it ends the race
             x,m=deal(T,worths,saved,level);w.writerow([level,saved]+worths+[f'{v:.6f}' for v in x]+[f'{v:.6f}' for v in odds(x)]+[f'{m:.6f}'])
 if __name__=='__main__': main()

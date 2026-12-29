@@ -177,7 +177,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 99,000,000 | Turbo2: hunts with no search for the app's pairs with the careless lessons networks. 24,000 each from 99,000,000, 99,100,000, 99,300,000 and 99,400,000, 12,000 each from 99,200,000 and 99,500,000. Read 28 December, 23:44 UTC. Used |
 | 83,500,000 | Turbo4: untidy and lucky starts for the second test of the taught app's pair, 18,000 untidy from here and 6,000 lucky from 83,600,000, played on from by `deep90`. Wrecked ones are `tenrival`'s boards from 7,100,000 and 7,200,000. Its strong games are `deep90`'s stored ones from 79,000,000 to 79,029,999, read before only for how many tens they make |
 | 84,100,000 | Turbo4: no-search games of the taught app's pair and today's, to 84,139,999 |
-| 1,286,000 | Turbo2: lucky hunts (`src/pushten.c`, whose deals aren't the ones above) for the luck solver with three kinds of player, to 1,287,999 |
+| 1,286,000 | Turbo2: lucky hunts (`src/pushten.c`, whose deals aren't the ones above) for the luck solver with three kinds of player, to 1,287,999. Read 29 December, 02:19 UTC. Used |
 
 **The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.
 

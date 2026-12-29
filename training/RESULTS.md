@@ -126,6 +126,53 @@ The late deaths cost the student about 19 points a race and may be gambles worth
 - Each uses a pruner made for [its well side](#pruning-the-searchs-replies): today's for the left (4.9% of best replies lost), the 5x network's for the right (4.8%). The search tables are the confirmed player's. [Every race](results/averaged-search-races.csv).
 - **The best player's borrowed pruner is nearly as good as its own.** On 60,000 held-out boards of its own games, at 80%, the borrowed one loses 4.9% of best replies and keeps 1.87. Its own, fitted by the same recipe, loses 4.6% and keeps 1.80. Twice the labels and fitting time give 3.9% and 1.72. A pruner for the wrong side loses 18.8%. None has been raced, and one fit of each doesn't say how much is luck. [Every rule](results/averaged-pruner-screen.csv).
 
+## Luck from a budget for the endless game: the same push whoever plays
+
+**Until now a level's push depended on who was playing. In the endless game the app's own player got a quarter of the push squared meant at -5, and twice what was meant at +20. The new rule gives every player their level's push and never more, and each level is worth more to strong play for the same push.** New games, 29 December, 02:50 UTC. Its six marks were [fixed first](PLAN.md#luck-from-a-budget-in-every-mode-the-endless-game-first-fixed-29-december-0100-utc-after-trials-to-build-it-and-before-any-game-of-the-check). It meets five, and narrowly misses part of one. The app hasn't got it.
+
+**Push squared really spent, as a share of what the level means.** Games of up to 10,000 pieces. Nothing was fitted to any of these players but the first.
+
+| Level | Rule | The app's player | The strongest endless one | Any landing at all, 1 move in 20 | Often a little careless |
+|---:|---|---:|---:|---:|---:|
+| -10 | until now | 24% | 19% | 28% | 90% |
+| | **budget** | 98% | 97% | 87%, topped out after 167 pieces | 91%, after 57 |
+| -5 | until now | 26% | 21% | 33% | 78% |
+| | **budget** | 100% | 100% | 93%, after 473 | 93%, after 97 |
+| +5 | until now | 108% | 88% | 131% | 203% |
+| | **budget** | 100% | 100% | 100% | 100% |
+| +10 | until now | 144% | 128% | 180% | not finished |
+| | **budget** | 100% | 100% | 100% | 100% |
+| +20 | until now | 212% | 187% | 276% | not finished |
+| | **budget** | 100% | 100% | 100% | 100% |
+
+**Tetrises per 100 pieces by the app's player at the same push,** 40 games of 2,500. All three columns are read at the push the budget spent. The middle one changes only the network the luck goes by.
+
+| Level | Budget | One strength for the level, by the endless forecast | One strength, by `nes-value` as until now |
+|---:|---:|---:|---:|
+| -10 | 0.09 ± 0.03 | 0.12 | 0.36 |
+| -5 | 1.40 ± 0.07 | 1.33 | 1.68 |
+| -1 | 3.51 ± 0.10 | | 3.60 |
+| 0 | 4.09 ± 0.10 | 4.09 | 4.09 |
+| +1 | 4.74 ± 0.08 | | 4.69 |
+| +2 | 5.30 ± 0.09 | | 5.16 |
+| +5 | 7.02 ± 0.08 | 6.97 | 6.55 |
+| +10 | 8.95 ± 0.05 | 8.80 | 8.30 |
+| +20 | 9.91 ± 0.01 | 9.82 | 9.31 |
+
+- **Two steps, two gains.** Going by the endless network's own forecast gives most of the extra Tetrises. The budget keeps them, adds a little from +10 up, and makes the push right for everyone.
+- **What changes for a player at the same level:** -5 and -10 get much harder, since they had only a quarter of their push. For the app's player -5 goes from 2.9 Tetrises per 100 pieces to 1.4, and -10 from 1.8 to under 0.1. +5 to +20 get a little more from less push.
+- **Nobody goes over,** at any deal. The first 200 pieces already spend 96 to 99% of their share.
+- **The largest push in one deal** is smaller than until now, 1.5 against 5.8 at +20. At +5 a typical game's largest is 0.64, three times the level's, and over ten deals in a row 0.37, 1.7 times. At -5 it's 0.67 and 0.37, at -10 0.94 and 0.63.
+- **What's saved stays small:** 4 to 9 pieces' worth on average for the app's player.
+- **Starting with 100 pieces' worth in advance isn't worth it:** 0.1 more Tetrises in the first 200 pieces at +5 and +10, with an earlier table that was slower to start than this one.
+- **No jumps.** With the level in steps of 0.01, no piece's odds move by more than 0.0032 in a step, on 364 boards with five amounts saved.
+- **A game can be gone over from its boards alone.** 100,000 pieces gave every worth, x and amount saved again to the last bit. Rounding never grew past 2 in 10^13 of a piece's worth. Started half-way with nothing saved, it was dealing the same odds within 10 pieces. In three shorter games that took at most 1,000.
+- **The mark it misses, at one level.** An earlier table, whose price hardly fell, makes about 0.14 ± 0.07 more at +10 for the same push. It's the cost of a price that settles: that table left push unspent for tidier players, 64 to 100% spent at ±5. Nowhere else is there a difference.
+- **How much a later Tetris counts isn't delicate:** 0.98 and 0.995 did about as well as 0.99.
+- At -10 the comparison with `nes-value` reaches past the strengths tried, so it's rough.
+
+[The rule and its table](results/luck/budget/endless/README.md), [every player](results/luck/budget/endless/players.csv), [every run](results/luck/budget/endless/check.csv), [`src/luckendless.c`](src/luckendless.c), [`tools/luckpurse.c`](tools/luckpurse.c).
+
 ## The race to ten Tetrises: a network of its own
 
 **It finishes from an empty board in 146.2 ± 0.2 pieces, 1.9 ± 0.2 fewer than the 340-piece network told a good number of pieces left. From careless boards it takes 120.7 ± 0.4 against 138.4.** The first to ten Tetrises wins and a top-out loses. 20,000 fresh games of each kind, 26 December, 02:57 UTC. The network is [`longer-2.bin`](models/race/longer-2.bin), and [how to run it](app/README.md#the-race-to-ten-tetrises) is with the app's files.
@@ -9656,6 +9703,46 @@ All are % of the player's tens, ± one standard error. The table leaves out four
 
 Counts: [every landing judged](results/tens/lost/landings.csv.gz) · [as fixed](results/tens/lost/stretches.csv) · [without the right-hand column](results/tens/lost/stretches-no-right.csv) · [second model](results/tens/lost/lopsided.csv) · [the blind spot](results/tens/lost/right-column.csv). Programs: [`tenlost.c`](src/tenlost.c), [`tenlost.py`](tools/tenlost.py), [`tenlost2.py`](tools/tenlost2.py), [`tenlostsim.py`](tools/tenlostsim.py), [`tenrightplay.c`](tools/tenrightplay.c). Cost: 3 hours on four cores, about 12.5 core-hours in all.
 
+#### Under today's rule a level's push depends on who plays: at +20 a match gets over twice the level's, and wins no more than at +10
+
+29 December, Turbo3, for Andrew, [as planned](PLAN.md#luck-in-matches-and-co-op-what-todays-rule-really-spends-fixed-29-december-0159-utc-after-trials-to-build-it-before-these-games). A level should mean a push of 0.0425 x level for anyone. The app's strengths were set on one player playing for points, so it doesn't in matches or in co-op. The tables give the push really spent as a share of the level's: 1 is right.
+
+**Matches,** the first 100 pieces of 200 games a cell (100 for the deep one). The last two columns: matches won by the app's AI against itself at level 0.
+
+| Level | The app's AI | Any landing 1 move in 20 | Loose | Two pieces deep | Won, today's rule | Won, exactly the level's push at every deal |
+|---:|---:|---:|---:|---:|---:|---:|
+| -20 | 0.90 | 0.76 | 0.82 | 0.90 | 2 ± 1% | 0 ± 0% |
+| -10 | 0.97 | 0.80 | 0.87 | 0.96 | 4 ± 1% | 1 ± 1% |
+| -5 | 1.04 | 0.84 | 0.94 | 1.06 | 12 ± 2% | 8 ± 2% |
+| -1 | 1.22 | 0.98 | 1.10 | 1.21 | 38 ± 3% | 36 ± 3% |
+| +1 | 1.47 | 1.23 | 1.36 | 1.47 | 64 ± 3% | 64 ± 3% |
+| +5 | 1.39 | 1.17 | 1.30 | 1.37 | 84 ± 2% | 97 ± 1% |
+| +10 | 1.58 | 1.37 | 1.50 | 1.59 | 86 ± 2% | 100 ± 0% |
+| +20 | 2.30 | 2.06 | 2.20 | 2.32 | 76 ± 3% | 100 ± 0% |
+
+- **Above 0 every player gets too much,** by 17 to 59% at +1 to +10, and at +20 more than double. Below 0 it's from 0.76 to 1.23.
+- **More luck stops helping.** Today's +20 wins 76% of the matches of the app's AI and its +10 86%. Today's rule leans towards points, and in a match only Tetrises count. The error on each is 2 to 3 points, so whether +20 is really behind +10 isn't sure, but it's no better.
+- **Less push, better spent, wins more.** With exactly the level's push at every deal, by the forecast that matches are scored with, +5 wins 97% and +10 all 200.
+
+**Co-op,** both seats the same player at the same level, 400 games a cell:
+
+| Level | To 3: the app's AI | Any landing 1 in 20 | Loose | Wider look | To 10: the app's AI | Any landing 1 in 20 | Loose | Wider look |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| -20 | 1.08 | 1.02 | 1.06 | 1.08 | 1.14 | 1.03 | 1.10 | 1.15 |
+| -10 | 1.00 | 1.04 | 1.07 | 0.99 | 1.10 | 1.04 | 1.12 | 1.11 |
+| -5 | 0.92 | 1.02 | 1.08 | 0.91 | 1.02 | 1.12 | 1.13 | 1.03 |
+| -1 | 0.80 | 1.07 | 1.06 | 0.77 | 0.90 | 1.22 | 1.10 | 0.90 |
+| +1 | 0.89 | 1.19 | 1.16 | 0.90 | 0.95 | 1.28 | 1.17 | 0.95 |
+| +5 | 1.00 | 1.22 | 1.21 | 1.00 | 1.04 | 1.29 | 1.23 | 1.04 |
+| +10 | 1.02 | 1.31 | 1.29 | 1.04 | 1.04 | 1.31 | 1.25 | 1.04 |
+| +20 | 1.15 | 1.53 | 1.56 | 1.15 | 1.10 | 1.46 | 1.40 | 1.10 |
+
+- **It's nearly right for a tidy player and up to 1.57 times for the others.**
+- **It depends on the partner too.** For the app's AI at +5, going to three, a seat spends 1.20 beside a partner at 0 and 1.01 beside one at +5. At -5 it's 0.71 and 0.93. My guess is that a partner with luck keeps the board tidier, so the pieces differ less.
+- **What it does to a game to three,** the app's AI: 47.7 pieces with no luck, 38.8 with both at +5, 35.3 at +10. With both at -10 only 55% get there.
+
+All figures: [matches](results/luck/matches/), [co-op](results/luck/coop/players.csv). [`src/luckmatch.c`](src/luckmatch.c), [`src/luckcoop.c`](src/luckcoop.c). About 5 core-hours, trials included.
+
 #### What our networks can't see: the balance of a chessboard's colours, but it explains too little for our mark
 
 29 December, Turbo3, by [marks fixed beforehand](PLAN.md#what-our-networks-cant-see-fixed-28-december-2355-utc-before-any-count-was-set-against-a-playout). **Closed: the counts add 4.7 points to what a second look learns, and the mark was 6.25.** Almost all of it is one thing, and that part is real: how the blocks fall on a chessboard's two colours.
@@ -9957,6 +10044,81 @@ Turbo2, 28 December. [Fresh games with no search](PLAN.md#the-retaught-network-o
 That's 1.1 errors, so by the rule fixed beforehand the retaught one is preferred, as its values near the end are right. The 0.022 lead `ten-candidate-1` had in earlier games was mostly luck. It doesn't put the retaught pair in the app: [that one is fooled too often](#the-retaught-pair-is-fooled-more-often-than-todays-so-it-doesnt-go-in-the-app-yet).
 
 Counts: [`retaught-or-candidate.csv`](results/tens/app-new/pairs/retaught-or-candidate.csv).
+
+#### A network can learn to open holes, but only one of two has so far
+
+**The pilot passes its mark by 3.1 errors where 3 were asked, and all of it is one seed's.** Seed 921 makes a ten from good boards spoiled by a hole 0.0173 ± .0048% of the time, about 20 times as often as today's pair. That's 1.1% of what the same boards are worth unspoiled. Seed 922 never made one, in 59,824 games. Turbo2, 29 December, read once at 02:12 UTC. [Plan and mark](PLAN.md#can-a-network-learn-to-open-a-hole-the-pilot-fixed-28-december-2324-utc-before-any-of-its-training).
+
+| Chance of a ten, each network alone with no search | today's pair | seed 921 | seed 922 | the two averaged |
+|---|---:|---:|---:|---:|
+| **14,956 good boards spoiled by one landing,** 14 to 90 to come | 0.0009 ± .0007% | 0.0173 ± .0048% | 0 | **0.0087 ± .0024%** |
+| 3,994 boards stepped back from a sure ending | 0.0004 ± .0004% | 0.0019 ± .0008% | 0.0026 ± .0011% | 0.0023 ± .0009% |
+| 16,000 good boards, not spoiled | 1.597 ± .061% | 1.282 ± .054% | 1.428 ± .060% | 1.355 ± .042% |
+
+- **921 found it late and suddenly** (looked at afterwards). Up to update 16,000 of 21,000 both seeds claimed next to nothing on the spoiled boards. Over the next 6,000 updates 921's claim there rose about 24-fold, and it was still rising when time ran out. 922's hadn't moved. So I take 922's nothing for "not yet", and the longer run will tell.
+- **The worth sits in a few boards.** All 921's tens came from 41 boards. The ones I looked at mostly have a small hole near the top of the stack, under a row that's nearly full, so one or two cleared rows open it.
+- **"About 0%" is still close to the truth for most of them:** even 921 made nothing from the three quarters of the boards it liked least.
+- **As a share of the unspoiled boards,** 921 makes 1.5% with 14 to 20 to come, 1.4% with 21 to 40, 0.7% with 41 to 60 and 0.6% with 61 to 91, each with errors of a quarter of it or much more. The average of the two seeds is 0.55%, just over the half percent under which I'd have advised against going on.
+- **The boards stepped back barely moved,** which I didn't expect. Both seeds learned to claim more there, but make tens from only 13 of 3,994.
+- **Ordinary boards suffered:** against `ten-careless-1` alone, where both began, 921 makes 0.30 ± .08 points less on the good boards and 922 0.15 ± .08.
+
+[All figures](results/tens/app-new/pairs/holes-opened-pilot.csv).
+
+#### The hunt's luck solver keeps every hunt within its level's budget, whoever plays; the approved rule gives a loose player far more
+
+**The solver keeps every one of 30,000 hunts within its budget, for all three kinds of player. Under the approved rule single hunts use up to 5.3 times theirs, and at +20 the average hunt of a player who often picks slightly worse landings uses 1.8 times.** Turbo2, 29 December, asked by the coordinator, read once at 02:19 UTC. [Plan](PLAN.md#does-the-hunts-luck-solver-give-each-kind-of-player-the-same-push-fixed-29-december-0129-utc-before-any-of-its-hunts). The solver is [the small table](results/luck/budget/small/README.md) as it is, and nothing was refitted. 2,000 hunts for each number, the same hunts for all.
+
+The players: *strongest*, `ten-candidate-1` with a 1.5 ms search. *Slips*, `ten-ending-4` with no search and any landing at all on 5 moves in 100. *Loose*, the same network with no search and odds of (chance / best)^(1/0.3).
+
+A level's budget is 98 deals' worth of its push. It counts push squared, so 4 times the budget is twice the push.
+
+**How much of the budget the average hunt uses:**
+
+| Level | Solver: strongest | slips | loose | Approved: strongest | slips | loose |
+|---:|---:|---:|---:|---:|---:|---:|
+| +1 | 83% | 38% | 56% | 76% | 30% | 64% |
+| +2 | 80% | 31% | 58% | 78% | 30% | 65% |
+| +5 | 91% | 33% | 66% | 87% | 28% | 83% |
+| +10 | 93% | 44% | 83% | 98% | 30% | 158% |
+| +20 | 70% | 56% | 92% | 100% | 38% | 182% |
+
+**The most any single hunt used:**
+
+| Level | Solver: strongest | slips | loose | Approved: strongest | slips | loose |
+|---:|---:|---:|---:|---:|---:|---:|
+| +1 | 100% | 100% | 100% | 253% | 234% | 275% |
+| +2 | 100% | 100% | 100% | 306% | 343% | 368% |
+| +5 | 100% | 100% | 100% | 324% | 282% | 453% |
+| +10 | 100% | 100% | 100% | 335% | 392% | 532% |
+| +20 | 100% | 100% | 100% | 270% | 274% | 533% |
+
+**Push a deal in hunts that reach the end,** as a share of the level's (not squared), with how many do:
+
+| Level | Solver: strongest | slips | loose | Approved: strongest | slips | loose |
+|---:|---:|---:|---:|---:|---:|---:|
+| +1 | 100% (118) | too few (0) | too few (0) | 102% (103) | too few (2) | too few (0) |
+| +2 | 99% (247) | too few (2) | too few (0) | 103% (187) | too few (3) | too few (0) |
+| +5 | 99% (1063) | 99% (38) | too few (5) | 101% (660) | too few (18) | too few (11) |
+| +10 | 97% (1955) | 98% (115) | 100% (172) | 100% (1662) | 111% (69) | 169% (494) |
+| +20 | 84% (1996) | 84% (145) | 99% (1267) | 100% (1990) | 107% (117) | 150% (1272) |
+
+**Perfect tens:**
+
+| Level | Solver: strongest | slips | loose | Approved: strongest | slips | loose |
+|---:|---:|---:|---:|---:|---:|---:|
+| +1 | 3.4 ± 0.3% | 0.0 ± 0.0% | 0.0 ± 0.0% | 3.1 ± 0.3% | 0.1 ± 0.0% | 0.0 ± 0.0% |
+| +2 | 8.3 ± 0.5% | 0.1 ± 0.1% | 0.0 ± 0.0% | 6.2 ± 0.4% | 0.1 ± 0.1% | 0.0 ± 0.0% |
+| +5 | 45.6 ± 1.0% | 1.6 ± 0.3% | 0.1 ± 0.1% | 27.9 ± 0.9% | 0.8 ± 0.2% | 0.5 ± 0.1% |
+| +10 | 96.7 ± 0.3% | 5.6 ± 0.5% | 7.1 ± 0.5% | 81.1 ± 0.8% | 3.4 ± 0.4% | 24.0 ± 0.9% |
+| +20 | 99.8 ± 0.1% | 7.2 ± 0.6% | 62.3 ± 1.1% | 99.5 ± 0.2% | 5.8 ± 0.5% | 63.6 ± 1.1% |
+
+- **What the solver doesn't make equal is what's left unspent.** A hunt that ends early leaves the rest of its budget. A slipping player's hunts end after about 40 to 53 deals, so they use between 31 and 56% of it. A hunt that dies early may get less, by the rule for luck.
+- **It isn't an even share a deal either.** In hunts still going, the loose player gets 103 to 130% of the level's push a deal, as the solver spends early when it matters most, and those hunts end before they've paid for it. The strongest gets 97 to 104% up to +10.
+- **At +20 the strongest player's hunts leave 30% unspent** because the ten is already safe.
+- **More tens for the strongest player** at +5 (46% against 28%) and +10 (97% against 81%), from about the same budget. For the loose player at +10 the approved rule makes 24% against 7%, from about twice the budget.
+- **Only the solver has a mark here,** and it's met: no hunt over its budget, to the last decimal kept. The rest is for information. The very best player's larger search isn't in this program.
+
+[All figures](results/luck/budget/small/three-players.csv), [`tools/luckplayers.sh`](tools/luckplayers.sh).
 
 #### Six pairs side by side: none can take today's place in the app yet, as every new one calls more hopeless boards likely
 

@@ -10074,3 +10074,20 @@ Turbo1, asked by the coordinator. [The mended pair](RESULTS.md#with-late-boards-
 - **How:** [`tools/luckfit.sh`](tools/luckfit.sh) as for the present pair, above level 0 only (`DOWN=`): 16 strengths, 3,000 hunts each from 750,000, the same curve, then fresh hunts from 760,000, 4,000 at +5, +7 and +12 and 1,000 at the others. The player is `ten-ending-4` with 1.5 ms of search, as before, so only the pair has changed.
 - **Mark:** push within 3% of 0.0425 x level, or two errors, at every level from +1 to +20. Tens are reported beside the present pair's on the same hunts and decide nothing.
 - **Checked first:** the pair as `r:FIRST+r:SECOND` gives the same chances in the hunts' own dealer, in `tensays` and in `tenrival says`, a program of its own: within 0.000004 of each other as a share, on 800 played boards and 754 deals.
+
+## Luck on rough boards in the race and co-op: without the limit at an empty board (fixed 29 December, 06:16 UTC, after a look at the forecast, before any of these games)
+
+Turbo3, asked by the coordinator after the app's coordinator found it. No board counts as needing more pieces than an empty one. So on a rough board all seven pieces are often worth the same, the deal is exactly even and nothing is spent, just where luck matters.
+
+**Does the forecast order such boards? Yes, so it needs no bend.** On 186 rough deals of co-op games at -5 (1,240,000 to 1,241,999, to three and to ten; as many as seven minutes gave), the boards after the best and the worst piece were each played on 40 times with even pieces. Going to three, by what the forecast says a board needs against an empty one's 47 pieces: at 0.8 to 1 times 0% top out, at 1 to 1.2 3%, to 1.5 10%, to 2 35%, to 3 59%. Where all seven are at the limit and could live, 34 deals, the worst piece tops out 31% of the time and the best 12%, a gap of 19.5 ± 3.2 points.
+
+**The change:** a landing that lives counts by the forecast, however bad. A piece none of whose landings live counts as starting over, as now, or as the worst of the seven if that's more pieces: else a piece that ends the game would be the best of them on a bad board. `LIMIT=3` in [`src/luckcoop.c`](src/luckcoop.c), `LIMIT=0` in [`src/luckrace.c`](src/luckrace.c). The table and the rest are unchanged.
+
+- **Games:** the app's player, and the strongest, the same with a look at 10 landings in place of 3. At -10, -5, +2, +5 and +20, each with the limit and without on the same pieces. Co-op to three and to ten, 800 games from 1,260,000, at most 400 pieces, both seats at the same level. The race to ten, 400 from 720,000, at most 1,000 pieces.
+- **Reported:** push spent, pieces needed, games that top out, and the share of deals with no push at all.
+- **It takes the limit's place if:**
+  1. No game is over its budget, and gone over again from the boards every x, cost and amount saved is the same to the last bit.
+  2. Fewer than 1 deal in 1,000 is exactly even.
+  3. It does as well: averaged over the levels above 0, and over those below, luck helps, or hurts, no less by over two errors, in each of the three kinds of game and for each player. And nowhere less by over three errors. Pieces are counted with a co-op game that tops out as 400, and a race cut off as 1,000.
+  4. On one in 100 of its deals no piece's odds move by more than 0.05 when the level moves by 0.01, from -20 to +20, with what was saved then.
+- **If so,** new worked examples for both modes. **Time:** about 4 core-hours.

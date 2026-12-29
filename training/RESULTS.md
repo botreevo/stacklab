@@ -9853,6 +9853,18 @@ Below 0, better means the game takes longer, which is the point of a level below
 
 [Everything needed for a port](results/luck/budget/shared/README.md) · [matches](results/luck/budget/shared/check-matches.csv) · [co-op](results/luck/budget/shared/check-coop.csv) · [today's rule at the same push](results/luck/budget/shared/today-at-equal-push.csv). [`src/luckmatch.c`](src/luckmatch.c), [`src/luckcoop.c`](src/luckcoop.c), [`tools/luckshared.py`](tools/luckshared.py). About 13 core-hours for this and the look at today's rule, trials included.
 
+#### Skipped pieces in co-op: the seat a piece was dealt to pays, and skipping gains nothing
+
+29 December, Turbo3, by [marks fixed beforehand](PLAN.md#luck-in-co-op-skipped-pieces-and-why-the-table-was-behind-at--2-fixed-29-december-0506-utc-before-any-of-these-games). The app's AI in both seats, to three and to ten Tetrises, at +5 for both, -5 for both, and +5 beside -5, 400 games a cell. A skip passes the same piece on and touches nobody's savings. Turns were passed on 1 time in 5, half the time, there and back every time, so that one seat is dealt every piece, and so that the seat with more saved is dealt the next.
+
+- **Nobody is ever over budget,** which is the level's push for each piece dealt to that seat. **All 1,487,538 deals come out the same to the last bit** from the boards and who each piece was dealt to.
+- **Passing a piece on and back changes nothing.** That follows from the rule, and the games are the same to the digit.
+- **With both at +5 no way of skipping makes a game quicker.** One of eight comparisons looked so, 1 turn in 5 to three Tetrises, by 0.38 ± 0.14 pieces. On 4,000 new games it's 0.05 ± 0.10, so it was chance.
+- **If one seat is dealt every piece it leaves less unspent,** 8 to 9% more push squared at +5, still within its budget. The games take as long.
+- **With unequal levels, skipping does choose whose luck deals.** At +5 beside -5, passing on every piece so that only the +5 seat is dealt any takes 37.4 pieces to three where 44.6 is usual. Any rule that deals by the seat whose turn it is does this. Only the host can skip, or anyone while the host is away.
+
+[Every cell](results/luck/budget/shared/skips.csv), [`src/luckcoop.c`](src/luckcoop.c) (`SKIPS`). Under one core-hour.
+
 #### What our networks can't see: the balance of a chessboard's colours, but it explains too little for our mark
 
 29 December, Turbo3, by [marks fixed beforehand](PLAN.md#what-our-networks-cant-see-fixed-28-december-2355-utc-before-any-count-was-set-against-a-playout). **Closed: the counts add 4.7 points to what a second look learns, and the mark was 6.25.** Almost all of it is one thing, and that part is real: how the blocks fall on a chessboard's two colours.

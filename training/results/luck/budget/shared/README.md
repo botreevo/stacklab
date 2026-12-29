@@ -8,6 +8,7 @@ The rule and the table are [the endless game's](../endless/README.md), unchanged
 | [`examples-matches.csv`](examples-matches.csv), [`examples-coop.csv`](examples-coop.csv) | 78 and 114 deals at levels from -20 to +20 with their exact answers |
 | [`tools/pursedeal.py`](../../../../tools/pursedeal.py) | The rule in plain Python: `deal(table, worths, push there is, level)`. It gives every x and cost here to 13 places |
 | [`check-matches.csv`](check-matches.csv), [`check-coop.csv`](check-coop.csv) | Every cell of the check: what was won, the push spent, who was over |
+| [`skips.csv`](skips.csv) | Co-op games with skipped turns |
 | [`marks.txt`](marks.txt), [`replay.txt`](replay.txt) | The check read against its marks, and the deals gone over again |
 | [`src/luckmatch.c`](../../../../src/luckmatch.c), [`src/luckcoop.c`](../../../../src/luckcoop.c) | What played the games. `oddsOn` in each is one whole deal, from the board on |
 
@@ -16,8 +17,8 @@ The rule and the table are [the endless game's](../endless/README.md), unchanged
 - **Each seat has savings of its own.** They're empty when a game starts, and nothing carries over from an earlier game, a room's last match included.
 - **When a piece is dealt to a seat,** (0.0425 x its level)² is added to that seat's savings. Then the deal is worked out with all of them, and its cost, the mean square of the seven x's, comes off. All that's settled before the piece is drawn.
 - **No other seat matters.** Its level and savings play no part, in a match or in co-op.
-- **In co-op** a piece is dealt to the seat whose turn begins, and that seat pays. My games had no skipped turns. For a piece handed on by a skip I'd change nothing: it's paid for already, and the next seat neither gains nor spends for it.
-- **From the boards alone:** the board before each deal, whose turn it was, each seat's level and, in co-op, the Tetrises still to make give every x, cost and amount saved again, by going through the game from the start.
+- **In co-op** a piece is dealt to the seat whose turn begins, and that seat pays. **A skip hands the same piece on** and touches nobody's savings: the seat it was dealt to has paid, and the seat that places it neither gains nor spends. The seat after that one is dealt the next. [Tested in games with skips](../../../../RESULTS.md#skipped-pieces-in-co-op-the-seat-a-piece-was-dealt-to-pays-and-skipping-gains-nothing).
+- **From the boards alone:** the board before each deal, which seat the piece was dealt to (after a skip that isn't who places it), each seat's level and, in co-op, the Tetrises still to make give every x, cost and amount saved again, by going through the game from the start.
 
 ## A piece's worth
 

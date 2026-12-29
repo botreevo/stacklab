@@ -4695,6 +4695,7 @@ All have the app's size and its search. **A** learned against the dealer that go
 | B2 | | 32 | 450 (314–602) | 0.15 (0.11–0.22) | 17.1% | 26,000 | 1.70 |
 | Today's | **B1** | 16, 7 of them cut at 3M pieces | 45,707 (23,000–104,000) | | 13.8% | 3,315,000 | 1.38 |
 | A1 | | 16 | 5,680 (3,611–8,298) | 0.12 (0.05–0.28) | 21.7% | 262,000 | 2.17 |
+| A2 | | 16 | 12,327 (7,587–17,836) | 0.27 (0.11–0.53) | 20.6% | 598,000 | 2.06 |
 | B1 | | 32 | 5,205 (3,393–7,271) | 0.10 (0.04–0.21), first 16 | 24.7% | 210,000 | 2.47 |
 | B2 | **B2** | 32 | 1,578 (1,259–1,904) | not played | 15.3% | 103,000 | 1.53 |
 
@@ -4704,9 +4705,9 @@ Lives are Tetrises over deaths, 95% by drawing lives afresh. Every dealer spent 
 - **B is worse where it counts.** Both seeds are behind today's player under the frozen dealer. They also differ by four times, where A's two agree.
 - **Each B does about three times better under its own dealer** than under the frozen one: B1 2.86 times, B2 3.5.
 - **B1's dealer is far softer on today's player,** 14.7 times the life (7.8 to 30) on the same 16 seeds. So by the marks it isn't sound, and what a B makes under its own dealer says nothing about how good B is.
-- **A isn't a better −5 player whoever deals.** Under B1's dealer A1 makes an eighth of what today's player does. A1 puts a thousandth of today's price on dying. That suits a dealer under which life is short anyway, and wastes a softer one. So A learned to do well against one dealer.
+- **A isn't a better −5 player whoever deals.** Under B1's dealer A1 makes an eighth of what today's player does, and A2 a quarter. Both put about a thousandth of today's price on dying. That suits a dealer under which life is short anyway, and wastes a softer one. So A learned to do well against one dealer.
 - **B's dealers pass the other two checks.** All their push was spent. Their forecasts, fitted again after training, were within 0.5% on fresh boards. Straight from training, B1's said 1.18 where 1.49 came.
-- **At luck 0** the trained ones make Tetrises more often than today's: A1 4.97 per 100 pieces and B1 5.36, against 4.04. That's most simply their low price on dying, as [one network with a dial shows](#at-the-apps-size-one-network-for-every-rate-matches-the-ones-for-long-play-and-loses-the-two-short-jobs), and not a sign that −5 taught them something for normal luck. None of those three died in eight games of a million pieces, which says little about how long they'd live. **B2 did die: all eight games, after 133,000 pieces on average.** A2 is still being played.
+- **At luck 0** the trained ones make Tetrises more often than today's: A1 4.97 per 100 pieces and B1 5.36, against 4.04. That's most simply their low price on dying, as [one network with a dial shows](#at-the-apps-size-one-network-for-every-rate-matches-the-ones-for-long-play-and-loses-the-two-short-jobs), and not a sign that −5 taught them something for normal luck. A2 makes 4.85. None of the first three died in eight games of a million pieces each, which says little about how long they'd live. **A2 died in two of its eight, at 310,000 and 553,000 pieces, and B2 in all eight, after 133,000 on average.** So today's player is also the safe one at normal luck.
 - **Today's player at another price on dying is no better at −5.** The app's own price won, so training is what gave the gain, not the price.
 - **The price has a cliff.** A1 and A2 play at three times training's last price, the best of 1, 3 and 10. At ten times they make no Tetrises to speak of. The best may lie between 3 and 10. It's worth 20 lives a price some day, on new seeds.
 
@@ -4717,12 +4718,13 @@ Lives are Tetrises over deaths, 95% by drawing lives afresh. Every dealer spent 
 | Today's player | 240,000 to 3,315,000 | 1.30 to 1.38 |
 | B1 | 68,000 to 210,000 | 2.69 to 2.47 |
 | A1 | 214,000 to 262,000 | 2.37 to 2.17 |
+| A2 | 186,000 to 598,000 | 2.25 to 2.06 |
 
-So B1's dealer does its harm by holding back Tetrises, from A1 and B1 at least, and today's does more of its harm by ending games. My reading of why, which I haven't tested:
+So B1's dealer does its harm by holding back Tetrises, from every player but today's, and today's dealer does more of its harm by ending games. My reading of why, which I haven't tested:
 
 - Today's network learned its forecast at luck 0, where nearly every board recovers. It puts a high worth on a tidy board, so a dealer that goes by it spoils boards, and enough of that kills. B1 learned its forecast under −5, where trouble is always on the way. It sees less difference between boards (in training its worths spread 0.10, A's judge 0.13), so more of the push goes into the Tetris that's due now.
 - Today's player suffers most, by far. That would fit a dealer hurting most when it knows how its player plays: the frozen forecast was fitted to that very player's games. But B1's was fitted to B1's, and B1 does better under its own. So knowing the player isn't the whole of it.
-- A1 hardly minds which dealer it has. It learned to live with the harsh one.
+- The two that learned under the harsh dealer mind the change less than today's player does: A1 lives 1.2 times as long under B1's and A2 3.2 times, against 14 times.
 
 **Which judge makes luck work best?** For harm, the one that knows what kills. A forecast that's truer for −5 play isn't a better weapon: it counts Tetrises in the next 100 pieces, and a death costs far more than that. **Would A1 as the judge be harsher still?** Probably not on lives, by the same reasoning, as it learned under −5 too. A judge meant to hurt lives would count the chance of dying. Trying one takes about 2 core-hours. Whether −5 should be harsher is Andrew's call.
 

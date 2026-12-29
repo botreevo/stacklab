@@ -1,0 +1,12 @@
+Today's table, today's pair, first check
+hope left, 8671 boards: the most a piece's odds move in a step of .01: 0.0386 (level 9.94, 6 to come). Boards with a step over .01 .02 .05 .1: 43 1 0 0
+best q under .00001, 195 boards: the most a piece's odds move in a step of .01: 0.6356 (level 16.29, 5 to come). Boards with a step over .01 .02 .05 .1: 39 26 19 14
+Today's table, the new pair, first check
+hope left, 8727 boards: the most a piece's odds move in a step of .01: 0.4831 (level 13.9, 66 to come). Boards with a step over .01 .02 .05 .1: 47 8 6 3
+best q under .00001, 120 boards: the most a piece's odds move in a step of .01: 0.6112 (level 19.94, 5 to come). Boards with a step over .01 .02 .05 .1: 28 19 10 9
+Today's table, the new pair, the refit's check
+hope left, 12530 boards: the most a piece's odds move in a step of .01: 0.3485 (level 13.48, 5 to come). Boards with a step over .01 .02 .05 .1: 75 2 2 1
+best q under .00001, 161 boards: the most a piece's odds move in a step of .01: 0.6453 (level 16.54, 5 to come). Boards with a step over .01 .02 .05 .1: 51 36 25 17
+The refitted table, the new pair, the refit's check
+hope left, 12583 boards: the most a piece's odds move in a step of .01: 0.4168 (level 16.57, 5 to come). Boards with a step over .01 .02 .05 .1: 8 4 4 4
+best q under .00001, 133 boards: the most a piece's odds move in a step of .01: 0.4798 (level 19.59, 6 to come). Boards with a step over .01 .02 .05 .1: 31 25 21 17

@@ -10066,6 +10066,7 @@ Turbo3, asked by the coordinator. [The small table](results/luck/budget/small/RE
 - **Practice from 3,180,000:** 1,000 hunts at each of +1, +2, +3, +5, +7, +10, +15 and +20 by today's table, and a first table from them. The same deals at +2 to +20 by that table, and a second from both. Then 2,000 new ones at +10, +15 and +20 from 3,182,000 by the second, and the last table from all three.
 - **The check, read once:** 2,000 new hunts at each of +1, +2, +5, +7, +10, +15 and +20 from 1,345,000, by the new table and by today's, both through the new pair. The five marks above, with today's table in the place of today's pair.
 - **If the new table misses no mark** it takes the old one's place. **If it misses only 5, and on no fewer boards than today's table,** today's stays, as the table isn't the cause, and I say what would mend the solver.
+- **Read 29 December, 06:28 UTC, once: today's table stays.** The new one makes as many tens and misses only 5, on 4 of 12,583 boards, against 2 of 12,530 for today's. [The result](RESULTS.md#the-hunters-new-pair-needs-no-new-luck-table).
 
 ## Strengths of the approved luck rule for the hunter's new pair (fixed 29 December, 05:39 UTC, with the hunts started and none read)
 

@@ -9851,6 +9851,26 @@ Below 0, better means the game takes longer, which is the point of a level below
 
 [Everything needed for a port](results/luck/budget/shared/README.md) · [matches](results/luck/budget/shared/check-matches.csv) · [co-op](results/luck/budget/shared/check-coop.csv) · [today's rule at the same push](results/luck/budget/shared/today-at-equal-push.csv). [`src/luckmatch.c`](src/luckmatch.c), [`src/luckcoop.c`](src/luckcoop.c), [`tools/luckshared.py`](tools/luckshared.py). About 13 core-hours for this and the look at today's rule, trials included.
 
+#### The hunter's new pair needs no new luck table
+
+29 December, Turbo3, by [marks fixed beforehand](PLAN.md#does-todays-small-luck-table-do-for-the-hunters-new-pair-fixed-29-december-0524-utc-before-the-pairs-files-were-here). The table the hunt's luck goes by, [`up.txt`](results/luck/budget/small/up.txt), was made with an older network's chances. With Turbo4's new pair saying the chances it does as well, and a table refitted for the pair does no better. So it stays. 2,000 hunts a cell by the strongest player, `ten-candidate-1` with 1.5 ms of search; perfect tens, in %:
+
+| Level | Today's pair, today's table | New pair, today's table | New pair, today's table, other hunts | New pair, refitted table, those hunts |
+|---:|---:|---:|---:|---:|
+| +1 | 3.2 ± 0.3 | 3.6 ± 0.3 | 3.2 ± 0.3 | 3.0 ± 0.3 |
+| +2 | 7.5 ± 0.5 | 7.5 ± 0.5 | 8.5 ± 0.5 | 7.9 ± 0.5 |
+| +5 | 45.3 ± 1.0 | 44.0 ± 1.0 | 43.9 ± 1.0 | 43.3 ± 1.0 |
+| +7 | | | 75.6 ± 0.9 | 76.1 ± 0.9 |
+| +10 | 96.9 ± 0.3 | 96.6 ± 0.4 | 96.8 ± 0.4 | 97.0 ± 0.3 |
+| +15 | | | 99.6 ± 0.1 | 99.5 ± 0.2 |
+| +20 | 99.8 ± 0.1 | 99.9 ± 0.1 | 99.7 ± 0.1 | 99.6 ± 0.1 |
+
+- **No hunt goes over its budget,** and those that reach the end use 91 to 100% of it up to +10.
+- **One mark is missed, by both tables:** the odds should never jump for a step of 0.01 in level. They do, by over 0.05, on 6 of 8,727 boards in the first check, and in the second on 2 of 12,530 with today's table and 4 of 12,583 with the new one. The six I looked into are as good as lost, their best chance of a ten 1 to 4 in a million.
+- **It's the solver, not the table.** On at least three of the six it stays stuck with everything spent, even with 6,000 rounds in place of 60. Counting such boards as hopeless would end it. No hunt that matters turns on it, so I'd leave it.
+
+[First check](results/luck/budget/small/new-pair.csv), [the refit's](results/luck/budget/small/new-pair-refit.csv), [jumps](results/luck/budget/small/new-pair-jumps.txt). About 3 core-hours.
+
 #### Skipped pieces in co-op: the seat a piece was dealt to pays, and skipping gains nothing
 
 29 December, Turbo3, by [marks fixed beforehand](PLAN.md#luck-in-co-op-skipped-pieces-and-why-the-table-was-behind-at--2-fixed-29-december-0506-utc-before-any-of-these-games). The app's AI in both seats, to three and to ten Tetrises, at +5 for both, -5 for both, and +5 beside -5, 400 games a cell. A skip passes the same piece on and touches nobody's savings. Turns were passed on 1 time in 5, half the time, there and back every time, so that one seat is dealt every piece, and so that the seat with more saved is dealt the next.

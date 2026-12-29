@@ -9510,7 +9510,7 @@ A lesson's playout goes *H* pieces by the network alone, luck out, and ends in t
 
 **Read 28 December, 22:53 UTC: both pairs miss the mark, so it's closed for tens.** A learned 12.4 ± 0.5 and 12.6 ± 0.6%, B 9.4 ± 0.9 and 9.4 ± 1.0% (± one standard error), and B has the column's gaps at 83%. *My reading for "if A fails" above was wrong:* A failed the mark, but it learned where the first four lost ground, so the column's lessons were the reason.
 
-## Do more played-out lessons keep paying? (fixed 29 December, 07:20 UTC, before any of these fits)
+## Do more played-out lessons keep paying? (fixed 29 December, 07:13 UTC, before any of these fits)
 
 Turbo4, asked by the coordinator, target A. On paper, no games. [Played-out lessons](RESULTS.md#played-out-lessons-teach-the-best-perfect-ten-network-a-little-under-our-mark-for-games-but-they-mend-its-blind-spot) brought `ten-candidate-1`'s ordinary choices 12.4 and 12.6% nearer the playouts, from 671,066 positions gone through once. Would many more bring 25%, for about 60 core-hours or less?
 
@@ -9530,6 +9530,30 @@ Turbo4, asked by the coordinator, target A. On paper, no games. [Played-out less
 - **Go on** only if the gain a doubling, by the best of the ways tried, is 4.2 or more. If it's less but its 95% range reaches 4.2, I say so and stop there too. If the whole fit gains over 2 points from twice the steps, the same sum is done with those steps and their cost.
 - **Cost:** about 10 core-hours of the 12, read about 10:00 UTC.
 - **What I expect:** 2 to 3 points a doubling, so closed. `d1` learned 17% from 410,725 positions, but it hadn't had lessons from the search first.
+
+**The curve, read 08:42 UTC** (each fit's learned share; the last column's error is about ± 1.2 for 95%, but between fits, position by position, about ± 0.35):
+
+| Positions | Once through | 41,941 steps | 83,882 steps |
+|---|---:|---:|---:|
+| 168,000 | 9.4, 9.1 | 12.2, 12.0 | |
+| 335,000 | 11.0, 10.8 | 12.6, 12.3 | |
+| 671,066 | 12.4, 12.6 (before) | the same | 14.8 |
+
+- **Steps bring it, not positions.** At equal steps the half adds 0.35 ± 0.34 points to the quarter, and the whole -0.03 ± 0.29 to the half. Twice the steps add 2.4 ± 0.4 to the whole.
+- **The quarter does learn some of its own by heart:** 28.7% on its own lots, where the other seed's quarter, which never saw them, learned 12.9%. Part of that is the playouts' noise, learned with the rest. So with many more steps new positions may count again.
+- **More playouts are closed by the mark:** 1.5 to 1.7 points a doubling once through, where 4.2 were needed.
+- **The two cheaper ways were stopped after 3 minutes, unread.** A quarter of the playouts already teaches as much, so there's nothing for them to save.
+
+**By the clause on steps, the sum again:** from 14.8 at 83,882 steps, 2.4 a doubling makes 25% at 4.2 doublings, about 1.6 million steps. That's about 27 core-hours a seed, 54 for two, if no doubling brings less than this one and nothing is learned by heart. I don't believe that, so it doesn't go on as it is.
+
+### Can the same lessons be learned faster? (fixed 29 December, 08:50 UTC, before any of these fits; not in the coordinator's brief, but inside its 12 core-hours)
+
+- **Why:** besides the gaps, the fit holds every board near its old value. Those pulls may be what slows it, or the rate is too low.
+- **Four fits,** all lessons once through, seed 1, else as before: the gaps' weight at 60 and not 20; the rate at .0008; both; and the gaps at 200 at the old rate.
+- **Read** against the same seed's 12.4%, position by position. A setting counts as faster if it's 2 points or more ahead, about what twice the steps bring. One seed each and the best of four, so the best is a little flattered.
+- **What follows:** the best one twice through, if the hours allow. If that puts 25% within about 60 core-hours by the last doubling, I ask the coordinator, as it's another job than the one it cleared. If none is faster, it's closed.
+- **A risk to watch:** looser pulls let boards that aren't in the lessons drift. The kept-out boards can't show that; only games can.
+- **Cost:** 3 core-hours, 9 in all. Read about 09:40 UTC.
 
 ## Do the mended networks make the best perfect-ten player better? (fixed 29 December, 05:48 UTC, before any choice or game of theirs with search but 40 games each for the time)
 
@@ -10157,6 +10181,7 @@ A searched chance is put back on the at-once scale the table was made for, by it
 - **If (b) wins,** a table is made again for it, as [last time](#does-todays-small-luck-table-do-for-the-hunters-new-pair-fixed-29-december-0524-utc-before-the-pairs-files-were-here), if there's time left.
 - **I expect** (c) to gain a few points at most: most of a hunt's push goes where the pieces differ plainly.
 - **Time:** at most 10 core-hours in all. [`src/dealsearch.h`](src/dealsearch.h).
+- **Read (c) 29 December, 08:45 UTC, once: not closed.** It gains 2.75 ± 0.82 points with the luck drawn taken out (3.76 ± 1.16 as played), so up to 4.4 with two errors. (b) is being played, from 08:46 UTC.
 
 ## Does the mended pair underrate a kind of good board? (fixed 29 December, 08:47 UTC, before any of its hunts)
 

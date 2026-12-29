@@ -10025,3 +10025,4 @@ With unequal levels, passing so that the luckier seat is dealt more pieces does 
 
 - New games from 1,230,000, 3,000 to three and 3,000 to ten, both seats at -1, -2 and -3, for the table and for today's rule at the same push. For -1 and -2 its strengths are those already found, and for -3 found on 1,240,000 on.
 - **It's real** if the table is behind at -2 by over two errors in both lengths, with top-outs as 400. **It's the top-outs** if the table also has fewer of them by over two errors, and isn't quicker by over two errors among the games that reach the goal under both.
+- **Dropped at 05:15 UTC, before any of its games:** the rule stands as it is, and co-op gets no table of its own. The skips go on with the app's AI at +5 for both, -5 for both and +5 beside -5, the last only as a wrong payer would show there. +5 beside 0 is left out.

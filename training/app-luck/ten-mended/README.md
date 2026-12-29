@@ -1,6 +1,6 @@
 # The app's chance of a perfect ten: the mended pair
 
-**Not in the app yet. The coordinator has passed it on for the next update.** Networks and curves are done. Luck's strengths are still to come, and the three go in together: those of `../ten-deep90` were found for other networks.
+**Not in the app yet. The coordinator has passed it on for the next update.** Networks, curves and luck's strengths are all here, and the three go in together: the strengths of `../ten-deep90` were found for other networks.
 
 Two networks taught from boards played on to the end. They take the place of `ten-ending-4` and `ten-careless-1`, one each. [The test](../../RESULTS.md#with-late-boards-held-in-place-the-mended-pair-passes-every-mark-truer-chances-and-about-9-more-perfect-tens-without-search).
 
@@ -14,7 +14,7 @@ Two networks taught from boards played on to the end. They take the place of `te
    | [`ten-mended-careless-16.weights`](ten-mended-careless-16.weights) | Turbo2's careless network, seed 912 | 104,044 | `2cd1b9303e3765309e86ec7bba16afd0482ad5cec587aba95f9198ddf02c0333` |
 
 2. **`far` and `near`** of [`curves.json`](curves.json), on the same grid as before.
-3. **Luck's strengths:** `strengths.csv`, *to be added by Turbo1*, with the first piece's odds at each level.
+3. **Luck's strengths:** [`strengths.csv`](strengths.csv), with the first piece's odds at each level, 0 to +20. On fresh hunts the push is within 1.5% of what's set at every level ([every level](../../results/luck/strengths/ten-mended/levels.csv)). They're 6% over today's at +1, 5% at +5, 3% at +10 and 2% at +20. Luck goes by the claims without the curves. **There are none below 0:** they weren't asked for, and `../ten-deep90`'s don't fit these networks.
 
 **What stays:** the shape of the networks, the clock's scale of 340, which way round to ask, the average, and [the cap](../ten-both/README.md#what-changes-in-the-code). On 517,000 strong and lucky boards neither network's claims came over 0.79 of the cap. Claims are already divided by 1.65, so nothing more is to be done to them.
 
@@ -25,6 +25,8 @@ Two networks taught from boards played on to the end. They take the place of `te
 ## Checking it
 
 `node check.js` holds [`ten-luck.js`](ten-luck.js) to [`boards.json`](boards.json): the same 161 boards as `../ten-deep90`, with the new answers. The fields are [`../ten-both`](../ten-both/README.md#the-files)'s, but `raw` is `ten-mended-ending`'s own output, `raw2` `ten-mended-careless`'s, and `shown_before` what `../ten-deep90` shows. The claims by [`src/tenrival.c`](../../src/tenrival.c), from the networks before rounding to 16 bits, are within 1%.
+
+[`luck-boards.json`](luck-boards.json) has the same boards with the seven odds luck should give them at +1, +5, +10 and +20, worked out from their `chances` by [`tools/luckboards.py`](../../tools/luckboards.py). All have 9 or more to come, so the third from last isn't among them.
 
 The files come from [`models/shared/teachers`](../../models/shared/teachers) by `app/export.py value` and `tools/pack16.py`. Today's two come out the same that way, byte for byte.
 

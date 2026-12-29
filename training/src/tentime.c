@@ -72,13 +72,15 @@ typedef struct{char name[32];int top;float within,near[2];Shape s[3];}Set;static
 static void settingsOf(const char*settings){FILE*f=fopen(settings,"r");assert(f);char line[600];uint64_t id=10;
  while(fgets(line,600,f)){if(line[0]=='#'||line[0]=='\n')continue;Set*x=set+sets++;char s[3][99];assert(sets<256);x->near[0]=x->near[1]=-1;if(strchr(line,':')){sets--;continue;}int n=sscanf(line,"%31s %d %f %98s %f %98s %f %98s",x->name,&x->top,&x->within,s[0],x->near,s[1],x->near+1,s[2]);assert(n==3||n==4||n==6||n==8);for(int d=0;d<(n-2)/2;d++){shapeOf(x->s+d,s[d],d+1);x->s[d].id=id++;}}
  fclose(f);}
+/* VALUES=1 with edges: a line for each landing worth .7 of the best or more instead: number, to come, how likely it was taken, its exact chance, the network's, and the value of the third round of the first setting in TRY. */
 /* tentime edges FILE EXACT MODEL: the landing each of SETTINGS' lines named in TRY=a,b plays on edge.c's positions, by searched(): number, best chance, played one's, then for each its chance and ms */
 static int edges_(const char*file,const char*exactly){
  FILE*g=fopen(file,"rb"),*e=fopen(exactly,"r");assert(g&&e);settingsOf(getenv("SETTINGS"));int who[16],k=0;for(char*s=strtok(strdup(getenv("TRY")),",");s;s=strtok(0,",")){int i=0;while(i<sets&&strcmp(set[i].name,s))i++;assert(i<sets&&k<16);who[k++]=i;}
  struct{int32_t game,n,piece,pick;float claim,luck;Board b;}x;static char line[20000];static double w[4096];
  while(fgets(line,sizeof line,e)){int c=0;for(char*s=strtok(line,",");s;s=strtok(0,","))w[c++]=atof(s);if(!w[8]||w[10+(int)w[5]]<0)continue;assert(!fseek(g,(long)w[0]*(long)sizeof x,SEEK_SET)&&fread(&x,sizeof x,1,g)==1);
   static Board a[MAXC];float u[MAXC];int m=choices(&x.b,x.piece,a),best=0;assert(m==(int)w[6]);for(int j=0;j<m;j++){u[j]=value(a[j],x.n);if(u[j]>u[best])best=j;}
-  double b=0;for(int j=0;j<m;j++)b=fmax(b,w[10+j]);printf("%d,%d,%.6g,%.6g,%.6g",(int)w[0],x.n,w[4],b,w[10+x.pick]);
+  double b=0;for(int j=0;j<m;j++)b=fmax(b,w[10+j]);if(getenv("VALUES")){era++;memcpy(shape,set[who[0]].s,sizeof shape);if(b>0)for(int j=0;j<m;j++)if(w[10+j]>=.7*b)printf("%d,%d,%.6g,%.6g,%.6g,%.6g\n",(int)w[0],x.n,w[4],w[10+j],u[j]/TENPAY,lookOn(a+j,x.n,3,shape+2)/TENPAY);continue;}
+  printf("%d,%d,%.6g,%.6g,%.6g",(int)w[0],x.n,w[4],b,w[10+x.pick]);
   for(int i=0;i<k;i++){era++;struct timespec t0,t1;clock_gettime(CLOCK_MONOTONIC,&t0);Set*s=set+who[i];memcpy(shape,s->s,sizeof shape);int j=searched(a,u,m,x.n,s->top,s->within,s->near);clock_gettime(CLOCK_MONOTONIC,&t1);printf(",%.6g,%.3f",w[10+j],1e3*(t1.tv_sec-t0.tv_sec)+1e-6*(t1.tv_nsec-t0.tv_nsec));}
   puts("");}
  return 0;}

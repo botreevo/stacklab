@@ -9757,6 +9757,20 @@ The hours for 1 and 2 are guesses, not timed.
 - **What I expect:** gate 1 passes, gate 2 is level, and the games show 0 to 1%. About 1 in 4 that it's worth keeping.
 - **If another stretch turns out to hold more,** this doesn't carry over: from 50 to come the steps are too many. There I'd have no better idea than playouts.
 
+##### Gate 1, on 8 to 11 to come (fixed 29 December, 22:40 UTC, after 24 boards to time it and before any lesson that counts or any fit)
+
+The coordinator gave the go. Turbo3.
+
+- **Simpler than proposed:** up to 11 to come the count itself is quick enough, so no lesson rests on another network. 12 and 13 go to the next step. A lesson costs more than I guessed, so this gate takes about 4 core-hours and not 1.
+- **Lessons** ([`src/tencounts.c`](src/tencounts.c)): boards of the second round's games (seeds 101,000,000 on), with 11 and 12 to come, drawn by their chance. Their best landings are counted out, and 80 games go on from each by the count, mostly the best landing. Each position met is a lesson: its best landings, the network's favourites and one at random, with their exact chances. About 40 minutes on four cores, half each. Lots 14 to 17 only check the fit.
+- **Fits** ([`fitted/tencountfit.c`](fitted/tencountfit.c)): from `ten-candidate-1`, two seeds. The error is a landing's chance less its exact one, as a share of the position's best, with the gaps between good landings counting more. From 12 to 25 to come the network is held to what it said. The setting is chosen on lots 14 and 15 and nothing else.
+- **Judge:** [last night's counted positions](results/tens/edge/counts.csv) from the best player's own games, 50,000,000 on, 9 to 12 to come: about 2,100, every landing's exact chance. They're in no network's lessons here. The search is the best player's own there, `keep95`.
+- **The gate opens if both hold,** the mean of two seeds:
+  1. **Error after the search,** its last round: among landings worth .7 of the best or more, each value as a share of their mean less the exact one's, squared, positions weighted by chance. It has to be **0.7 of `ten-candidate-1`'s or less, with the 95% range (positions redrawn) under 1,** and both seeds under 1.
+  2. **Tens lost by the choices** over 9 to 12 to come: no more than with `ten-candidate-1`.
+- **What it could be worth at most:** by those positions today's player still loses 0.12, 0.26, 0.29 and 0.73 ± 0.39% of its tens with 9, 10, 11 and 12 to come (one standard error), about 1.4 ± 0.4% together. So that's the ceiling for better values at those pieces, and the rest of route 2 would have to come from earlier ones.
+- **I expect** the error at half and a gain of 0.2 to 0.4% of the tens on paper.
+
 #### Four times the search over the last 25 pieces (fixed 29 December, 17:22 UTC, before any score is read)
 
 "About 1 core-hour" was wrong. The boards that matter are the good ones, where today's search takes about 0.5 s a game, not 0.1. So the coordinator set the order: four times the time first, within 6 core-hours, and 16 times only if that leaves it open.

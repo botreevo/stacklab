@@ -9816,7 +9816,7 @@ All figures: [matches](results/luck/matches/), [co-op](results/luck/coop/players
 - **It's a stronger dial with less push.** From +5 up the table all but settles a match, where today's rule stays at 79 to 85% with 1.6 to 2.5 times the push. That's a big change to what +5 means to an opponent.
 - **Every player gets nearly the level's push above 0:** 0.86 to 0.98 over the four, against 1.19 to 2.32 today. It's never more, as it can't be.
 
-**Pieces a co-op game takes,** both seats the app's AI at the same level. A game that ends early counts as 400. No luck takes 49.3 to three and 147.2 to ten.
+**Pieces a co-op game takes,** both seats the app's AI at the same level. A game that tops out counts as 400, and so does one still going at 400 pieces, where I stopped them. No luck takes 49.3 to three and 147.2 to ten.
 
 | Level | To 3: the table | Today's rule | Better at the same push | To 10: the table | Today's rule | Better at the same push |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -9835,7 +9835,8 @@ Below 0, better means the game takes longer, which is the point of a level below
 
 - **The miss at -2** is the only level behind by two errors, out of ten in each mode, but it's there in both lengths of game. I'd read it as real and small: 7 pieces in 57, 11 in 181. I don't know the cause.
 - **The two rules' pushes weren't quite equal at -5 to three.** Today's rule ended up with 6.5% more there, which flatters it.
-- **At -10 a game to three is mostly lost,** 45% get there against 56% today, and at -20 nobody does, against 12% today. At -10 only 1% make ten, against 11%.
+- **At -10 and -20 a game to three gets there less often within 400 pieces, but also lasts longer.** At -10 45% get there, 48% top out and 7% are still going, against 56% and 44% today. At -20 none get there, 43% top out and 57% are still going, against 12% and 88% today, where the games that top out last 62 pieces on average. To ten at -10 it's 1% there and 18% still going, against 11% there today.
+- **So the cap hides part of it below -5.** The figures at -10 and -20 say who got there in 400 pieces, not who ever would, and *better at the same push* there is no real length of game. The cap was fixed beforehand. *(Added after Turbo1 pointed out the cap.)*
 
 **What a partner's level does to a seat's push,** the app's AI, as a share of the level's (either seat):
 

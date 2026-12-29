@@ -9,7 +9,9 @@
                and the pieces are src/anyrace.c's own, so its games repeat
    DUMP=FILE, EVERY=n      src/anyrace.c's, one board in n with the network's sums
    BOARDS=FILE, NTH=n      writes one board in n: Tetrises to go, 20 rows of 3 hex digits
+               ANY=1: some landing of that piece, whichever, in place of the one played
    DEALS=FILE  every deal: game, piece, to go, seat, savings, cost, the spread of the seven worths, seven x
+   JUMPS=FILE  on one deal in NTH with 2 to 31 to go, the same deal worked out as if one Tetris fewer were: to go, game, level, how far the seven x move (root mean square), how large they are
    EXAMPLES=n  prints one deal in n instead of the games: rows, to go, goal, level, savings, seven worths, seven x, cost, 1 for each piece that can't live
    CHECK=1     each game's deals are worked out again from its boards alone and have to be the same to the last bit
    Build as src/anyrace.c */
@@ -46,24 +48,25 @@ static double odds(const Board*b,int go,double level,double*left,double*w,double
  for(int i=0;i<7;i++){if(dies[i])w[i]=low;w[i]/=14.5;}
  double m=purseDeal(&purse,w,*left,level,x);*left-=m;return m;}
 int main(int argc,char**argv){
- assert(argc==7);if(!getenv("FLAT"))setenv("FLAT",getenv("PRICE")?getenv("PRICE"):"644",1);settings();init(1);player(getenv("NET"));goal=atoi(argv[1]);double level[2]={atof(argv[2]),atof(argv[3])};int pieces=atoi(argv[6]),nth=getenv("NTH")?atoi(getenv("NTH")):16,ex=getenv("EXAMPLES")?atoi(getenv("EXAMPLES")):0,check=getenv("CHECK")!=0;assert(goal>0&&goal<=100&&pieces<=20000);
+ assert(argc==7);if(!getenv("FLAT"))setenv("FLAT",getenv("PRICE")?getenv("PRICE"):"644",1);settings();init(1);player(getenv("NET"));goal=atoi(argv[1]);double level[2]={atof(argv[2]),atof(argv[3])};int pieces=atoi(argv[6]),nth=getenv("NTH")?atoi(getenv("NTH")):16,ex=getenv("EXAMPLES")?atoi(getenv("EXAMPLES")):0,check=getenv("CHECK")!=0,any=getenv("ANY")!=0;assert(goal>0&&goal<=100&&pieces<=20000);
  if(getenv("SWIFT"))quickOpen(getenv("SWIFT")),handto=getenv("HANDTO")?atoi(getenv("HANDTO")):100;
  if(getenv("HEADS")){FILE*f=fopen(getenv("HEADS"),"rb");double n;assert(f&&fread(&n,8,1,f)==1&&(heads=n)<=Heads&&fread(headOf,520,heads,f)==heads&&fread(part_,808,heads,f)==heads&&fread(flatly,808,1,f)==1);fclose(f);Board b={0};nothing=needed(&b,goal);}
  if(getenv("TABLE"))purseRead(&purse,getenv("TABLE")),lucky=1,assert(heads);
- FILE*boards=getenv("BOARDS")?fopen(getenv("BOARDS"),"w"):0,*deals=getenv("DEALS")?fopen(getenv("DEALS"),"w"):0;static Board past[20001];static int to[20001];static double given[20001][9];long same=0;static const int at[4]={10,15,25,50};
+ FILE*jumps=getenv("JUMPS")?fopen(getenv("JUMPS"),"w"):0,*boards=getenv("BOARDS")?fopen(getenv("BOARDS"),"w"):0,*deals=getenv("DEALS")?fopen(getenv("DEALS"),"w"):0;static Board past[20001];static int to[20001];static double given[20001][9];long same=0;static const int at[4]={10,15,25,50};
  for(int g=atoi(argv[4]),end=g+atoi(argv[5]);g<end;g++){
   Pieces r={(unsigned)g*2654435761u+1};uint64_t state=mixed(g+0xc00b100ull);Board b=from?from[g%starts].b:(Board){0};int go=from?from[g%starts].go:goal,began=go,n=0,out=0,mark[4]={0},count[2]={0},silent=0;double left[2]={0},spent[2]={0},most[2]={0},over[2]={-1e9,-1e9};
   while(n<pieces&&go&&!out){
    int k=n&1,dies[7]={0},q=0;double w[7]={0},x[7],p[7],m=odds(&b,go,level[k],left+k,w,x,dies);
    if(check)past[n]=b,to[n]=go,memcpy(given[n],x,56),given[n][7]=m,given[n][8]=left[k];
    spent[k]+=m;count[k]++;most[k]=fmax(most[k],m);silent+=m<1e-12;over[k]=fmax(over[k],-left[k]);
+   if(jumps&&go>1&&go<=31&&m>1e-12&&mixed(g*4099ull+n)%nth==0){double y[7],v[7],had=left[k]+m-.0425*.0425*level[k]*level[k],d=0,z=0;int no[7];odds(&b,go-1,level[k],&had,v,y,no);for(int i=0;i<7;i++)d+=(y[i]-x[i])*(y[i]-x[i])/7,z+=x[i]*x[i]/7;fprintf(jumps,"%d,%d,%g,%.6f,%.6f\n",go,g,level[k],sqrt(d),sqrt(z));}
    if(deals||ex){double e=0,v=0;for(int i=0;i<7;i++)e+=w[i]/7;for(int i=0;i<7;i++)v+=(w[i]-e)*(w[i]-e)/7;if(deals){fprintf(deals,"%d,%d,%d,%d,%.6f,%.6f,%.5f",g,n,go,k,left[k]+m,m,sqrt(v));for(int i=0;i<7;i++)fprintf(deals,",%.4f",x[i]);fputs("\n",deals);}}
    if(ex&&level[k]&&(g*7+n)%ex==0){for(int y=0;y<20;y++)printf("%03x",b.rows[y]);printf(",%d,%d,%g,%.17g",go,goal,level[k],left[k]+m);for(int i=0;i<7;i++)printf(",%.17g",w[i]);for(int i=0;i<7;i++)printf(",%.17g",x[i]);printf(",%.17g,",m);for(int i=0;i<7;i++)putchar('0'+dies[i]);puts("");}
    if(lucky){purseOdds(x,p);double u=(mixed(state+=0x9e3779b97f4a7c15ull)>>11)*0x1p-53;for(;q<6&&(u-=p[q])>=0;q++);}else q=nextPiece(&r);
-   Board a;if(go<=handto)quickBest(&b,q,go,ahead,&a);else best(&b,q,go,goal,&a);
+   Board a,past1=b;if(go<=handto)quickBest(&b,q,go,ahead,&a);else best(&b,q,go,goal,&a);
    n++;out=a.finished;if(!out&&a.tetrises){go--;for(int j=0;j<4;j++)if(began-go==at[j])mark[j]=n;}b=a;b.score=b.linesCleared=b.tetrises=0;
    if(dump&&go&&!out&&(g+n)%every==0)keep(&b,g,n,go,goal);
-   if(boards&&go&&!out&&(g+n)%nth==0){fprintf(boards,"%d ",go);for(int y=0;y<20;y++)fprintf(boards,"%03x",b.rows[y]);fputs("\n",boards);}}
+   if(boards&&go&&!out&&(g+n)%nth==0){Board o=b;if(any){Board c[MAXC],z=past1;z.score=z.linesCleared=z.tetrises=z.finished=0;z.horizon=1;int m=choices(&z,q,c);o=c[mixed(g*4099ull+n)%m];if(o.finished)continue;}fprintf(boards,"%d ",go);for(int y=0;y<20;y++)fprintf(boards,"%03x",o.rows[y]);fputs("\n",boards);}}
   if(check){double had[2]={0};for(int i=0;i<n;i++){double w[7],x[7];int dies[7];Board z={0};memcpy(z.rows,past[i].rows,sizeof z.rows);memcpy(z.cols,past[i].cols,sizeof z.cols);double m=odds(&z,to[i],level[i&1],had+(i&1),w,x,dies);assert(m==given[i][7]&&had[i&1]==given[i][8]&&!memcmp(x,given[i],56));same++;}}
   if(!ex){printf("%d,%d,%d,%d,%d,%d,%d,%d",g,n,!go,began-go,mark[0],mark[1],mark[2],mark[3]);for(int k=0;k<2;k++)printf(",%d,%.6f,%.6f,%.3g",count[k],spent[k],most[k],over[k]);printf(",%d\n",silent);fflush(stdout);}}
  if(check)fprintf(stderr,"%ld deals worked out again from the boards alone, all the same to the last bit\n",same);return 0;}

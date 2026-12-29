@@ -10325,7 +10325,7 @@ Turbo4, 29 December, read once at 05:37 UTC by [marks fixed beforehand](PLAN.md#
 
 - **The differences between landings are better, but not shown on strong boards by themselves.** Nearly all of it comes from boards with an overhang, −0.84 ± 0.28, and untidy ones, −0.50 ± 0.29. The 4,000 judged boards are the first try's too, so this is a second reading.
 - **The last 20 are the weak spot.** Strong and lucky games together are behind there by −0.034 ± 0.031, though each is within its mark. With more to come it's truer, by +0.080 ± 0.013 and +0.065 ± 0.036, and that outweighs it.
-- **Put right at 05:50 UTC: "today's pair" above has today's networks, but not the curves that are in the app.** I took the ones Turbo2 [fitted again](#the-chance-the-app-shows-already-fits-the-new-best-player) on the same games as mine. That's fair between the networks, and it's what the marks were read by. Against [what the app shows now](app-luck/ten-deep90), ± 95%:
+- **Put right at 05:44 UTC: "today's pair" above has today's networks, but not the curves that are in the app.** I took the ones Turbo2 [fitted again](#the-chance-the-app-shows-already-fits-the-new-best-player) on the same games as mine. That's fair between the networks, and it's what the marks were read by. Against [what the app shows now](app-luck/ten-deep90), ± 95%:
 
   | How much truer | Strong | Lucky | Strong, last 20 | Lucky, last 20 |
   |---|---:|---:|---:|---:|

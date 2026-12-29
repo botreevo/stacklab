@@ -9778,6 +9778,15 @@ The errors come from about 700 practice games each, their results not printed.
 - **None passes:** search is finished as a way to more perfect tens with this network, at anything near today's time.
 - **What it can't say:** what better values would give. Both players rest on the same network's.
 
+#### Does the cheap test also work between two networks? (fixed 29 December, 21:00 UTC, before any score is read)
+
+So far it has compared searches with one network. A network of its own for the last 25 pieces would be judged by it, so first two networks whose whole games we know: `ten-candidate-1` makes 1.8 ± 0.5% more tens than `ten-ending-4`.
+
+- **Games:** the 8,000 of [the first reading](#four-times-the-search-over-the-last-25-pieces-fixed-29-december-1722-utc-before-any-score-is-read), same boards and pieces, played on by `ten-ending-4` with today's search. `ten-candidate-1`'s are stored. About 1 core-hour, after the two stretches.
+- **It works if** the error is ± 0.7% or less, 95%, luck out. Then a separate network could be judged for 1 to 2 core-hours.
+- **The gain itself is for information.** The 1.8% is over the whole game, and nobody knows how much of it falls in the last 25 pieces. A figure far outside 0 to 1.8% would be a warning about the test.
+- **It favours neither for certain:** the boards are ones `ten-candidate-1` reached and drew by its own chance, which each game is divided by. That leaves the mean honest for those boards, not for ones `ten-ending-4` would reach.
+
 #### What do the network's values cost? (costed 29 December, 20:45 UTC; not started)
 
 [Asked once already](RESULTS.md#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them), over the whole game: shown outright, 2 ± 4% (± SE), and by a model 30 to 44%. In the stretch from 25 to 13 to come it was 3.1 ± 1.6% (± SE) on 281 boards.

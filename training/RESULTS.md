@@ -9851,6 +9851,32 @@ Below 0, better means the game takes longer, which is the point of a level below
 
 [Everything needed for a port](results/luck/budget/shared/README.md) · [matches](results/luck/budget/shared/check-matches.csv) · [co-op](results/luck/budget/shared/check-coop.csv) · [today's rule at the same push](results/luck/budget/shared/today-at-equal-push.csv). [`src/luckmatch.c`](src/luckmatch.c), [`src/luckcoop.c`](src/luckcoop.c), [`tools/luckshared.py`](tools/luckshared.py). About 13 core-hours for this and the look at today's rule, trials included.
 
+#### Luck on rough boards in the race and co-op: it no longer goes silent
+
+29 December, Turbo3, by [marks fixed beforehand](PLAN.md#luck-on-rough-boards-in-the-race-and-co-op-without-the-limit-at-an-empty-board-fixed-29-december-0616-utc-after-a-look-at-the-forecast-before-any-of-these-games). **Every mark is met, so the limit goes.** Until now no board counted as needing more pieces than an empty one. On a rough board all seven pieces were then often worth the same, the deal was exactly even and nothing was spent. Now a landing that lives counts by the network's forecast, however bad. The table and the rest are unchanged.
+
+**The forecast knows which rough boards are worse,** and needs no bend: the more pieces it says a board needs, the more often even play tops out from there. Going to three, against the 47 an empty board needs: at 0.8 to 1 times 0% top out, at 1 to 1.2 3%, to 1.5 10%, to 2 35%, to 3 59%.
+
+| | Level | Exactly even deals: limit | None | Reached the goal: limit | None | Top-outs a game: limit | None |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Co-op to three | -10 | 15.9% | 0.17% | 44% | 30% | 0.47 | 0.70 |
+| | -5 | 2.8% | 0.04% | 94% | 91% | 0.06 | 0.09 |
+| Co-op to ten | -10 | 11.4% | 0.10% | 1% | 1% | 0.81 | 0.95 |
+| | -5 | 1.0% | 0.02% | 65% | 66% | 0.32 | 0.31 |
+| Race to ten | -10 | 11.9% | 0.09% | 4% | 2% | 3.2 | 5.0 |
+| | -5 | 0.8% | 0.02% | 99% | 100% | 0.49 | 0.44 |
+
+The app's player, 800 games of co-op a cell and 400 races, in at most 400 and 1,000 pieces. The strongest, with a look at 10 landings in place of 3, comes out the same within the errors.
+
+- **At -10 bad luck does what it's for.** Co-op to three takes 28 ± 5 pieces longer, a top-out counting as 400, and a race tops out 5 times in place of 3.
+- **At -5 it's felt to three only,** 9 ± 3 pieces longer. To ten and in the race nothing moves by more than its error.
+- **Above 0 nothing changes:** +2, +5 and +20 are the same to within a fifth of a piece. Strong play with good luck is hardly ever on such boards.
+- **The deals that are still even,** 1 in 2,000 over everything and 1 in 600 at the most, in co-op to three at -10.
+- **Budgets and replays:** nobody goes over, and 1,887,749 deals of a quarter of the games came out the same to the last bit. **No jumps:** the odds never move by more than 0.004 for a step of 0.01 in level, on 5,522 deals.
+- **A piece that can't live** counts as an empty board or as the worst of the seven, whichever is worse.
+
+[Every cell](results/luck/budget/shared/limit.csv), [jumps](results/luck/budget/shared/limit-jumps.txt), new examples from real boards for [the race](results/luck/budget/race/examples-boards.csv) and [co-op](results/luck/budget/shared/examples-coop.csv). About 4 core-hours.
+
 #### The hunter's new pair needs no new luck table
 
 29 December, Turbo3, by [marks fixed beforehand](PLAN.md#does-todays-small-luck-table-do-for-the-hunters-new-pair-fixed-29-december-0524-utc-before-the-pairs-files-were-here). The table the hunt's luck goes by, [`up.txt`](results/luck/budget/small/up.txt), was made with an older network's chances. With Turbo4's new pair saying the chances it does as well, and a table refitted for the pair does no better. So it stays. 2,000 hunts a cell by the strongest player, `ten-candidate-1` with 1.5 ms of search; perfect tens, in %:
@@ -10800,6 +10826,30 @@ Same deals for both, 75,000,000 on, each led by its own favourite landings witho
 - **Under the budget rule there's no such drop:** [96.6 against 96.9% at +10 and 99.9 against 99.8% at +20](#the-hunters-new-pair-needs-no-new-luck-table) for the mended pair and the present one, by Turbo3, 2,000 hunts each. So the 3 points belong to the approved rule. With so few hunts lost there, a loss in the same proportion as here, about half a point at +10, would be too small to see.
 
 [For the app](app-luck/ten-mended/README.md), [strengths and first piece](app-luck/ten-mended/strengths.csv), [how they were fitted](results/luck/strengths/ten-mended/hunts.csv), [every level](results/luck/strengths/ten-mended/levels.csv), [the tens compared](results/luck/strengths/ten-mended/tens.csv).
+
+#### Search from 85 to come makes the mended pair's chances truer, and its hints better
+
+**With one piece of search from 85 to come down, not only from 20, the mended pair's shown chance is truer, and following its hints makes 1.00% tens instead of 0.77%.** All five marks passed. Read 29 December by Turbo1, by [marks fixed beforehand](PLAN.md#search-early-in-a-hunt-with-the-mended-pair-fixed-29-december-0658-utc-before-any-of-its-hunts-or-test-boards). It isn't in the app: Andrew chooses.
+
+| Hints look at | Tens, luck out | Against no search | Boards a searched move, average | Most | Searched moves a hunt |
+|---|---:|---:|---:|---:|---:|
+| No search before 20 to come | 0.775% | | | | 0 |
+| 2 landings from 99 to come | 0.985% | +0.210 ± 0.045 | 294 | 490 | 61.6 |
+| **2 landings from 85** | **0.998%** | **+0.224 ± 0.048** | **286** | **486** | **47.1** |
+| 3 landings from 99 | 0.964% | +0.189 ± 0.042 | 441 | 731 | 61.7 |
+
+8,000 hunts each on the same deals, hints followed to the end, all searched from 20 down as the app does. ± is one standard error.
+
+- **Only from 85 loses nothing that can be measured,** for 26% fewer boards a hunt than from 99. A third landing adds nothing. So 2 landings from 85 is what I'd suggest.
+- **Truer:** the score is better by 0.081 ± 0.005 on strong games and 0.113 ± 0.013 on lucky ones. Above 85 to come there's no gain, -0.006 ± 0.006. Fitting the curve again without search gives none of it.
+- **Closed columns:** none either way, in 315,000 places of strong games. This pair is already cured of that.
+- **Hopeless boards called likely:** 6 with search, 25 without, 19 ± 6 fewer, among 2.6 million landings. None was shown at 2% or more.
+- **Sudden drops:** no more than now: 0.0176% of moves against 0.0198% in plain hunts, and 0.139% against 0.143% in ones that change sides.
+- **The last 20 pieces:** with 20 to come in hint-led hunts, what happened over what was shown is 0.84 ± 0.04 with search from 85 and 0.79 ± 0.02 without, so it's no worse. Both are under 1, perhaps because the shown chance is the best player's, who searches further than the hints do. That wasn't tested. On the best player's own boards with 9 to 20 to come it's 0.992 ± 0.004, on lucky ones 1.008 ± 0.008.
+
+**The pair underrates some good boards, and search mends part of it.** An outside network calls 487 landings a tenth or less of what the searched number shows, against 276 at once. That looked like a fault until they were played on: the 258 that only the searched number has make 1.46%, shown as 0.87% at once and 1.15% searched. They were picked for being shown higher with search, so this is a hint, not a measure.
+
+[For the app](app-luck/ten-early/README.md), and all the counts: [tens](results/tens/early-search/mended/tens.csv), [how true](results/tens/early-search/mended/how-true.csv), [closed columns](results/tens/early-search/mended/closed-column.csv), [hopeless boards](results/tens/early-search/mended/hopeless.csv), [drops](results/tens/early-search/mended/drops.csv) and [those played on](results/tens/early-search/mended/drops-played.csv), [the last 20](results/tens/early-search/mended/last-20.csv). [`src/tenearly.c`](src/tenearly.c), [`tools/tenearly.sh`](tools/tenearly.sh).
 
 #### Luck in hunts by the app's next pair: within 1.7% of the set push
 

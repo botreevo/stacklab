@@ -7,6 +7,7 @@
        prefix,board,to come,piece,at once,searched,judge,rows. Last: looked,landings
      tenearly hunts A.bin B.bin KEEP FIRST GAMES               hunts with even pieces that follow the hints: the best at once, or of the KEEP best at once the best searched (0: no search) while 21 or more are to come after the landing, then every landing searched, as the app does now. 8 or fewer: exact
        game,chance x 12.25,luck (by what the pair says at once of the seven pieces),pieces placed when it was lost,boards asked about with 21 or more to come,moves there,the most in one move,moves searched,the chance searched with 20 to come,the luck from there. TOP=85: no search with more than that to come after the landing
+     tenearly picks A.bin B.bin EVERY FROM TO PREFIX...        for the port to be checked by: one in EVERY boards with FROM to TO to come, the piece going round: prefix,board,to come,piece,rows,at once,searched, then the best two landings at once, each at once,searched,rows (0,0,- for none)
    Build as src/tenrival.c. TEN_TABLE for hunts */
 #define INSIDE_EARLY
 #include "tenrival.c"
@@ -30,6 +31,11 @@ int main(int argc,char**argv){
      if(top<=0)continue;places++;for(int l=0;l<z;l++)any|=shuts[l]&&u[l]>=.2f*top;if(!any)continue;id++;
      for(int l=0;l<z;l++)if(u[l]>=(shuts[l]?.05f:.2f)*top){int r=0;for(int j=0;j<z;j++)r+=u[j]>u[l]||(u[j]==u[l]&&j<l);printf("%ld,%s,%ld,%d,%d,%d,%d,%.5g,%.5g,",id,argv[p],at,n-1,k,r,shuts[l],u[l],oneOn(a+l,n-1));hex(a+l);puts("");}}}
    shut();printf("looked,%ld,%s\n",places,argv[p]);}
+  return 0;}
+ if(!strcmp(argv[1],"picks")){int every=atoi(argv[4]),least=atoi(argv[5]),most=atoi(argv[6]);long seen=0,k=0;
+  for(int p=7;p<argc;p++){from(argv[p]);for(long at=0;read1(&x,&n);at++){if(n<least||n>most||dead(&x,n)||seen++%every)continue;int q=k++%7;printf("%s,%ld,%d,%d,",argv[p],at,n,q);hex(&x);printf(",%.6g,%.6g",ask(4,&x,n),oneOn(&x,n));
+    Board a[MAXC];int z=choices(&x,q,a);float u[MAXC];for(int l=0;l<z;l++)u[l]=dead(a+l,n-1)?0:ask(4,a+l,n-1);
+    for(int j=0;j<2;j++){int i=-1;for(int l=0;l<z;l++)if(u[l]>0&&(i<0||u[l]>u[i]))i=l;if(i<0){printf(",0,0,-");continue;}printf(",%.6g,%.6g,",u[i],oneOn(a+i,n-1));hex(a+i);u[i]=0;}puts("");}shut();}
   return 0;}
  if(!strcmp(argv[1],"wild")){static Net judge;static Table judged;FILE*f=fopen(argv[5],"rb");assert(f&&fread(&judge,sizeof judge,1,f)==1&&fgetc(f)==EOF);fclose(f);build(&judge,&judged);int every=atoi(argv[4]);float least=atof(argv[6]);long looked=0;
   for(int p=7;p<argc;p++){from(argv[p]);for(long at=0;read1(&x,&n);at++){if(at%every||n<22||dead(&x,n))continue;

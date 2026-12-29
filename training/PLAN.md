@@ -9425,6 +9425,16 @@ Turbo4, asked by the coordinator. [Played-out lessons on filled outer columns](R
 - **Fresh test games,** none of which any pair here has been asked about: 30,000 strong ones by `deep90` from 79,000,000, about 8,800 untidy and 5,000 lucky from [new starts](TENS.md), 10,000 wrecked. Mark 5's 4,000 judged boards are the same as before, as judging new ones costs too much. So that mark is a second reading.
 - **The marks:** the same five, for all but the fifth on fresh games, and **6, the last 20 pieces by themselves:** not behind today's pair by over two errors on any of the four kinds. The random landings are drawn again beside them.
 - **What I expect:** all six pass. The hopeless boards at 0.1 to 1% stay as they are.
+- **Chosen 29 December, 03:24 UTC, before any fresh game was looked at: the lighter hold, 1.** On the fitting games, how much truer than today's pair, ± one standard error:
+
+  | 9 to 20 to come | Strong | Untidy | Lucky |
+  |---|---|---|---|
+  | untaught | +0.256 ± 0.042 | +0.169 ± 0.040 | +0.239 ± 0.040 |
+  | taught, nothing held (the first try) | −0.900 ± 0.069 | −0.943 ± 0.097 | −0.862 ± 0.069 |
+  | **held at 1** | **+0.150 ± 0.036** | **+0.061 ± 0.039** | **+0.142 ± 0.037** |
+  | held at 4 | +0.212 ± 0.038 | +0.118 ± 0.040 | +0.200 ± 0.038 |
+
+  With over 20 to come all of them are level with each other and truer than today's. The hold costs part of the lesson on doubted and lost boards: on the kept-out ones the first half learned 78% of what the plays would correct, where it was 89%. At 4 it's 66%. The other three taught pairs of the first try lost the last 20 in the same way, by 0.78 to 1.09, so it wasn't one network's fault.
 
 ## Can `ten-candidate-1` learn better values from played-out results? On paper first (fixed 28 December, 18:34 UTC, before any of these sums)
 

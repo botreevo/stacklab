@@ -7,6 +7,7 @@
    HEADS=FILE  the pieces still needed, made by tools/coopneeds.py: doubles: H, then H x 65 weights of the last hidden sums, H x 101 shares by the Tetrises to go, 101 constants
    TABLE=FILE  src/luckpurse.h's table: each seat saves (.0425 x level)^2 a deal and the deal spends from that, a piece's worth being less the fewest pieces still needed after it, over 14.5. Without it every deal is even,
                and the pieces are src/anyrace.c's own, so its games repeat
+   DUMP=FILE, EVERY=n      src/anyrace.c's, one board in n with the network's sums
    BOARDS=FILE, NTH=n      writes one board in n: Tetrises to go, 20 rows of 3 hex digits
    DEALS=FILE  every deal: game, piece, to go, seat, savings, cost, the spread of the seven worths, seven x
    EXAMPLES=n  prints one deal in n instead of the games: rows, to go, goal, level, savings, seven worths, seven x, cost, 1 for each piece that can't live
@@ -61,6 +62,7 @@ int main(int argc,char**argv){
    if(lucky){purseOdds(x,p);double u=(mixed(state+=0x9e3779b97f4a7c15ull)>>11)*0x1p-53;for(;q<6&&(u-=p[q])>=0;q++);}else q=nextPiece(&r);
    Board a;if(go<=handto)quickBest(&b,q,go,ahead,&a);else best(&b,q,go,goal,&a);
    n++;out=a.finished;if(!out&&a.tetrises){go--;for(int j=0;j<4;j++)if(began-go==at[j])mark[j]=n;}b=a;b.score=b.linesCleared=b.tetrises=0;
+   if(dump&&go&&!out&&(g+n)%every==0)keep(&b,g,n,go,goal);
    if(boards&&go&&!out&&(g+n)%nth==0){fprintf(boards,"%d ",go);for(int y=0;y<20;y++)fprintf(boards,"%03x",b.rows[y]);fputs("\n",boards);}}
   if(check){double had[2]={0};for(int i=0;i<n;i++){double w[7],x[7];int dies[7];Board z={0};memcpy(z.rows,past[i].rows,sizeof z.rows);memcpy(z.cols,past[i].cols,sizeof z.cols);double m=odds(&z,to[i],level[i&1],had+(i&1),w,x,dies);assert(m==given[i][7]&&had[i&1]==given[i][8]&&!memcmp(x,given[i],56));same++;}}
   if(!ex){printf("%d,%d,%d,%d,%d,%d,%d,%d",g,n,!go,began-go,mark[0],mark[1],mark[2],mark[3]);for(int k=0;k<2;k++)printf(",%d,%.6f,%.6f,%.3g",count[k],spent[k],most[k],over[k]);printf(",%d\n",silent);fflush(stdout);}}

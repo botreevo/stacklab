@@ -9510,7 +9510,7 @@ A lesson's playout goes *H* pieces by the network alone, luck out, and ends in t
 
 **Read 28 December, 22:53 UTC: both pairs miss the mark, so it's closed for tens.** A learned 12.4 ± 0.5 and 12.6 ± 0.6%, B 9.4 ± 0.9 and 9.4 ± 1.0% (± one standard error), and B has the column's gaps at 83%. *My reading for "if A fails" above was wrong:* A failed the mark, but it learned where the first four lost ground, so the column's lessons were the reason.
 
-## Do the mended networks make the best perfect-ten player better? (fixed 29 December, 05:55 UTC, before any choice or game of theirs with search but 40 games each for the time)
+## Do the mended networks make the best perfect-ten player better? (fixed 29 December, 05:48 UTC, before any choice or game of theirs with search but 40 games each for the time)
 
 Turbo4, asked by the coordinator, target A. [The mended pair](RESULTS.md#with-late-boards-held-in-place-the-mended-pair-passes-every-mark-truer-chances-and-about-9-more-perfect-tens-without-search) was made for the app's chances and makes 0.854% with no search. `ten-candidate-1` with its search makes [1.38%](RESULTS.md#the-new-best-perfect-ten-player-searches-to-the-end-04-more-tens-in-about-the-same-time). Does *ending* (`ten-mended-ending`), *careless* (`ten-mended-careless`) or the pair of them do better in that search at equal time?
 

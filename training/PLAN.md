@@ -1953,7 +1953,7 @@ cut -d, -f1-6 games/deep80-12-56000000.csv | sha1sum    # e88cdd45ada68b76c71909
 
 With this network and pruner, more search has little left to give: 2 to 3% on paper, for far more time.
 
-- **Spending 17 or 4.4 ms better:** [no mix gains 1%](#perfect-tens-17-ms-a-move-spent-where-the-gain-is-on-paper-fixed-26-december-2339-utc-before-any-of-it-was-scored) out of 477 that fit the time. A fifth piece ahead shows nothing. 12 landings for the last 25 pieces is the only widening that shows.
+- **Spending 17 or 4.4 ms better:** [no mix gains 1%](#perfect-tens-17-ms-a-move-spent-where-the-gain-is-on-paper-fixed-26-december-2339-utc-before-any-of-it-was-scored) out of 477 that fit the time. a fifth piece ahead shows nothing. 12 landings for the last 25 pieces is the only widening that shows.
 - **Sharing time by chance and closeness:** [nothing that shows](RESULTS.md#perfect-tens-sharing-the-search-time-by-chance-and-closeness-gains-nothing-that-shows-by-pieces-to-come-it-might). By pieces to come it does pay, and that's `late50`.
 - **Averages of networks:** [no gain with search](RESULTS.md#averaging-networks-gains-nothing-with-search), and [little for the newest](RESULTS.md#averaging-the-newest-networks-gains-little-with-search-the-same-time-spent-looking-gains-as-much).
 - **Playouts at close calls, restarts in mind, giving up earlier:** [TENS.md](TENS.md#ruled-out-or-not-worth-it) has the list.
@@ -2035,7 +2035,7 @@ Asked for by the coordinator. `deep90` spends three quarters of its extra time o
 
 - **No mix gains 1% more** than the player whose time it takes, out of 366 and 111 that fit. So a stronger player isn't there to be had by spending 17 ms better.
 - **The ± leaves out the picking.** Picked on three of the lots, the best mix gained 0.44 ± 0.15 and 0.78 ± 0.35 on the other three against `deep90`, and 0.33 ± 0.21 and 0.75 ± 0.38 against `late50`. `deep80-12` and `near067-12` were chosen after reading, the first for its time.
-- **Following 12 landings, not 8, is the only widening that shows.** At the end, with 25 or fewer to come, it costs next to nothing. A fifth piece ahead (`d90`) shows nothing over the same without it.
+- **Following 12 landings, not 8, is the only widening that shows.** At the end, with 25 or fewer to come, it costs next to nothing. a fifth piece ahead (`d90`) shows nothing over the same without it.
 - **.85 and .80 lose nothing that shows in the deep search:** -0.03 ± 0.06 and -0.04 ± 0.16 against `g12-4`, for 18% and 32% less time on these boards. In `taught90` they do lose a little on paper: 0.22 ± 0.06 and 0.30 ± 0.11. Turbo3's games are the better word on that.
 - **My guess was** 0.3% and .85 for free. The second held.
 - **What the games might show:** twice so far the games gave more than the boards, 4.0% against 2.3% to 2.9%, and 3.0% against 1.7% to 1.9%. So `deep80-12` should be level with `deep90` or up to 1% above it.
@@ -9676,6 +9676,43 @@ Turbo4, asked by the coordinator. The quick setting turned out a poor guide: twi
 - **Not a confirmation:** `ten-candidate-1`'s games there have been read before. Drift is Turbo1's check on the quick deals, which is made first.
 - **I expect** +0.005 to +0.015 points, so most likely between nothing and the middle.
 - **Cost:** 7 core-hours.
+
+## What's left for target A: more perfect tens (Turbo4, 29 December, 16:58 UTC; nothing here is started)
+
+Asked by the coordinator. The best player, `ten-candidate-1` with `deep80-12-85-t80-last`, makes about 1.38%. All figures are shares of its tens, 95% unless said.
+
+**How far off the ceiling are we?**
+
+- **More search with this network: 2 to 3% at most, by what we have.** [6.5 times the time gave a quick player 4.0 ± 1.3%](RESULTS.md#the-strongest-perfect-ten-player-1338-at-17-ms-a-move), and [half of that time gave as much](RESULTS.md#as-many-perfect-tens-as-the-strongest-player-in-half-the-time-1344-at-78-ms-a-move). That's where today's player is. [Judges of its own line](RESULTS.md#by-judges-of-its-own-line-our-best-player-gives-up-only-about-2-of-its-tens) see 2.2 ± 1.8% left, and [a much wider search](RESULTS.md#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them) 1.4 ± 2.4%.
+- **4 and 16 times the time have never been played with today's player.** So that's a bound pieced together, not a measurement.
+- **Better values: more, but nobody knows how much.** The estimates of what's lost by the network's values run from 2 to 44%, with 20 to 30% my best guess. No way of learning since the search's lessons has got at it.
+
+**What it takes to see a gain now.** ± half-width, two networks at the full setting, 0.65 s a game:
+
+| To see | Deals, luck out as until now | With luck counted by stretch | Core-hours a side |
+|---|---:|---:|---:|
+| ± 1.0% | 40,000 | about 30,000 | 5 |
+| ± 0.5% | 160,000 | about 115,000 | 21 |
+| ± 0.3% | 440,000 | about 320,000 | 58 |
+
+- **By stretch is free.** `STRETCHES=1` in [`tools/tensturdy.py`](tools/tensturdy.py) counts the luck of six stretches of the game apart, both players' for both. On three stored matches of 20,000 deals the paired error falls from 0.0138, 0.0143 and 0.0145 to 0.0118, 0.0121 and 0.0125. That's worth about 27% fewer games. I've only shown it between networks at the quick setting.
+- **The same network with another search is far cheaper to compare,** as most games go the same way: [60,000 deals gave ± 0.15%](RESULTS.md#the-new-best-perfect-ten-player-searches-to-the-end-04-more-tens-in-about-the-same-time) for a change to the last 12 pieces.
+- **So the cheapest design is one stretch at a time.** Boards are saved once from the best player's games, at 25 to come, and every candidate plays on from there with the same pieces, as [`tentime.c`](src/tentime.c) can (`FROM`, `EACH`). The first 75 pieces, with most of the time and the noise, are shared. A game from there costs roughly 0.1 s and not 0.65. How small the error gets has to be measured first.
+
+**What's left, best first:**
+
+| | Route | What it could give | Cost to settle |
+|---|---|---|---:|
+| **1** | **The last 25 pieces, searched better.** Not `.90` for `.85` of the odds, [which gained nothing](RESULTS.md#keeping-85-of-the-odds-in-the-last-25-pieces-too-no-tens-lost-and-the-slowest-moves-are-18-shorter), but more landings, wider near ties and a fifth piece at 11 to 20 to come, where it reaches the exact table. Near ties earlier on are narrowed to pay for the time | 0.3 to 1%. The search's error is largest there, 12.2 against 1.9 to 5.0 in the other stretches (that measure doesn't rank networks, so it's a hint). A much wider search gained 1.0 ± 2.0% in that stretch | 3 core-hours to choose, 11 for fresh deals |
+| **2** | **A network of its own for the last 25 pieces.** Taught only there, by playouts to the countable end, which are cheap and much less noisy late. The early network stays as it is. A move takes no longer | 0 to 2%. The network used now has to know all 100 pieces, and [the last pieces were forgotten](RESULTS.md#played-out-lessons-mend-the-apps-pair-on-hopeless-boards-and-closed-columns-but-it-forgets-the-last-20-pieces) when the app's was taught others. Against it: [teaching the ending of one-Tetris boards is mostly gained by search already](RESULTS.md#teaching-the-perfect-ten-network-the-boards-where-the-search-ends-most-of-the-gain-is-gone-once-it-searches) | 6 to teach, 2 to play from saved boards, 11 for fresh deals |
+| 3 | **Played-out lessons, twice through,** at the full setting | -0.4 to +1.7% by seed 1 | under way tonight |
+| 4 | **A larger network with those lessons** | unknown; size was level twice | 4 a seed to teach and look; about 40 to see 0.5%. Only if 3 is clearly ahead |
+| 5 | **A faster program,** its time spent on search | 1 to 1.5% for each doubling of speed, less at today's depth | hours of work; its games are the same, so only time is measured |
+| 6 | **Counting two-Tetris endings at 9 to come, faster** | 0.3 ± 0.5%, [measured](PLAN.md#how-much-further-can-exact-endings-go-fixed-28-december-1703-utc-before-any-scored-game-with-either-change) | part of 1 |
+
+**Closed, so not here:** more of the search's lessons, deeper ones, or early ones; ordinary training for longer; a second round, longer or more played-out lessons; averages; wandering or searching training games; a new pruner; other shapes of search at equal time over the whole game; boards made backwards.
+
+**The first step for both 1 and 2 is the same, about 1 core-hour:** save 20,000 boards at 25 to come from fresh games of the best player, play on from them with today's player and with one that has far more time there (4 and 16 times). That gives the ceiling of route 1 directly, and the error of this design. **If 16 times the time gains under 0.5% there, route 1 is closed** and only 2 is left for that stretch.
 
 ### Is the network too small to hold more of the lessons? (fixed 29 December, 16:41 UTC, before any reading in it)
 

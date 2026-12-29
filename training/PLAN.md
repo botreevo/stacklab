@@ -9622,6 +9622,16 @@ Turbo4, asked by the coordinator, target A. On paper, no games. [Played-out less
 
 **Point 2 read 29 December, 14:46 UTC, once: ahead, but the gain *doesn't survive* the full search by the mark.** Seed 1 makes 1.384 ± 0.006% against 1.375 ± 0.006%, +0.009 ± 0.007 points with the luck out: 1.3 errors, 0.7 ± 0.5% more tens. On the quick deals it was +0.030. A move takes 0.95 ± 0.04 of the time by turns, seed 2's 1.03 ± 0.07, or 1.02 with its quick timing. Seed 1 isn't behind, so seed 2 is played. Two of Turbo4's lots and one of Turbo2's came out the same on both machines. [Figures](results/tens/lost/faster-lessons/fresh-games.csv).
 
+**The quick player on fresh deals (fixed 29 December, 14:47 UTC, before any game there and before the four-times fits are read; asked for by the coordinator).** Most of the lead is at the quick setting, so is it a better quick player?
+
+- **Who:** both seeds of the length that wins on the first quick deals (four times if its two-seed mean is over one error ahead of twice through, else twice), against `ten-candidate-1`. All with `taught85` and the settings above.
+- **Deals:** 100,040,000 to 100,079,999, 40,000 whole games each, never used. The first quick deals aren't added in.
+- **Confirmed** if the two seeds' mean is over two errors ahead, luck out by [`tenseedmean.py`](tools/tenseedmean.py), and neither seed is over 3% slower a move by turns. Each seed is given beside the mean. Read once, when all three are there.
+- **Which seed it would be:** the one ahead on the first quick deals.
+- **What it would mean:** more tens than `ten-candidate-1` at about 2.8 ms a move. It says nothing about the best player with the full search, which has its own match.
+- **If four times wins,** both its seeds also play the 40,000 from 100,000,000 at the full setting, by the marks already fixed for a new best. By then twice through, seed 1 has been read there and seed 2 may have been. So there would be two lengths with a chance at it, and I'd ask for 2.3 errors from either, not 2.
+- **Time:** about 6.5 core-hours for the three.
+
 ## Can the app's pair learn its lessons faster too? (fixed 29 December, 11:36 UTC, before any of these fits)
 
 Turbo2, asked by the coordinator. Turbo4 [found today](#can-the-same-lessons-be-learned-faster-fixed-29-december-0850-utc-before-any-of-these-fits-not-in-the-coordinators-brief-but-inside-its-12-core-hours) that `ten-candidate-1` learns played-out lessons faster when the gaps between landings weigh 200 and not 20. [The mended pair](RESULTS.md#with-late-boards-held-in-place-the-mended-pair-passes-every-mark-truer-chances-and-about-9-more-perfect-tens-without-search) was taught with 20. It learned 8.5 and 8.6% of what the playouts would correct between good landings. Another change of pair is only worth it if it's **clearly better** than the mended one. No games by weakened players are played, and none decide.

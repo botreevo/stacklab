@@ -10136,3 +10136,22 @@ Turbo3, asked by the coordinator after the app's coordinator found it. No board 
 - **If so,** new worked examples for both modes. **Time:** about 4 core-hours.
 - **Changed at 06:34 UTC, with 12 of 240 batches played and none read:** going over every deal again took longer than the games. One batch in four is gone over, a quarter of every cell. The games are the same.
 - **Read 29 December, 07:25 UTC, once: every mark is met.** The programs now go without the limit unless `LIMIT=1`. [The result](RESULTS.md#luck-on-rough-boards-in-the-race-and-co-op-it-no-longer-goes-silent).
+
+## Does the hunt's luck do more when it judges the pieces better? (fixed 29 December, 07:33 UTC, after a trial of 20 hunts for time, before any hunt that counts)
+
+Turbo3, asked by the coordinator. [The small table](results/luck/budget/small/README.md) goes by each piece's chance as the pair says it at once. One piece of search [made those chances truer and the hints better](#search-early-in-a-hunt-with-the-mended-pair-fixed-29-december-0658-utc-before-any-of-its-hunts-or-test-boards) with the old pair. No earlier test let the dealer search: I looked in this file, the results and the app's folder. The table, the budget and [the mended pair](RESULTS.md#with-late-boards-held-in-place-the-mended-pair-passes-every-mark-truer-chances-and-about-9-more-perfect-tens-without-search) stay as they are. Only the worths change:
+
+- **(a)** the pair at once, as now.
+- **(b)** from 99 to 21 to come after the piece, one piece of search by the pair on the 2 landings it likes best.
+- **(c)** the ceiling: the strongest network, `ten-candidate-1`, three pieces ahead on its 3 favourites, all the way down to 4 to come. A phone couldn't.
+
+A searched chance is put back on the at-once scale the table was made for, by its size and the pieces to come, from practice hunts from 3,184,000 to 3,187,999. So only which piece is better can differ, not how high the numbers run.
+
+- **Players:** the strongest, `ten-candidate-1` with 1.5 ms of search, and the app's own hunter: the mended pair, at once down to 21 to come, then every landing searched a piece ahead, exact from 8. The same under every dealer.
+- **The measure:** the chance of a ten once the third from last is dealt, less the luck drawn: the sum of ln 7p of each piece dealt, less what its odds make that on average, which is 0 for any dealer over many hunts. It's fitted for each dealer by itself. Paired by deal. The plain difference is given too.
+- **First (c) against (a),** the strongest player at +5, 2,000 hunts from 1,350,000, read once. **Better judging is closed for luck** if the gain with two errors added is under 3 points, about a fifth of a level there. Then (b) isn't played. If it isn't closed:
+- **(b) against (a)** at +2, +5 and +10, both players, 4,000 hunts each from 1,355,000, read once. **It's worth having** if the strongest player gains over two errors at +5 or +10 and neither player loses over two errors anywhere. **The budget:** no hunt over it, and those that reach the end use as much of it as (a)'s, within 2%.
+- **Cost:** boards asked about in a deal, on average and at most, beside those of (a).
+- **If (b) wins,** a table is made again for it, as [last time](#does-todays-small-luck-table-do-for-the-hunters-new-pair-fixed-29-december-0524-utc-before-the-pairs-files-were-here), if there's time left.
+- **I expect** (c) to gain a few points at most: most of a hunt's push goes where the pieces differ plainly.
+- **Time:** at most 10 core-hours in all. [`src/dealsearch.h`](src/dealsearch.h).

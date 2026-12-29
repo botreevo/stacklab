@@ -9588,6 +9588,8 @@ Turbo4, asked by the coordinator, target A. On paper, no games. [Played-out less
 
 **The one-pass network read 29 December, 10:33 UTC, once: not drifted, and ahead.** It makes 1.325 ± 0.008% tens against 1.299 ± 0.008%, +0.026 ± 0.011 points with the luck out, so 2.4 errors (± is one). That's 2.0 ± 0.8% more tens. A move takes 0.93 ± 0.02 of the time, and it calls the empty board 0.965% where `ten-candidate-1` says 0.931%, so nothing was scaled. By the marks it isn't a new best player: these deals had been read before, and one seed made it. [The figures](results/tens/lost/faster-lessons/games.csv).
 
+**The longer fit read 29 December, 11:21 UTC, once: over two errors ahead, so I ask for fresh deals.** Turbo4's better one, 200 twice through, seed 1 (21.3% learned), makes 1.329 ± 0.009% tens, +0.030 ± 0.011 points on `ten-candidate-1` with the luck out: 2.75 errors, 2.3 ± 0.9% more tens. A move takes 0.98 ± 0.06 of the time. It's level with the one-pass network, +0.005 ± 0.008. The two aren't separate evidence: they're one seed on the same deals.
+
 ## Do the mended networks make the best perfect-ten player better? (fixed 29 December, 05:48 UTC, before any choice or game of theirs with search but 40 games each for the time)
 
 **Read 29 December, 07:08 UTC, once: [closed](RESULTS.md#the-mended-networks-dont-make-the-best-perfect-ten-player-better-each-half-is-level-with-it-and-the-pair-is-4-behind).** The halves are level with `ten-candidate-1`, +0.001 ± 0.027 and +0.001 ± 0.028 points, and the pair is behind, -0.049 ± 0.028 (95%).

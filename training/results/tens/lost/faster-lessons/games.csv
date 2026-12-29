@@ -2,3 +2,6 @@ what,percent_points,se,ci95,errors
 ten-candidate-1,1.2988,0.0085,0.0166,152.93
 once through,1.3252,0.0084,0.0165,157.18
 once through less ten-candidate-1,0.0255,0.0108,0.0211,2.37
+twice through,1.3291,0.0087,0.0170,153.22
+twice through less ten-candidate-1,0.0304,0.0111,0.0217,2.75
+twice through less once through,0.0052,0.0077,0.0152,0.68

@@ -9851,6 +9851,32 @@ Below 0, better means the game takes longer, which is the point of a level below
 
 [Everything needed for a port](results/luck/budget/shared/README.md) · [matches](results/luck/budget/shared/check-matches.csv) · [co-op](results/luck/budget/shared/check-coop.csv) · [today's rule at the same push](results/luck/budget/shared/today-at-equal-push.csv). [`src/luckmatch.c`](src/luckmatch.c), [`src/luckcoop.c`](src/luckcoop.c), [`tools/luckshared.py`](tools/luckshared.py). About 13 core-hours for this and the look at today's rule, trials included.
 
+#### Luck on rough boards in the race and co-op: it no longer goes silent
+
+29 December, Turbo3, by [marks fixed beforehand](PLAN.md#luck-on-rough-boards-in-the-race-and-co-op-without-the-limit-at-an-empty-board-fixed-29-december-0616-utc-after-a-look-at-the-forecast-before-any-of-these-games). **Every mark is met, so the limit goes.** Until now no board counted as needing more pieces than an empty one. On a rough board all seven pieces were then often worth the same, the deal was exactly even and nothing was spent. Now a landing that lives counts by the network's forecast, however bad. The table and the rest are unchanged.
+
+**The forecast knows which rough boards are worse,** and needs no bend: the more pieces it says a board needs, the more often even play tops out from there. Going to three, against the 47 an empty board needs: at 0.8 to 1 times 0% top out, at 1 to 1.2 3%, to 1.5 10%, to 2 35%, to 3 59%.
+
+| | Level | Exactly even deals: limit | None | Reached the goal: limit | None | Top-outs a game: limit | None |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Co-op to three | -10 | 15.9% | 0.17% | 44% | 30% | 0.47 | 0.70 |
+| | -5 | 2.8% | 0.04% | 94% | 91% | 0.06 | 0.09 |
+| Co-op to ten | -10 | 11.4% | 0.10% | 1% | 1% | 0.81 | 0.95 |
+| | -5 | 1.0% | 0.02% | 65% | 66% | 0.32 | 0.31 |
+| Race to ten | -10 | 11.9% | 0.09% | 4% | 2% | 3.2 | 5.0 |
+| | -5 | 0.8% | 0.02% | 99% | 100% | 0.49 | 0.44 |
+
+The app's player, 800 games of co-op a cell and 400 races, in at most 400 and 1,000 pieces. The strongest, with a look at 10 landings in place of 3, comes out the same within the errors.
+
+- **At -10 bad luck does what it's for.** Co-op to three takes 28 ± 5 pieces longer, a top-out counting as 400, and a race tops out 5 times in place of 3.
+- **At -5 it's felt to three only,** 9 ± 3 pieces longer. To ten and in the race nothing moves by more than its error.
+- **Above 0 nothing changes:** +2, +5 and +20 are the same to within a fifth of a piece. Strong play with good luck is hardly ever on such boards.
+- **The deals that are still even,** 1 in 2,000 over everything and 1 in 600 at the most, in co-op to three at -10.
+- **Budgets and replays:** nobody goes over, and 1,887,749 deals of a quarter of the games came out the same to the last bit. **No jumps:** the odds never move by more than 0.004 for a step of 0.01 in level, on 5,522 deals.
+- **A piece that can't live** counts as an empty board or as the worst of the seven, whichever is worse.
+
+[Every cell](results/luck/budget/shared/limit.csv), [jumps](results/luck/budget/shared/limit-jumps.txt), new examples from real boards for [the race](results/luck/budget/race/examples-boards.csv) and [co-op](results/luck/budget/shared/examples-coop.csv). About 4 core-hours.
+
 #### The hunter's new pair needs no new luck table
 
 29 December, Turbo3, by [marks fixed beforehand](PLAN.md#does-todays-small-luck-table-do-for-the-hunters-new-pair-fixed-29-december-0524-utc-before-the-pairs-files-were-here). The table the hunt's luck goes by, [`up.txt`](results/luck/budget/small/up.txt), was made with an older network's chances. With Turbo4's new pair saying the chances it does as well, and a table refitted for the pair does no better. So it stays. 2,000 hunts a cell by the strongest player, `ten-candidate-1` with 1.5 ms of search; perfect tens, in %:
@@ -9976,6 +10002,27 @@ The stored games are 60,000 deals played by two players that part only at 12 to 
 **For checking against another proof:** [8,128 boards](results/tens/proof/verdicts.csv.gz), 7,193 with a hole: where from, pieces to come, tricks to go, holes, proven lost (1) or not (0), whether it can be won where that's known, and twenty rows from the top, three hex digits each with the left column as the highest bit.
 
 Figures: [checks](results/tens/proof/checks.txt), [by Tetrises to make](results/tens/proof/boards.csv), [exact counts](results/tens/proof/exact.csv), [the fooled test](results/tens/proof/fooled.csv), [its gaps](results/tens/proof/fooled-gap.txt), [the best player](results/tens/proof/best-player.txt). Code: [`src/tenproof.c`](src/tenproof.c), [`tools/tenproof.py`](tools/tenproof.py).
+
+#### The mended networks don't make the best perfect-ten player better: each half is level with it, and the pair is 4% behind
+
+29 December, Turbo4. **At equal time a move, the same search with either mended half makes as many perfect tens as with `ten-candidate-1`, give or take 2%. With both together it makes 3.8 ± 2.2% fewer (95%). So neither went on to the best player's own setting, and it's closed.** [The plan and marks](PLAN.md#do-the-mended-networks-make-the-best-perfect-ten-player-better-fixed-29-december-0548-utc-before-any-choice-or-game-of-theirs-with-search-but-40-games-each-for-the-time) came first.
+
+20,000 fresh deals from 46,800,000, the same for all, at a quick setting of about 2.8 ms a move, read once at 07:08 UTC, 95% intervals:
+
+| | Perfect tens, luck out | Less `ten-candidate-1`, luck out | The same, luck left in |
+|---|---:|---:|---:|
+| `ten-candidate-1` | 1.299 ± 0.017% | | |
+| `ten-mended-ending` | 1.298 ± 0.023% | +0.001 ± 0.027 | +0.028 ± 0.050 |
+| `ten-mended-careless` | 1.290 ± 0.024% | +0.001 ± 0.028 | +0.055 ± 0.050 |
+| The pair, with a narrower search | 1.249 ± 0.023% | **-0.049 ± 0.028** | -0.021 ± 0.054 |
+
+- **The mark was a lead of one error, luck out.** The halves lead by 0.1. *Careless* is 2.2 errors ahead with the luck left in, but that figure wasn't the one marked. It has nearly twice the error, and it's one of three.
+- **What it can't rule out:** a gain or loss of up to about 2%. The errors came out at 1.1% of the tens, not the 0.7% I expected. The mended networks' claims take out less of the luck; I didn't look into why.
+- **Why the pair is behind:** two networks take 1.44 times as long, so its search was cut to fit. I didn't play it with the full one.
+- **The choices agree.** With the best player's full search the three pick another landing on only 21, 20 and 18 of 1,402 played-out boards. A move there costs -0.013 ± 0.035, -0.034 ± 0.036 and -0.029 ± 0.035% of the chance against `ten-candidate-1`. The boards were played on by `ten-candidate-1`'s network, which favours it a little.
+- **Better than I expected of the halves.** They were taught to be right about hopeless boards, not from this search, and without search a pair of them is only a little ahead of `ten-candidate-1`'s, on other games (0.854 against 0.824%). They cost the best player nothing measurable, but give it nothing either.
+
+About 5.5 core-hours of the 12, a few minutes of it wasted on boards that had no playouts. Data: [games](results/tens/app-new/pairs/mended/search/quick-games.csv), [each deal with a chance](results/tens/app-new/pairs/mended/search/quick-games-chances.csv), [choices](results/tens/app-new/pairs/mended/search/choices.csv), [times](results/tens/app-new/pairs/mended/search/time-quick.csv). Games with their traces are in the shared store: `turbo4/tens-mended-quick-games-46800k.tgz`. Code: [`tools/tenchoices.py`](tools/tenchoices.py), [`src/tenlostone.c`](src/tenlostone.c).
 
 #### The new best perfect-ten player searches to the end: 0.4% more tens in about the same time
 

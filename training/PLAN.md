@@ -9510,7 +9510,30 @@ A lesson's playout goes *H* pieces by the network alone, luck out, and ends in t
 
 **Read 28 December, 22:53 UTC: both pairs miss the mark, so it's closed for tens.** A learned 12.4 ± 0.5 and 12.6 ± 0.6%, B 9.4 ± 0.9 and 9.4 ± 1.0% (± one standard error), and B has the column's gaps at 83%. *My reading for "if A fails" above was wrong:* A failed the mark, but it learned where the first four lost ground, so the column's lessons were the reason.
 
+## Do more played-out lessons keep paying? (fixed 29 December, 07:20 UTC, before any of these fits)
+
+Turbo4, asked by the coordinator, target A. On paper, no games. [Played-out lessons](RESULTS.md#played-out-lessons-teach-the-best-perfect-ten-network-a-little-under-our-mark-for-games-but-they-mend-its-blind-spot) brought `ten-candidate-1`'s ordinary choices 12.4 and 12.6% nearer the playouts, from 671,066 positions gone through once. Would many more bring 25%, for about 60 core-hours or less?
+
+- **The base is without the column lessons.** At a tenth they cost 3 points, and here only the ordinary choices are asked about. They can come back at the end.
+- **The same for all:** lessons, kept-out boards (lots 56 to 59), rate .0004 and 16 positions a step, as those two fits. **"Learned"** is the share of the playouts' correction learned on the kept-out boards, their own noise taken off. Differences between fits are taken position by position.
+- **Positions and steps apart,** as going through once ties them together. Two seeds each but for the last; seed 1's quarter is lots 0 to 13 and its half 0 to 27, seed 2's 14 to 27 and 28 to 55.
+
+| Positions | Steps | What it's for |
+|---|---:|---|
+| a quarter, a half | once through: 10,500 and 21,000 | the curve as more lessons would really be made |
+| a quarter, a half | 41,941, as the whole had | what new positions add at equal training |
+| all | 83,900, twice through, one seed | was the full fit short of steps? |
+
+- **Learned by heart?** The quarter's fits at 41,941 steps are read on four of their own lots too. If they learn no more there than on the kept-out boards, new positions aren't what's missing, whatever the curve's noise.
+- **Two cheaper ways to spend the same playouts, against the half at 41,941 steps:** *all* positions with 4 playouts each and not 8; and the *half of all* whose rivals the search puts closest together. A way is cheaper if it's ahead by over two errors, both seeds together.
+- **The sum:** gain a doubling, from a half to all, each once through; and as a check from a quarter to a half. From 12.5%, the doublings to 25% follow, if each brings as much as the last. That flatters it, as such curves bend down. Lessons cost about 5.6 core-hours for 671,066 positions and a fit 1 for each seed, so 7.6 a full set with two seeds. So 60 core-hours are 3 doublings in all, and **each has to bring 4.2 points or more.**
+- **Go on** only if the gain a doubling, by the best of the ways tried, is 4.2 or more. If it's less but its 95% range reaches 4.2, I say so and stop there too. If the whole fit gains over 2 points from twice the steps, the same sum is done with those steps and their cost.
+- **Cost:** about 10 core-hours of the 12, read about 10:00 UTC.
+- **What I expect:** 2 to 3 points a doubling, so closed. `d1` learned 17% from 410,725 positions, but it hadn't had lessons from the search first.
+
 ## Do the mended networks make the best perfect-ten player better? (fixed 29 December, 05:48 UTC, before any choice or game of theirs with search but 40 games each for the time)
+
+**Read 29 December, 07:08 UTC, once: [closed](RESULTS.md#the-mended-networks-dont-make-the-best-perfect-ten-player-better-each-half-is-level-with-it-and-the-pair-is-4-behind).** The halves are level with `ten-candidate-1`, +0.001 ± 0.027 and +0.001 ± 0.028 points, and the pair is behind, -0.049 ± 0.028 (95%).
 
 Turbo4, asked by the coordinator, target A. [The mended pair](RESULTS.md#with-late-boards-held-in-place-the-mended-pair-passes-every-mark-truer-chances-and-about-9-more-perfect-tens-without-search) was made for the app's chances and makes 0.854% with no search. `ten-candidate-1` with its search makes [1.38%](RESULTS.md#the-new-best-perfect-ten-player-searches-to-the-end-04-more-tens-in-about-the-same-time). Does *ending* (`ten-mended-ending`), *careless* (`ten-mended-careless`) or the pair of them do better in that search at equal time?
 
@@ -9520,7 +9543,7 @@ Turbo4, asked by the coordinator, target A. [The mended pair](RESULTS.md#with-la
 - **3. Quick games, which decide.** 20,000 fresh deals from 46,800,000, the same for all four, at equal time, luck out. The best of the three goes on if it's ahead of `ten-candidate-1` by one error or more. One error should be about 0.7% of the tens. Otherwise it's closed, with the range.
 - **4. The best player's setting, only for the one that goes on.** The 20,000 development deals from 50,000,000 against the best player's stored games there, its search trimmed to equal time by time alone. Over two errors ahead: I ask for fresh deals to confirm it. Otherwise closed. Taking the best of three flatters it a little, and those deals also helped choose the present best player.
 - **Not a mark:** anything about games by weakened players.
-- **Steps 1 and 2 read, 06:02 UTC, before any quick game was.** *Time:* the halves take 0.97 and 0.98 of `ten-candidate-1`'s time at `taught85`, so they play that. The pair takes 1.44 and gets `taught85-n2`, at 0.97 ([times](results/tens/app-new/pairs/mended/search/time-quick.csv)).
+- **Steps 1 and 2 read, 05:59 UTC, before any quick game was.** *Time:* the halves take 0.97 and 0.98 of `ten-candidate-1`'s time at `taught85`, so they play that. The pair takes 1.44 and gets `taught85-n2`, at 0.97 ([times](results/tens/app-new/pairs/mended/search/time-quick.csv)).
   *Choices:* with the full search they pick another landing on only 21, 20 and 18 of the 1,402 boards, and all of those had been played out before. A move costs -0.013 ± 0.035, -0.034 ± 0.036 and -0.029 ± 0.035% of the chance against `ten-candidate-1` (*ending*, *careless*, the pair; 95%), so level or a little behind ([by stretch](results/tens/app-new/pairs/mended/search/choices.csv)).
   *My noise figure above was wrong:* I took it that they'd differ on a quarter of the boards. It's 0.018% a move for one standard error, or about 1.6% of the tens in a game. It still doesn't decide, as marked.
 - **Cost:** time 0.5 core-hours, choices 0.7, quick games 4.5, the last step 4 to 5. The cap is 12.
@@ -10114,3 +10137,23 @@ Turbo3, asked by the coordinator after the app's coordinator found it. No board 
   4. On one in 100 of its deals no piece's odds move by more than 0.05 when the level moves by 0.01, from -20 to +20, with what was saved then.
 - **If so,** new worked examples for both modes. **Time:** about 4 core-hours.
 - **Changed at 06:34 UTC, with 12 of 240 batches played and none read:** going over every deal again took longer than the games. One batch in four is gone over, a quarter of every cell. The games are the same.
+- **Read 29 December, 07:25 UTC, once: every mark is met.** The programs now go without the limit unless `LIMIT=1`. [The result](RESULTS.md#luck-on-rough-boards-in-the-race-and-co-op-it-no-longer-goes-silent).
+
+## Does the hunt's luck do more when it judges the pieces better? (fixed 29 December, 07:33 UTC, after a trial of 20 hunts for time, before any hunt that counts)
+
+Turbo3, asked by the coordinator. [The small table](results/luck/budget/small/README.md) goes by each piece's chance as the pair says it at once. One piece of search [made those chances truer and the hints better](#search-early-in-a-hunt-with-the-mended-pair-fixed-29-december-0658-utc-before-any-of-its-hunts-or-test-boards) with the old pair. No earlier test let the dealer search: I looked in this file, the results and the app's folder. The table, the budget and [the mended pair](RESULTS.md#with-late-boards-held-in-place-the-mended-pair-passes-every-mark-truer-chances-and-about-9-more-perfect-tens-without-search) stay as they are. Only the worths change:
+
+- **(a)** the pair at once, as now.
+- **(b)** from 99 to 21 to come after the piece, one piece of search by the pair on the 2 landings it likes best.
+- **(c)** the ceiling: the strongest network, `ten-candidate-1`, three pieces ahead on its 3 favourites, all the way down to 4 to come. A phone couldn't.
+
+A searched chance is put back on the at-once scale the table was made for, by its size and the pieces to come, from practice hunts from 3,184,000 to 3,187,999. So only which piece is better can differ, not how high the numbers run.
+
+- **Players:** the strongest, `ten-candidate-1` with 1.5 ms of search, and the app's own hunter: the mended pair, at once down to 21 to come, then every landing searched a piece ahead, exact from 8. The same under every dealer.
+- **The measure:** the chance of a ten once the third from last is dealt, less the luck drawn: the sum of ln 7p of each piece dealt, less what its odds make that on average, which is 0 for any dealer over many hunts. It's fitted for each dealer by itself. Paired by deal. The plain difference is given too.
+- **First (c) against (a),** the strongest player at +5, 2,000 hunts from 1,350,000, read once. **Better judging is closed for luck** if the gain with two errors added is under 3 points, about a fifth of a level there. Then (b) isn't played. If it isn't closed:
+- **(b) against (a)** at +2, +5 and +10, both players, 4,000 hunts each from 1,355,000, read once. **It's worth having** if the strongest player gains over two errors at +5 or +10 and neither player loses over two errors anywhere. **The budget:** no hunt over it, and those that reach the end use as much of it as (a)'s, within 2%.
+- **Cost:** boards asked about in a deal, on average and at most, beside those of (a).
+- **If (b) wins,** a table is made again for it, as [last time](#does-todays-small-luck-table-do-for-the-hunters-new-pair-fixed-29-december-0524-utc-before-the-pairs-files-were-here), if there's time left.
+- **I expect** (c) to gain a few points at most: most of a hunt's push goes where the pieces differ plainly.
+- **Time:** at most 10 core-hours in all. [`src/dealsearch.h`](src/dealsearch.h).

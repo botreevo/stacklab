@@ -9590,6 +9590,8 @@ Turbo4, asked by the coordinator, target A. On paper, no games. [Played-out less
 
 **The longer fit read 29 December, 11:21 UTC, once: over two errors ahead, so I ask for fresh deals.** Turbo4's better one, 200 twice through, seed 1 (21.3% learned), makes 1.329 ± 0.009% tens, +0.030 ± 0.011 points on `ten-candidate-1` with the luck out: 2.75 errors, 2.3 ± 0.9% more tens. A move takes 0.98 ± 0.06 of the time. It's level with the one-pass network, +0.005 ± 0.008. The two aren't separate evidence: they're one seed on the same deals.
 
+**Seed 2 of the longer fit read 29 December, 12:07 UTC, once: it agrees.** 1.325 ± 0.009% tens, +0.027 ± 0.011 points on `ten-candidate-1` (2.4 errors), at 1.02 ± 0.02 of the time a move and with the empty board at 0.984%. The two seeds' mean is +0.028 ± 0.011, 2.7 errors, so 2.2 ± 0.8% more tens. The error is hardly smaller than one seed's, as both are set against the same games of `ten-candidate-1`. A second seed answers whether the training does it each time, not whether those deals were kind. [`tools/tenseedmean.py`](tools/tenseedmean.py).
+
 **The fresh match at the best player's own setting (fixed 29 December, 11:24 UTC, before any game there; the coordinator gave the deals and up to 28 core-hours).** All play `deep80-12-85-t80-last` with `TABLE=10 LASTDEEP=1 BELIEVE=10 FLOOR=1e-6 PRUNE=8,.85`, on the same 40,000 deals from 100,000,000.
 
 1. **`ten-candidate-1`,** kept unread until something is there to set beside it.

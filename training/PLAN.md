@@ -9852,6 +9852,28 @@ Turbo3, asked by the coordinator. [The proof that a board is lost](RESULTS.md#a-
 - **Also given:** the same on `ten-careless-1`, the other half of the app's pair, whose level is brought to the lessons' in each position. It decides nothing.
 - **Those four test lots have been read for eight fits,** though not by me and not for anything like this.
 - **What I expect:** 3 to 6% for everything, most of it from *plain*, so closed. **Time:** about 3 core-hours.
+- [`src/tenscreen.c`](src/tenscreen.c), [`src/tenown.c`](src/tenown.c), [`tools/tenscreen.py`](tools/tenscreen.py).
+
+## Luck from a budget in every mode: the endless game first (fixed 29 December, 01:00 UTC, after trials to build it and before any game of the check)
+
+Turbo1, asked by the coordinator for Andrew. A level is its push, 0.0425 x level, the same for each piece in every mode. No game may spend more than its pieces have added, less is fine if it ends early, and one formula covers all levels without jumps.
+
+**The rule.** Each piece adds c = (0.0425 x level)² to what's saved, which begins at nothing. A deal spends the mean square of its seven x's, and never more than there is. It picks the x's that make most (below 0, least) of the average worth of the piece dealt, plus G, what the push left over is worth later. A piece's worth is the Tetrises its best landing makes plus those the endless player's own forecast expects in the next 100 pieces, 0 after a top-out, each board valued both ways round. G is a small table over the level and what's saved. It's the fixed point of an average-gain problem over the deals of games dealt by the rule itself. [`src/luckpurse.h`](src/luckpurse.h), [`tools/luckpurse.c`](tools/luckpurse.c), [`src/luckendless.c`](src/luckendless.c).
+
+- **The check:** the endless player with the app's search, 40 new games of 2,500 pieces from 100,000 at each of -10, -5, -1, +1, +2, +5, +10 and +20. Beside it, on the same pieces' numbers, the rule until now (points by `nes-value`, one strength for a level) at two strengths a little under and over the push that the new rule turned out to spend, and read between the two. So both are compared at the same push. The rule until now at its own strengths is given too, with the push it really spends.
+- **Marks:**
+  1. No game is ever over its budget, at any piece.
+  2. At the same push the new rule makes at least as many Tetrises as the old above 0, and at most as many below, by the average, and isn't behind by two errors anywhere.
+  3. It spends at least 85% of the budget over 2,500 pieces, and at least 65% over the first 100, in push squared.
+  4. The more the level, the more Tetrises, at every step.
+  5. With the level going up in steps of 0.01 from -20 to 20, on 300 or more deals from games at all levels and five amounts saved, no piece's odds move by more than 0.02 in a step.
+  6. The table is under 4 KB as text, and plain Python gives the C's x's to six places.
+- **Also given:** the largest push in one deal, games that top out, and the first 200 pieces when a game starts with nothing (A) or with 100 pieces' worth in advance (B).
+- **Seen so far, on other games:** 7.0 Tetrises per 100 pieces at +5 with 94% of the push squared spent, 9.88 at +20, 1.45 at -5 and 0.09 at -10, against 4.2 without luck. The best single strength, which goes over its budget at times, does no better at the same push. The strengths until now spend 5.2, 28.9, 2.6 and 4.9 levels' push in this player's endless games at +5, +20, -5 and -10. What saved push is worth hardly falls with how much is saved, by a sixth from nothing to 256 pieces' worth.
+- **Time:** about 3 core-hours so far, 5 for this. The race to ten, matches and co-op come after, 40 in all.
+
+**Held 29 December, 01:40 UTC, at the coordinator's request.** The price of push here hardly depends on what's saved, so how hard a deal leans is still nearly fixed for each level, and set on one player's boards. A player whose pieces differ less would leave push unspent for ever. The games were played and meet the marks for the player they were made with, but the rule isn't done until the price settles to whoever plays.
+
 - [`src/tenscreen.c`](src/tenscreen.c), [`src/tenown.c`](src/tenown.c), [`src/tenscreenfit.c`](src/tenscreenfit.c).
 - *00:08 UTC, 29 December:* the fit is now in C, as the first one in Python would have taken 20 times the time allowed. To try it out I taught it on lots 0 to 2 and judged on lot 3, all lots to learn from: *plain* 8.0%, *everything* 10.7%, and 1.5% with the counts taken from other landings. So a second look alone teaches more than I expected. The marks stay. No lot from 4 up has been read.
 - **Read 29 December, 00:27 UTC, closed:** [everything learns 15.6%, but only 4.7 more than *plain*](RESULTS.md#what-our-networks-cant-see-the-balance-of-a-chessboards-colours-but-it-explains-too-little-for-our-mark). Nearly all of it is the balance of the chessboard's colours, which four networks miss alike. I expected 3 to 6% in all, mostly from *plain*.

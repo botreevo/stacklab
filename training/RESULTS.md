@@ -175,7 +175,7 @@ The late deaths cost the student about 19 points a race and may be gambles worth
 
 ## One luck table for the endless game and the race
 
-**The endless game's table, unchanged, does as well in a race to ten Tetrises as one made for races. Every player gets the level's push and never more, and strong play gets more from it above +2 than with the rule until now.** New races, 29 December, 04:40 UTC. The app hasn't got it. A piece's worth is less the pieces still needed after its best landing, over 14.5, the pieces a Tetris takes.
+**The endless game's table, unchanged, does as well in a race to ten Tetrises as one made for races. Every player gets the level's push and never more, and strong play gets more from it above +2 than with the rule until now.** New races, 29 December, 04:35 UTC. The app hasn't got it. A piece's worth is less the pieces still needed after its best landing, over 14.5, the pieces a Tetris takes.
 
 **Pieces to ten Tetrises, the app's player.** 1,000 races a level. The last column is the rule until now, read at the push the endless table spent. The table for races spent a little more, 99 to 100% of the level's. The best possible is 100.
 

@@ -9555,6 +9555,18 @@ Turbo4, asked by the coordinator, target A. On paper, no games. [Played-out less
 - **A risk to watch:** looser pulls let boards that aren't in the lessons drift. The kept-out boards can't show that; only games can.
 - **Cost:** 3 core-hours, 9 in all. Read about 09:40 UTC.
 
+**Read 09:31 UTC: looser pulls learn faster.** One pass over the same lessons, seed 1, against the 12.4% before, ± 95% position by position:
+
+| Gaps' weight | Rate | Learned | Ahead by |
+|---:|---:|---:|---:|
+| 20 | .0008 | 13.5% | 1.1 ± 0.2 |
+| 60 | .0004 | 15.9% | 3.5 ± 0.7 |
+| 60 | .0008 | 17.3% | 4.9 ± 0.9 |
+| **200** | .0004 | **18.0%** | **5.6 ± 1.2** |
+
+- **Three pass the 2 points,** and the best goes twice through, as marked. The largest weight tried is the best, so the best weight may be larger still.
+- **Added now, 09:32 UTC, not marked before:** 200 with the rate at .0008, once through, as there's room in the 12 core-hours. Both are read about 11:00 UTC.
+
 ## Do the mended networks make the best perfect-ten player better? (fixed 29 December, 05:48 UTC, before any choice or game of theirs with search but 40 games each for the time)
 
 **Read 29 December, 07:08 UTC, once: [closed](RESULTS.md#the-mended-networks-dont-make-the-best-perfect-ten-player-better-each-half-is-level-with-it-and-the-pair-is-4-behind).** The halves are level with `ten-candidate-1`, +0.001 ± 0.027 and +0.001 ± 0.028 points, and the pair is behind, -0.049 ± 0.028 (95%).

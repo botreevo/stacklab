@@ -9569,6 +9569,8 @@ Turbo4, asked by the coordinator, target A. On paper, no games. [Played-out less
 
 **Read 11:01 UTC, seed 1, against the one-pass network's 18.0%, ± 95%:** 200 twice through learned **21.3%**, 3.3 ± 1.0 more, and 200 at .0008 once through 19.3%, 1.3 ± 1.0 more. So twice through goes to the games. The second seeds of both have been running since 10:19 UTC, asked for by the coordinator. *By the sum above,* 25% is about one more doubling of the steps away, a few core-hours and not 60, if it brings nearly as much. It needs no new playouts.
 
+**The second seeds, read 11:49 UTC, agree:** 200 twice through learned 21.2% (seed 1: 21.3%), and 200 at .0008 once through 19.7% (19.3%).
+
 **Longer still, and looser (fixed 11:06 UTC, before any of these; the coordinator cleared them, about 7.5 core-hours):**
 
 - **Two long fits:** 200 at .0008, four times through, seeds 1 and 2. Kept at every third of a pass, so the curve shows where the playouts' noise is learned. One that's worse at the end of a pass than a whole pass earlier, by over two errors, is stopped.

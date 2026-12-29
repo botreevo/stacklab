@@ -1,6 +1,6 @@
 """One player less another on the same deals, with the luck of the pieces counted so that no single game can upset it (PLAN.md): python3 tools/tensturdy.py OUT FIRST GAMES RIVAL PICK   from tools/tentime.sh's files.
 A game's luck stops being counted before the first move with over 12 to come whose board the network gives a chance under LOW or over HIGH (plain chances; the defaults are 1e-5 and .02): lost, or beyond belief. When to stop is known before the piece is dealt, so the luck's mean is still nothing and the difference stays right on average.
-STRETCHES=1 counts each stretch of the game's luck by itself, both players' in every line, with slopes from the other half of the games: errors about 14% smaller between networks (PLAN.md, "What's left for target A"). Each stretch's luck still averages nothing, so it leans no way.
+STRETCHES=1 counts each stretch of the game's luck by itself, both players' in every line, with slopes from the other half of the games: errors 3 to 14% smaller between networks (3% on the two largest matches; PLAN.md, "What's left for target A"). Each stretch's luck still averages nothing, so it leans no way.
 LOW=0 HIGH=9 counts all of it, as tools/tentime.py does. ERRORS=1 prints only the errors, for choosing between such rules without seeing who leads."""
 import csv, os, sys, numpy as np
 O, F, N, A, B = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), *sys.argv[4:6]; low, high = float(os.environ.get("LOW", 1e-5)), float(os.environ.get('HIGH', .02))

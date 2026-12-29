@@ -9776,7 +9776,7 @@ Under 1 core-hour. [Every network](results/tens/teach/left-ranks.csv). Code: [`t
 
 - **How:** the best player played 4,000 new games. In 1,869 it still had a chance with 25 pieces to come, and 8,000 games went on from there, 1,570 boards used, better ones more often. Both players got the same pieces.
 - **Few games change.** 94% end with exactly the same chance.
-- **So search changes can be compared far more cheaply this way:** ± 0.27% for 5 core-hours. Whole games at this setting need about 58 core-hours a side for ± 0.3% between two networks. That's for a different search with the same network; two networks part more often, and I haven't measured that.
+- **So search changes can be compared far more cheaply this way:** ± 0.27% for 5 core-hours. Whole games at this setting need about 75 core-hours a side for ± 0.3% between two networks. That's for a different search with the same network; two networks part more often, and I haven't measured that.
 - **What it doesn't say:** how much a better search would give in the *same* time.
 
 [Every game](results/tens/last/four-times.csv.gz), [the settings](results/tens/last/ways.txt), [`tenlast.c`](src/tenlast.c) plays and [`tenlast.py`](tools/tenlast.py) reads.

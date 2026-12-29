@@ -9567,6 +9567,15 @@ Turbo4, asked by the coordinator, target A. On paper, no games. [Played-out less
 - **Three pass the 2 points,** and the best goes twice through, as marked. The largest weight tried is the best, so the best weight may be larger still.
 - **Added now, 09:32 UTC, not marked before:** 200 with the rate at .0008, once through, as there's room in the 12 core-hours. Both are read about 11:00 UTC.
 
+**Read 11:01 UTC, seed 1, against the one-pass network's 18.0%, ± 95%:** 200 twice through learned **21.3%**, 3.3 ± 1.0 more, and 200 at .0008 once through 19.3%, 1.3 ± 1.0 more. So twice through goes to the games. The second seeds of both have been running since 10:19 UTC, asked for by the coordinator. *By the sum above,* 25% is about one more doubling of the steps away, a few core-hours and not 60, if it brings nearly as much. It needs no new playouts.
+
+**Longer still, and looser (fixed 11:06 UTC, before any of these; the coordinator cleared them, about 7.5 core-hours):**
+
+- **Two long fits:** 200 at .0008, four times through, seeds 1 and 2. Kept at every third of a pass, so the curve shows where the playouts' noise is learned. One that's worse at the end of a pass than a whole pass earlier, by over two errors, is stopped.
+- **Two looser ones:** 600 and 2,000 at .0004, once through, seed 1. If one beats 200's by over two errors, I tell the coordinator before any long fit of it.
+- **Kept-out boards split from here on:** settings are chosen on lots 56 and 57, and what's quoted for the chosen one is lots 58 and 59. Every choice so far used all four, so 58 and 59 aren't quite clean for "200" either.
+- **To the games:** the better setting of the two long fits' and the two "twice through" by lots 56 and 57, the mean of both seeds. Turbo1 looks at drift before each.
+
 **The games, by Turbo1 for the coordinator, marks agreed with Turbo4 (fixed 10:16 UTC, before any game that counts).** Do the faster lessons make a better player, or do boards outside the lessons drift?
 
 - **Setting:** `taught85` with `TABLE=10 LASTDEEP=1 BELIEVE=10 FLOOR=1e-6 PRUNE=8,.85`, as in the quick games of the mended networks. A network over 3% slower than `ten-candidate-1`, by turns on 46,900,000 to 46,900,399, gets the widest of `taught85-n1` to `-n4` within 3%.
@@ -9576,6 +9585,20 @@ Turbo4, asked by the coordinator, target A. On paper, no games. [Played-out less
 - **Those deals have been read against three other players,** so a lead there is only a reason for fresh ones.
 - **Checked:** 250 stored games of `ten-candidate-1` come out the same here, in all but the seconds.
 - **Seen already:** in 250 games on the timing deals, from 46,900,000, I printed what each made, 1.27 and 0.85% with an error near 0.2 each. That was a slip, as no score should be read there. It decides nothing.
+
+**The one-pass network read 29 December, 10:33 UTC, once: not drifted, and ahead.** It makes 1.325 ± 0.008% tens against 1.299 ± 0.008%, +0.026 ± 0.011 points with the luck out, so 2.4 errors (± is one). That's 2.0 ± 0.8% more tens. A move takes 0.93 ± 0.02 of the time, and it calls the empty board 0.965% where `ten-candidate-1` says 0.931%, so nothing was scaled. By the marks it isn't a new best player: these deals had been read before, and one seed made it. [The figures](results/tens/lost/faster-lessons/games.csv).
+
+**The longer fit read 29 December, 11:21 UTC, once: over two errors ahead, so I ask for fresh deals.** Turbo4's better one, 200 twice through, seed 1 (21.3% learned), makes 1.329 ± 0.009% tens, +0.030 ± 0.011 points on `ten-candidate-1` with the luck out: 2.75 errors, 2.3 ± 0.9% more tens. A move takes 0.98 ± 0.06 of the time. It's level with the one-pass network, +0.005 ± 0.008. The two aren't separate evidence: they're one seed on the same deals.
+
+**The fresh match at the best player's own setting (fixed 29 December, 11:24 UTC, before any game there; the coordinator gave the deals and up to 28 core-hours).** All play `deep80-12-85-t80-last` with `TABLE=10 LASTDEEP=1 BELIEVE=10 FLOOR=1e-6 PRUNE=8,.85`, on the same 40,000 deals from 100,000,000.
+
+1. **`ten-candidate-1`,** kept unread until something is there to set beside it.
+2. **Twice through, seed 1.** Read once when both are there: does the gain survive the full search? *It does* if over two errors ahead. This alone makes no new best player, and it changes nothing below.
+3. **Which length goes on** is settled on the quick deals only: twice through or four times, by the mean of its two seeds there, after the drift check. If they're within one error of each other, twice through, since half of it is then played already. Both seeds of that length are played, however each did.
+4. **A new best player:** the two seeds' mean over two errors ahead of `ten-candidate-1` on the 40,000, luck out by `tensturdy.py`, game by game, and neither over 3% slower a move by turns on 46,900,000 on. A slower one gets a narrower `t70` or `t60`, by time alone and before its games.
+   **Which of the two it is:** the one ahead on the quick deals, fixed before the fresh games are read. Its own figure is given beside the mean.
+- **Allowing for the choosing:** the length and the seed are picked on other deals, so the fresh ones owe nothing to it. The quick deals' own leads are flattered, and aren't added in. There are two looks at the fresh deals, but only the last can make a new best.
+- **Speed:** one machine for all, by turns for the time.
 
 ## Do the mended networks make the best perfect-ten player better? (fixed 29 December, 05:48 UTC, before any choice or game of theirs with search but 40 games each for the time)
 
@@ -9808,6 +9831,7 @@ Turbo2, for Andrew by way of the coordinator. Co-op stops at ten today, as its n
    - **The odds don't jump as the goal nears.** With each count from 10 to 1 to go, the mean push of a deal is between half and twice the level's share. And on the same board with the same savings, one Tetris fewer to go changes the seven x by less than a quarter of their usual size on average, at each count from 1 to 30.
 - **Then a folder** with a README and exact examples. Nothing goes into the app without Andrew's yes.
 - **What I expect:** the race network best at 15 and this one at 50 and 100, with 25 close. The forecast is hardest with one or two to go, where one number for all counts can't be right.
+- **Read, 29 December, 11:30 UTC:** [all marks met but one, the odds at the last Tetris](RESULTS.md#co-op-to-a-hundred-tetrises-ready-to-port-and-nearly-every-strong-game-finishes). By the rule in 3 the race network wins at 15, 25 and 50 and the price of 150 at 100. I advise this network all the same, and say why there.
 - **Time:** two and a half hours. [`src/coopfar.c`](src/coopfar.c). It repeats `anyrace.c`'s games exactly, and 23 of 25 of `races.c`'s with the race network, the others parting at a near tie.
 
 ## Opening holes, the longer run (fixed 29 December, 02:25 UTC, before any of its training)

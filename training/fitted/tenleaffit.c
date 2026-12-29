@@ -6,6 +6,7 @@
    They enter linearly, so their noise is averaged. LEAF then holds the taught boards near their old values and GROUP the position's mean. The gaps printed are the share learned of what the playouts would correct, their own noise taken out by their halves, and apart for positions with a landing marked in its first leaf's unused (the right-hand column, src/tenleaves.c).
    COLUMNS (1): the weight in learning of positions with a landing marked. 0 leaves them out.
    CUT (.2): one landing's pull is cut there.
+   KEEP=file: everything it needs to go on is written there at every reading, and a stopped fit goes on from it.
    HALF=1: learns from the first half of each landing's playouts only. CLOSE=.5: learns from that share of the positions, those whose rivals the search puts closest together, as a share of their mean.
    DUMP=file, with PLAYS: at the end four float64 a kept-out position: its weighted squared gaps to the playouts by the network, by IN.bin (or OLD), the playouts' own noise in them, and 1 for a marked one.
    OLD=file: values in the lessons are that network's, when IN.bin is another one to start from.
@@ -44,7 +45,8 @@ int main(int argc,char**argv){
  for(long i=0;i<check.n&&i<200;i++)for(int j=0;j<49;j++){Leaf*l=check.at[i]->leaf+j;if(l->left>0){Cache c;Board b=boardAt(l);off=fmax(off,fabs(low(forward(&b,&old,&before,&c))-asLog(l->own)));}}
  printf("%ld positions, %ld to check; own values agree to %.2g\n",learn.n,check.n,off);assert(off<1e-3);
  Pieces g={seed*7919u+18};long k=0;double fit=0;long seen=0;int*order=malloc(learn.n*sizeof*order);for(long i=0;i<learn.n;i++)order[i]=i;double begun=now();
- for(long step=0;step<=steps;step++){
+ long from=0;char*keep=getenv("KEEP");if(keep&&(f=fopen(keep,"rb"))){assert(fread(&from,8,1,f)==1&&fread(&k,8,1,f)==1&&fread(&g,sizeof g,1,f)==1&&fread(&s,sizeof s,1,f)==1&&fread(order,sizeof*order,learn.n,f)==(size_t)learn.n&&fgetc(f)==EOF);fclose(f);build(&s.net,&online);printf("goes on from step %ld\n",from);}
+ for(long step=from;step<=steps;step++){
   if(step%every==0||step==steps){
    double e=0,z=0,ez=0,zz=0,eg=0,zg=0,drift=0;
    if(plays)for(int kind=0;kind<2;kind++){double was=0,is=0,noise=0,var=0,level=0,sw=0;for(long v=0;v<check.n;v++){Landing*l=check.at[v];int m=l->many;if((marked(l)!=0)!=kind)continue;double w=l->weight,S=scale(l),V[5],O[5],a=0,b=0,h=0;float(*y)[2]=check.plays[v];
@@ -57,6 +59,7 @@ int main(int argc,char**argv){
     for(int i=0;i<m;i++)eg+=w*pow(r[i]-mr,2),zg+=w*pow(t[i]-mt,2);}
    printf("step %ld boards %.1f%% landings %.1f%% gaps %.1f%% fit %.4f %.0fs\n",step,100*(1-e/z),100*(1-ez/zz),100*(1-eg/zg),seen?sqrt(fit/seen):0,now()-begun);}fflush(stdout);fit=seen=0;
    if(step&&step<steps&&getenv("SAVE")){char name[600];snprintf(name,600,"%s.%ld",argv[4],step);write_(name);}
+   if(keep&&step>from&&step<steps){char name[600];snprintf(name,600,"%s.t",keep);f=fopen(name,"wb");assert(f&&fwrite(&step,8,1,f)==1&&fwrite(&k,8,1,f)==1&&fwrite(&g,sizeof g,1,f)==1&&fwrite(&s,sizeof s,1,f)==1&&fwrite(order,sizeof*order,learn.n,f)==(size_t)learn.n&&!fclose(f)&&!rename(name,keep));}
    if(step==steps)break;}
   static Net grad;static Table dt;memset(&grad,0,sizeof grad);memset(&dt,0,sizeof dt);
   for(int i=0;i<per;i++){if(k==learn.n)k=0;long at=k+(long)(uniform(&g)*(learn.n-k));int id=order[at];order[at]=order[k];order[k++]=id;

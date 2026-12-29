@@ -1,8 +1,8 @@
 """Which player's landings are better on played-out boards (PLAN.md, "Do the mended networks make the best perfect-ten player better?")
-  tenchoices.py missing JUDGED FOLDER     board,landing for every pick in FOLDER/NAME-*.csv (tentime scores, two settings: up to 25 to come and before) not among src/tenlost.c's lines in JUDGED
+  NAMES=first,second,... sets the players. tenchoices.py missing JUDGED FOLDER     board,landing for every pick in FOLDER/NAME-*.csv (tentime scores, two settings: up to 25 to come and before) not among src/tenlost.c's lines in JUDGED
   tenchoices.py read JUDGED FOLDER        each player's picks less the first's, by the playouts, those of src/tenlostone.c (FOLDER/more-*.csv) with them. Share of the chance a move, luck out by slopes fitted on the other half of the boards"""
-import sys,glob,numpy as np
-G=8;N=('cand','ending','careless','pair');STRETCH=((13,25),(26,45),(46,65),(66,85),(86,100));C={};V={};H={}
+import os,sys,glob,numpy as np
+G=8;N=os.environ.get('NAMES','cand,ending,careless,pair').split(',');STRETCH=((13,25),(26,45),(46,65),(66,85),(86,100));C={};V={};H={}
 for l in open(sys.argv[2]):
     x=l.strip().split(',');k=int(x[0]);H[k]=int(x[1]);V[k]=float(x[2])
     if int(x[4])>1:

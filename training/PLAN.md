@@ -9664,6 +9664,8 @@ Turbo2, asked by the coordinator. Turbo4 [found today](#can-the-same-lessons-be-
 
 ### Four times through at the full setting, a first look (fixed 29 December, 14:51 UTC, before any game of it there)
 
+**Dropped 29 December, 15:39 UTC, unread, with 22 of 160 lots played.** The coordinator's call: at the quick setting four times makes no more tens than twice, and 32 and 34 changed choices against 26 and 24 isn't striking. The cores play twice through, seed 2, at the full setting instead.
+
 Turbo4, asked by the coordinator. The quick setting turned out a poor guide: twice through, seed 1, leads by 0.030 ± 0.011 points there and by 0.009 ± 0.007 at the full one (± one standard error). So this is an exception to the plan above, where only the better length at the quick setting goes on.
 
 - **The count that allows it:** with the full search, on the 1,402 played-out boards, four times through picks another landing than `ten-candidate-1` on 32 and 34 (two seeds), twice on 26 and 24, once on 23. Those choices are level, at -0.006 and -0.008 ± 0.05% of the chance a move (95%), by a judge that leans towards `ten-candidate-1`.
@@ -9675,11 +9677,21 @@ Turbo4, asked by the coordinator. The quick setting turned out a poor guide: twi
 
 ### What lessons would teach what a deep search doesn't already see? (a proposal, 29 December; nothing started)
 
-- **What may be wrong with these:** a lesson's playouts go 6 pieces on and end in the network's own value. The full search looks 4 pieces past the next one on close calls. So most of what a lesson knows beyond the network's glance, the search finds by itself. At the quick setting, which looks less far, the same lessons brought more. That fits, but it isn't shown.
-- **So lessons would have to reach further than the search:** 15 to 20 pieces, on positions where the full search's own values of the best landings are close, as only those can change its choice.
-- **Why it wasn't done at first:** in the pilot the noise of a playout went from 62 at 6 pieces to thousands at 12, *from a few wild ones*, where the luck correction ran away. Those can be told by their own two halves, as today's 56 boards were, or stopped by a bound on the correction. That's what to solve first.
-- **A cheap first check, about 1 core-hour, on what we have:** the 1,402 boards have landings played 1,600 times to the very end. Take the full search's value of each landing with `ten-candidate-1` and with four times through, and measure the error of the gaps against those playouts, their noise taken out by groups. That says how much error is left after the full search at all, and whether today's lessons took any of it off. If little is left, no lessons help and it's closed there. Then the pilot again, at 6, 12, 18 and 24 pieces with a bound on the correction: how much of *that* error does each length take off, for its noise?
-- **If both look good:** a quarter of the positions was enough at equal steps. About 170,000 positions, 24 playouts of 16 pieces, comes to about 10 core-hours, and the fits to 6 more.
+- **What's wrong with today's:** a lesson's playouts go 6 pieces on and end in the network's own value.
+  - The full search looks 4 pieces past the next one on close calls, so it finds much of that by itself. That fits the smaller lead at the full setting (+0.009 ± 0.014 points, against +0.030 ± 0.022 at the quick one; seed 1, 95%), but it isn't shown.
+  - Ending in its own value partly teaches it to agree with itself. [The second round](RESULTS.md#a-second-round-of-played-out-lessons-teaches-the-network-its-own-opinions-a-judge-that-isnt-a-relative-puts-it-behind-so-its-closed) did only that.
+- **So better lessons do three things:** they're played to where the end can be counted exactly, or much further than 6 pieces; they're on boards where the full search itself finds two landings close; and they correct the *search's* values, not the network's glance.
+- **Is there anything to win?** Probably. [My earlier look](RESULTS.md#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them) puts what the best player loses by its values at very roughly 20 to 30% of its tens, with a wide error. A wider search didn't find it.
+
+**First check, about 3 core-hours, nothing trained.** 848 of the 1,402 boards have their good landings played 1,600 times to the countable end, in 8 groups. That's a judge with no network's opinion in it.
+
+1. **What's left after the search (under 1 core-hour).** The full search's value of each of those landings, with `ten-candidate-1`, twice and four times through (both seeds). The error is how far the gaps between landings are from the playouts', as shares of the larger of the two means, with the playouts' noise taken off by groups. *It stops here* if the search leaves under a quarter of the error of the network's own glance: then hardly any lesson can help. Beside it, information only: whether today's lessons took any of the search's error off, or only the glance's.
+2. **Which lesson finds it (about 2 core-hours).** On the same landings, playouts of 6, 12, 18 and 24 pieces and to the countable end, from other seeds, with a bound on the luck correction. For each length: how much of the search's remaining error one lesson would take off, for its time. *It goes on* if some length brings at least twice what 6 pieces does for the same time, by over two errors.
+
+- **The hard part is noise.** In the pilot a playout's noise went from 62 at 6 pieces to thousands at 12, from a few where the luck correction ran away. The bound has to be set on other boards than these.
+- **If both pass:** about 170,000 positions (a quarter was enough at equal steps), 24 playouts of 16 pieces, is about 10 core-hours, and two fits 6 more. The first mark is the search's error on kept-out boards by playouts to the end. Then games at the full setting, not the quick one.
+- **What I expect:** step 1 passes, as a wider search didn't find the losses. Step 2 is about even.
+- **What it can't tell:** 848 boards are enough to see error in values, not to show more tens. Only games do that.
 
 ## Do the mended networks make the best perfect-ten player better? (fixed 29 December, 05:48 UTC, before any choice or game of theirs with search but 40 games each for the time)
 
@@ -10372,6 +10384,8 @@ Turbo3, asked by the coordinator, target A. Learning from the search in self-pla
 - **Read 29 December, 11:31 UTC, after one hour: it stops.** 1.0 and 1.5 points are kept, where 6 were needed. [The result](RESULTS.md#the-two-kinds-of-lesson-dont-add-up-self-play-undoes-the-played-out-ones-within-the-hour).
 
 ## A second round of played-out lessons, by the network they taught (fixed 29 December, 11:52 UTC, after 1,000 practice games to time it, before any lesson or fit that counts)
+
+**Read 29 December, 15:36 UTC: [closed](RESULTS.md#a-second-round-of-played-out-lessons-teaches-the-network-its-own-opinions-a-judge-that-isnt-a-relative-puts-it-behind-so-its-closed).** *New* leads by 5.8 ± 3.7 points on the main reading, but is behind by 1.2 ± 0.6 by the second judge (95%).
 
 Turbo3, asked by the coordinator, target A. Turbo4's twice-through network, seed 1, learned from boards, playouts and values of `ten-candidate-1`, [21.3% of what the playouts would correct](#can-the-same-lessons-be-learned-faster-fixed-29-december-0850-utc-before-any-of-these-fits-not-in-the-coordinators-brief-but-inside-its-12-core-hours). Now it makes its own. Do they bring its choices nearer than the same extra steps on the old lessons do? For perfect tens nothing in the results answers that. At 340 pieces [a second round gained nothing](RESULTS.md#a-second-round-of-labels-from-a-taught-network-no-gain), but it added only a fifth to what had been learned, at a tighter setting.
 

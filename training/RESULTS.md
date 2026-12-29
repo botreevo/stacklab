@@ -9729,9 +9729,33 @@ The readings at 1,000 and 3,000 were added after the hour's was in, to see how f
 
 About 4 core-hours. [The figures](results/tens/teach/both-lessons.csv).
 
+#### A second round of played-out lessons teaches the network its own opinions: a judge that isn't a relative puts it behind, so it's closed
+
+29 December, Turbo3 (lessons) and Turbo4 (fits). The twice-through network played its own games and made its own lessons. **By its own values the new lessons teach 5.8 points more than the same steps on the old ones. By two networks that aren't its relatives they teach 1.2 points less, in both seeds. The marks ask for both, so it's closed, and no games are played.** [The plan and marks](PLAN.md#a-second-round-of-played-out-lessons-by-the-network-they-taught-fixed-29-december-1152-utc-after-1000-practice-games-to-time-it-before-any-lesson-or-fit-that-counts).
+
+| *New* lessons less *old*, points (95%) | Seed 1 | Seed 2 | Together |
+|---|---:|---:|---:|
+| Main reading: playouts end in the network's own values | +3.1 ± 2.3 | +6.9 ± 5.8 | +5.8 ± 3.7 |
+| The same, measured as the second judge is | +4.5 ± 1.5 | +4.6 ± 1.5 | +4.6 ± 1.4 |
+| **Second judge: they end in the unrelated networks' values** | **-1.1 ± 0.6** | **-1.4 ± 0.6** | **-1.2 ± 0.6** |
+| The first round's kept-out boards, ending in `ten-candidate-1`'s values | +1.0 ± 1.6 | +0.4 ± 2.1 | +0.5 ± 1.7 |
+
+- **The second judge was measured another way than first planned.** As planned, one board was 74% of the reading and all four fits read 0.00. The two rules that mend it don't look at the fits and were pushed before this reading, but after the main one was seen.
+- **The same judge on round one's networks,** for information. How much nearer than `ten-candidate-1` they come, in points of the playouts' correction to the twice-through network:
+
+| Network | By the twice-through network's values | By the unrelated ones |
+|---|---:|---:|
+| Twice through (seed 2; seed 1 made these lessons) | +30.1 ± 2.0 | +4.9 ± 0.7 |
+| Four times through (two seeds) | +36.0, +35.6 ± 2.4 | +7.9, +6.9 ± 0.8 |
+
+- **So round one did teach something real, but far less of it shows to a stranger.** The two columns can't be compared in size: the unrelated networks are weaker and their own mistakes count as distance. Four times through is ahead of twice by both, and still [makes no more tens](PLAN.md#can-the-same-lessons-be-learned-faster-fixed-29-december-0850-utc-before-any-of-these-fits-not-in-the-coordinators-brief-but-inside-its-12-core-hours) at the quick setting: -0.006 ± 0.016 points (Turbo1's games, two seeds each, 95%).
+- **What to take from it:** "nearer the playouts" isn't tens. Playouts that end in the network's own values partly teach it to agree with itself. [What lessons could do instead](PLAN.md#what-lessons-would-teach-what-a-deep-search-doesnt-already-see-a-proposal-29-december-nothing-started).
+
+About 3 core-hours of fits. [Every reading](results/tens/teach/second.csv). Code: [`tools/tenbounded.py`](tools/tenbounded.py).
+
 #### The same played-out lessons teach twice as much with looser pulls and more steps: 26% nearer, from 12%
 
-29 December, Turbo4. **`ten-candidate-1`'s ordinary choices come 26% nearer the playouts, where [yesterday's fit](#played-out-lessons-teach-the-best-perfect-ten-network-a-little-under-our-mark-for-games-but-they-mend-its-blind-spot) of the very same 671,066 positions got 12%. More positions weren't what was missing.** This is on paper. Turbo1 plays the games, and whether it makes a better player is settled on fresh deals. [The plan and marks](PLAN.md#do-more-played-out-lessons-keep-paying-fixed-29-december-0713-utc-before-any-of-these-fits).
+29 December, Turbo4. **`ten-candidate-1`'s ordinary choices come 26% nearer the playouts, where [yesterday's fit](#played-out-lessons-teach-the-best-perfect-ten-network-a-little-under-our-mark-for-games-but-they-mend-its-blind-spot) of the very same 671,066 positions got 12%. More positions weren't what was missing.** **That's on paper: four times through makes no more tens than twice** at the quick setting, -0.006 ± 0.016 points (Turbo1's games, two seeds each, 95%). Whether twice through makes a better player with the full search is being played on fresh deals. [The plan and marks](PLAN.md#do-more-played-out-lessons-keep-paying-fixed-29-december-0713-utc-before-any-of-these-fits).
 
 | Weight of the lessons' gaps | Rate | Times through | Nearer the playouts | Without 56 wild boards |
 |---:|---:|---:|---:|---:|

@@ -23,3 +23,5 @@ if len(names)>1:
     print(f'network,learned_percent,over_{names[1]},ci95');base=D(names[1])[keep]
     for n in names[1:]:
         x=D(n)[keep];d=base[:,0]-x[:,0];print(f'{n},{100*(o[:,1]-x[:,0]).sum()/den:.2f},{100*d.sum()/den:.2f},{196*np.sqrt(((d-d.mean())**2).sum())/den:.2f}')
+if os.environ.get('PAIRS'): # PAIRS=old-1:new-1,old-2:new-2: the second less the first, and the mean over the pairs, board by board
+    d=[D(q)[keep][:,0]-D(p)[keep][:,0] for p,q in(x.split(':') for x in os.environ['PAIRS'].split(','))];d=-np.mean(d,0);print(f'pairs together {100*d.sum()/den:+.2f} +- {196*np.sqrt(((d-d.mean())**2).sum())/den:.2f} (95%)')

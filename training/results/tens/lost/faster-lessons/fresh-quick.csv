@@ -1,0 +1,10 @@
+what,way,percent_points,se,ci95,errors
+ten-candidate-1,old,1.3101,0.0059,0.0116,221.29
+"twice through, seed 1",old,1.3241,0.0061,0.0120,215.43
+"twice through, seed 2",old,1.3215,0.0061,0.0120,215.55
+"twice through, seed 1, less ten-candidate-1",old,0.0148,0.0078,0.0152,1.90
+"twice through, seed 2, less ten-candidate-1",old,0.0116,0.0078,0.0153,1.49
+"twice through, both seeds, less ten-candidate-1",old,0.0132,0.0074,0.0145,1.78
+"twice through, seed 1, less ten-candidate-1",by stretches,0.0158,0.0076,0.0148,2.09
+"twice through, seed 2, less ten-candidate-1",by stretches,0.0125,0.0076,0.0149,1.65
+"twice through, both seeds, less ten-candidate-1",by stretches,0.0143,0.0072,0.0142,1.98

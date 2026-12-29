@@ -1,6 +1,6 @@
 # The app's chance of a perfect ten: the mended pair
 
-**Not in the app yet: Andrew decides that.** Networks and curves are done. Luck's strengths are still to come, and the three go in together: those of `../ten-deep90` were found for other networks.
+**Not in the app yet. The coordinator has passed it on for the next update.** Networks and curves are done. Luck's strengths are still to come, and the three go in together: those of `../ten-deep90` were found for other networks.
 
 Two networks taught from boards played on to the end. They take the place of `ten-ending-4` and `ten-careless-1`, one each. [The test](../../RESULTS.md#with-late-boards-held-in-place-the-mended-pair-passes-every-mark-truer-chances-and-about-9-more-perfect-tens-without-search).
 

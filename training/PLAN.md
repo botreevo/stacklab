@@ -10317,3 +10317,18 @@ Turbo3, asked by the coordinator, target A. Learning from the search in self-pla
 - **I expect** most of it to be lost: self-play pulls every value towards what its own search says, and the search from these values sees only a few pieces ahead.
 - **Time:** about 3 hours on four cores with the ending.
 - **Read 29 December, 11:31 UTC, after one hour: it stops.** 1.0 and 1.5 points are kept, where 6 were needed. [The result](RESULTS.md#the-two-kinds-of-lesson-dont-add-up-self-play-undoes-the-played-out-ones-within-the-hour).
+
+## A second round of played-out lessons, by the network they taught (fixed 29 December, 11:52 UTC, after 1,000 practice games to time it, before any lesson or fit that counts)
+
+Turbo3, asked by the coordinator, target A. Turbo4's twice-through network, seed 1, learned from boards, playouts and values of `ten-candidate-1`, [21.3% of what the playouts would correct](#can-the-same-lessons-be-learned-faster-fixed-29-december-0850-utc-before-any-of-these-fits-not-in-the-coordinators-brief-but-inside-its-12-core-hours). Now it makes its own. Do they bring its choices nearer than the same extra steps on the old lessons do? For perfect tens nothing in the results answers that. At 340 pieces [a second round gained nothing](RESULTS.md#a-second-round-of-labels-from-a-taught-network-no-gain), but it added only a fifth to what had been learned, at a tighter setting.
+
+- **New lessons,** as Turbo4 made the first: its own games at the best player's setting, `deep80-12-85-t80-last`, 18,000 from 101,000,000, in lots of 1,000. Positions drawn by their chance, 8 playouts of 6 pieces by the network itself, ending in its own values. About 11,700 ordinary positions a lot. Lots 0 to 13 to learn from, about 165,000 positions, a quarter of round one. **Lots 14 to 17 are kept out.** No result of those games is read.
+- **Four fits, all from the twice-through network,** two seeds each, 41,941 steps of 16 positions, rate .0004, gaps' weight 200, without the right-hand-column lessons: *new* on the new lots, *old* on Turbo4's lots 0 to 13, as many positions.
+- **The old lots have been gone through twice before,** so a lead of *new* can come from fresh positions as well as from the better network. Turbo4's own four times through, on all the old lessons, is given beside it when it's there.
+- **Main reading:** the share of the playouts' correction learned on the new kept-out lots, *new* less *old* with the same seed, board by board, and the mean of the two.
+- **A second judge that isn't a relative:** the same playouts on the kept-out lots, but the board each ends on is worth what two other networks say, columns 8 and 9, trained apart from random weights (`JUDGE` in [`src/tenleaves.c`](src/tenleaves.c)). Their values run lower, so each stretch of pieces to come is brought to the first judge's mean.
+- **The second round pays if** *new* leads *old* by 3 points or more by the main reading, about what twice the steps brought in round one, and by over two errors there and by the second judge too, with both seeds ahead by both. Then it goes to Turbo1 for games. **Otherwise it's closed,** and more steps on the old lessons are the cheaper way.
+- **Also given:** Turbo4's old kept-out lots, which end in the older network, so they lean towards *old*; and what each says of the empty board.
+- **The teaching waits** for Turbo1's first fresh answer. If the twice-through network isn't ahead of `ten-candidate-1` there, I ask the coordinator before any fit.
+- **I expect** *new* ahead by 1 to 3 points, so most likely closed.
+- **Cost:** games 3.2 core-hours, lessons 1.3, fits 3, tries 1. About 8.5 of the 16 allowed. The lessons are ready about 13:20 UTC.

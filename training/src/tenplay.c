@@ -69,8 +69,15 @@ static float curveLn[32],curveW[32];static int curves;
 static double ends(const Board*b){float v;if(tenKnown(b,10,&v))return 12.25*v;double s=0;Board a[MAXC];for(int q=0;q<7;q++){int m=choices(b,q,a);float top=0;for(int j=0;j<m;j++){float w=value(a[j],9);if(w>top)top=w;}s+=top;}
  double x=12.25*s/7/TENPAY;if(x<=0)return 0;double y=log(x),w;int i=0;if(y<=curveLn[0])w=curveW[0];else if(y>=curveLn[curves-1])w=curveW[curves-1];else{while(y>curveLn[i+1])i++;w=curveW[i]+(y-curveLn[i])/(curveLn[i+1]-curveLn[i])*(curveW[i+1]-curveW[i]);}
  return fmin(1,x*exp(w));}
+// Where a playout ends, other networks may say what the board is worth too (src/tenleaves.c's JUDGE): the mean of the logs of networks 1 to `others`, in otherEnd. Needs ONE_OF
+static double otherEnd;static int others;
+#ifdef ONE_OF
+static void otherSays(const Board*b,int n){if(!others)return;int one=oneOf,more=oneMore;oneOf=1;oneMore=others-1;otherEnd=n==10?ends(b):12.25*value(*b,n)/TENPAY;oneOf=one;oneMore=more;}
+#else
+#define otherSays(b,n) (void)(b)
+#endif
 // One short playout by the network alone: its answer, and in luck how much more the pieces were worth than the mean piece
-static double shortPlay(Board b,int n,Pieces r,int steps,double*luck){*luck=0;for(int k=0;;k++){if(b.finished)return 0;float v;if(n==10)return ends(&b);if(tenKnown(&b,n,&v))return 12.25*v;if(k==steps)return 12.25*value(b,n)/TENPAY;
+static double shortPlay(Board b,int n,Pieces r,int steps,double*luck){*luck=0;for(int k=0;;k++){float v;if(b.finished)return otherEnd=0;if(n==10){otherSays(&b,n);return ends(&b);}if(tenKnown(&b,n,&v))return otherEnd=12.25*v;if(k==steps){otherSays(&b,n);return 12.25*value(b,n)/TENPAY;}
   static Board a[MAXC],x;int p=nextPiece(&r);float mean=0,mine=0;for(int q=0;q<7;q++){int m=choices(&b,q,a),i=-1;float top=0;for(int j=0;j<m;j++){float w=value(a[j],n-1);if(w>top)top=w,i=j;}mean+=top/7;if(q==p){mine=top;if(i>=0)x=a[i];}}
   *luck+=12.25*(mine-mean)/TENPAY;if(mine<=0)return 0;b=x;n--;}}
 static int quicks,quickSteps=6,wider;static float quickWeight,aheadWeight,widerSlack;static uint64_t quickSeed; // main sets the seed for each move: never the game's own pieces

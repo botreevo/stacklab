@@ -9590,6 +9590,16 @@ Turbo4, asked by the coordinator, target A. On paper, no games. [Played-out less
 
 **The longer fit read 29 December, 11:21 UTC, once: over two errors ahead, so I ask for fresh deals.** Turbo4's better one, 200 twice through, seed 1 (21.3% learned), makes 1.329 ± 0.009% tens, +0.030 ± 0.011 points on `ten-candidate-1` with the luck out: 2.75 errors, 2.3 ± 0.9% more tens. A move takes 0.98 ± 0.06 of the time. It's level with the one-pass network, +0.005 ± 0.008. The two aren't separate evidence: they're one seed on the same deals.
 
+**The fresh match at the best player's own setting (fixed 29 December, 11:24 UTC, before any game there; the coordinator gave the deals and up to 28 core-hours).** All play `deep80-12-85-t80-last` with `TABLE=10 LASTDEEP=1 BELIEVE=10 FLOOR=1e-6 PRUNE=8,.85`, on the same 40,000 deals from 100,000,000.
+
+1. **`ten-candidate-1`,** kept unread until something is there to set beside it.
+2. **Twice through, seed 1.** Read once when both are there: does the gain survive the full search? *It does* if over two errors ahead. This alone makes no new best player, and it changes nothing below.
+3. **Which length goes on** is settled on the quick deals only: twice through or four times, by the mean of its two seeds there, after the drift check. If they're within one error of each other, twice through, since half of it is then played already. Both seeds of that length are played, however each did.
+4. **A new best player:** the two seeds' mean over two errors ahead of `ten-candidate-1` on the 40,000, luck out by `tensturdy.py`, game by game, and neither over 3% slower a move by turns on 46,900,000 on. A slower one gets a narrower `t70` or `t60`, by time alone and before its games.
+   **Which of the two it is:** the one ahead on the quick deals, fixed before the fresh games are read. Its own figure is given beside the mean.
+- **Allowing for the choosing:** the length and the seed are picked on other deals, so the fresh ones owe nothing to it. The quick deals' own leads are flattered, and aren't added in. There are two looks at the fresh deals, but only the last can make a new best.
+- **Speed:** one machine for all, by turns for the time.
+
 ## Do the mended networks make the best perfect-ten player better? (fixed 29 December, 05:48 UTC, before any choice or game of theirs with search but 40 games each for the time)
 
 **Read 29 December, 07:08 UTC, once: [closed](RESULTS.md#the-mended-networks-dont-make-the-best-perfect-ten-player-better-each-half-is-level-with-it-and-the-pair-is-4-behind).** The halves are level with `ten-candidate-1`, +0.001 ± 0.027 and +0.001 ± 0.028 points, and the pair is behind, -0.049 ± 0.028 (95%).

@@ -9749,7 +9749,7 @@ About 4 core-hours. [The figures](results/tens/teach/both-lessons.csv).
 | Four times through (two seeds) | +36.0, +35.6 ± 2.4 | +7.9, +6.9 ± 0.8 |
 
 - **So round one did teach something real, but far less of it shows to a stranger.** The two columns can't be compared in size: the unrelated networks are weaker and their own mistakes count as distance. Four times through is ahead of twice by both, and still [makes no more tens](PLAN.md#can-the-same-lessons-be-learned-faster-fixed-29-december-0850-utc-before-any-of-these-fits-not-in-the-coordinators-brief-but-inside-its-12-core-hours) at the quick setting: -0.006 ± 0.016 points (Turbo1's games, two seeds each, 95%).
-- **What to take from it:** "nearer the playouts" isn't tens. Playouts that end in the network's own values partly teach it to agree with itself. [What lessons could do instead](PLAN.md#what-lessons-would-teach-what-a-deep-search-doesnt-already-see-a-proposal-29-december-nothing-started).
+- **What to take from it:** "nearer the playouts" isn't tens. Playouts that end in the network's own values partly teach it to agree with itself. [What lessons could do instead](PLAN.md#what-lessons-would-teach-what-a-deep-search-doesnt-already-see-a-proposal-29-december-the-first-check-under-way).
 
 About 3 core-hours of fits. [Every reading](results/tens/teach/second.csv). Code: [`tools/tenbounded.py`](tools/tenbounded.py).
 

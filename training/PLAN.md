@@ -9677,11 +9677,11 @@ Turbo4, asked by the coordinator. The quick setting turned out a poor guide: twi
 - **I expect** +0.005 to +0.015 points, so most likely between nothing and the middle.
 - **Cost:** 7 core-hours.
 
-### What lessons would teach what a deep search doesn't already see? (a proposal, 29 December; nothing started)
+### What lessons would teach what a deep search doesn't already see? (a proposal, 29 December; the first check under way)
 
 - **What's wrong with today's:** a lesson's playouts go 6 pieces on and end in the network's own value.
   - The full search looks 4 pieces past the next one on close calls, so it finds much of that by itself. That fits the smaller lead at the full setting (+0.009 ± 0.014 points, against +0.030 ± 0.022 at the quick one; seed 1, 95%), but it isn't shown.
-  - Ending in its own value partly teaches it to agree with itself. [The second round](RESULTS.md#a-second-round-of-played-out-lessons-teaches-the-network-its-own-opinions-a-judge-that-isnt-a-relative-puts-it-behind-so-its-closed) did only that.
+  - Ending in its own value partly teaches it to agree with itself. [The second round](RESULTS.md#a-second-round-of-played-out-lessons-teaches-the-network-its-own-opinions-a-judge-that-isnt-a-relative-puts-it-behind-so-its-closed) mostly did that, by a judge that isn't a relative.
 - **So better lessons do three things:** they're played to where the end can be counted exactly, or much further than 6 pieces; they're on boards where the full search itself finds two landings close; and they correct the *search's* values, not the network's glance.
 - **Is there anything to win?** Probably. [My earlier look](RESULTS.md#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them) puts what the best player loses by its values at very roughly 20 to 30% of its tens, with a wide error. A wider search didn't find it.
 
@@ -9694,6 +9694,18 @@ Turbo4, asked by the coordinator. The quick setting turned out a poor guide: twi
 - **If both pass:** about 170,000 positions (a quarter was enough at equal steps), 24 playouts of 16 pieces, is about 10 core-hours, and two fits 6 more. The first mark is the search's error on kept-out boards by playouts to the end. Then games at the full setting, not the quick one.
 - **What I expect:** step 1 passes, as a wider search didn't find the losses. Step 2 is about even.
 - **What it can't tell:** 848 boards are enough to see error in values, not to show more tens. Only games do that.
+
+**The first check goes ahead, and this is how it's read (fixed 29 December, 15:44 UTC, before any value of the search on these landings).** The coordinator asked for it.
+
+- **The judge:** the [stored playouts](results/tens/lost/landings.csv.gz), 846 boards with two or more landings, 1,600 a landing in 8 groups, played until the end can be counted. Luck out by slopes fitted on the other half of the boards, as [`tools/tenlost.py`](tools/tenlost.py) does. No network's opinion of a board is in it. The moves are the network's own without search, though: playouts that search every move would cost over 1,000 core-hours. The four landings with a block in the right-hand column are left out, as in the main table there.
+- **The error of a player's values on a board:** each landing's value less its playouts', less the mean of that over the landings, squared, and its mean. In shares of the board's mean, the largest of the playouts' and of every player's here, so that no board can blow up and all are measured alike. Boards count by how many they stand for. The playouts' noise is taken out by multiplying separate groups.
+- **Each player's level doesn't count:** its values are first scaled to the playouts' mean over each of the five stretches of the game.
+- **Step 1.** *Glance* is the network's value, *search* its deepest look (`top12-85` or `g9.6-3.2-80`, third round) at every one of those landings, also at those the real search drops earlier. **It stops if the search of `ten-candidate-1` leaves under a quarter of its glance's squared error.** 95% by drawing boards afresh. Twice and four times through beside it, for information.
+- **The landings were picked by a look of `ten-candidate-1`** as being close, so its values lie closer together on them than the true ones may.
+- **Step 2.** New playouts of those landings, from other seeds: 6, 12, 18 and 24 pieces, ending in the network's own value, and played to the countable end. What a lesson says is wrong with the search is the search's value less the lesson's. A length's worth is the squared correlation, over boards and landings, of that with what the 1,600 playouts say is wrong with it (their noise taken out), **at equal time for all lengths**: the time of 8 playouts of 6 pieces.
+- **One chance only at the mark.** The longer length is chosen on the boards with even numbers: the best of 12, 18, 24 and the end. On the odd ones that one alone is set against 6. **It goes on if it's worth at least twice what 6 is there, and ahead by over two errors.** The other lengths are given as information.
+- **The bound on the luck correction** is chosen on other boards, before step 2, and written here.
+- **A lean I can't remove:** the judge plays as "to the end" does, so that one has no error of its own by it, only noise.
 
 ## Do the mended networks make the best perfect-ten player better? (fixed 29 December, 05:48 UTC, before any choice or game of theirs with search but 40 games each for the time)
 

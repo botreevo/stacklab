@@ -9569,6 +9569,13 @@ Turbo4, asked by the coordinator, target A. On paper, no games. [Played-out less
 
 **Read 11:01 UTC, seed 1, against the one-pass network's 18.0%, ± 95%:** 200 twice through learned **21.3%**, 3.3 ± 1.0 more, and 200 at .0008 once through 19.3%, 1.3 ± 1.0 more. So twice through goes to the games. The second seeds of both have been running since 10:19 UTC, asked for by the coordinator. *By the sum above,* 25% is about one more doubling of the steps away, a few core-hours and not 60, if it brings nearly as much. It needs no new playouts.
 
+**Longer still, and looser (fixed 11:08 UTC, before any of these; the coordinator cleared them, about 7.5 core-hours):**
+
+- **Two long fits:** 200 at .0008, four times through, seeds 1 and 2. Kept at every third of a pass, so the curve shows where the playouts' noise is learned. One that's worse at the end of a pass than a whole pass earlier, by over two errors, is stopped.
+- **Two looser ones:** 600 and 2,000 at .0004, once through, seed 1. If one beats 200's by over two errors, I tell the coordinator before any long fit of it.
+- **Kept-out boards split from here on:** settings are chosen on lots 56 and 57, and what's quoted for the chosen one is lots 58 and 59. Every choice so far used all four, so 58 and 59 aren't quite clean for "200" either.
+- **To the games:** the better setting of the two long fits' and the two "twice through" by lots 56 and 57, the mean of both seeds. Turbo1 looks at drift before each.
+
 **The games, by Turbo1 for the coordinator, marks agreed with Turbo4 (fixed 10:16 UTC, before any game that counts).** Do the faster lessons make a better player, or do boards outside the lessons drift?
 
 - **Setting:** `taught85` with `TABLE=10 LASTDEEP=1 BELIEVE=10 FLOOR=1e-6 PRUNE=8,.85`, as in the quick games of the mended networks. A network over 3% slower than `ten-candidate-1`, by turns on 46,900,000 to 46,900,399, gets the widest of `taught85-n1` to `-n4` within 3%.

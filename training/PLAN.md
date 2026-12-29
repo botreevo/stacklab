@@ -9677,7 +9677,9 @@ Turbo4, asked by the coordinator. The quick setting turned out a poor guide: twi
 - **I expect** +0.005 to +0.015 points, so most likely between nothing and the middle.
 - **Cost:** 7 core-hours.
 
-### What lessons would teach what a deep search doesn't already see? (a proposal, 29 December; the first check under way)
+### What lessons would teach what a deep search doesn't already see? (29 December; closed)
+
+**Read 29 December, 16:38 UTC: [closed](RESULTS.md#longer-lessons-dont-pay-for-a-deep-search-either-12-pieces-find-all-it-has-wrong-but-at-equal-time-theyre-worth-half-of-6).** 12 pieces, the best of the longer ones, are worth 0.50 (0.37 to 0.73) of 6 at equal time, against a mark of 2.
 
 - **What's wrong with today's:** a lesson's playouts go 6 pieces on and end in the network's own value.
   - The full search looks 4 pieces past the next one on close calls, so it finds much of that by itself. That fits the smaller lead at the full setting (+0.009 ± 0.014 points, against +0.030 ± 0.022 at the quick one; seed 1, 95%), but it isn't shown.
@@ -10403,7 +10405,7 @@ Turbo3, asked by the coordinator, target A. Learning from the search in self-pla
 
 ## A second round of played-out lessons, by the network they taught (fixed 29 December, 11:52 UTC, after 1,000 practice games to time it, before any lesson or fit that counts)
 
-**Read 29 December, 15:36 UTC: [closed](RESULTS.md#a-second-round-of-played-out-lessons-teaches-the-network-its-own-opinions-a-judge-that-isnt-a-relative-puts-it-behind-so-its-closed).** *New* leads by 5.8 ± 3.7 points on the main reading, but is behind by 1.2 ± 0.6 by the second judge (95%).
+**Read 29 December, 15:36 UTC: [closed](RESULTS.md#a-second-round-of-played-out-lessons-teaches-the-network-its-own-opinions-a-judge-that-isnt-a-relative-puts-it-behind-so-its-closed).** *New* leads by 5.8 ± 3.7 points on the main reading, but is behind by 1.2 ± 0.6 by the second judge (95%). What each says of the empty board wasn't read, as nothing goes on.
 
 Turbo3, asked by the coordinator, target A. Turbo4's twice-through network, seed 1, learned from boards, playouts and values of `ten-candidate-1`, [21.3% of what the playouts would correct](#can-the-same-lessons-be-learned-faster-fixed-29-december-0850-utc-before-any-of-these-fits-not-in-the-coordinators-brief-but-inside-its-12-core-hours). Now it makes its own. Do they bring its choices nearer than the same extra steps on the old lessons do? For perfect tens nothing in the results answers that. At 340 pieces [a second round gained nothing](RESULTS.md#a-second-round-of-labels-from-a-taught-network-no-gain), but it added only a fifth to what had been learned, at a tighter setting.
 

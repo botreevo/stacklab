@@ -9729,6 +9729,37 @@ The readings at 1,000 and 3,000 were added after the hour's was in, to see how f
 
 About 4 core-hours. [The figures](results/tens/teach/both-lessons.csv).
 
+#### Longer lessons don't pay for a deep search either: 12 pieces find all it has wrong, but at equal time they're worth half of 6
+
+29 December, Turbo4. **After its full search `ten-candidate-1` still keeps about a quarter of its values' error. Playouts of 6 pieces see a little over half of that and playouts of 12 see about all, but 12 are so much noisier and slower that at equal time they teach half as much. So no longer lessons are made.** [The plan and marks](PLAN.md#what-lessons-would-teach-what-a-deep-search-doesnt-already-see-29-december-closed). 844 boards whose close landings were played on 1,600 times to where the end can be counted, so no network's opinion is in the judge.
+
+**What's left after the search.** Squared error of the gaps between landings, in squared % of the board's chance (95%):
+
+| Network | Without search | After the full search | Less than `ten-candidate-1`'s, after search |
+|---|---:|---:|---:|
+| `ten-candidate-1` | 16.7 (14.1 to 19.8) | 4.5 (3.5 to 5.6) | |
+| Twice through, two seeds | 15.5, 15.7 | 3.9, 3.9 | 0.54 (0.34 to 0.78), 0.55 (0.34 to 0.80) |
+| Four times through, two seeds | 15.4, 15.3 | 4.0, 3.9 | 0.51 (0.30 to 0.73), 0.53 (0.30 to 0.77) |
+
+- **26.7% is left (21.7 to 31.9%).** The mark was to stop under 25%, so step 1 passed narrowly.
+- **Today's lessons do reach through the search,** by about 12% of its error. Four times through brings no more than twice, as in the quick games, though "nearer the playouts" had it well ahead. So this looks like the better thing to read before playing games. It agrees with the games once, which isn't proof.
+
+**Which length finds it.** *Worth* is the squared correlation of what a lesson says is wrong with the search and what the 1,600 playouts say, for the time of 8 playouts of 6 pieces:
+
+| Pieces | Of the search's error, seen with no noise (all boards) | Noise of a playout | ms | Worth, odd boards (95%) |
+|---:|---:|---:|---:|---:|
+| **6** | 55% | 65 | 2.1 | **14.4% (7.9 to 23.2)** |
+| **12** | 100% | 268 | 4.4 | **7.2% (4.8 to 10.3)** |
+| 18 | 99% | 490 | 6.5 | 2.8% (1.9 to 4.1) |
+| 24 | 104% | 771 | 8.2 | 1.5% (1.0 to 2.2) |
+| To the end | 60%, too noisy to say | 8,642 | 15.0 | 0.1% (0.0 to 0.2) |
+
+- **12 was chosen on the even boards, and read on the odd ones it's worth 0.50 of 6 (0.37 to 0.73).** The mark was 2 or more. Closed.
+- **The lessons aren't what holds this back.** Those of 6 pieces could take over half off the search's error, and the networks taught with them took 12%. More positions [didn't help](#the-same-played-out-lessons-teach-twice-as-much-with-looser-pulls-and-more-steps-26-nearer-from-12), and more steps don't any more. My guess is that the network can't hold more in its size, but that isn't tested.
+- **A limit:** the playouts are played by the bare network. Part of the search's "error" may be the search rightly counting on better play later.
+
+About 2.5 core-hours with the trials. [After the search](results/tens/teach/left-after-search.csv), [by length](results/tens/teach/longer-lessons.csv), [the playouts](results/tens/teach/longer-playouts.csv.gz). Code: [`src/tenleft.c`](src/tenleft.c), [`src/tenfar.c`](src/tenfar.c), [`tools/tenleft.py`](tools/tenleft.py), [`tools/tenfar.py`](tools/tenfar.py).
+
 #### A second round of played-out lessons teaches the network its own opinions: a judge that isn't a relative puts it behind, so it's closed
 
 29 December, Turbo3 (lessons) and Turbo4 (fits). The twice-through network played its own games and made its own lessons. **By its own values the new lessons teach 5.8 points more than the same steps on the old ones. By two networks that aren't its relatives they teach 1.2 points less, in both seeds. The marks ask for both, so it's closed, and no games are played.** [The plan and marks](PLAN.md#a-second-round-of-played-out-lessons-by-the-network-they-taught-fixed-29-december-1152-utc-after-1000-practice-games-to-time-it-before-any-lesson-or-fit-that-counts).
@@ -9749,7 +9780,7 @@ About 4 core-hours. [The figures](results/tens/teach/both-lessons.csv).
 | Four times through (two seeds) | +36.0, +35.6 ± 2.4 | +7.9, +6.9 ± 0.8 |
 
 - **So round one did teach something real, but far less of it shows to a stranger.** The two columns can't be compared in size: the unrelated networks are weaker and their own mistakes count as distance. Four times through is ahead of twice by both, and still [makes no more tens](PLAN.md#can-the-same-lessons-be-learned-faster-fixed-29-december-0850-utc-before-any-of-these-fits-not-in-the-coordinators-brief-but-inside-its-12-core-hours) at the quick setting: -0.006 ± 0.016 points (Turbo1's games, two seeds each, 95%).
-- **What to take from it:** "nearer the playouts" isn't tens. Playouts that end in the network's own values partly teach it to agree with itself. [What lessons could do instead](PLAN.md#what-lessons-would-teach-what-a-deep-search-doesnt-already-see-a-proposal-29-december-the-first-check-under-way).
+- **What to take from it:** "nearer the playouts" isn't tens. Playouts that end in the network's own values partly teach it to agree with itself. [What lessons could do instead](PLAN.md#what-lessons-would-teach-what-a-deep-search-doesnt-already-see-29-december-closed).
 
 About 3 core-hours of fits. [Every reading](results/tens/teach/second.csv). Code: [`tools/tenbounded.py`](tools/tenbounded.py).
 

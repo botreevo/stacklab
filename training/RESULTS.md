@@ -9958,6 +9958,25 @@ That's 1.1 errors, so by the rule fixed beforehand the retaught one is preferred
 
 Counts: [`retaught-or-candidate.csv`](results/tens/app-new/pairs/retaught-or-candidate.csv).
 
+#### A network can learn to open holes, but only one of two has so far
+
+**The pilot passes its mark by 3.1 errors where 3 were asked, and all of it is one seed's.** Seed 921 makes a ten from good boards spoiled by a hole 0.0173 ± .0048% of the time, about 20 times as often as today's pair. That's 1.1% of what the same boards are worth unspoiled. Seed 922 never made one, in 59,824 games. Turbo2, 29 December, read once at 02:12 UTC. [Plan and mark](PLAN.md#can-a-network-learn-to-open-a-hole-the-pilot-fixed-28-december-2324-utc-before-any-of-its-training).
+
+| Chance of a ten, each network alone with no search | today's pair | seed 921 | seed 922 | the two averaged |
+|---|---:|---:|---:|---:|
+| **14,956 good boards spoiled by one landing,** 14 to 90 to come | 0.0009 ± .0007% | 0.0173 ± .0048% | 0 | **0.0087 ± .0024%** |
+| 3,994 boards stepped back from a sure ending | 0.0004 ± .0004% | 0.0019 ± .0008% | 0.0026 ± .0011% | 0.0023 ± .0009% |
+| 16,000 good boards, not spoiled | 1.597 ± .061% | 1.282 ± .054% | 1.428 ± .060% | 1.355 ± .042% |
+
+- **921 found it late and suddenly** (looked at afterwards). Up to update 16,000 of 21,000 both seeds claimed next to nothing on the spoiled boards. Over the next 6,000 updates 921's claim there rose about 24-fold, and it was still rising when time ran out. 922's hadn't moved. So I take 922's nothing for "not yet", and the longer run will tell.
+- **The worth sits in a few boards.** All 921's tens came from 41 boards. The ones I looked at mostly have a small hole near the top of the stack, under a row that's nearly full, so one or two cleared rows open it.
+- **"About 0%" is still close to the truth for most of them:** even 921 made nothing from the three quarters of the boards it liked least.
+- **As a share of the unspoiled boards,** 921 makes 1.5% with 14 to 20 to come, 1.4% with 21 to 40, 0.7% with 41 to 60 and 0.6% with 61 to 91, each with errors of a quarter of it or much more. The average of the two seeds is 0.55%, just over the half percent under which I'd have advised against going on.
+- **The boards stepped back barely moved,** which I didn't expect. Both seeds learned to claim more there, but make tens from only 13 of 3,994.
+- **Ordinary boards suffered:** against `ten-careless-1` alone, where both began, 921 makes 0.30 ± .08 points less on the good boards and 922 0.15 ± .08.
+
+[All figures](results/tens/app-new/pairs/holes-opened-pilot.csv).
+
 #### The hunt's luck solver keeps every hunt within its level's budget, whoever plays; the approved rule gives a loose player far more
 
 **The solver keeps every one of 30,000 hunts within its budget, for all three kinds of player. Under the approved rule single hunts use up to 5.3 times theirs, and at +20 the average hunt of a player who often picks slightly worse landings uses 1.8 times.** Turbo2, 29 December, asked by the coordinator, read once at 02:19 UTC. [Plan](PLAN.md#does-the-hunts-luck-solver-give-each-kind-of-player-the-same-push-fixed-29-december-0129-utc-before-any-of-its-hunts). The solver is [the small table](results/luck/budget/small/README.md) as it is, and nothing was refitted. 2,000 hunts for each number, the same hunts for all.

@@ -10851,6 +10851,36 @@ Same deals for both, 75,000,000 on, each led by its own favourite landings witho
 
 [For the app](app-luck/ten-early/README.md), and all the counts: [tens](results/tens/early-search/mended/tens.csv), [how true](results/tens/early-search/mended/how-true.csv), [closed columns](results/tens/early-search/mended/closed-column.csv), [hopeless boards](results/tens/early-search/mended/hopeless.csv), [drops](results/tens/early-search/mended/drops.csv) and [those played on](results/tens/early-search/mended/drops-played.csv), [the last 20](results/tens/early-search/mended/last-20.csv). [`src/tenearly.c`](src/tenearly.c), [`tools/tenearly.sh`](tools/tenearly.sh).
 
+#### The mended pair underrates some late boards by about a quarter, but the pair before it is much further off the other way round
+
+**Where the two pairs disagree most, the mended one is nearer over all, but it does underrate boards that the old one likes. Early search takes away about 4 tenths of that, not all.** Boards like these are rare, and on plain ones the mended pair is right to within 1%. Turbo1, 29 December, by [marks fixed beforehand](PLAN.md#does-the-mended-pair-underrate-a-kind-of-good-board-fixed-29-december-0847-utc-before-any-of-its-hunts). 2,100 boards from 12,000 new hunts, with even pieces and at +10, each played on 60 times by the best player.
+
+| Boards, 9 to 85 to come | Boards | Made | Old pair, at once | Mended pair, at once | Mended pair, searched |
+|---|---:|---:|---:|---:|---:|
+| Furthest apart, old pair higher | 600 | 3.32% | 3.66% | 2.45% | 2.75% |
+| Furthest apart, mended pair higher | 600 | 1.66% | 0.55% | 1.41% | 1.57% |
+| Plain | 900 | 3.54% | 3.50% | 3.55% | 3.54% |
+
+What was made over what was shown, 1 being right, ± one standard error:
+
+| Boards | To come | Old pair, at once | Mended pair, at once | Mended pair, searched |
+|---|---|---:|---:|---:|
+| Old pair higher | 9 to 20 | 0.92 ± 0.02 | **1.40 ± 0.03** | 1.23 ± 0.02 |
+| | 21 to 85 | 0.85 ± 0.02 | **1.10 ± 0.02** | 1.05 ± 0.02 |
+| Mended pair higher | 9 to 20 | **4.2 ± 0.3** | 1.25 ± 0.05 | 1.07 ± 0.03 |
+| | 21 to 85 | **1.62 ± 0.04** | 1.00 ± 0.02 | 1.01 ± 0.02 |
+| Plain | all | 1.011 ± 0.006 | 0.997 ± 0.005 | 0.999 ± 0.005 |
+
+- **Nearer: the mended pair,** by 23.0 ± 3.3 on the app's score, in all three kinds of hunt. That comes from boards the old pair all but writes off. Where the old pair is higher with 9 to 20 to come, the old one is the nearer.
+- **What a player sees there:** the app searches from 20 down already. Searched, the old pair's 0.88 ± 0.01 and the mended pair's 1.23 ± 0.02 are about as far off on the boards the old one likes. On the others it's 2.13 ± 0.08 against 1.07 ± 0.03.
+- **Being picked makes both look worse.** Boards where two numbers are furthest apart are ones where at least one is wrong. So 1.40 is not how far off the pair usually is. Half of all boards with 9 to 20 to come have the two within 4% of each other, and 1 in 100 has them 1.5 times apart or more.
+- **Early search is part of the cure.** From 21 to 85 to come it goes from 1.10 to 1.047 ± 0.016, still 2.9 errors from right, so by the mark it's *not cured*.
+- **No kind of board that would help.** By the mark there's one, smooth stacks: 1.37 ± 0.03 in the hunts it was tried on. But rough ones are underrated as much, 1.54 ± 0.15, so it explains nothing. What does repeat in both halves is height: stacks of 12 rows or less give 1.35 and 1.41, taller ones 1.00 and 1.07. I saw that afterwards, and plain boards show none of it.
+- **The 3 points at +10 aren't explained.** In hunts at +10 dealt by the mended pair, it's right on plain boards, 0.990 ± 0.009, and nearer than the old one where they disagree. That makes rare underrated boards an unlikely cause, but nothing here tests it.
+- **It took about 5.4 core-hours, over the 5 allowed.** I had timed it on its first boards, which had fewer pieces to come and went quicker.
+
+[Made and shown](results/tens/app-new/underrated/made.csv), [which is nearer](results/tens/app-new/underrated/nearer.csv), [kinds](results/tens/app-new/underrated/kinds.csv), [both searched, looked at afterwards](results/tens/app-new/underrated/late-searched.csv), [every board](results/tens/app-new/underrated/boards.csv). [`tools/tenunder.sh`](tools/tenunder.sh), [`tools/tenunder.py`](tools/tenunder.py).
+
 #### Luck in hunts by the app's next pair: within 1.7% of the set push
 
 **With its own strengths the next pair, `ten-ending-4` and `ten-careless-1` ([`app-luck/ten-deep90`](app-luck/ten-deep90/README.md)), deals within 1.7% of the set push at every level from +1 to +20, and 0.7 to 2.5% under it from -1 to -10.** 27 December, Turbo7. The mark was 3% or two errors. The rule for luck is the approved one, unchanged.

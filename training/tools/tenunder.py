@@ -35,3 +35,41 @@ if what=='pick':
                 print('  ',way,len(i),'times apart, least and most',np.round(np.exp(np.abs(ratio[i])).min(),2),np.round(np.exp(np.abs(ratio[i])).max(),2))
     json.dump(out,open(O+'/picked.json','w'));open(O+'/picked.txt','w').write(''.join(' '.join(map(str,[p['left'],*p['rows']]))+'\n' for p in out))
     np.array([[p['left'],p['hunt'],0] for p in out],'f4').tofile(O+'/picked.claims');np.array([p['rows'] for p in out],'u2').tofile(O+'/picked.boards');print(len(out),'boards')
+if what=='read':
+    out=sys.argv[3];os.makedirs(out,exist_ok=True);P=json.load(open(O+'/picked.json'));n=np.array([p['left'] for p in P]);col=lambda k:np.array([p[k] for p in P])
+    S,W,G,H=col('source'),col('way'),col('span'),col('hunt');hunt=np.unique([f'{s}{h}' for s,h in zip(S,H)],return_inverse=True)[1];near=n<=20
+    x,y=(np.fromfile(O+'/picked.'+p,'f4').reshape(-1,4) for p in('old','mended'));assert (x[:,1]==n).all() and (y[:,1]==n).all()
+    a,m=col('old'),col('mended');assert np.allclose(sh(n,x[:,2],J(OLD,'far')),a,rtol=1e-3) and np.allclose(sh(n,y[:,2],J(MENDED,'far')),m,rtol=1e-3)
+    ms=np.where(near,sh(n,y[:,3],J(MENDED,'near')),sh(n,y[:,3],J(EARLY,'early')));os_=np.where(near,sh(n,x[:,3],J(OLD,'near')),np.nan)
+    D=np.array([(int(r['game'])//1000,12.25*float(r['chance']),12.25*float(r['luck']),float(r['seconds'])) for f in glob.glob(O+'/play/*.csv') for r in csv.DictReader(open(f))]);i=D[:,0].astype(int);k=np.bincount(i,minlength=len(P));assert k.min()>0 and len(k)==len(P);print(len(D),'games,',k.min(),'to',k.max(),'a board,',round(D[:,3].sum()/3600,2),'core-hours')
+    c,l=(np.bincount(i,D[:,q])/k for q in(1,2));dc,dl=D[:,1]-c[i],D[:,2]-l[i];made=c-(dc*dl).sum()/(dl**2).sum()*l
+    def save(name,head,rows):f=open(f'{out}/{name}.csv','w');w=csv.writer(f,lineterminator='\n');w.writerow(head.split(','));w.writerows(rows);f.close();print('\n'+name);print(open(f'{out}/{name}.csv').read())
+    f3=lambda v:['%.3f'%q for q in v]
+    def row(k):
+        o=[int(k.sum()),*('%.3f'%(100*v[k].mean()) for v in(made,a,m,ms))]
+        for v in(a,m,ms):o+=f3(R.off(v[k],made[k],hunt[k]))
+        return o
+    head='boards,made_percent,old_percent,mended_percent,mended_searched_percent,made_over_old,se,made_over_mended,se,made_over_mended_searched,se'
+    far=W!='plain';rows=[]
+    for s in('all',*SOURCES):
+        for g in('all','9 to 20','21 to 85'):
+            for w in('old higher','mended higher','plain'):rows.append([s,g,w,*row((W==w)&((S==s)|(s=='all'))&((G==g)|(g=='all')))])
+    save('made','hunts,to_come,boards_where,'+head,rows)
+    rows=[]
+    for s in('all',*SOURCES):
+        for g in('all','9 to 20','21 to 85'):
+            for name,q in(('far apart',far),('plain',~far)):
+                k=q&((S==s)|(s=='all'))&((G==g)|(g=='all'));rows.append([s,g,name,int(k.sum()),*f3((*R.score(m[k],a[k],made[k],np.unique(hunt[k],return_inverse=True)[1]),*R.score(ms[k],m[k],made[k],np.unique(hunt[k],return_inverse=True)[1]),*R.score(ms[k],a[k],made[k],np.unique(hunt[k],return_inverse=True)[1]))),int((np.abs(np.log(np.maximum(made[k],1e-5)/m[k]))<np.abs(np.log(np.maximum(made[k],1e-5)/a[k]))).sum())])
+    save('nearer','hunts,to_come,boards_where,boards,mended_truer_than_old,se,mended_searched_truer_than_mended,se,mended_searched_truer_than_old,se,boards_where_mended_is_nearer',rows)
+    # a kind of board
+    F=[look(np.array(p['rows']),p['left']) for p in P];rows=[];best=None;even=H%2==0
+    for name in F[0]:
+        v=np.array([f[name] for f in F]);cut=np.median(v[far])
+        for side,q in((f'over {cut:g}',v>cut),(f'{cut:g} or less',v<=cut)):
+            k=q&far&(W=='old higher');z=[]
+            for half in(even,~even):
+                r,e=R.off(m[k&half],made[k&half],hunt[k&half]) if (k&half).sum()>20 else (np.nan,np.nan);z+=[int((k&half).sum()),'%.3f'%r,'%.3f'%e]
+            t=(float(z[1])-1)/float(z[2]) if z[1]!='nan' else -9;rows.append([name,side,*z]);
+            if t>(best[0] if best else -9):best=(t,name,side,z[3:])
+    save('kinds','what,split,boards_even_hunts,made_over_mended,se,boards_odd_hunts,made_over_mended,se',rows);print('clearest in even hunts',best)
+    w=csv.writer(open(out+'/boards.csv','w'),lineterminator='\n');w.writerow('hunts,boards_where,hunt,to_come,rows,old_percent,mended_percent,mended_searched_percent,made_percent'.split(','));w.writerows([S[j],W[j],H[j],n[j],''.join('%03x'%r for r in P[j]['rows']),*('%.4f'%(100*v[j]) for v in(a,m,ms,made))] for j in range(len(P)))

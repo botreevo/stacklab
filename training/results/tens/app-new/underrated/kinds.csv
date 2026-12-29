@@ -1,0 +1,15 @@
+what,split,boards_even_hunts,made_over_mended,se,boards_odd_hunts,made_over_mended,se
+tricks,over 6,107,1.368,0.040,119,1.432,0.039
+tricks,6 or less,210,1.185,0.033,164,1.209,0.034
+height,over 12,107,1.001,0.029,68,1.065,0.052
+height,12 or less,210,1.353,0.034,215,1.406,0.033
+rough,over 11,120,1.321,0.110,105,1.542,0.154
+rough,11 or less,197,1.319,0.029,178,1.368,0.030
+covered,over 1,97,1.149,0.030,78,1.222,0.066
+covered,1 or less,220,1.339,0.034,205,1.400,0.033
+empty_edge,over 1,0,nan,nan,0,nan,nan
+empty_edge,1 or less,317,1.319,0.030,283,1.386,0.031
+low_side,over 4,112,1.731,0.123,103,1.572,0.106
+low_side,4 or less,205,1.241,0.022,180,1.358,0.031
+wells,over 0,132,1.202,0.065,126,1.388,0.073
+wells,0 or less,185,1.341,0.034,157,1.386,0.034

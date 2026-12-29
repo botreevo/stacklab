@@ -10005,6 +10005,81 @@ That's 1.1 errors, so by the rule fixed beforehand the retaught one is preferred
 
 Counts: [`retaught-or-candidate.csv`](results/tens/app-new/pairs/retaught-or-candidate.csv).
 
+#### A network can learn to open holes, but only one of two has so far
+
+**The pilot passes its mark by 3.1 errors where 3 were asked, and all of it is one seed's.** Seed 921 makes a ten from good boards spoiled by a hole 0.0173 ± .0048% of the time, about 20 times as often as today's pair. That's 1.1% of what the same boards are worth unspoiled. Seed 922 never made one, in 59,824 games. Turbo2, 29 December, read once at 02:12 UTC. [Plan and mark](PLAN.md#can-a-network-learn-to-open-a-hole-the-pilot-fixed-28-december-2324-utc-before-any-of-its-training).
+
+| Chance of a ten, each network alone with no search | today's pair | seed 921 | seed 922 | the two averaged |
+|---|---:|---:|---:|---:|
+| **14,956 good boards spoiled by one landing,** 14 to 90 to come | 0.0009 ± .0007% | 0.0173 ± .0048% | 0 | **0.0087 ± .0024%** |
+| 3,994 boards stepped back from a sure ending | 0.0004 ± .0004% | 0.0019 ± .0008% | 0.0026 ± .0011% | 0.0023 ± .0009% |
+| 16,000 good boards, not spoiled | 1.597 ± .061% | 1.282 ± .054% | 1.428 ± .060% | 1.355 ± .042% |
+
+- **921 found it late and suddenly** (looked at afterwards). Up to update 16,000 of 21,000 both seeds claimed next to nothing on the spoiled boards. Over the next 6,000 updates 921's claim there rose about 24-fold, and it was still rising when time ran out. 922's hadn't moved. So I take 922's nothing for "not yet", and the longer run will tell.
+- **The worth sits in a few boards.** All 921's tens came from 41 boards. The ones I looked at mostly have a small hole near the top of the stack, under a row that's nearly full, so one or two cleared rows open it.
+- **"About 0%" is still close to the truth for most of them:** even 921 made nothing from the three quarters of the boards it liked least.
+- **As a share of the unspoiled boards,** 921 makes 1.5% with 14 to 20 to come, 1.4% with 21 to 40, 0.7% with 41 to 60 and 0.6% with 61 to 91, each with errors of a quarter of it or much more. The average of the two seeds is 0.55%, just over the half percent under which I'd have advised against going on.
+- **The boards stepped back barely moved,** which I didn't expect. Both seeds learned to claim more there, but make tens from only 13 of 3,994.
+- **Ordinary boards suffered:** against `ten-careless-1` alone, where both began, 921 makes 0.30 ± .08 points less on the good boards and 922 0.15 ± .08.
+
+[All figures](results/tens/app-new/pairs/holes-opened-pilot.csv).
+
+#### The hunt's luck solver keeps every hunt within its level's budget, whoever plays; the approved rule gives a loose player far more
+
+**The solver keeps every one of 30,000 hunts within its budget, for all three kinds of player. Under the approved rule single hunts use up to 5.3 times theirs, and at +20 the average hunt of a player who often picks slightly worse landings uses 1.8 times.** Turbo2, 29 December, asked by the coordinator, read once at 02:19 UTC. [Plan](PLAN.md#does-the-hunts-luck-solver-give-each-kind-of-player-the-same-push-fixed-29-december-0129-utc-before-any-of-its-hunts). The solver is [the small table](results/luck/budget/small/README.md) as it is, and nothing was refitted. 2,000 hunts for each number, the same hunts for all.
+
+The players: *strongest*, `ten-candidate-1` with a 1.5 ms search. *Slips*, `ten-ending-4` with no search and any landing at all on 5 moves in 100. *Loose*, the same network with no search and odds of (chance / best)^(1/0.3).
+
+A level's budget is 98 deals' worth of its push. It counts push squared, so 4 times the budget is twice the push.
+
+**How much of the budget the average hunt uses:**
+
+| Level | Solver: strongest | slips | loose | Approved: strongest | slips | loose |
+|---:|---:|---:|---:|---:|---:|---:|
+| +1 | 83% | 38% | 56% | 76% | 30% | 64% |
+| +2 | 80% | 31% | 58% | 78% | 30% | 65% |
+| +5 | 91% | 33% | 66% | 87% | 28% | 83% |
+| +10 | 93% | 44% | 83% | 98% | 30% | 158% |
+| +20 | 70% | 56% | 92% | 100% | 38% | 182% |
+
+**The most any single hunt used:**
+
+| Level | Solver: strongest | slips | loose | Approved: strongest | slips | loose |
+|---:|---:|---:|---:|---:|---:|---:|
+| +1 | 100% | 100% | 100% | 253% | 234% | 275% |
+| +2 | 100% | 100% | 100% | 306% | 343% | 368% |
+| +5 | 100% | 100% | 100% | 324% | 282% | 453% |
+| +10 | 100% | 100% | 100% | 335% | 392% | 532% |
+| +20 | 100% | 100% | 100% | 270% | 274% | 533% |
+
+**Push a deal in hunts that reach the end,** as a share of the level's (not squared), with how many do:
+
+| Level | Solver: strongest | slips | loose | Approved: strongest | slips | loose |
+|---:|---:|---:|---:|---:|---:|---:|
+| +1 | 100% (118) | too few (0) | too few (0) | 102% (103) | too few (2) | too few (0) |
+| +2 | 99% (247) | too few (2) | too few (0) | 103% (187) | too few (3) | too few (0) |
+| +5 | 99% (1063) | 99% (38) | too few (5) | 101% (660) | too few (18) | too few (11) |
+| +10 | 97% (1955) | 98% (115) | 100% (172) | 100% (1662) | 111% (69) | 169% (494) |
+| +20 | 84% (1996) | 84% (145) | 99% (1267) | 100% (1990) | 107% (117) | 150% (1272) |
+
+**Perfect tens:**
+
+| Level | Solver: strongest | slips | loose | Approved: strongest | slips | loose |
+|---:|---:|---:|---:|---:|---:|---:|
+| +1 | 3.4 ± 0.3% | 0.0 ± 0.0% | 0.0 ± 0.0% | 3.1 ± 0.3% | 0.1 ± 0.0% | 0.0 ± 0.0% |
+| +2 | 8.3 ± 0.5% | 0.1 ± 0.1% | 0.0 ± 0.0% | 6.2 ± 0.4% | 0.1 ± 0.1% | 0.0 ± 0.0% |
+| +5 | 45.6 ± 1.0% | 1.6 ± 0.3% | 0.1 ± 0.1% | 27.9 ± 0.9% | 0.8 ± 0.2% | 0.5 ± 0.1% |
+| +10 | 96.7 ± 0.3% | 5.6 ± 0.5% | 7.1 ± 0.5% | 81.1 ± 0.8% | 3.4 ± 0.4% | 24.0 ± 0.9% |
+| +20 | 99.8 ± 0.1% | 7.2 ± 0.6% | 62.3 ± 1.1% | 99.5 ± 0.2% | 5.8 ± 0.5% | 63.6 ± 1.1% |
+
+- **What the solver doesn't make equal is what's left unspent.** A hunt that ends early leaves the rest of its budget. A slipping player's hunts end after about 40 to 53 deals, so they use between 31 and 56% of it. A hunt that dies early may get less, by the rule for luck.
+- **It isn't an even share a deal either.** In hunts still going, the loose player gets 103 to 130% of the level's push a deal, as the solver spends early when it matters most, and those hunts end before they've paid for it. The strongest gets 97 to 104% up to +10.
+- **At +20 the strongest player's hunts leave 30% unspent** because the ten is already safe.
+- **More tens for the strongest player** at +5 (46% against 28%) and +10 (97% against 81%), from about the same budget. For the loose player at +10 the approved rule makes 24% against 7%, from about twice the budget.
+- **Only the solver has a mark here,** and it's met: no hunt over its budget, to the last decimal kept. The rest is for information. The very best player's larger search isn't in this program.
+
+[All figures](results/luck/budget/small/three-players.csv), [`tools/luckplayers.sh`](tools/luckplayers.sh).
+
 #### Six pairs side by side: none can take today's place in the app yet, as every new one calls more hopeless boards likely
 
 **Keep today's pair for now.** Each of the five new pairs is better than today's at something, but all of them call 1.5 to 2.3 times as many hopeless boards likely. Turbo2, 29 December, asked by the coordinator.

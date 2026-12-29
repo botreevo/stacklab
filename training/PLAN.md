@@ -9671,7 +9671,23 @@ Turbo2, asked by the coordinator. Under the approved rule a level's push depends
 - **One mark, for the solver:** no hunt goes over its budget.
 - **What I expect:** the solver never goes over, and hunts that reach the end use nearly all of it up to +10 whoever plays, less at +20. Players who lose the ten early leave more unspent. The approved rule gives the loose player about 1.4 times the level's push and the slipping one about 0.8 times, as [seen before](RESULTS.md#why-one-weaker-player-gets-too-little-push-and-another-too-much-the-kind-of-mistake) with an older network.
 - **Seen so far:** 60 trial hunts from 610,000 a player at +10, to time them.
+- **Read, 29 December, 02:19 UTC:** [no hunt went over, and the approved rule went far over with the loose player](RESULTS.md#the-hunts-luck-solver-keeps-every-hunt-within-its-levels-budget-whoever-plays-the-approved-rule-gives-a-loose-player-far-more).
 - **Time:** about two core-hours, after the careless network's tests. [`tools/luckplayers.sh`](tools/luckplayers.sh), [`tools/luckplayers.py`](tools/luckplayers.py).
+
+## Opening holes, the longer run (fixed 29 December, 02:25 UTC, before any of its training)
+
+Turbo2, asked by the coordinator, after [the pilot](RESULTS.md#a-network-can-learn-to-open-holes-but-only-one-of-two-has-so-far) passed its mark on one seed's strength alone. Three questions: does it work every time? What are boards with a hole and 14 or more to come worth, as a share of the same boards without one? And does an ordinary board have to suffer for it?
+
+- **Three runs, a core each, 18 core-hours.** The pilot's 921 and 922 go on for five hours as they were. A new seed, 923, takes five hours from `ten-careless-1`, and three tenths of its boards with a hole are spoiled ones that seed 921 now likes best, the top tenth of each ten pieces to come. If a guide helps, 923 finds in five hours what 921 took nearly two to find and 922 hasn't found.
+- **Then an hour more each at a fifth of the rate,** as ordinary boards got worse in the pilot. I think that's the noise of a high rate, and this should show it.
+- **Judged on fresh boards and pieces:** each of the 16,000 held-back good boards spoiled three times more, about 45,000, 4 games each. The good boards themselves again with other pieces, 4 games. The boards stepped back, 10 games. Each run's last network alone, no search, and today's pair. `ten-careless-1` alone on the good ones.
+- **Marks:**
+  1. **It works every time** if 921 and 922 each make more than today's pair on the spoiled boards by over three errors. 923 by the same mark says whether a guide does too.
+  2. **Ordinary boards don't suffer** if a run isn't behind `ten-careless-1` alone by over two errors on the good ones.
+- **What a hole costs,** no mark: by 14 to 20, 21 to 40, 41 to 60 and 61 to 91 to come, what the runs that found it make of the spoiled boards, as a share of what today's pair makes of the good ones with one more to come. Beside that, how much of it sits in the few boards the network likes best. It's a lower limit, as a better player would make more.
+- **What I expect:** 922 finds it too. Shares of 2 to 5% on average, nearly all of it in one board in ten.
+- **Not part of this:** the app's pair. If it works, these lessons join Turbo4's in one careless half.
+- **Time:** six hours of training on three cores, then about an hour and a half of judging. `TRAIN_RATE` in [`src/pool.c`](src/pool.c).
 
 ## Can a network learn to open a hole? The pilot (fixed 28 December, 23:24 UTC, before any of its training)
 
@@ -9687,6 +9703,7 @@ Turbo2, asked by the coordinator. [Every player we have gives a hunt up at the f
 - **Ordinary boards** aren't judged in the pilot, only reported: 14,956 of those same good boards by each seed. A network for the app would have to pass every test of the pair's.
 - **Seen so far:** 1,500 trial games of today's pair from spoiled fitting boards: one ended with a chance. That's how the number of games was set. A training trial of 500 updates showed its speed.
 - **Added 28 December, 23:54 UTC, during training and before any judged game:** the reader and its judging script are written and tried on 150 fitting boards only ([`tools/tenopens.sh`](tools/tenopens.sh), [`tools/tenopens.py`](tools/tenopens.py)). The good boards are all 16,000 drawn, not 14,956 of them. The spoiled boards' worth is a share of what today's pair makes of good boards with one more piece to come, matched piece by piece.
+- **Read, 29 December, 02:12 UTC:** [passed by 3.1 errors, all of it seed 921's](RESULTS.md#a-network-can-learn-to-open-holes-but-only-one-of-two-has-so-far).
 - **What I expect:** the boards stepped back pass easily. For the spoiled ones, better than even odds to pass, at a few percent of the unspoiled boards' chance at most.
 - **Time:** four core-hours of training once the careless networks' test is done, one of games. `slips` and `opens` in [`src/tenrival.c`](src/tenrival.c), [`tools/tenopenstarts.py`](tools/tenopenstarts.py).
 

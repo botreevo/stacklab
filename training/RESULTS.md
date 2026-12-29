@@ -9743,6 +9743,73 @@ Counts: [every landing judged](results/tens/lost/landings.csv.gz) · [as fixed](
 
 All figures: [matches](results/luck/matches/), [co-op](results/luck/coop/players.csv). [`src/luckmatch.c`](src/luckmatch.c), [`src/luckcoop.c`](src/luckcoop.c). About 5 core-hours, trials included.
 
+#### The endless game's luck table in matches and co-op: it keeps its budget and beats today's rule above 0, but misses two of six marks
+
+29 December, Turbo3, for Andrew, by [marks fixed beforehand](PLAN.md#the-endless-games-luck-table-in-matches-and-co-op-fixed-29-december-0303-utc-after-trials-before-any-game-of-the-check). [The endless table](results/luck/budget/endless/table.txt) and its rule, nothing refitted. Only a piece's worth is each mode's own. 400 games a cell, 100 for the two-pieces-deep player. Errors are one standard error.
+
+| Mark | | |
+|---|---|---|
+| 1. No seat ever over its budget | **Holds** | |
+| 2. Every deal the same again from the boards alone | **Holds** | 162,041 deals, to the last bit |
+| 3. At the same push, no worse than today's rule | **Holds in matches, and in co-op above 0. Misses in co-op below 0** | At -2 today's rule hurts more, by 2.5 errors to three and 2.4 to ten |
+| 4. More luck never does worse | **Holds** | |
+| 5. Above 0 at least 85% of the push is spent, 80% in co-op to three | **Holds for every player** | Least: 86% and 87% |
+| 6. A partner's level moves a seat's push by at most 5 points | **Misses** | 5.1 to 5.5 at +5, 6.9 to 7.3 at -5 to three, 3.3 to 3.5 at -5 to ten |
+
+**Matches won by the app's AI** against itself at level 0. *Same push* is today's rule with its strengths cut, or raised, to spend what the table does.
+
+| Level | The table | Today's rule | Today's rule, same push | Push spent, table | Push spent, today |
+|---:|---:|---:|---:|---:|---:|
+| -20 | 0.0 ± 0.0% | 0.5 ± 0.4% | 0.3 ± 0.3% | 0.99 | 0.90 |
+| -10 | 0.3 ± 0.3% | 2.5 ± 0.8% | 2.4 ± 0.8% | 1.00 | 0.97 |
+| -5 | 5.3 ± 1.1% | 9.3 ± 1.4% | 10.4 ± 1.5% | 0.98 | 1.04 |
+| -2 | 24.5 ± 2.1% | 26.8 ± 2.1% | 30.3 ± 2.2% | 0.97 | 1.15 |
+| -1 | 33.0 ± 2.2% | 35.8 ± 2.2% | 35.6 ± 2.1% | 0.96 | 1.20 |
+| +1 | 66.9 ± 2.2% | 67.8 ± 2.2% | 62.8 ± 2.2% | 0.94 | 1.47 |
+| +2 | 79.5 ± 2.0% | 77.0 ± 2.1% | 70.4 ± 2.2% | 0.93 | 1.52 |
+| +5 | 98.3 ± 0.7% | 80.6 ± 2.0% | 80.0 ± 2.0% | 0.88 | 1.39 |
+| +10 | 99.8 ± 0.3% | 85.0 ± 1.8% | 86.8 ± 1.7% | 0.86 | 1.59 |
+| +20 | 100.0 ± 0.0% | 79.0 ± 2.0% | 84.5 ± 1.8% | 0.94 | 2.32 |
+
+- **It's a stronger dial with less push.** From +5 up the table all but settles a match, where today's rule stays at 79 to 85% with 1.6 to 2.5 times the push. That's a big change to what +5 means to an opponent.
+- **Every player gets nearly the level's push above 0:** 0.86 to 0.98 over the four, against 1.19 to 2.32 today. It's never more, as it can't be.
+
+**Pieces a co-op game takes,** both seats the app's AI at the same level. A game that ends early counts as 400. No luck takes 49.3 to three and 147.2 to ten.
+
+| Level | To 3: the table | Today's rule | Better at the same push | To 10: the table | Today's rule | Better at the same push |
+|---:|---:|---:|---:|---:|---:|---:|
+| +1 | 46.2 | 45.9 | -0.4 ± 0.9 | 135.3 | 134.6 | 0.0 ± 1.1 |
+| +2 | 42.4 | 42.9 | 1.0 ± 0.4 | 127.6 | 127.5 | 0.7 ± 0.8 |
+| +5 | 37.1 | 38.5 | 2.2 ± 0.3 | 113.3 | 113.5 | 2.1 ± 0.5 |
+| +10 | 33.6 | 35.2 | 2.0 ± 0.2 | 104.3 | 106.5 | 3.7 ± 0.3 |
+| +20 | 31.5 | 33.0 | 2.1 ± 0.1 | 101.5 | 102.8 | 1.8 ± 0.1 |
+| -1 | 55.0 | 53.6 | 0.3 ± 1.8 | 162.7 | 165.0 | -2.9 ± 2.8 |
+| -2 | 57.4 | 64.0 | **-6.6 ± 2.7** | 180.6 | 191.6 | **-11.3 ± 4.7** |
+| -5 | 95.4 | 96.4 | -4.2 ± 6.7 | 283.5 | 274.9 | 16.5 ± 6.7 |
+| -10 | 277.1 | 209.3 | 78.3 ± 10.4 | 399.0 | 373.7 | 31.8 ± 4.1 |
+| -20 | 400.0 | 359.5 | 71.3 ± 6.9 | 400.0 | 400.0 | 2.8 ± 1.3 |
+
+Below 0, better means the game takes longer, which is the point of a level below 0.
+
+- **The miss at -2** is the only level behind by two errors, out of ten in each mode, but it's there in both lengths of game. I'd read it as real and small: 7 pieces in 57, 11 in 181. I don't know the cause.
+- **The two rules' pushes weren't quite equal at -5 to three.** Today's rule ended up with 6.5% more there, which flatters it.
+- **At -10 a game to three is mostly lost,** 45% get there against 56% today, and at -20 nobody does, against 12% today. At -10 only 1% make ten, against 11%.
+
+**What a partner's level does to a seat's push,** the app's AI, as a share of the level's (either seat):
+
+| Seat, goal | Partner at 0 | Partner the same | Partner the other sign | Today: at 0 | Today: the same | Today: the other sign |
+|---|---:|---:|---:|---:|---:|---:|
+| +5, to three | 0.94, 0.95 | 0.89, 0.90 | 0.96 | 1.15, 1.17 | 0.98, 0.98 | 1.22 |
+| -5, to three | 0.83, 0.84 | 0.91, 0.91 | 0.72 | 0.71, 0.65 | 0.86, 0.87 | 0.44 |
+| +5, to ten | 0.98, 0.97 | 0.92, 0.92 | 0.99 | 1.20, 1.22 | 1.00, 1.01 | 1.29 |
+| -5, to ten | 0.94, 0.94 | 0.98, 0.98 | 0.87 | 0.80, 0.79 | 1.00, 1.01 | 0.46 |
+
+- **What moves is how much is left unspent,** as nobody can go over. Today it moves by 15 to 22 points where the table's moves by 3 to 7. The largest gap I know of is -5 beside +5 to three, which spends 0.72.
+
+**Where that leaves it:** by the marks as set it doesn't pass outright. I'd still use the one table in both modes. The two misses are small beside what today's rule does, and mending them would take a table of co-op's own.
+
+[Everything needed for a port](results/luck/budget/shared/README.md) · [matches](results/luck/budget/shared/check-matches.csv) · [co-op](results/luck/budget/shared/check-coop.csv) · [today's rule at the same push](results/luck/budget/shared/today-at-equal-push.csv). [`src/luckmatch.c`](src/luckmatch.c), [`src/luckcoop.c`](src/luckcoop.c), [`tools/luckshared.py`](tools/luckshared.py). About 13 core-hours for this and the look at today's rule, trials included.
+
 #### What our networks can't see: the balance of a chessboard's colours, but it explains too little for our mark
 
 29 December, Turbo3, by [marks fixed beforehand](PLAN.md#what-our-networks-cant-see-fixed-28-december-2355-utc-before-any-count-was-set-against-a-playout). **Closed: the counts add 4.7 points to what a second look learns, and the mark was 6.25.** Almost all of it is one thing, and that part is real: how the blocks fall on a chessboard's two colours.

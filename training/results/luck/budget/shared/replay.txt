@@ -1,0 +1,31 @@
+co-op to 3, 1: 1887 deals gone over again from their boards and whose turn it was: every x, cost and what each seat had left the same to the last bit
+co-op to 3, 2: 1786 deals gone over again from their boards and whose turn it was: every x, cost and what each seat had left the same to the last bit
+co-op to 3, 5: 1487 deals gone over again from their boards and whose turn it was: every x, cost and what each seat had left the same to the last bit
+co-op to 3, 10: 1345 deals gone over again from their boards and whose turn it was: every x, cost and what each seat had left the same to the last bit
+co-op to 3, 20: 1261 deals gone over again from their boards and whose turn it was: every x, cost and what each seat had left the same to the last bit
+co-op to 3, -1: 2264 deals gone over again from their boards and whose turn it was: every x, cost and what each seat had left the same to the last bit
+co-op to 3, -2: 2365 deals gone over again from their boards and whose turn it was: every x, cost and what each seat had left the same to the last bit
+co-op to 3, -5: 3129 deals gone over again from their boards and whose turn it was: every x, cost and what each seat had left the same to the last bit
+co-op to 3, -10: 6936 deals gone over again from their boards and whose turn it was: every x, cost and what each seat had left the same to the last bit
+co-op to 3, -20: 13295 deals gone over again from their boards and whose turn it was: every x, cost and what each seat had left the same to the last bit
+co-op to 10, 1: 5566 deals gone over again from their boards and whose turn it was: every x, cost and what each seat had left the same to the last bit
+co-op to 10, 2: 5177 deals gone over again from their boards and whose turn it was: every x, cost and what each seat had left the same to the last bit
+co-op to 10, 5 and -5: 5550 deals gone over again from their boards and whose turn it was: every x, cost and what each seat had left the same to the last bit
+co-op to 10, 5: 4565 deals gone over again from their boards and whose turn it was: every x, cost and what each seat had left the same to the last bit
+co-op to 10, 10: 4190 deals gone over again from their boards and whose turn it was: every x, cost and what each seat had left the same to the last bit
+co-op to 10, 20: 4069 deals gone over again from their boards and whose turn it was: every x, cost and what each seat had left the same to the last bit
+co-op to 10, -1: 6341 deals gone over again from their boards and whose turn it was: every x, cost and what each seat had left the same to the last bit
+co-op to 10, -2: 6837 deals gone over again from their boards and whose turn it was: every x, cost and what each seat had left the same to the last bit
+co-op to 10, -5: 8882 deals gone over again from their boards and whose turn it was: every x, cost and what each seat had left the same to the last bit
+co-op to 10, -10: 9241 deals gone over again from their boards and whose turn it was: every x, cost and what each seat had left the same to the last bit
+co-op to 10, -20: 11850 deals gone over again from their boards and whose turn it was: every x, cost and what each seat had left the same to the last bit
+match 1: 6000 deals gone over again from their boards alone: every x, cost and what was left the same to the last bit
+match 2: 6000 deals gone over again from their boards alone: every x, cost and what was left the same to the last bit
+match 5: 6000 deals gone over again from their boards alone: every x, cost and what was left the same to the last bit
+match 10: 6000 deals gone over again from their boards alone: every x, cost and what was left the same to the last bit
+match 20: 6000 deals gone over again from their boards alone: every x, cost and what was left the same to the last bit
+match -1: 6000 deals gone over again from their boards alone: every x, cost and what was left the same to the last bit
+match -2: 6000 deals gone over again from their boards alone: every x, cost and what was left the same to the last bit
+match -5: 5497 deals gone over again from their boards alone: every x, cost and what was left the same to the last bit
+match -10: 4469 deals gone over again from their boards alone: every x, cost and what was left the same to the last bit
+match -20: 2052 deals gone over again from their boards alone: every x, cost and what was left the same to the last bit

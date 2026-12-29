@@ -1,0 +1,17 @@
+1. no seat over budget: holds
+3. matches won above 0: the table better by 0.041±0.026, 0.091±0.025, 0.182±0.020, 0.130±0.017, 0.155±0.018 | mean 0.120 | holds
+3. matches won below 0: the table better by 0.003±0.002, 0.021±0.007, 0.051±0.016, 0.058±0.023, 0.026±0.024 | mean 0.032 | holds
+3. pieces to 3 above 0: the table better by -0.352±0.853, 0.990±0.386, 2.163±0.289, 2.000±0.195, 2.072±0.121 | mean 1.374 | holds
+3. pieces to 3 below 0: the table better by 71.278±6.938, 78.275±10.352, -4.178±6.652, -6.620±2.673, 0.323±1.788 | mean 27.815 | MISSED
+3. pieces to 10 above 0: the table better by -0.037±1.078, 0.730±0.765, 2.100±0.495, 3.670±0.263, 1.760±0.114 | mean 1.645 | holds
+3. pieces to 10 below 0: the table better by 2.790±1.261, 31.832±4.114, 16.483±6.712, -11.290±4.669, -2.893±2.764 | mean 7.385 | MISSED
+4. more luck never does worse: holds
+5. push spent above 0: holds
+6. purse to 3 at 5 beside 0: 0.944 0.950, beside the same: 0.892 0.896, beside the other sign: 0.960
+6. today to 3 at 5 beside 0: 1.145 1.169, beside the same: 0.976 0.984, beside the other sign: 1.219
+6. purse to 3 at -5 beside 0: 0.833 0.837, beside the same: 0.906 0.906, beside the other sign: 0.724
+6. today to 3 at -5 beside 0: 0.711 0.650, beside the same: 0.858 0.865, beside the other sign: 0.439
+6. purse to 10 at 5 beside 0: 0.976 0.973, beside the same: 0.921 0.922, beside the other sign: 0.987
+6. today to 10 at 5 beside 0: 1.201 1.223, beside the same: 1.005 1.007, beside the other sign: 1.293
+6. purse to 10 at -5 beside 0: 0.941 0.944, beside the same: 0.976 0.977, beside the other sign: 0.870
+6. today to 10 at -5 beside 0: 0.796 0.791, beside the same: 1.000 1.011, beside the other sign: 0.464

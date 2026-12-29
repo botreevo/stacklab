@@ -7486,6 +7486,8 @@ The race means are over all of each player's races and the differences over the 
 - **Race to ten,** 4,000 deals: 4.8 ± 1.0 pieces slower than today's race network, 3.3%. It takes 150.5 pieces, with a top-out starting the race over, and today's 146.0 over its 20,000 races. It tops out in 0.5% of races against 0.7%. The race price was doubled, the best of the four on other deals, but all four were within 0.5 of a piece there.
 - **Matches by the app's rule,** 2,048 each: it wins 44.0 ± 2.2% told 30 and 44.5 ± 2.2% told 30 but charged 6.9. After 100 pieces it's 0.14 ± 0.06 of a Tetris behind, 6.25 to 6.39. [All of it](results/races/every-small/matches.txt), where ± is one error.
 
+**Read 29 December, 00:04 UTC, points 4 and 5: ahead at 60%, and sound between.** 1.89 times the 10,000-piece dial's life (1.68 to 2.14), at 59.9 against 60.2%. No rate from 20 to 60% falls apart; the last price, 100 million, gives no Tetrises. **Point 6 was dropped by the coordinator** at 22:31 UTC, as the two losses leave no download to save. [The results](RESULTS.md#at-the-apps-size-one-network-for-every-rate-matches-the-ones-for-long-play-and-loses-the-two-short-jobs).
+
 - **Judged with the app's search,** the best three one piece ahead, every reply, no pruner. The seed with the longer life at 40% without search is the one judged, and the other is played at 40% only.
   - *Endless at 40%:* replay seeds 171 to 178 against the start's [stored lives](results/app-players/further/lives-new.csv), at a rate within 0.3 of a point. **Under 0.8 of the life is a failure.** 20, 30 and 60% on 171 to 174, 60% against the 10,000-piece player and the others for the record.
   - *10,000 pieces:* Tetrises made in 400 races, against the 10,000-piece player as the app has it, on the same deals. The price from three, on other deals.
@@ -9644,6 +9646,22 @@ Turbo2, asked by the coordinator. [The retaught pair](RESULTS.md#where-the-two-p
 - **Added 17:10 UTC, before any of these games were read or any count for `ten-candidate-1`:** the retaught pair has now failed the fooled test, so winning here can't put it in the app. `ten-candidate-1`'s pair takes the same test next, whichever wins: same boards, same hunts, same marks against today's pair, with `ten-ending-4` and `ten-candidate-1` playing the boards on. If it fails too, the app keeps today's pair, unless [the search's lessons for `ten-careless-1`](#the-searchs-lessons-for-the-careless-network-fixed-28-december-1028-utc-before-any-of-its-training) change the other half. **Time:** about 4 core-hours.
   - **Done, 21:48 UTC:** [it fails too](RESULTS.md#ten-candidate-1s-pair-is-fooled-more-often-than-todays-too-so-the-app-keeps-todays-pair-for-now), by the same two marks.
 
+## Does the hunt's luck solver give each kind of player the same push? (fixed 29 December, 01:29 UTC, before any of its hunts)
+
+Turbo2, asked by the coordinator. Under the approved rule a level's push depends on who is playing, which was never meant. The solver that may replace it gives each hunt a fixed amount instead. This checks it as the app has it, with [the small table](results/luck/budget/small/README.md) and nothing refitted. **It's for information. Nothing is tuned to a weaker player.**
+
+- **The solver:** 98 deals' worth of the level's push for each hunt. **Beside it the approved rule** with the app's present [strengths](app-luck/ten-deep90/strengths.csv). Both go by the app's pair, `ten-ending-4` and `ten-careless-1`.
+- **Three players:**
+  - *strongest:* `ten-candidate-1` with the 1.5 ms search the luck program has. The very best player's larger search isn't in that program.
+  - *slips:* `ten-ending-4`, no search, any landing at all on 5 moves in 100.
+  - *loose:* `ten-ending-4`, no search, landings with odds of (chance / best chance)^(1/0.3).
+- **Hunts:** 2,000 from 1,286,000, the same for every player, rule and level: +1, +2, +5, +10 and +20. None below 0.
+- **What's counted, for each:** the push really spent a deal, as a share of the level's; how much of its 98 deals' worth the average hunt uses; both again for only the hunts that reach the end; the most any hunt used, and how many went over; perfect tens.
+- **One mark, for the solver:** no hunt goes over its budget.
+- **What I expect:** the solver never goes over, and hunts that reach the end use nearly all of it up to +10 whoever plays, less at +20. Players who lose the ten early leave more unspent. The approved rule gives the loose player about 1.4 times the level's push and the slipping one about 0.8 times, as [seen before](RESULTS.md#why-one-weaker-player-gets-too-little-push-and-another-too-much-the-kind-of-mistake) with an older network.
+- **Seen so far:** 60 trial hunts from 610,000 a player at +10, to time them.
+- **Time:** about two core-hours, after the careless network's tests. [`tools/luckplayers.sh`](tools/luckplayers.sh), [`tools/luckplayers.py`](tools/luckplayers.py).
+
 ## Can a network learn to open a hole? The pilot (fixed 28 December, 23:24 UTC, before any of its training)
 
 Turbo2, asked by the coordinator. [Every player we have gives a hunt up at the first hole](RESULTS.md#on-boards-with-holes-todays-pair-shows-next-to-nothing-and-near-the-end-thats-right), so nobody knows what boards with a hole and 14 or more to come are worth. That some are worth something is known from [boards made backwards](RESULTS.md#boards-made-backwards-no-route-to-a-perfect-ten-that-our-networks-miss): with 10 to come, four rows ready for a Tetris over a covered gap have more than half the chance of an ordinary board, and the network calls nine in ten of them hopeless.
@@ -9782,7 +9800,7 @@ Asked by the coordinator. The app looks one piece ahead only from 20 to come. Be
 3. **How true:** the score used for the app's curves, by kind of board, against now. *Better* if truer on strong boards by over two errors, and not behind on untidy, lucky or wrecked ones by over two.
 4. **Tens made when the hints are followed:** 8,000 hunts from 110,000,000 by the hints alone, with none, 2, 3 and 5 landings searched above 20 to come, and 2,000 with all. From 20 down all are as the app is now. Luck out. *Better* if more by over two errors.
 
-**Settled at 22:54 UTC on Turbo2's advice, before any count on the test games.** Test 1 looks at one strong board in 10, not in 50, as today's pair had only 62 such places over all kinds. It also needs the best landings to be worth as much of what's shown as now, to within two errors, so that showing everything lower doesn't pass. Test 2 plays on every board that either way flags, and scores both on them all. It can be passed by showing less, so it counts only together with 3. Test 4 has an error of about 0.017 points on 0.8% a side, so it sees a gain or a harm of 6% or more, and rules out no smaller one.
+**Settled at 22:53 UTC on Turbo2's advice, before any count on the test games.** Test 1 looks at one strong board in 10, not in 50, as today's pair had only 62 such places over all kinds. It also needs the best landings to be worth as much of what's shown as now, to within two errors, so that showing everything lower doesn't pass. Test 2 plays on every board that either way flags, and scores both on them all. It can be passed by showing less, so it counts only together with 3. Test 4 has an error of about 0.017 points on 0.8% a side, so it sees a gain or a harm of 6% or more, and rules out no smaller one.
 
 **It's worth offering to Andrew** if 1 and 3 are better and 2 isn't worse. Test 4 is reported beside it. The cheapest K that's within two errors of K = 5 on 1 and 4 is the one I'd suggest.
 
@@ -9836,3 +9854,27 @@ Turbo3, asked by the coordinator. [The proof that a board is lost](RESULTS.md#a-
 - **Those four test lots have been read for eight fits,** though not by me and not for anything like this.
 - **What I expect:** 3 to 6% for everything, most of it from *plain*, so closed. **Time:** about 3 core-hours.
 - [`src/tenscreen.c`](src/tenscreen.c), [`src/tenown.c`](src/tenown.c), [`tools/tenscreen.py`](tools/tenscreen.py).
+
+## Luck from a budget in every mode: the endless game first (fixed 29 December, 01:00 UTC, after trials to build it and before any game of the check)
+
+Turbo1, asked by the coordinator for Andrew. A level is its push, 0.0425 x level, the same for each piece in every mode. No game may spend more than its pieces have added, less is fine if it ends early, and one formula covers all levels without jumps.
+
+**The rule.** Each piece adds c = (0.0425 x level)² to what's saved, which begins at nothing. A deal spends the mean square of its seven x's, and never more than there is. It picks the x's that make most (below 0, least) of the average worth of the piece dealt, plus G, what the push left over is worth later. A piece's worth is the Tetrises its best landing makes plus those the endless player's own forecast expects in the next 100 pieces, 0 after a top-out, each board valued both ways round. G is a small table over the level and what's saved. It's the fixed point of an average-gain problem over the deals of games dealt by the rule itself. [`src/luckpurse.h`](src/luckpurse.h), [`tools/luckpurse.c`](tools/luckpurse.c), [`src/luckendless.c`](src/luckendless.c).
+
+- **The check:** the endless player with the app's search, 40 new games of 2,500 pieces from 100,000 at each of -10, -5, -1, +1, +2, +5, +10 and +20. Beside it, on the same pieces' numbers, the rule until now (points by `nes-value`, one strength for a level) at two strengths a little under and over the push that the new rule turned out to spend, and read between the two. So both are compared at the same push. The rule until now at its own strengths is given too, with the push it really spends.
+- **Marks:**
+  1. No game is ever over its budget, at any piece.
+  2. At the same push the new rule makes at least as many Tetrises as the old above 0, and at most as many below, by the average, and isn't behind by two errors anywhere.
+  3. It spends at least 85% of the budget over 2,500 pieces, and at least 65% over the first 100, in push squared.
+  4. The more the level, the more Tetrises, at every step.
+  5. With the level going up in steps of 0.01 from -20 to 20, on 300 or more deals from games at all levels and five amounts saved, no piece's odds move by more than 0.02 in a step.
+  6. The table is under 4 KB as text, and plain Python gives the C's x's to six places.
+- **Also given:** the largest push in one deal, games that top out, and the first 200 pieces when a game starts with nothing (A) or with 100 pieces' worth in advance (B).
+- **Seen so far, on other games:** 7.0 Tetrises per 100 pieces at +5 with 94% of the push squared spent, 9.88 at +20, 1.45 at -5 and 0.09 at -10, against 4.2 without luck. The best single strength, which goes over its budget at times, does no better at the same push. The strengths until now spend 5.2, 28.9, 2.6 and 4.9 levels' push in this player's endless games at +5, +20, -5 and -10. What saved push is worth hardly falls with how much is saved, by a sixth from nothing to 256 pieces' worth.
+- **Time:** about 3 core-hours so far, 5 for this. The race to ten, matches and co-op come after, 40 in all.
+
+**Held 29 December, 01:40 UTC, at the coordinator's request.** The price of push here hardly depends on what's saved, so how hard a deal leans is still nearly fixed for each level, and set on one player's boards. A player whose pieces differ less would leave push unspent for ever. The games were played and meet the marks for the player they were made with, but the rule isn't done until the price settles to whoever plays.
+
+- [`src/tenscreen.c`](src/tenscreen.c), [`src/tenown.c`](src/tenown.c), [`src/tenscreenfit.c`](src/tenscreenfit.c).
+- *00:08 UTC, 29 December:* the fit is now in C, as the first one in Python would have taken 20 times the time allowed. To try it out I taught it on lots 0 to 2 and judged on lot 3, all lots to learn from: *plain* 8.0%, *everything* 10.7%, and 1.5% with the counts taken from other landings. So a second look alone teaches more than I expected. The marks stay. No lot from 4 up has been read.
+- **Read 29 December, 00:27 UTC, closed:** [everything learns 15.6%, but only 4.7 more than *plain*](RESULTS.md#what-our-networks-cant-see-the-balance-of-a-chessboards-colours-but-it-explains-too-little-for-our-mark). Nearly all of it is the balance of the chessboard's colours, which four networks miss alike. I expected 3 to 6% in all, mostly from *plain*.

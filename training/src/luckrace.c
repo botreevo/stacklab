@@ -1,0 +1,46 @@
+/* Luck in the race to ten Tetrises: the race network with the app's search (totens.c), topping out starts over with all ten to make, and pieces dealt by a rule of luck. For tools/luckrace.sh.
+
+   luckrace FIRST GAMES PIECES     races of at most PIECES. MODEL and RULE the network, HONEST its second output (float64: 64 weights, then the pieces for 1 to 10 to go), NES=app/nes-value.weights. ANY=1: race n goes to 1 + n % 10. GOAL=k: to k
+     A line a race: race, pieces, Tetrises to go at the end, top-outs, 0, push spent (sum of the mean squares of x), the most in one deal, the most it was ever over what its pieces had added, that much left at the end
+   WORTH=nes      a piece is worth its best landing's points, made and in the next 100 pieces by nes-value, over 3,700. The app's rule until now
+         least    less the fewest pieces still needed after any of its landings, by the network's second output; a top-out leaves an empty board with all to make
+         pick     less those needed after the landing it would play at once
+   PULL=s, TABLE=file LEVEL=l START=n as src/luckendless.c. PLAIN=file: a table of luckpurse.h's instead of luckrace.h's
+   KEEP=file      every deal: int32 race and piece number, float32 the push left before it, its push, then int32 the piece dealt, float32 seven worths of each kind and 1 if it topped out, 2 if the race was won */
+#define main totensMain
+#include "totens.c"
+#undef main
+#include "nesvalue.h"
+#include "luckpurse.h"
+#include "luckrace.h"
+static double also[74];static int goal=10;static double again; // again: the pieces an empty board needs
+static double shownAt(const Board*b,int go,float*y){Cache c;Board x=*b;x.horizon=told[go];*y=cached(&x,&s.target,&c);double v=also[63+go];for(int i=0;i<64;i++)v+=c.sum[i]*also[i];return fmax(1,v);}
+static double needs(const Board*b,int go,float*y){Board m=flipped(*b);float z;double v=shownAt(b,go,y),w=shownAt(&m,go,&z);if(z>*y)*y=z,v=w;return v;}
+static void worthsOf(const Board*b,int piece,int go,int kinds,double*o){
+ Board c[MAXC],x=*b;x.score=x.linesCleared=x.tetrises=x.finished=0;x.horizon=100;int n=choices(&x,piece,c);double few=again,pick=again;float top=-INFINITY,y;o[0]=0;
+ for(int i=0;i<n;i++){
+  if(kinds&1){double v=0;if(!c[i].finished){float z=nes(c+i,100);v=.5*(z+sqrt(z*z+.01));}v=((int[]){0,40,100,300,1200}[c[i].linesCleared]+1000*v)/3700;if(!i||v>o[0])o[0]=v;}
+  if(kinds&2&&!c[i].finished){int k=go-(c[i].tetrises>0);if(!k){few=pick=0;top=INFINITY;continue;}double v=needs(c+i,k,&y);y-=base[k];few=fmin(few,v);if(y>top)top=y,pick=v;}}
+ o[1]=-few;o[2]=-pick;}
+int main(int argc,char**argv){
+ assert(argc==4);initTables();initBasis();char t[900];snprintf(t,sizeof t,"%s:%s",getenv("MODEL"),getenv("RULE"));player(t);assert(racer);both=safe=1;ahead=3;extra=150;emptyWorth();
+ FILE*f=fopen(getenv("HONEST"),"rb");assert(f&&fread(also,8,74,f)==74);fclose(f);nesOpen(getenv("NES"));if(getenv("GOAL"))goal=atoi(getenv("GOAL"));
+ const char*kind=getenv("WORTH")?getenv("WORTH"):"nes";int k=!strcmp(kind,"nes")?0:!strcmp(kind,"least")?1:2,any=getenv("ANY")!=0;double pull=getenv("PULL")?atof(getenv("PULL")):0,level=getenv("LEVEL")?atof(getenv("LEVEL")):0,add=.0425*.0425*level*level,start=getenv("START")?atof(getenv("START"))*add:0;
+ static Purse plain;static RacePurse tab;int by=0;if(getenv("PLAIN"))purseRead(&plain,getenv("PLAIN")),by=1;if(getenv("TABLE"))racePurseRead(&tab,getenv("TABLE")),by=2;
+ FILE*keep=getenv("KEEP")?fopen(getenv("KEEP"),"wb"):0;int kinds=keep?3:k?2:1;long pieces=atol(argv[3]);
+ for(int g=atoi(argv[1]),e=g+atoi(argv[2]);g<e;g++){
+  int to=any?1+g%10:goal,go=to,outs=0;long n=0;LongPieces r={mix64(g+0x51d3ull)};Board b={0};double spent=0,most=0,over=-1e9,left=start;{float y;Board z={0};again=needs(&z,to,&y);}
+  while(n<pieces&&go){
+   double w[3][7],o[3],x[7],p[7],m=0,mean=0;for(int i=0;i<7;i++){worthsOf(&b,i,go,kinds,o);for(int j=0;j<3;j++)w[j][i]=o[j];}
+   left+=add;double had=left;
+   if(by==1)m=purseDeal(&plain,w[k],left,level,x);else if(by==2)m=racePurseDeal(&tab,w[k],left,level,x);
+   else{for(int i=0;i<7;i++)mean+=w[k][i]/7;for(int i=0;i<7;i++)x[i]=pull*(w[k][i]-mean),m+=x[i]*x[i]/7;}
+   purseOdds(x,p);left-=m;spent+=m;most=fmax(most,m);over=fmax(over,-left);
+   uint64_t z=mix64(r.state+=0x9e3779b97f4a7c15ull);double u=(z>>11)*0x1p-53;int q=0;for(;q<6&&(u-=p[q])>=0;q++);
+   Board a;best(&b,q,go,0,&a);n++;int out=a.finished;if(out){outs++;go=to;a=(Board){0};}else if(a.tetrises)go--;b=a;
+   if(keep){int32_t h[2]={g,n-1};float y[2]={had,m};int32_t q4=q;float v[22];for(int c=0;c<3;c++)for(int i=0;i<7;i++)v[7*c+i]=w[c][i];v[21]=out?1:go?0:2;fwrite(h,4,2,keep);fwrite(y,4,2,keep);fwrite(&q4,4,1,keep);fwrite(v,4,22,keep);}
+  }
+  printf("%d,%ld,%d,%d,%d,%.6f,%.6f,%.3g,%.6f\n",g,n,go,outs,0,spent,most,over,left);fflush(stdout);
+ }
+ if(keep)fclose(keep);return 0;
+}

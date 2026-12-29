@@ -213,7 +213,33 @@ What's worth keeping for next time:
 - **A race to ten: 3.0 ± 0.5 pieces, 2%,** behind the network trained for it, though that one is half the size. The end is so near there that the Tetrises to go matter by themselves. A network for ten of the larger size might be further ahead; there isn't one.
 - **Endless play: nothing.** It lives at least as long as our best at every rate tested from 20 to 64% ([Turbo3's test](#one-network-for-every-rate-from-15-to-64-with-more-low-rate-games-it-passes-everywhere)).
 - **So "Tetrises to go" is mostly the same dial as the Tetris rate.** A longer race is a dearer top-out. Only within about the last ten Tetrises is it a dial of its own.
-- **Limits:** one network, one training seed. Races over 100 are only on paper. The price each of the two larger networks is told was picked from two on 400 other races. No network of the app's size has been trained for every rate, so what size costs there isn't known.
+- **Limits:** one network, one training seed. Races over 100 are only on paper. The price each of the two larger networks is told was picked from two on 400 other races. [One of the app's size](#at-the-apps-size-one-network-for-every-rate-matches-the-ones-for-long-play-and-loses-the-two-short-jobs) came later.
+
+### At the app's size, one network for every rate matches the ones for long play, and loses the two short jobs
+
+**No: a network of 51,898 weights told only the price of a top-out can't do the app's three jobs without a loss.** It's at least as good as the endless network, and level with or ahead of the 10,000-piece player, but 3.3% slower in a race to ten Tetrises and wins only 44% of matches against the app's AI. 28 December, all with the app's search (the best three landings, one piece ahead), 95% ranges. **One network from one seed:** nothing here says how often the recipe does this.
+
+| Job | This network | The one it would replace | Difference |
+|---|---:|---:|---:|
+| **In the app** | | | |
+| Endless at 40%: Tetrises a life | 14.6M | 12.4M, `steady-value` | **1.18 times (1.02 to 1.36)** |
+| Race to 10: pieces | 150.5 | 146.0, `swift-value` | **4.8 ± 1.0 slower, 3.3%** |
+| Matches by the app's rule | wins 44.5 ± 2.2% | `record-value` told 100 pieces | **5.5 points under level** |
+| **Not in the app: the 10,000-piece player** | | | |
+| Endless at 60%: Tetrises a life | 544,000 | 287,000 | **1.89 times (1.68 to 2.14)** |
+| Tetrises in 10,000 pieces | 649.1 | 651.0 | -0.3 ± 1.5% |
+| Race to 30: pieces | 439.2 | 439.0 | +1.2 ± 3.5 |
+| Race to 100: pieces | 1,471.7 | 1,479.4 | -5.9 ± 8.6 |
+
+- **Why the short jobs:** the end of a race to ten, and a match of about 60 pieces, are close enough that what's left to play matters by itself, and this network is never told that. [The large one](#one-network-told-only-the-price-of-a-top-out-covers-races-and-endless-play) lost 2% to ten as well. I haven't tested the reason.
+- **Matches:** told 30 Tetrises a top-out, the least it was trained for, it won 44.0 ± 2.2%. Told 30 but charged 6.9, what 100 pieces are worth, 44.5%. After 100 pieces it's 0.13 to 0.14 ± 0.06 of a Tetris behind.
+- **It tops out more often than the 10,000-piece player** where they're level: 4.0% of the 10,000-piece games against 1.75%, 1.6% of races to 100 against 0.75%. The scores have that in them.
+- **At 60% its rate was 59.9 against 60.2%,** which favours its life a little. At 40% it was 40.37 against 40.40%.
+- **The rates between hold up.** With search the rate falls smoothly as the price rises, from 70% at 30 Tetrises to 34% at 5 million and 17% at 20 million. Without search it lives 3.1M Tetrises at 20%, 2.0M at 30%, about 1.1M at 40% and 0.45M at 50%, two or four seeds each. **It falls apart only at its last price:** told 100 million it made no Tetrises at all.
+- **Not done, as there's no case for the app:** its third output (the Tetrises to come in 100 pieces, which `steady-value` has and this network would have to be taught), its size in 16 bits and the app's grade limits. It has the same shape as the app's networks, so its file should be about their size.
+- **Cost:** about 35 core-hours, 5 of them lost to replays that never got back to a safe board.
+
+[The plan and its marks](PLAN.md#one-network-for-every-rate-at-the-apps-size-written-28-december-1349-utc-before-any-of-its-training) · [everything measured](results/races/every-small) · the network: [`tetris-s16-24-16-64-every-rate.bin`](models/tetris-s16-24-16-64-every-rate.bin), told a price from 30 to 100 million Tetrises.
 
 ## The 10,000-piece player loses to the app's AI in its matches
 
@@ -9630,6 +9656,42 @@ All are % of the player's tens, ± one standard error. The table leaves out four
 
 Counts: [every landing judged](results/tens/lost/landings.csv.gz) · [as fixed](results/tens/lost/stretches.csv) · [without the right-hand column](results/tens/lost/stretches-no-right.csv) · [second model](results/tens/lost/lopsided.csv) · [the blind spot](results/tens/lost/right-column.csv). Programs: [`tenlost.c`](src/tenlost.c), [`tenlost.py`](tools/tenlost.py), [`tenlost2.py`](tools/tenlost2.py), [`tenlostsim.py`](tools/tenlostsim.py), [`tenrightplay.c`](tools/tenrightplay.c). Cost: 3 hours on four cores, about 12.5 core-hours in all.
 
+#### What our networks can't see: the balance of a chessboard's colours, but it explains too little for our mark
+
+29 December, Turbo3, by [marks fixed beforehand](PLAN.md#what-our-networks-cant-see-fixed-28-december-2355-utc-before-any-count-was-set-against-a-playout). **Closed: the counts add 4.7 points to what a second look learns, and the mark was 6.25.** Almost all of it is one thing, and that part is real: how the blocks fall on a chessboard's two colours.
+
+Turbo4's playouts say how much better one landing is than another. A small model was taught to correct the network's values towards them, from counts on the boards two pieces on. *Learned* is the share of the network's error in those gaps that goes away. 311,395 positions to learn from, 24,187 to choose by, and 48,313 from other games to test, read once. The errors are one standard error.
+
+| what the model is told | learned, on `ten-candidate-1` (seeds 1, 2) | more than *plain* |
+|---|---:|---:|
+| *plain:* heights, buried cells, steps, pieces to come, the network's own value | 10.7, 11.1% | |
+| and empty areas, their sizes over fours | 11.5, 12.2 | 0.8 ± 0.8, 1.1 ± 0.7 |
+| and empty cells in each four rows | 10.4, 11.8 | −0.4 ± 0.6, 0.7 ± 0.5 |
+| **and the balance of colours** | **15.4, 15.1** | **4.6 ± 0.7, 4.0 ± 0.7** |
+| and the proof's orders | 11.6, 13.3 | 0.9 ± 0.7, 2.2 ± 1.2 |
+| and what a bar would do next | 11.9, 10.6 | 1.1 ± 0.6, −0.5 ± 0.6 |
+| the counts without *plain* | 11.8, 11.3 | 1.1 ± 1.4, 0.2 ± 1.0 |
+| everything | 16.2, 15.0 | 5.4 ± 1.1, 3.9 ± 0.9 |
+
+| more than *plain*, on other networks (one seed) | colours | everything |
+|---|---:|---:|
+| Turbo4's network 1, without the column's lessons | 4.1 ± 0.7 | 4.0 ± 1.0 |
+| Turbo4's network 2, without the column's lessons | 4.0 ± 0.7 | 3.9 ± 1.2 |
+| `ten-careless-1`, of the app's pair | 3.5 ± 0.5 | 3.5 ± 0.7 |
+
+- **The marks:** everything learns 15.6%, over the 12.5 asked for, but 4.7 more than *plain*, under 6.25. On Turbo4's networks it adds 3.9, under 6.25. Neither holds.
+- **Why colours matter.** Colour the board like a chessboard. Every piece but the T covers two cells of each colour. A T covers three and one. A perfect ten leaves nothing over, so in the end the colours must balance, and Tetrises don't change the pattern. If they're out by two cells, an odd number of T's must still come. Out by four, at least two T's, and an even number.
+- **What the network gets wrong:** in a table of the balance alone, boards out by four cells should be worth about 6 to 10% less than it says, and those out by two 2 to 11% more. Such a table learns 2.5 ± 0.3% on the lots to choose by. Only 1% of the value is on boards out by four, as good play avoids them already. Stripes across and up add the rest: they say something about how many J's, L's, I's and T's must stand or lie.
+- **It isn't in the lessons either.** Four networks miss it by nearly the same amount, two of them after 671,066 positions of lessons. So more lessons of that kind don't seem to teach it.
+- **A second look is worth a lot by itself:** *plain* learns 11% on `ten-candidate-1` from what the network sees already, about as much as Turbo4's lessons did, and 6% on top of them. That's not something it can't see, but it's still there to be had.
+- **Holes and areas add nothing we can tell** here. The proof's lost boards are rare in good play.
+- **What it's worth, on paper:** by the scale of Turbo4's lessons (12.5% learned, about 1% more tens), the colours are worth about a third of a percent more tens. No game was played.
+- **Check:** with the counts taken from another landing, everything learns 7.7%, 3.1 less than *plain*. So counts that say nothing cost something here, and "everything" is held back by those that don't help.
+- **One at a time** (one seed, half the training): the chessboard adds 1.8 ± 0.3, stripes up 1.3 ± 0.3, whether an odd number of T's is needed 1.0 ± 0.6, stripes across 0.7 ± 0.4. Of 44 tried, the best of the others adds 0.9 ± 0.3.
+- **Time:** 3.0 core-hours, 0.8 of it counting.
+
+Data: [`results/tens/unseen/`](results/tens/unseen/). Code: [`src/tenscreen.c`](src/tenscreen.c), [`src/tenown.c`](src/tenown.c), [`src/tenscreenfit.c`](src/tenscreenfit.c), [`tools/tencolours.py`](tools/tencolours.py).
+
 #### A proof that a board can't make ten: never wrong in 7 million boards that could, and it closes seven in ten holes with four Tetrises to make
 
 28 December, Turbo3, by [marks fixed beforehand](PLAN.md#proving-that-a-board-cant-make-ten-fixed-28-december-2301-utc-after-trials-to-build-it-and-before-any-count-below). `provenLost(rows, n)` in [`src/tenproof.h`](src/tenproof.h): 1 if the board can't make ten whatever the pieces, for any number of Tetrises to make. 0 says nothing.
@@ -9896,6 +9958,56 @@ That's 1.1 errors, so by the rule fixed beforehand the retaught one is preferred
 
 Counts: [`retaught-or-candidate.csv`](results/tens/app-new/pairs/retaught-or-candidate.csv).
 
+#### Six pairs side by side: none can take today's place in the app yet, as every new one calls more hopeless boards likely
+
+**Keep today's pair for now.** Each of the five new pairs is better than today's at something, but all of them call 1.5 to 2.3 times as many hopeless boards likely. Turbo2, 29 December, asked by the coordinator.
+
+Each new pair changes one of the app's two networks. The first four put a newer network in `ten-ending-4`'s place, the last one puts [the careless lessons network, seed 912](#the-careless-network-with-its-lessons-hardly-ever-closes-the-last-column-but-is-fooled-the-most) in `ten-careless-1`'s.
+
+| | today's | retaught `ten-ending-4` | `ten-candidate-1` | `ten-columns-1` | `ten-columns-2` | careless, seed 912 |
+|---|---:|---:|---:|---:|---:|---:|
+| Tens with no search, 40,000 deals | 0.783% | 0.802% | 0.824% | not played | not played | 0.799% |
+| more than today's | | +0.018 ± .008 | +0.041 ± .008 | | | +0.016 ± .008 |
+| Is the shown chance true? | yes | yes, truer | yes, truer | yes, truer | yes, truer | yes, truer |
+| **Hopeless boards called likely,** of 5.8 million | **252** | **404** | **386** | **367** | **370** | **566** |
+| Landings overrated that close the last open outer column, of 120,799 places | 62 | 99 | 107 | 12 | 13 | 2 |
+| Wrong warnings and grades, of all landings | 6.6% | level | level | level | level | level |
+| the same on boards with an overhang | 6.4% | better | better | better | better | level |
+| the same on wrecked boards | 7.0% | worse | worse | worse | worse | level |
+| Luck to be set again | | yes | yes | yes | yes | yes |
+
+- ± is one standard error. "Better" and "worse" are by over two errors by each of the two judges, "level" is anything less.
+- **The hopeless boards decide it.** They're boards shown at 1% or more that make a tenth of that or less when they're played out. The count for today's pair is 251 to 254, depending on who plays the boards out.
+- **On fresh deals the retaught network and `ten-candidate-1` [make as many tens as each other](#in-the-apps-pair-the-retaught-network-and-ten-candidate-1-make-as-many-tens-as-each-other),** so 0.824% is partly luck.
+- **Every new first network does worse on wrecked boards, the new careless one doesn't.** `ten-ending-4` seems to know something about wrecks that the newer ones have lost.
+- **Sudden drops in careless play aren't in the table.** That test let each pair lead its own games, and [on the same moves the pairs drop about equally often](#asked-about-the-same-careless-moves-the-pairs-drop-about-equally-often).
+- **What a new pair costs:** under the approved rule luck's strengths have to be found again, about 8 core-hours, tests included. With the small budget table instead, that table has to be fitted again.
+- **What's next:** Turbo4 is teaching both halves from played-out hopeless boards. A pair from that takes the same tests. If it gets down to today's count, it should win on every other row.
+
+[Hopeless boards](results/tens/app-new/pairs/fooled-careless-912.csv), [wrong warnings and grades](results/tens/app-new/pairs/wrong-calls-all.csv), [no search](results/tens/app-new/pairs/no-search-four-pairs.csv).
+
+#### The careless network with its lessons hardly ever closes the last column, but is fooled the most
+
+**It doesn't go in the app: beside `ten-ending-4` it calls 566 hopeless boards likely, where today's pair calls 251.** Turbo2, 29 December, read once at 01:43 UTC. It's seed 912, which had [made more tens where the pairs differ](#the-careless-networks-lessons-make-17-more-tens-where-the-pairs-differ-so-one-of-the-two-goes-on). [Marks](PLAN.md#the-searchs-lessons-for-the-careless-network-fixed-28-december-1028-utc-before-any-of-its-training) from before its training.
+
+| | today's pair | with seed 912 | difference |
+|---|---:|---:|---:|
+| Tens with no search, luck out | 0.7835% | 0.7991% | +0.0155 ± .0076 |
+| **Hopeless boards called likely** | 251 | **566** | **+315 ± 26** |
+| strong | 35 | 100 | +65 ± 13 |
+| untidy | 61 | 139 | +78 ± 12 |
+| lucky | 109 | 232 | +123 ± 17 |
+| wrecked | 46 | 95 | +49 ± 10 |
+| Drops on the same careless moves, in today's pair's hunts | 0.442% | 0.438% | -0.004 ± .014 |
+| Overrated landings that close the last open outer column | 62 | 2 | |
+
+- **Mark 2 is passed,** the tens with no search. **Mark 3 is missed,** the hopeless boards, by 12 errors.
+- **It cures the closed column without a lesson about it.** Of 63,000 strong places it overrates none, where today's pair overrates 47. So that fault can be mended in either half of the pair.
+- **What it shows is true on average,** within 2.5% in every range on all four kinds of board, and truer than today's by 4 errors or more on each. A pair can be true on average and still be fooled by a few hundred boards in 5.8 million.
+- **Why it's fooled more,** as I read it: `ten-careless-1` is the half that holds the other back. Learning from what search finds makes it more like `ten-ending-4`, so the two are now wrong on the same boards. I haven't tested that.
+
+[Hopeless boards](results/tens/app-new/pairs/fooled-careless-912.csv), [closed columns](results/tens/app-new/pairs/closed-column-careless-912.csv), [shown and true](results/tens/app-new/pairs/careless-912-shown/).
+
 #### The two networks with mended columns still call too many hopeless boards likely in the app's pair
 
 Turbo4, 28 December, read once at 23:43 UTC. `ten-columns-1` and `-2`, each beside `ten-careless-1`, [pass the closed-column count](#turbo4s-two-networks-taught-on-closed-outer-columns-no-longer-overrate-them-in-the-apps-pair), but not the [fooled test](PLAN.md#mending-the-apps-pair-with-played-out-lessons-step-1-fixed-28-december-2259-utc-before-any-count-of-a-new-pair). **So neither goes into the app as it is.** I expected this, as nothing in their lessons was about such boards.
@@ -9930,7 +10042,7 @@ Turbo2, 28 December, read once at 23:44 UTC by [marks fixed beforehand](PLAN.md#
 - **It's a small gain and only just shown.** Seed 911 alone shows nothing on these boards.
 - **Seed 912 goes on,** as the one with more tens there. It was picked for its result, so its own +0.0123 is probably too high.
 - **Mark 4 is passed too:** the error with 9 to come and one Tetris to make is 0.0437, where `ten-careless-1`'s is 0.0441. The same measure gives `ten-ending-4` 0.029 and `ten-candidate-1` 0.094, as Turbo4 found.
-- **Still to come for 912:** tens with no search from the empty board, and whether it's fooled more.
+- **Since then** 912 [has been fooled more often than today's pair](#the-careless-network-with-its-lessons-hardly-ever-closes-the-last-column-but-is-fooled-the-most), so it isn't going in the app.
 
 [911](results/tens/app-new/pairs/careless-lessons-911.csv) and [912](results/tens/app-new/pairs/careless-lessons-912.csv), and from the empty board [911](results/tens/app-new/pairs/careless-lessons-911-strong.csv) and [912](results/tens/app-new/pairs/careless-lessons-912-strong.csv).
 

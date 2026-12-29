@@ -9958,6 +9958,56 @@ That's 1.1 errors, so by the rule fixed beforehand the retaught one is preferred
 
 Counts: [`retaught-or-candidate.csv`](results/tens/app-new/pairs/retaught-or-candidate.csv).
 
+#### Six pairs side by side: none can take today's place in the app yet, as every new one calls more hopeless boards likely
+
+**Keep today's pair for now.** Each of the five new pairs is better than today's at something, but all of them call 1.5 to 2.3 times as many hopeless boards likely. Turbo2, 29 December, asked by the coordinator.
+
+Each new pair changes one of the app's two networks. The first four put a newer network in `ten-ending-4`'s place, the last one puts [the careless lessons network, seed 912](#the-careless-network-with-its-lessons-hardly-ever-closes-the-last-column-but-is-fooled-the-most) in `ten-careless-1`'s.
+
+| | today's | retaught `ten-ending-4` | `ten-candidate-1` | `ten-columns-1` | `ten-columns-2` | careless, seed 912 |
+|---|---:|---:|---:|---:|---:|---:|
+| Tens with no search, 40,000 deals | 0.783% | 0.802% | 0.824% | not played | not played | 0.799% |
+| more than today's | | +0.018 ± .008 | +0.041 ± .008 | | | +0.016 ± .008 |
+| Is the shown chance true? | yes | yes, truer | yes, truer | yes, truer | yes, truer | yes, truer |
+| **Hopeless boards called likely,** of 5.8 million | **252** | **404** | **386** | **367** | **370** | **566** |
+| Landings overrated that close the last open outer column, of 120,799 places | 62 | 99 | 107 | 12 | 13 | 2 |
+| Wrong warnings and grades, of all landings | 6.6% | level | level | level | level | level |
+| the same on boards with an overhang | 6.4% | better | better | better | better | level |
+| the same on wrecked boards | 7.0% | worse | worse | worse | worse | level |
+| Luck to be set again | | yes | yes | yes | yes | yes |
+
+- ± is one standard error. "Better" and "worse" are by over two errors by each of the two judges, "level" is anything less.
+- **The hopeless boards decide it.** They're boards shown at 1% or more that make a tenth of that or less when they're played out. The count for today's pair is 251 to 254, depending on who plays the boards out.
+- **On fresh deals the retaught network and `ten-candidate-1` [make as many tens as each other](#in-the-apps-pair-the-retaught-network-and-ten-candidate-1-make-as-many-tens-as-each-other),** so 0.824% is partly luck.
+- **Every new first network does worse on wrecked boards, the new careless one doesn't.** `ten-ending-4` seems to know something about wrecks that the newer ones have lost.
+- **Sudden drops in careless play aren't in the table.** That test let each pair lead its own games, and [on the same moves the pairs drop about equally often](#asked-about-the-same-careless-moves-the-pairs-drop-about-equally-often).
+- **What a new pair costs:** under the approved rule luck's strengths have to be found again, about 8 core-hours, tests included. With the small budget table instead, that table has to be fitted again.
+- **What's next:** Turbo4 is teaching both halves from played-out hopeless boards. A pair from that takes the same tests. If it gets down to today's count, it should win on every other row.
+
+[Hopeless boards](results/tens/app-new/pairs/fooled-careless-912.csv), [wrong warnings and grades](results/tens/app-new/pairs/wrong-calls-all.csv), [no search](results/tens/app-new/pairs/no-search-four-pairs.csv).
+
+#### The careless network with its lessons hardly ever closes the last column, but is fooled the most
+
+**It doesn't go in the app: beside `ten-ending-4` it calls 566 hopeless boards likely, where today's pair calls 251.** Turbo2, 29 December, read once at 01:43 UTC. It's seed 912, which had [made more tens where the pairs differ](#the-careless-networks-lessons-make-17-more-tens-where-the-pairs-differ-so-one-of-the-two-goes-on). [Marks](PLAN.md#the-searchs-lessons-for-the-careless-network-fixed-28-december-1028-utc-before-any-of-its-training) from before its training.
+
+| | today's pair | with seed 912 | difference |
+|---|---:|---:|---:|
+| Tens with no search, luck out | 0.7835% | 0.7991% | +0.0155 ± .0076 |
+| **Hopeless boards called likely** | 251 | **566** | **+315 ± 26** |
+| strong | 35 | 100 | +65 ± 13 |
+| untidy | 61 | 139 | +78 ± 12 |
+| lucky | 109 | 232 | +123 ± 17 |
+| wrecked | 46 | 95 | +49 ± 10 |
+| Drops on the same careless moves, in today's pair's hunts | 0.442% | 0.438% | -0.004 ± .014 |
+| Overrated landings that close the last open outer column | 62 | 2 | |
+
+- **Mark 2 is passed,** the tens with no search. **Mark 3 is missed,** the hopeless boards, by 12 errors.
+- **It cures the closed column without a lesson about it.** Of 63,000 strong places it overrates none, where today's pair overrates 47. So that fault can be mended in either half of the pair.
+- **What it shows is true on average,** within 2.5% in every range on all four kinds of board, and truer than today's by 4 errors or more on each. A pair can be true on average and still be fooled by a few hundred boards in 5.8 million.
+- **Why it's fooled more,** as I read it: `ten-careless-1` is the half that holds the other back. Learning from what search finds makes it more like `ten-ending-4`, so the two are now wrong on the same boards. I haven't tested that.
+
+[Hopeless boards](results/tens/app-new/pairs/fooled-careless-912.csv), [closed columns](results/tens/app-new/pairs/closed-column-careless-912.csv), [shown and true](results/tens/app-new/pairs/careless-912-shown/).
+
 #### The two networks with mended columns still call too many hopeless boards likely in the app's pair
 
 Turbo4, 28 December, read once at 23:43 UTC. `ten-columns-1` and `-2`, each beside `ten-careless-1`, [pass the closed-column count](#turbo4s-two-networks-taught-on-closed-outer-columns-no-longer-overrate-them-in-the-apps-pair), but not the [fooled test](PLAN.md#mending-the-apps-pair-with-played-out-lessons-step-1-fixed-28-december-2259-utc-before-any-count-of-a-new-pair). **So neither goes into the app as it is.** I expected this, as nothing in their lessons was about such boards.
@@ -9992,7 +10042,7 @@ Turbo2, 28 December, read once at 23:44 UTC by [marks fixed beforehand](PLAN.md#
 - **It's a small gain and only just shown.** Seed 911 alone shows nothing on these boards.
 - **Seed 912 goes on,** as the one with more tens there. It was picked for its result, so its own +0.0123 is probably too high.
 - **Mark 4 is passed too:** the error with 9 to come and one Tetris to make is 0.0437, where `ten-careless-1`'s is 0.0441. The same measure gives `ten-ending-4` 0.029 and `ten-candidate-1` 0.094, as Turbo4 found.
-- **Still to come for 912:** tens with no search from the empty board, and whether it's fooled more.
+- **Since then** 912 [has been fooled more often than today's pair](#the-careless-network-with-its-lessons-hardly-ever-closes-the-last-column-but-is-fooled-the-most), so it isn't going in the app.
 
 [911](results/tens/app-new/pairs/careless-lessons-911.csv) and [912](results/tens/app-new/pairs/careless-lessons-912.csv), and from the empty board [911](results/tens/app-new/pairs/careless-lessons-911-strong.csv) and [912](results/tens/app-new/pairs/careless-lessons-912-strong.csv).
 

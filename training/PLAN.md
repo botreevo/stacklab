@@ -9435,6 +9435,7 @@ Turbo4, asked by the coordinator. [Played-out lessons on filled outer columns](R
   | held at 4 | +0.212 ± 0.038 | +0.118 ± 0.040 | +0.200 ± 0.038 |
 
   With over 20 to come all of them are level with each other and truer than today's. The hold costs part of the lesson on doubted and lost boards: on the kept-out ones the first half learned 78% of what the plays would correct, where it was 89%. At 4 it's 66%. The other three taught pairs of the first try lost the last 20 in the same way, by 0.78 to 1.09, so it wasn't one network's fault.
+- **Read 29 December, 05:37 UTC, once: [all six marks passed](RESULTS.md#with-late-boards-held-in-place-the-mended-pair-passes-every-mark-truer-chances-and-about-9-more-perfect-tens-without-search).** Before it was read, the coordinator passed on that Andrew gives little for boards from weakened play. So strong and lucky games are given by themselves as what decides, and no more test games by weakened players are planned.
 
 ## Can `ten-candidate-1` learn better values from played-out results? On paper first (fixed 28 December, 18:34 UTC, before any of these sums)
 

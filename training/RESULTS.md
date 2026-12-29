@@ -10301,9 +10301,42 @@ Each new pair changes one of the app's two networks. The first four put a newer 
 
 [Hopeless boards](results/tens/app-new/pairs/fooled-careless-912.csv), [closed columns](results/tens/app-new/pairs/closed-column-careless-912.csv), [shown and true](results/tens/app-new/pairs/careless-912-shown/).
 
+#### With late boards held in place, the mended pair passes every mark: truer chances and about 9% more perfect tens without search
+
+Turbo4, 29 December, read once at 05:37 UTC by [marks fixed beforehand](PLAN.md#a-second-try-on-the-last-20-pieces-only-fixed-29-december-0314-utc-before-its-fit-the-coordinator-allowed-it-up-to-the-14-core-hours-left). The same lessons as [the first try](#played-out-lessons-mend-the-apps-pair-on-hopeless-boards-and-closed-columns-but-it-forgets-the-last-20-pieces), and 48,000 ordinary late boards held where the networks had them. **It passes all six marks, on fresh games for all but the wrong calls. It isn't in the app: that's Andrew's to decide, and the hunt's luck has to be checked with it first.** It's the same size as today's pair.
+
+**Strong play decides,** as Andrew trusts little that's measured with weakened players:
+
+| Mark | Today's pair | Mended pair | |
+|---|---:|---:|---|
+| Perfect tens with no search, 40,000 deals | 0.777% | 0.854% (+0.076 ± 0.034; luck out +0.068 ± 0.016) | passed |
+| Hopeless boards called likely, strong games | 48 | 28 (−20 ± 16) | passed |
+| the same, lucky games | 116 | 68 (−48 ± 25) | passed |
+| Closing the last open outer column, overrated where the best is shown at 0.1% or more, strong games | 67 | 0 | passed |
+| What's shown is truer, strong games | | +0.067 ± 0.012 | passed |
+| the same, lucky games | | +0.025 ± 0.035 | passed, level |
+| The last 20 pieces by themselves, strong | | −0.027 ± 0.033 | passed, level |
+| the same, lucky | | −0.075 ± 0.078 | passed, narrowly |
+| Wrong calls between landings, 986 strong boards | 6.18% | 6.16% (−0.02 ± 0.27) | level |
+
+± is 95%.
+
+**Every kind of board together, as the marks were fixed:** hopeless ones 262 to 165 (−97 ± 38), closing landings 83 to 1, wrong calls 6.62% to 6.28% (−0.34 ± 0.14 by one judge, −0.35 ± 0.14 by the other). Shown chances are truer on untidy boards (+0.125 ± 0.055) and level on wrecked ones (+0.016 ± 0.076). The last 20 pieces are level on both.
+
+- **The differences between landings are better, but not shown on strong boards by themselves.** Nearly all of it comes from boards with an overhang, −0.84 ± 0.28, and untidy ones, −0.50 ± 0.29. The 4,000 judged boards are the first try's too, so this is a second reading.
+- **The last 20 are the weak spot.** Strong and lucky games together are behind there by −0.034 ± 0.031, though each is within its mark. With more to come it's truer, by +0.080 ± 0.013 and +0.065 ± 0.036, and that outweighs it.
+- **The hold had a price.** The first try left 18 hopeless boards of 251, this one 165 of 262.
+- **Landings drawn at random,** 1,600 with no other network's word: 44 made a tenth or less of what's shown, for either pair. So the hopeless boards shown at 0.1 to 1% are as many as before. Both pairs show about 6 to 7% more than was made. At 0.1 to 1% the mended pair is a little nearer to what was made.
+- **The cap on wild claims stays as it is.** On 517,000 strong and lucky boards neither network came over 0.79 of it.
+- **About 27 of the 30 core-hours** went on both tries.
+
+**The pair:** [`ten-mended-ending-mirrored.bin`](models/shared/teachers/ten-mended-ending-mirrored.bin), taught from `ten-columns-1`, and [`ten-mended-careless-mirrored.bin`](models/shared/teachers/ten-mended-careless-mirrored.bin), taught from Turbo2's careless network of seed 912. Both have the well on the right, the clock of 340, and claims already divided by 1.65. As a dealer, that's `r:FIRST+r:SECOND` with `CLAIMCAP=1` for [`tools/luckswap.sh`](tools/luckswap.sh), and no `x:`. Its curves are in [`curves.json`](results/tens/app-new/pairs/mended/second/curves.json).
+
+[Hopeless](results/tens/app-new/pairs/mended/second/fooled.csv), [closing](results/tens/app-new/pairs/mended/second/closed.csv), [wrong calls](results/tens/app-new/pairs/mended/second/wrong-calls.csv), [tens](results/tens/app-new/pairs/mended/second/bare.csv), [shown and true](results/tens/app-new/pairs/mended/second/truer.csv), [random landings](results/tens/app-new/pairs/mended/second/draw.csv).
+
 #### Played-out lessons mend the app's pair on hopeless boards and closed columns, but it forgets the last 20 pieces
 
-Turbo4, 29 December, read once at 03:04 UTC by [marks fixed beforehand](PLAN.md#step-2-lessons-for-both-halves-of-the-pair-fixed-28-december-2344-utc-after-a-trial-on-fitting-games-and-before-any-lesson-that-counts). Both halves of the pair, `ten-columns-1` and Turbo2's careless network of seed 912, learned from boards played on to the end. **It passes four marks of five and fails the third, so it doesn't go into the app.** A second try is under way.
+Turbo4, 29 December, read once at 03:04 UTC by [marks fixed beforehand](PLAN.md#step-2-lessons-for-both-halves-of-the-pair-fixed-28-december-2344-utc-after-a-trial-on-fitting-games-and-before-any-lesson-that-counts). Both halves of the pair, `ten-columns-1` and Turbo2's careless network of seed 912, learned from boards played on to the end. **It passes four marks of five and fails the third, so it doesn't go into the app.** [The second try](#with-late-boards-held-in-place-the-mended-pair-passes-every-mark-truer-chances-and-about-9-more-perfect-tens-without-search) mends that.
 
 | Mark | Today's pair | Taught pair | |
 |---|---:|---:|---|

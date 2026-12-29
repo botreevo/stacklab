@@ -9,3 +9,7 @@ twice through less once through,0.0052,0.0077,0.0152,0.68
 "twice through, seed 2, less ten-candidate-1",0.0267,0.0110,0.0216,2.43
 "twice through, seed 2 less seed 1",-0.0036,0.0068,0.0133,-0.53
 "twice through, both seeds, less ten-candidate-1",0.0284,0.0105,0.0206,2.71
+"four times through, seed 1, less ten-candidate-1",0.0350,0.0119,0.0233,2.94
+"four times through, seed 2, less ten-candidate-1",0.0100,0.0117,0.0229,0.85
+"four times through, both seeds, less ten-candidate-1",0.0226,0.0109,0.0213,2.08
+"four times through less twice, both seeds",-0.0062,0.0080,0.0157,-0.78

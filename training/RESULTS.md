@@ -10185,7 +10185,7 @@ Turbo4, 29 December, read once at 03:04 UTC by [marks fixed beforehand](PLAN.md#
 | on lucky ones | | −0.160 ± 0.043 | **failed** |
 | on wrecked ones | | −0.059 ± 0.047 | **failed** |
 
-± is 95%. The last four rows are the score of [the app's curves](PLAN.md#the-chance-the-app-shows-fitted-again-to-the-best-player), where more is truer.
+± is 95%. The last four rows are the score of [the app's curves](PLAN.md#the-chance-the-app-shows-fitted-again-to-the-best-player-fixed-26-december-2220-utc-before-any-test-game-was-read), where more is truer.
 
 - **It's only the last 20 pieces.** With more to come the taught pair is truer on all four kinds, by 0.07 to 0.13. With 9 to 20 it's 0.71 to 0.88 worse. No lesson showed it an ordinary board that late, so it forgot them. The untaught networks were truer than today's there.
 - **Wrong calls fall most on boards with an overhang,** 5.62% against 6.52% (−0.90 ± 0.28). On wrecked boards they're level, +0.05 ± 0.29.

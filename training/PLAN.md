@@ -9757,7 +9757,7 @@ The hours for 1 and 2 are guesses, not timed.
 - **What I expect:** gate 1 passes, gate 2 is level, and the games show 0 to 1%. About 1 in 4 that it's worth keeping.
 - **If another stretch turns out to hold more,** this doesn't carry over: from 50 to come the steps are too many. There I'd have no better idea than playouts.
 
-##### Gate 1, on 8 to 11 to come (fixed 29 December, 22:40 UTC, after 24 boards to time it and before any lesson that counts or any fit)
+##### Gate 1, on 8 to 11 to come (fixed 29 December, 22:37 UTC, after 24 boards to time it and before any lesson that counts or any fit)
 
 The coordinator gave the go. Turbo3.
 

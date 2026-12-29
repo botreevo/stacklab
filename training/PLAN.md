@@ -10043,6 +10043,13 @@ Turbo3, asked by the coordinator. [The small table](results/luck/budget/small/RE
   4. Hunts that reach the end use 90% or more of the budget from +1 to +10, all of them together.
   5. With the level in steps of 0.01 no piece's odds move by more than 0.05 in a step, on one in 100 of its boards with hope left.
 - **If one is missed** the table is refitted, once the pair has passed its own test and the coordinator says so. **Time:** one to two core-hours.
+- **Read 05:44 UTC, once, after the pair had passed its own test:** marks 1 to 4 hold, with as many tens as today's pair at every level. **5 is missed:** on 6 of 8,727 boards with hope left a piece's odds move by more than 0.05 in a step, 0.48 at the most, and with today's pair on none of 8,671. All six are as good as lost, their best chance of a ten 1 to 4 in a million, just over the line where I call a board hopeless. On at least three the solver itself stays stuck, however many rounds it's given, so a new table may not mend it.
+
+**The refit, fixed at the same time, before any of its hunts.** Only above level 0, the strongest player only, everything else as [the first time](#the-best-solve-in-a-small-table-fixed-28-december-0033-utc-before-any-of-the-new-hunts), with [`tools/smallbudget.c`](tools/smallbudget.c) unchanged.
+
+- **Practice from 3,180,000:** 1,000 hunts at each of +1, +2, +3, +5, +7, +10, +15 and +20 by today's table, and a first table from them. The same deals at +2 to +20 by that table, and a second from both. Then 2,000 new ones at +10, +15 and +20 from 3,182,000 by the second, and the last table from all three.
+- **The check, read once:** 2,000 new hunts at each of +1, +2, +5, +7, +10, +15 and +20 from 1,345,000, by the new table and by today's, both through the new pair. The five marks above, with today's table in the place of today's pair.
+- **If the new table misses no mark** it takes the old one's place. **If it misses only 5, and on no fewer boards than today's table,** today's stays, as the table isn't the cause, and I say what would mend the solver.
 
 ## Strengths of the approved luck rule for the hunter's new pair (fixed 29 December, 05:39 UTC, with the hunts started and none read)
 

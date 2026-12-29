@@ -9729,6 +9729,23 @@ The readings at 1,000 and 3,000 were added after the hour's was in, to see how f
 
 About 4 core-hours. [The figures](results/tens/teach/both-lessons.csv).
 
+#### The error left after the search doesn't tell which perfect-ten network plays better, so it can't be used to choose one
+
+29 December, Turbo4. **On 17 networks whose games are known, the error left after the search and the perfect tens have a correlation of +0.18 (95%: -0.58 to +0.66). The mark was -0.6 or stronger. So it doesn't decide whether a larger network would learn more, and the test it was meant for isn't run.** [The plan and marks](PLAN.md#is-the-network-too-small-to-hold-more-of-the-lessons-fixed-29-december-1641-utc-before-any-reading-in-it).
+
+| | Perfect tens | Error of the bare network | Error after the search |
+|---|---:|---:|---:|
+| Networks taught by the search's lessons (8, `ten-candidate-1` left out) | 1.296 to 1.314% | 14.3 to 16.6 | 4.1 to 4.5 |
+| The others (9) | 1.261 to 1.284% | 16.7 to 21.1 | 4.0 to 4.4 |
+
+- **It misses the one difference the games are sure of:** the search's lessons make about 2 to 3% more tens, and the error after the search has those networks level or a little worse, 4.30 against 4.23.
+- **So what I wrote below about it is taken back.** It agreed with the games on twice against four times through, but that was one agreement.
+- **It isn't unfair to size:** the two larger lessons networks are 0.20 ahead of the ordinary ones, 1.6 errors.
+- **The bare network's error does rank them, -0.86,** but this wasn't the planned reading, and most of it is the gap between the two kinds: within each it's -0.45 (taught) and -0.02 (the others). It has the taught networks a little ahead of `ten-candidate-1`, and twice and four times through level, as the games do. To be trusted it would have to pass on networks it hasn't seen.
+- **Why it may fail:** the boards and playouts are `ten-candidate-1`'s without search, and the judged landings are close ones on boards from good play. What the lessons improve may lie elsewhere, for instance in which landings get searched at all.
+
+Under 1 core-hour. [Every network](results/tens/teach/left-ranks.csv). Code: [`tools/tenrank.py`](tools/tenrank.py).
+
 #### Longer lessons don't pay for a deep search either: 12 pieces find all it has wrong, but at equal time they're worth half of 6
 
 29 December, Turbo4. **After its full search `ten-candidate-1` still keeps about a quarter of its values' error. Playouts of 6 pieces see a little over half of that and playouts of 12 see about all, but 12 are so much noisier and slower that at equal time they teach half as much. So no longer lessons are made.** [The plan and marks](PLAN.md#what-lessons-would-teach-what-a-deep-search-doesnt-already-see-29-december-closed). 844 boards whose close landings were played on 1,600 times to where the end can be counted, so no network's opinion is in the judge.
@@ -9742,7 +9759,7 @@ About 4 core-hours. [The figures](results/tens/teach/both-lessons.csv).
 | Four times through, two seeds | 15.4, 15.3 | 4.0, 3.9 | 0.51 (0.30 to 0.73), 0.53 (0.30 to 0.77) |
 
 - **26.7% is left (21.7 to 31.9%).** The mark was to stop under 25%, so step 1 passed narrowly.
-- **Today's lessons do reach through the search,** by about 12% of its error. Four times through brings no more than twice, as in the quick games, though "nearer the playouts" had it well ahead. So this looks like the better thing to read before playing games. It agrees with the games once, which isn't proof.
+- **Today's lessons do reach through the search,** by about 12% of its error. Four times through brings no more than twice, as in the quick games, though "nearer the playouts" had it well ahead. **Taken back at 16:53 UTC:** I took this for a better thing to read before playing games, but [it doesn't rank other networks as their games did](#the-error-left-after-the-search-doesnt-tell-which-perfect-ten-network-plays-better-so-it-cant-be-used-to-choose-one).
 
 **Which length finds it.** *Worth* is the squared correlation of what a lesson says is wrong with the search and what the 1,600 playouts say, for the time of 8 playouts of 6 pieces:
 
@@ -9755,7 +9772,7 @@ About 4 core-hours. [The figures](results/tens/teach/both-lessons.csv).
 | To the end | 60%, too noisy to say | 8,642 | 15.0 | 0.1% (0.0 to 0.2) |
 
 - **12 was chosen on the even boards, and read on the odd ones it's worth 0.50 of 6 (0.37 to 0.73).** The mark was 2 or more. Closed.
-- **The lessons aren't what holds this back.** Those of 6 pieces could take over half off the search's error, and the networks taught with them took 12%. More positions [didn't help](#the-same-played-out-lessons-teach-twice-as-much-with-looser-pulls-and-more-steps-26-nearer-from-12), and more steps don't any more. My guess is that the network can't hold more in its size, but that isn't tested.
+- **The lessons may not be what holds this back.** By this measure those of 6 pieces could take over half off the search's error, and the networks taught with them took 12%. More positions [didn't help](#the-same-played-out-lessons-teach-twice-as-much-with-looser-pulls-and-more-steps-26-nearer-from-12), and more steps don't any more. My guess is that the network can't hold more in its size, but that isn't tested.
 - **A limit:** the playouts are played by the bare network. Part of the search's "error" may be the search rightly counting on better play later.
 
 About 2.5 core-hours with the trials. [After the search](results/tens/teach/left-after-search.csv), [by length](results/tens/teach/longer-lessons.csv), [the playouts](results/tens/teach/longer-playouts.csv.gz). Code: [`src/tenleft.c`](src/tenleft.c), [`src/tenfar.c`](src/tenfar.c), [`tools/tenleft.py`](tools/tenleft.py), [`tools/tenfar.py`](tools/tenfar.py).

@@ -9677,7 +9677,9 @@ Turbo4, asked by the coordinator. The quick setting turned out a poor guide: twi
 - **I expect** +0.005 to +0.015 points, so most likely between nothing and the middle.
 - **Cost:** 7 core-hours.
 
-### Is the network too small to hold more of the lessons? (fixed 29 December, 16:43 UTC, before any reading in it)
+### Is the network too small to hold more of the lessons? (fixed 29 December, 16:41 UTC, before any reading in it)
+
+**Step 1 read 29 December, 16:53 UTC: [it fails](RESULTS.md#the-error-left-after-the-search-doesnt-tell-which-perfect-ten-network-plays-better-so-it-cant-be-used-to-choose-one).** The correlation is +0.18, not -0.6 or stronger. So by this plan step 2 isn't run: its mark would be read with a yardstick that doesn't work.
 
 Turbo4, asked by the coordinator, target A. [The lessons could take over half off the search's error and took an eighth](RESULTS.md#longer-lessons-dont-pay-for-a-deep-search-either-12-pieces-find-all-it-has-wrong-but-at-equal-time-theyre-worth-half-of-6), and more of them doesn't help. Would a larger network take more?
 

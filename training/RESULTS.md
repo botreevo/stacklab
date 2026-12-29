@@ -173,6 +173,48 @@ The late deaths cost the student about 19 points a race and may be gambles worth
 
 [The rule and its table](results/luck/budget/endless/README.md), [every player](results/luck/budget/endless/players.csv), [every run](results/luck/budget/endless/check.csv), [`src/luckendless.c`](src/luckendless.c), [`tools/luckpurse.c`](tools/luckpurse.c).
 
+## One luck table for the endless game and the race
+
+**The endless game's table, unchanged, does as well in a race to ten Tetrises as one made for races. Every player gets the level's push and never more, and strong play gets more from it above +2 than with the rule until now.** New races, 29 December, 04:40 UTC. The app hasn't got it. A piece's worth is less the pieces still needed after its best landing, over 14.5, the pieces a Tetris takes.
+
+**Pieces to ten Tetrises, the app's player.** 1,000 races a level. The last column is the rule until now, read at the push the endless table spent. The table for races spent a little more, 99 to 100% of the level's. The best possible is 100.
+
+| Level | **Endless table** | A table made for races | Rule until now, at the endless table's push |
+|---:|---:|---:|---:|
+| -5 | **324.5 ± 10.8** | 337.0 ± 11.3 | 277.8 |
+| -2 | **177.9 ± 3.1** | 178.1 ± 2.9 | 178.2 |
+| -1 | **159.8 ± 2.2** | 159.4 ± 2.1 | 159.5 |
+| 0 | 146.9 ± 1.8 | 146.9 ± 1.8 | 146.9 |
+| +1 | **136.3 ± 1.3** | 136.7 ± 1.4 | 136.2 |
+| +2 | **128.5 ± 1.0** | 128.4 ± 1.1 | 128.4 |
+| +5 | **113.2 ± 0.5** | 113.1 ± 0.5 | 114.8 |
+| +10 | **104.2 ± 0.2** | 104.4 ± 0.2 | 107.1 |
+| +20 | **101.4 ± 0.1** | 101.4 ± 0.1 | 103.2 |
+
+**Push squared really spent, as a share of what the level means.** The app's player is also the strongest we have for ten. The careless two: 400 races above 0, 40 at -5, 16 at -10.
+
+| Level | Rule | The app's player | Any landing at all, 1 move in 20 | Often a little careless |
+|---:|---|---:|---:|---:|
+| -10 | until now | 116% | 114% | 61% |
+| | **endless table** | 100% | 99% | 100% |
+| -5 | until now | 108% | 120% | 103% |
+| | **endless table** | 97% | 100% | 100% |
+| +5 | until now | 108% | 163% | 217% |
+| | **endless table** | 92% | 97% | 99% |
+| +10 | until now | 109% | 175% | 258% |
+| | **endless table** | 88% | 95% | 99% |
+| +20 | until now | 117% | 212% | 370% |
+| | **endless table** | 95% | 98% | 100% |
+
+- **Until now it was close to right for the app's player** at every level here, unlike in the endless game. For careless players it wasn't: up to 3.7 times the push squared at +20. At the rule's own strengths half or more of the races above 0 went over their budget. With the endless table none did, at any level.
+- **What a careless player would notice:** at +5 a race takes 159 and 162 pieces instead of 148 and 143, as they had more luck than the level says. At +20 114 and 119, against 115 and 115.
+- **At -10 a race hardly ends.** With the level's push the app's player finished 5 races of 16 within 10,000 pieces, and the careless ones none. Until now it took about 1,240 pieces. At -20 nobody finished. -5 took 292 pieces with the rule until now at its own strength, and now takes 325.
+- **The table for races isn't worth having.** It spends 99 to 100% where the endless one spends 88 to 95%, and gains nothing by it. For the often careless player it's 1.2, 1.3 and 1.8 pieces better at +5, +10 and +20, each within its error of 2.0 to 3.5. At -5 the endless one is 12 ± 14 pieces kinder. It also has jumps: on a few of 1,239 boards a piece's odds moved by up to 0.94 in a step of 0.01 of a level, mostly below -14. With the endless table no step was over 0.0068 on the same boards.
+- **What's left at the end** is 5 to 12 pieces' worth on average for the app's player, -10 to +20.
+- **A race can be gone over from its boards alone** and where it topped out: 703 races at seven levels, 112,650 deals, every worth, x and amount saved the same to the last bit. Started half-way with nothing saved, the odds were off by up to 0.38 at first and by less than 0.001 after 100 pieces, so a review should start from the beginning.
+
+[The rule for the race](results/luck/budget/race/README.md), [every run](results/luck/budget/race/check.csv), [`src/luckrace.c`](src/luckrace.c).
+
 ## The race to ten Tetrises: a network of its own
 
 **It finishes from an empty board in 146.2 ± 0.2 pieces, 1.9 ± 0.2 fewer than the 340-piece network told a good number of pieces left. From careless boards it takes 120.7 ± 0.4 against 138.4.** The first to ten Tetrises wins and a top-out loses. 20,000 fresh games of each kind, 26 December, 02:57 UTC. The network is [`longer-2.bin`](models/race/longer-2.bin), and [how to run it](app/README.md#the-race-to-ten-tetrises) is with the app's files.

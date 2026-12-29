@@ -1,6 +1,6 @@
 # Luck from a budget, for the endless game
 
-A level's push is the same for everyone. Each piece adds the level's share to a saved amount, and a deal can spend no more than there is. How much it spends goes by how far apart the seven pieces are, and by what the push would be worth later.
+The race to ten [uses this same table](../race/README.md), and so do [matches and co-op](../../../../PLAN.md#the-endless-games-luck-table-in-matches-and-co-op-fixed-29-december-0303-utc-after-trials-before-any-game-of-the-check) in Turbo3's trials. A level's push is the same for everyone. Each piece adds the level's share to a saved amount, and a deal can spend no more than there is. How much it spends goes by how far apart the seven pieces are, and by what the push would be worth later.
 
 | File | What it is |
 |---|---|

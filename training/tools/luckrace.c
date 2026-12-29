@@ -1,4 +1,5 @@
-/* Makes luckrace.h's table: how many pieces a race still takes under a level's luck, by the pieces needed without luck and the push saved.
+/* NOT THE RULE TAKEN: the endless game's table does as well in a race and has no jumps (RESULTS.md, "One luck table for the endless game and the race").
+   Makes luckrace.h's table: how many pieces a race still takes under a level's luck, by the pieces needed without luck and the push saved.
    luckrace KIND DEALS OUT LEVEL=FILES...     KIND 0 nes, 1 least, 2 pick; FILES by commas, src/luckrace.c's KEEP files, races dealt at about that level. DEALS of them a level. Level 0's row is made at .3 and -.3 from fair races
    V(w, s) = w + H(w, s), H what luck adds to the race: the fixed point of   H after a deal = sum of p w - the even average of w + Later x sum of p H(w of the piece, what's left), H 0 once it's over or a single piece is needed,   at the next deal of the same race, fitted over w by straight lines between knots, for each of 41 amounts saved, by policy iteration, V never under 1 before the end. A row is divided by u's rise to 110 over 110,
    which changes no deal.   gcc -std=gnu11 -O3 -march=native -ffast-math -fopenmp -Isrc tools/luckrace.c -lm */

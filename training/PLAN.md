@@ -9753,6 +9753,8 @@ Asked by the coordinator. The best player, `ten-candidate-1` with `deep80-12-85-
 - **A weakness:** half the noise is shared with the reading above, which is known and over zero. So the two readings aren't independent.
 - **Read once,** at the end, luck taken out. **+0.5% or more with the interval over zero: route 1 goes on. Otherwise it's closed.**
 
+**Read 29 December, 20:58 UTC: [+0.98 ± 0.94%](RESULTS.md#nineteen-times-the-search-over-the-last-25-pieces-gives-about-1-more-perfect-tens-just-over-the-mark). It passes, just.** The error is nearly twice what I expected. The coordinator had said before the reading (18:39 and 18:45 UTC) that if it passed, route 2 comes before route 1, as route 1 can't pay for that much time.
+
 #### Four times the search over the other stretches (written 29 December, 20:45 UTC, before any score is read; not started, the coordinator sees the cost first)
 
 The last 25 pieces gave +0.29 ± 0.27%. Is there more to find earlier?
@@ -9775,6 +9777,15 @@ The errors come from about 700 practice games each, their results not printed.
 - **Under +0.5% at the top of the interval:** no more search there.
 - **None passes:** search is finished as a way to more perfect tens with this network, at anything near today's time.
 - **What it can't say:** what better values would give. Both players rest on the same network's.
+
+#### Does the cheap test also work between two networks? (fixed 29 December, 21:00 UTC, before any score is read)
+
+So far it has compared searches with one network. A network of its own for the last 25 pieces would be judged by it, so first two networks whose whole games we know: `ten-candidate-1` makes 1.8 ± 0.5% more tens than `ten-ending-4`.
+
+- **Games:** the 8,000 of [the first reading](#four-times-the-search-over-the-last-25-pieces-fixed-29-december-1722-utc-before-any-score-is-read), same boards and pieces, played on by `ten-ending-4` with today's search. `ten-candidate-1`'s are stored. About 1 core-hour, after the two stretches.
+- **It works if** the error is ± 0.7% or less, 95%, luck out. Then a separate network could be judged for 1 to 2 core-hours.
+- **The gain itself is for information.** The 1.8% is over the whole game, and nobody knows how much of it falls in the last 25 pieces. A figure far outside 0 to 1.8% would be a warning about the test.
+- **It favours neither for certain:** the boards are ones `ten-candidate-1` reached and drew by its own chance, which each game is divided by. That leaves the mean honest for those boards, not for ones `ten-ending-4` would reach.
 
 #### What do the network's values cost? (costed 29 December, 20:45 UTC; not started)
 

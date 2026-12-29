@@ -9784,6 +9784,22 @@ Turbo2, asked by the coordinator. Under the approved rule a level's push depends
 - **Read, 29 December, 02:19 UTC:** [no hunt went over, and the approved rule went far over with the loose player](RESULTS.md#the-hunts-luck-solver-keeps-every-hunt-within-its-levels-budget-whoever-plays-the-approved-rule-gives-a-loose-player-far-more).
 - **Time:** about two core-hours, after the careless network's tests. [`tools/luckplayers.sh`](tools/luckplayers.sh), [`tools/luckplayers.py`](tools/luckplayers.py).
 
+## Co-op to a hundred Tetrises (fixed 29 December, 09:07 UTC, before any fit or test game)
+
+Turbo2, for Andrew by way of the coordinator. Co-op stops at ten today, as its network counts no further. Andrew wants goals to at least 100. The network to use is [`tetris-rc-longer-dial-1`](models/tetris-rc-longer-dial-1.bin) told that a top-out costs 644 Tetrises, which is `long-value` as exported. No training. Everything here is played by two strong seats: the app's search, the best three landings looked at a piece further. Two such seats taking turns play as one player does. A top-out ends the game.
+
+1. **The pieces still needed, at each count from 1 to 100.** The network's last 64 sums, read from the side it would play, give one number or a few, joined by a short table by Tetrises to go. Fitted on games of seeds 30,000,000 and 31,000,000 on, with search and without, and on boards from its own games at bad luck. A top-out counts as starting again with the same number to make. **Mark:** on fresh games with search (seeds 50,000,000 on), it's right within 3 pieces, 2% or three errors with 1, 2, ... 10, 11 to 20, 21 to 50 and 51 to 100 to go. Reported beside it: without search, and even deals onward from boards that luck at -10 left.
+2. **The size,** by the app's own packing with these outputs in it, as a page fetches it. At 50 KB or more I stop and ask. **Mark:** the packed one plays the same 1,000 games to 100 within 1% in pieces and two errors in games finished.
+3. **Which network for which goal.** 2,000 games to 15, 25, 50 and 100, seeds 50,000,000 on, the same pieces for all: this network; the same told 150 Tetrises, as [a cheaper top-out was faster and nearly as safe](results/races/prices-empty.csv); today's race network, told ten above ten (1,000 at 50 and 100). And 1,000 with a change to the race network for the last ten. **The rule:** the fewest pieces played per game finished. If the surer player is within 2% of that, take the surer one.
+4. **Luck** by [today's table and rule](results/luck/budget/shared/README.md), a piece's worth by (1) over 14.5. Both seats at -5, 0, +2, +5 and +10, and seats at +10 and -5 together, to 15, 25, 50 and 100, 300 games each. **Marks:**
+   - No seat is ever over its budget, and every deal worked out again from the boards alone is the same.
+   - Above 0 a seat spends at least 80% of its push.
+   - More luck never takes more pieces, by over two errors.
+   - **The odds don't jump as the goal nears.** With each count from 10 to 1 to go, the mean push of a deal is between half and twice the level's share. And on the same board with the same savings, one Tetris fewer to go changes the seven x by less than a quarter of their usual size on average, at each count from 1 to 30.
+- **Then a folder** with a README and exact examples. Nothing goes into the app without Andrew's yes.
+- **What I expect:** the race network best at 15 and this one at 50 and 100, with 25 close. The forecast is hardest with one or two to go, where one number for all counts can't be right.
+- **Time:** two and a half hours. [`src/coopfar.c`](src/coopfar.c). It repeats `anyrace.c`'s games exactly, and 23 of 25 of `races.c`'s with the race network, the others parting at a near tie.
+
 ## Opening holes, the longer run (fixed 29 December, 02:25 UTC, before any of its training)
 
 Turbo2, asked by the coordinator, after [the pilot](RESULTS.md#a-network-can-learn-to-open-holes-but-only-one-of-two-has-so-far) passed its mark on one seed's strength alone. Three questions: does it work every time? What are boards with a hole and 14 or more to come worth, as a share of the same boards without one? And does an ordinary board have to suffer for it?
@@ -9798,7 +9814,9 @@ Turbo2, asked by the coordinator, after [the pilot](RESULTS.md#a-network-can-lea
 - **Changed 29 December, 05:18 UTC, during training and before any judged game: only boards from strong play count.** The held-back good boards came partly from games whose first pieces were placed carelessly, and such boards are no measure of anything now. So the good boards are 16,000 new ones from strong test games that no run has been judged on, spoiled three times each. All the rest stays, the marks too. The pilot's boards were the mixed ones. The boards stepped back from an ending come from no player's games, and are only reported, as before.
 - **What I expect:** 922 finds it too. Shares of 2 to 5% on average, nearly all of it in one board in ten.
 - **Not part of this:** the app's pair. If it works, these lessons join Turbo4's in one careless half.
+- **Kept for later, agreed with the coordinator 29 December:** no network from this goes into the app and nothing is trained for it alone. If the careless half is trained again, the boards with a hole belong in its lessons, with ordinary late boards held in and the good boards checked. They are in our store as `turbo2/holes-lessons.tgz`, the networks as `turbo2/holes-opened-nets.tgz`.
 - **Time:** six hours of training on three cores, then about an hour and a half of judging. `TRAIN_RATE` in [`src/pool.c`](src/pool.c).
+- **Read, 29 December, 09:01 UTC:** [mark 1 met by all three runs, mark 2 missed by 921](RESULTS.md#every-run-learns-to-open-holes-and-a-board-with-a-hole-is-worth-about-3-of-the-same-board-without-one).
 
 ## Can a network learn to open a hole? The pilot (fixed 28 December, 23:24 UTC, before any of its training)
 
@@ -10193,3 +10211,28 @@ A searched chance is put back on the at-once scale the table was made for, by it
 - **If (b) wins,** a table is made again for it, as [last time](#does-todays-small-luck-table-do-for-the-hunters-new-pair-fixed-29-december-0524-utc-before-the-pairs-files-were-here), if there's time left.
 - **I expect** (c) to gain a few points at most: most of a hunt's push goes where the pieces differ plainly.
 - **Time:** at most 10 core-hours in all. [`src/dealsearch.h`](src/dealsearch.h).
+- **Read (c) 29 December, 08:45 UTC, once: not closed.** It gains 2.75 ± 0.82 points with the luck drawn taken out (3.76 ± 1.16 as played), so up to 4.4 with two errors. (b) is being played, from 08:46 UTC.
+
+## Luck in the race and co-op: the forecast from both sides of the board (fixed 29 December, 09:05 UTC, after a trial of 30 races on how often it matters, before any game by the new rule is compared)
+
+Turbo3, asked by the coordinator. The pieces a board still needs are read from whichever way round the race network likes better. When the two are all but level, two copies of the network can pick different sides: with the app's smaller packed copy 2 of 190 worked examples were off by over 1.5 points, one by 46. One copy deals a whole game, so it does no harm today, but a rule with no such step would be better.
+
+- **The rule tried: the plain average of the two ways round.** It doesn't ask which side is better, so it can't jump there. Weighting the two by how close they are (`SIDES` in [`src/luckcoop.c`](src/luckcoop.c) and [`src/luckrace.c`](src/luckrace.c)) isn't tried in games: on the trial's races at +20 it moved the odds more, not less, for the same small change in the network, at each of the three widths I looked at.
+- **How often it matters:** in strong games of the race to ten, and co-op to three and to ten, at -10, -5, +2, +5 and +20, the share of deals where a piece's odds move by more than 1, 5 and 20 points when one side's score is moved by .001, .003, .01 and .03 either way.
+- **Games:** those of [the last test](#luck-on-rough-boards-in-the-race-and-co-op-without-the-limit-at-an-empty-board-fixed-29-december-0616-utc-after-a-look-at-the-forecast-before-any-of-these-games) again, by the average: the same levels, deals, two strong players and counts. Today's rule has played them already, so it isn't played again.
+- **It takes the present rule's place if** that test's four marks hold with the present rule in place of the limit: nothing over budget and every replay exact, under 1 deal in 1,000 exactly even, luck helps or hurts no less, and no jump by level. If it's behind, the rule stays.
+- **If it wins,** new worked examples in the same two files. **Time:** at most 3 core-hours, after the hunts above.
+
+## Does the mended pair underrate a kind of good board? (fixed 29 December, 08:47 UTC, before any of its hunts)
+
+Turbo1, asked by the coordinator, 5 core-hours at most. On five boards picked by hand the old pair showed 1.3 to 1.7% and the mended one 0.5 to 0.6% on three, and about 1% ended in ten. Underrating some good boards could also be why its luck makes [3 points fewer tens at +10](RESULTS.md#luck-in-hunts-by-the-mended-pair-the-push-is-right-but-at-10-it-makes-3-points-fewer-tens-than-the-present-pair). Only the best player plays.
+
+- **Boards:** 12,000 new hunts by `ten-candidate-1` with 1.5 ms of search: 4,000 with even pieces from 1,760,000, and 4,000 from 1,764,000 at +10 dealt by each pair with its own strength. Every board with 9 to 85 to come is asked about, before its piece is dealt.
+- **The rule:** each pair's number *at once*, by its own curve, since luck goes by claims at once. Where the higher shows 0.5% or more, the 100 boards where the two are the most times apart, one a hunt, for each of the three kinds of hunt, 9 to 20 and 21 to 85 to come, and each way round. Beside them 150 plain ones, drawn evenly from the same boards. 2,100 in all.
+- **Played on** 60 times each with even pieces by the best player as it is now (`deep80-12-85-t80-last`), luck out. If that takes over 4 core-hours, fewer games a board, set by time alone.
+1. **Which is nearer?** The app's score on the 1,200 boards furthest apart, the same number each way. *Nearer* is better by over two errors.
+2. **Does the mended one underrate?** On those the old pair shows higher, what's made over what the mended one shows, and the same for the old pair where the mended one is higher. *Underrates* is over 1 by two errors. Picked for being far apart, both should be somewhat wrong, so the two are set side by side.
+3. **A kind of board:** seven things, fixed now, each split at its median: Tetrises made, height, roughness, covered cells, whether the outer column is empty, how much lower the lowest outer column is than the highest, and depth of wells. The split with the clearest underrating in hunts with even numbers is tried once on those with odd ones. It's *a kind* if over 1 there by two errors.
+4. **Does early search cure it?** The same numbers with the mended pair's searched number, 21 to 85 to come by [the new table](app-luck/ten-early/README.md) and 9 to 20 as the app already does. *Cured* if within two errors of 1 where it wasn't at once. The boards are picked by the numbers at once, which favours the searched one a little.
+5. **At +10:** is the mended pair's number still right on the plain boards of those hunts? This is about the 3 points, but can't prove their cause.
+- [`tools/tenunder.sh`](tools/tenunder.sh), [`tools/tenunder.py`](tools/tenunder.py).

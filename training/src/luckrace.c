@@ -9,6 +9,7 @@
    PULL=s, LEVEL=l START=n as src/luckendless.c. PLAIN=file: the endless game's table (luckpurse.h), for worths over PER (1; 14.5 pieces make a Tetris). That's the rule chosen. TABLE=file: a table for races alone (luckrace.h), tried and not taken
    LIMIT=1        no board counts as worse than an empty one, as before 29 December. Without: a landing that lives counts by the forecast, however bad, and a piece that can't live as an empty board or as the worst of the seven, whichever is worse. EXAMPLES=n with REPLAY: only one deal in n, as src/luckcoop.c's, without the other seat's level. LOOK=n: the search looks at n landings (3)
    REPLAY=1       at the end of each race its boards alone, and where it topped out, are gone over again, and every worth, x and amount saved compared, to the last bit. Then from half-way with nothing saved: the largest change in any odds from there, and after 10, 100 and 1,000 more pieces. To stderr
+   TIES=e,..      with REPLAY and WORTH=least: a line a deal instead, as src/luckcoop.c's
    KEEP=file      every deal: int32 race and piece number, float32 the push left before it, its push, then int32 the piece dealt, float32 seven worths of each kind and 1 if it topped out, 2 if the race was won */
 #define main totensMain
 #include "totens.c"
@@ -19,7 +20,9 @@
 static double also[74];static int goal=10;static int limit=0,silent; // LIMIT=1
 static double again; // again: the pieces an empty board needs
 static double shownAt(const Board*b,int go,float*y){Cache c;Board x=*b;x.horizon=told[go];*y=cached(&x,&s.target,&c);double v=also[63+go];for(int i=0;i<64;i++)v+=c.sum[i]*also[i];return fmax(1,v);}
-static double needs(const Board*b,int go,float*y){Board m=flipped(*b);float z;double v=shownAt(b,go,y),w=shownAt(&m,go,&z);if(z>*y)*y=z,v=w;return v;}
+// SIDES=t: the two ways round weighted by how close they are, the better one 1 / (1 + e^(-the lead of its first output / t)). 0, the rule: the better one alone. NUDGE=e, for TIES: the board as it lies gets e more
+static double sides,nudge;
+static double needs(const Board*b,int go,float*y){Board m=flipped(*b);float z;double v=shownAt(b,go,y),w=shownAt(&m,go,&z),d=z-*y-nudge;if(sides>0){double t=1/(1+exp(-d/sides));v=t*w+(1-t)*v;}else if(d>0)v=w;*y=fmaxf(*y,z);return v;}
 static void worthsOf(const Board*b,int piece,int go,int kinds,double*o){
  Board c[MAXC],x=*b;x.score=x.linesCleared=x.tetrises=x.finished=0;x.horizon=100;int n=choices(&x,piece,c);double few=limit?again:INFINITY,pick=again;float top=-INFINITY,y;o[0]=0;
  for(int i=0;i<n;i++){
@@ -34,7 +37,8 @@ typedef struct{Board b;int out;double left,x[7],w[7];}Past;static Past*past;stat
 static double(*dealt)(const double*w,double S,double level,double*x);static void replay(int g,int to,int kinds,int k,double level,double add,double start){
  long bad=0;double left=start,far[4]={0},part=0;int go=to;
  for(long n=0;n<pasts;n++){Past*a=past+n;if(n)go=past[n-1].out?to:go-(a->b.tetrises>0);double o[3],w[7],x[7],m;for(int i=0;i<7;i++){worthsOf(&a->b,i,go,kinds,o);w[i]=o[k];}livesOf(w);
-  left+=add;m=dealt(w,left,level,x);bad+=left!=a->left||memcmp(w,a->w,sizeof w)||memcmp(x,a->x,sizeof x);if(getenv("EXAMPLES")&&n%atoi(getenv("EXAMPLES"))==3){for(int y=0;y<20;y++)printf("%03x",a->b.rows[y]);printf(",%d,%g,%.17g",go,level,left);for(int i=0;i<7;i++)printf(",%.17g",w[i]/per);for(int i=0;i<7;i++)printf(",%.17g",x[i]);printf(",%.17g,",m);for(int i=0;i<7;i++){int L=limit;limit=0;worthsOf(&a->b,i,go,2,o);limit=L;putchar(o[1]==-INFINITY?'1':'0');}puts("");}
+  left+=add;m=dealt(w,left,level,x);bad+=left!=a->left||memcmp(w,a->w,sizeof w)||memcmp(x,a->x,sizeof x);if(getenv("TIES")){printf("%d,%d,%g",g,go,level);for(char*e=getenv("TIES");;e++){double E=strtod(e,&e),p[2][7],y[7],v[7],d=0;for(int j=0;j<2;j++){nudge=j?E:-E;for(int i=0;i<7;i++)worthsOf(&a->b,i,go,2,o),v[i]=o[1];livesOf(v);dealt(v,left,level,y);purseOdds(y,p[j]);}nudge=0;for(int q=0;q<7;q++)d=fmax(d,fabs(p[0][q]-p[1][q]));printf(",%.4f",d);if(!*e)break;}puts("");}
+  if(getenv("EXAMPLES")&&n%atoi(getenv("EXAMPLES"))==3){for(int y=0;y<20;y++)printf("%03x",a->b.rows[y]);printf(",%d,%g,%.17g",go,level,left);for(int i=0;i<7;i++)printf(",%.17g",w[i]/per);for(int i=0;i<7;i++)printf(",%.17g",x[i]);printf(",%.17g,",m);for(int i=0;i<7;i++){int L=limit;limit=0;worthsOf(&a->b,i,go,2,o);limit=L;putchar(o[1]==-INFINITY?'1':'0');}puts("");}
   left-=m;
   if(n>=pasts/2){double y[7],p[7],q[7],d=0;part+=add;part-=dealt(w,part,level,y);purseOdds(x,p);purseOdds(y,q);for(int i=0;i<7;i++)d=fmax(d,fabs(p[i]-q[i]));long since=n-pasts/2;for(int j=0;j<4;j++)if(since>=(int[]){0,10,100,1000}[j])far[j]=fmax(far[j],d);}}
  fprintf(stderr,"race %d: %ld deals gone over, %ld differ; from nothing half-way: %.2g %.2g %.2g %.2g\n",g,pasts,bad,far[0],far[1],far[2],far[3]);}
@@ -46,7 +50,7 @@ static void lands(const Board*b,int piece,int go,Board*o){
  double v[MAXC],low=INFINITY,sum=0;float y;for(int i=0;i<n;i++){int k=go-(c[i].tetrises>0);v[i]=c[i].finished?again:k?needs(c+i,k,&y):0;low=fmin(low,v[i]);}for(int i=0;i<n;i++)sum+=v[i]=exp((low-v[i])/loose);
  double u=dieRoll()*sum;int k=0;for(;k<n-1&&(u-=v[k])>=0;k++);*o=c[k];}
 int main(int argc,char**argv){
- assert(argc==4);initTables();initBasis();char t[900];snprintf(t,sizeof t,"%s:%s",getenv("MODEL"),getenv("RULE"));player(t);assert(racer);both=safe=1;ahead=getenv("LOOK")?atoi(getenv("LOOK")):3;if(getenv("LIMIT"))limit=atoi(getenv("LIMIT"));extra=150;emptyWorth();
+ assert(argc==4);initTables();initBasis();char t[900];snprintf(t,sizeof t,"%s:%s",getenv("MODEL"),getenv("RULE"));player(t);assert(racer);both=safe=1;ahead=getenv("LOOK")?atoi(getenv("LOOK")):3;if(getenv("LIMIT"))limit=atoi(getenv("LIMIT"));if(getenv("SIDES"))sides=atof(getenv("SIDES"));extra=150;emptyWorth();
  FILE*f=fopen(getenv("HONEST"),"rb");assert(f&&fread(also,8,74,f)==74);fclose(f);nesOpen(getenv("NES"));if(getenv("GOAL"))goal=atoi(getenv("GOAL"));
  const char*kind=getenv("WORTH")?getenv("WORTH"):"nes";int k=!strcmp(kind,"nes")?0:!strcmp(kind,"least")?1:2,any=getenv("ANY")!=0;double pull=getenv("PULL")?atof(getenv("PULL")):0,level=getenv("LEVEL")?atof(getenv("LEVEL")):0,add=.0425*.0425*level*level,start=getenv("START")?atof(getenv("START"))*add:0;
  int by=0;if(getenv("PLAIN"))purseRead(&plain,getenv("PLAIN")),by=1;if(getenv("TABLE"))racePurseRead(&tab,getenv("TABLE")),by=2;
@@ -66,7 +70,7 @@ int main(int argc,char**argv){
    if(keep){int32_t h[2]={g,n-1};float y[2]={had,m};int32_t q4=q;float v[22];for(int c=0;c<3;c++)for(int i=0;i<7;i++)v[7*c+i]=w[c][i];v[21]=out?1:go?0:2;fwrite(h,4,2,keep);fwrite(y,4,2,keep);fwrite(&q4,4,1,keep);fwrite(v,4,22,keep);}
   }
   if(getenv("REPLAY"))replay(g,to,kinds,k,level,add,start);
-  if(!getenv("EXAMPLES"))printf("%d,%ld,%d,%d,%d,%.6f,%.6f,%.3g,%.6f\n",g,n,go,outs,silent,spent,most,over,left);fflush(stdout);
+  if(!getenv("EXAMPLES")&&!getenv("TIES"))printf("%d,%ld,%d,%d,%d,%.6f,%.6f,%.3g,%.6f\n",g,n,go,outs,silent,spent,most,over,left);fflush(stdout);
  }
  if(keep)fclose(keep);return 0;
 }

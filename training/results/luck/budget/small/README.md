@@ -59,6 +59,8 @@ New hunts by the app's kind of player, one piece ahead with no search, 2,000 a l
 - **No jump between levels** while there's hope. With the level in steps of 0.01, on 13,356 boards, no piece's odds move by more than 0.036 in a step. On boards where the ten is as good as gone (best q under 0.00001, 334 more) they can jump, by up to 0.6.
 - **A first check** met every mark but that one, on 9 boards of 13,380. The solver's steps were too large to settle there. They're smaller now, and the table above is the second check, on hunts of its own. The searching player played the first: 41.2 ± 1.4% at +5, 95.8 ± 0.5% at +10 and 99.9 ± 0.1% at +20, 1,000 hunts each.
 
+**With three kinds of player,** one of them careless, [no hunt goes over either](../../../../RESULTS.md#the-hunts-luck-solver-keeps-every-hunt-within-its-levels-budget-whoever-plays-the-approved-rule-gives-a-loose-player-far-more) ([figures](three-players.csv)).
+
 **Below 0** isn't needed for this hunt, and wasn't part of the marks. From the first check, 2,000 hunts each: tens at -1 are 0.11 ± 0.05%, at -2 0.05 ± 0.03%, and none at -5 and -10. Hunts spend 56, 52, 44 and 66% of the budget, and none goes over. They end after 58, 54, 45 and 32 deals. The full table spends only 10% at -10.
 
 [First check](check-1.csv) and its [jumps](jumps-1.txt), [second](check-2.csv) and its [jumps](jumps-2.txt), [`tools/smallfinal.py`](../../../../tools/smallfinal.py), [`tools/smallcheck.c`](../../../../tools/smallcheck.c). The tables are made by [`tools/smallbudget.c`](../../../../tools/smallbudget.c). When they were made, step 3's constant was 0.00003 and the solver took its older steps. Making them again gives slightly different numbers.

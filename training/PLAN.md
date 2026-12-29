@@ -9671,6 +9671,7 @@ Turbo2, asked by the coordinator. Under the approved rule a level's push depends
 - **One mark, for the solver:** no hunt goes over its budget.
 - **What I expect:** the solver never goes over, and hunts that reach the end use nearly all of it up to +10 whoever plays, less at +20. Players who lose the ten early leave more unspent. The approved rule gives the loose player about 1.4 times the level's push and the slipping one about 0.8 times, as [seen before](RESULTS.md#why-one-weaker-player-gets-too-little-push-and-another-too-much-the-kind-of-mistake) with an older network.
 - **Seen so far:** 60 trial hunts from 610,000 a player at +10, to time them.
+- **Read, 29 December, 02:19 UTC:** [no hunt went over, and the approved rule went far over with the loose player](RESULTS.md#the-hunts-luck-solver-keeps-every-hunt-within-its-levels-budget-whoever-plays-the-approved-rule-gives-a-loose-player-far-more).
 - **Time:** about two core-hours, after the careless network's tests. [`tools/luckplayers.sh`](tools/luckplayers.sh), [`tools/luckplayers.py`](tools/luckplayers.py).
 
 ## Can a network learn to open a hole? The pilot (fixed 28 December, 23:24 UTC, before any of its training)

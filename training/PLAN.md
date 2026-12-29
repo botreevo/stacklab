@@ -9567,6 +9567,8 @@ Turbo4, asked by the coordinator, target A. On paper, no games. [Played-out less
 - **Three pass the 2 points,** and the best goes twice through, as marked. The largest weight tried is the best, so the best weight may be larger still.
 - **Added now, 09:32 UTC, not marked before:** 200 with the rate at .0008, once through, as there's room in the 12 core-hours. Both are read about 11:00 UTC.
 
+**Read 11:01 UTC, seed 1, against the one-pass network's 18.0%, ± 95%:** 200 twice through learned **21.3%**, 3.3 ± 1.0 more, and 200 at .0008 once through 19.3%, 1.3 ± 1.0 more. So twice through goes to the games. The second seeds of both have been running since 10:19 UTC, asked for by the coordinator. *By the sum above,* 25% is about one more doubling of the steps away, a few core-hours and not 60, if it brings nearly as much. It needs no new playouts.
+
 **The games, by Turbo1 for the coordinator, marks agreed with Turbo4 (fixed 10:16 UTC, before any game that counts).** Do the faster lessons make a better player, or do boards outside the lessons drift?
 
 - **Setting:** `taught85` with `TABLE=10 LASTDEEP=1 BELIEVE=10 FLOOR=1e-6 PRUNE=8,.85`, as in the quick games of the mended networks. A network over 3% slower than `ten-candidate-1`, by turns on 46,900,000 to 46,900,399, gets the widest of `taught85-n1` to `-n4` within 3%.

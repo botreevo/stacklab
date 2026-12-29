@@ -10043,3 +10043,11 @@ Turbo3, asked by the coordinator. [The small table](results/luck/budget/small/RE
   4. Hunts that reach the end use 90% or more of the budget from +1 to +10, all of them together.
   5. With the level in steps of 0.01 no piece's odds move by more than 0.05 in a step, on one in 100 of its boards with hope left.
 - **If one is missed** the table is refitted, once the pair has passed its own test and the coordinator says so. **Time:** one to two core-hours.
+
+## Strengths of the approved luck rule for the hunter's new pair (fixed 29 December, 05:39 UTC, with the hunts started and none read)
+
+Turbo1, asked by the coordinator. [The mended pair](RESULTS.md#with-late-boards-held-in-place-the-mended-pair-passes-every-mark-truer-chances-and-about-9-more-perfect-tens-without-search), `ten-mended-ending` and `ten-mended-careless`, takes the present pair's place behind the chances. The rule for luck stays, so only its strengths and the first piece's odds are found again.
+
+- **How:** [`tools/luckfit.sh`](tools/luckfit.sh) as for the present pair, above level 0 only (`DOWN=`): 16 strengths, 3,000 hunts each from 750,000, the same curve, then fresh hunts from 760,000, 4,000 at +5, +7 and +12 and 1,000 at the others. The player is `ten-ending-4` with 1.5 ms of search, as before, so only the pair has changed.
+- **Mark:** push within 3% of 0.0425 x level, or two errors, at every level from +1 to +20. Tens are reported beside the present pair's on the same hunts and decide nothing.
+- **Checked first:** the pair as `r:FIRST+r:SECOND` gives the same chances in the hunts' own dealer, in `tensays` and in `tenrival says`, a program of its own: within 0.000004 of each other as a share, on 800 played boards and 754 deals.

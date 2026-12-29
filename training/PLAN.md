@@ -9928,6 +9928,7 @@ Turbo1, asked by the coordinator for Andrew. A level is its push, 0.0425 x level
   4. Fewer pieces at each higher level.
   5. On 300 or more deals from races at all levels, at the amounts saved that races really have, no piece's odds move by over 0.05 in 0.01 of a level. Python gives the C's x's to six places.
   6. Gone over again from its boards alone, every race gives each worth, x and amount saved to the last bit.
+- **Added 03:07 UTC, before any race of it and before the check was read, at the coordinator's request:** the endless game's own table, unchanged, on the same races. A piece's worth is less the fewest pieces still needed, over 14.5, as [Turbo3 does in co-op](#the-endless-games-luck-table-in-matches-and-co-op-fixed-29-december-0303-utc-after-trials-before-any-game-of-the-check). If it's level or nearly so, one table for every mode but hunts is simpler and is the one to take. I call it level if it needs at most 1 piece more above 0, or 1% fewer below, and every player spends at least 85%.
 - **Seen in trials:** everyone spends 100% from +5 up. The first table had to be mended twice. Its row for -10 was made where no race ends, so saved push was worth nothing and the odds jumped; -5's row now does for all levels below. And it thought a race could take less than one more piece, so with much saved it sometimes preferred another piece to the one that ends the race.
 
 - [`src/tenscreen.c`](src/tenscreen.c), [`src/tenown.c`](src/tenown.c), [`src/tenscreenfit.c`](src/tenscreenfit.c).

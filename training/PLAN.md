@@ -9600,6 +9600,32 @@ Turbo4, asked by the coordinator, target A. On paper, no games. [Played-out less
 - **Allowing for the choosing:** the length and the seed are picked on other deals, so the fresh ones owe nothing to it. The quick deals' own leads are flattered, and aren't added in. There are two looks at the fresh deals, but only the last can make a new best.
 - **Speed:** one machine for all, by turns for the time.
 
+## Can the app's pair learn its lessons faster too? (fixed 29 December, 11:36 UTC, before any of these fits)
+
+Turbo2, asked by the coordinator. Turbo4 [found today](#can-the-same-lessons-be-learned-faster-fixed-29-december-0850-utc-before-any-of-these-fits-not-in-the-coordinators-brief-but-inside-its-12-core-hours) that `ten-candidate-1` learns played-out lessons faster when the gaps between landings weigh 200 and not 20. [The mended pair](RESULTS.md#with-late-boards-held-in-place-the-mended-pair-passes-every-mark-truer-chances-and-about-9-more-perfect-tens-without-search) was taught with 20. It learned 8.5 and 8.6% of what the playouts would correct between good landings. Another change of pair is only worth it if it's **clearly better** than the mended one. No games by weakened players are played, and none decide.
+
+**1. Trial, on lessons and games already used.** Same starts, same lessons, seed 1.
+
+- **First the mended fit again,** which should give the same 8.5 and 8.6%.
+- **Three settings:** *a*, gaps 200, late boards held at 10, closed and doubted boards at .002, so that everything but the two loose pulls stays as strong as it was. *b*, the same for twice the steps. *c*, gaps 600, late boards at 30, the others at .00067.
+- **Looked at in this order,** beside the mended pair, with curves fitted to each pair on the same fitting games: the last 20 pieces on strong and lucky fitting games, then the share learned on the kept-back lessons, then tens with no search on the 40,000 deals from 84,100,000, which have been read before.
+- **It goes on** with the setting that makes most tens, if it makes 5% more than the mended pair with the luck out, by over two errors, and the last 20 aren't behind by over two errors on either kind. **Otherwise it stops there.** The mended pair made about 9% more than the pair before it, and early search already brings more than that, so less than 5% isn't worth another change.
+- **Then seed 2** of that setting. The two seeds aren't chosen between: seed 1 is the pair tested, and seed 2 has to show that it isn't one lucky fit.
+
+**2. The test, on fresh games, read once.** Turbo4's six marks against the mended pair, set higher where "clearly better" asks it. All must pass:
+
+1. *Tens with no search,* 40,000 fresh deals, luck out: 5% more or better, over two errors ahead, and seed 2 over two errors ahead as well.
+2. *Tens with the early search from 85,* 40,000 fresh hunts, luck out: 3% more or better and over two errors ahead.
+3. *Hopeless boards called likely:* no more than the mended pair by over two errors, strong and lucky games.
+4. *Closing the last open outer column:* no more than 2 overrated landings in the strong games, where the mended pair has none.
+5. *Wrong calls* on the 986 strong judged boards: not behind by over two errors.
+6. *Shown chances,* at once and with early search, on strong and on lucky games: not behind by over two errors, over all and in the last 20 by themselves.
+
+**Beside the marks:** the late boards [the mended pair underrates](RESULTS.md#the-mended-pair-underrates-some-late-boards-by-about-a-quarter-but-the-pair-before-it-is-much-further-off-the-other-way-round), and tens at +10 under the approved luck rule, where it makes 3 points fewer than the pair before it.
+
+- **Cost:** about 3 core-hours for the trial and 10 for the test. The limit is 20.
+- **What I expect:** 14 to 18% learned and a few per cent more tens with no search. I'd give it 1 in 4 to pass the 5%, and less to pass everything.
+
 ## Do the mended networks make the best perfect-ten player better? (fixed 29 December, 05:48 UTC, before any choice or game of theirs with search but 40 games each for the time)
 
 **Read 29 December, 07:08 UTC, once: [closed](RESULTS.md#the-mended-networks-dont-make-the-best-perfect-ten-player-better-each-half-is-level-with-it-and-the-pair-is-4-behind).** The halves are level with `ten-candidate-1`, +0.001 ± 0.027 and +0.001 ± 0.028 points, and the pair is behind, -0.049 ± 0.028 (95%).

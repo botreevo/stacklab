@@ -8,7 +8,7 @@ The race to ten [uses this same table](../race/README.md), and so do [matches an
 | [`examples.csv`](examples.csv) | 98 deals at 14 levels with their exact answers, to check a port against |
 | [`tools/pursedeal.py`](../../../../tools/pursedeal.py) | The rule in plain Python, to port from |
 | [`src/luckpurse.h`](../../../../src/luckpurse.h) | The same in C, which played the games |
-| [`players.csv`](players.csv), [`check.csv`](check.csv) | The four players, and the comparison at the same push |
+| [`players.csv`](players.csv), [`check.csv`](check.csv) | the players, and the comparison at the same push |
 | [`jumps.txt`](jumps.txt), [`replay.txt`](replay.txt) | How the odds move with the level, and a long game gone over again |
 
 ## The rule

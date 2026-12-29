@@ -1,0 +1,4 @@
+311395 positions to learn from, 24187 to choose by, 48313 to test
+counts,seed,learned_on_choosing_lots,learned_on_test,se,over_plain,over_plain_se,core_seconds
+plain,1,8.37,10.74,0.93,0.00,0.00,89
+everything,1,5.42,7.65,0.69,-3.08,0.55,194

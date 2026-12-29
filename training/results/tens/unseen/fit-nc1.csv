@@ -1,0 +1,10 @@
+311395 positions to learn from, 24187 to choose by, 48313 to test
+counts,seed,learned_on_choosing_lots,learned_on_test,se,over_plain,over_plain_se,core_seconds
+plain,1,4.19,6.19,0.58,0.00,0.00,103
+plain+areas,1,3.67,4.96,0.55,-1.23,0.51,88
+plain+fours,1,3.88,5.98,0.60,-0.21,0.51,101
+plain+colours,1,6.76,10.30,0.89,4.10,0.69,102
+plain+orders,1,3.62,5.31,0.45,-0.88,0.46,143
+plain+bars,1,4.12,6.28,0.56,0.09,0.40,115
+counts alone,1,4.75,8.19,1.07,2.00,1.13,169
+everything,1,6.45,10.20,1.08,4.00,1.02,254

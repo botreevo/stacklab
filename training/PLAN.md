@@ -9510,6 +9510,27 @@ A lesson's playout goes *H* pieces by the network alone, luck out, and ends in t
 
 **Read 28 December, 22:53 UTC: both pairs miss the mark, so it's closed for tens.** A learned 12.4 ± 0.5 and 12.6 ± 0.6%, B 9.4 ± 0.9 and 9.4 ± 1.0% (± one standard error), and B has the column's gaps at 83%. *My reading for "if A fails" above was wrong:* A failed the mark, but it learned where the first four lost ground, so the column's lessons were the reason.
 
+## Do more played-out lessons keep paying? (fixed 29 December, 07:20 UTC, before any of these fits)
+
+Turbo4, asked by the coordinator, target A. On paper, no games. [Played-out lessons](RESULTS.md#played-out-lessons-teach-the-best-perfect-ten-network-a-little-under-our-mark-for-games-but-they-mend-its-blind-spot) brought `ten-candidate-1`'s ordinary choices 12.4 and 12.6% nearer the playouts, from 671,066 positions gone through once. Would many more bring 25%, for about 60 core-hours or less?
+
+- **The base is without the column lessons.** At a tenth they cost 3 points, and here only the ordinary choices are asked about. They can come back at the end.
+- **The same for all:** lessons, kept-out boards (lots 56 to 59), rate .0004 and 16 positions a step, as those two fits. **"Learned"** is the share of the playouts' correction learned on the kept-out boards, their own noise taken off. Differences between fits are taken position by position.
+- **Positions and steps apart,** as going through once ties them together. Two seeds each but for the last; seed 1's quarter is lots 0 to 13 and its half 0 to 27, seed 2's 14 to 27 and 28 to 55.
+
+| Positions | Steps | What it's for |
+|---|---:|---|
+| a quarter, a half | once through: 10,500 and 21,000 | the curve as more lessons would really be made |
+| a quarter, a half | 41,941, as the whole had | what new positions add at equal training |
+| all | 83,900, twice through, one seed | was the full fit short of steps? |
+
+- **Learned by heart?** The quarter's fits at 41,941 steps are read on four of their own lots too. If they learn no more there than on the kept-out boards, new positions aren't what's missing, whatever the curve's noise.
+- **Two cheaper ways to spend the same playouts, against the half at 41,941 steps:** *all* positions with 4 playouts each and not 8; and the *half of all* whose rivals the search puts closest together. A way is cheaper if it's ahead by over two errors, both seeds together.
+- **The sum:** gain a doubling, from a half to all, each once through; and as a check from a quarter to a half. From 12.5%, the doublings to 25% follow, if each brings as much as the last. That flatters it, as such curves bend down. Lessons cost about 5.6 core-hours for 671,066 positions and a fit 1 for each seed, so 7.6 a full set with two seeds. So 60 core-hours are 3 doublings in all, and **each has to bring 4.2 points or more.**
+- **Go on** only if the gain a doubling, by the best of the ways tried, is 4.2 or more. If it's less but its 95% range reaches 4.2, I say so and stop there too. If the whole fit gains over 2 points from twice the steps, the same sum is done with those steps and their cost.
+- **Cost:** about 10 core-hours of the 12, read about 10:00 UTC.
+- **What I expect:** 2 to 3 points a doubling, so closed. `d1` learned 17% from 410,725 positions, but it hadn't had lessons from the search first.
+
 ## Do the mended networks make the best perfect-ten player better? (fixed 29 December, 05:48 UTC, before any choice or game of theirs with search but 40 games each for the time)
 
 **Read 29 December, 07:08 UTC, once: [closed](RESULTS.md#the-mended-networks-dont-make-the-best-perfect-ten-player-better-each-half-is-level-with-it-and-the-pair-is-4-behind).** The halves are level with `ten-candidate-1`, +0.001 ± 0.027 and +0.001 ± 0.028 points, and the pair is behind, -0.049 ± 0.028 (95%).

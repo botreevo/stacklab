@@ -9834,4 +9834,5 @@ Turbo3, asked by the coordinator. [The proof that a board is lost](RESULTS.md#a-
 - **Also given:** the same on `ten-careless-1`, the other half of the app's pair, whose level is brought to the lessons' in each position. It decides nothing.
 - **Those four test lots have been read for eight fits,** though not by me and not for anything like this.
 - **What I expect:** 3 to 6% for everything, most of it from *plain*, so closed. **Time:** about 3 core-hours.
-- [`src/tenscreen.c`](src/tenscreen.c), [`src/tenown.c`](src/tenown.c), [`tools/tenscreen.py`](tools/tenscreen.py).
+- [`src/tenscreen.c`](src/tenscreen.c), [`src/tenown.c`](src/tenown.c), [`src/tenscreenfit.c`](src/tenscreenfit.c).
+- *00:08 UTC, 29 December:* the fit is now in C, as the first one in Python would have taken 20 times the time allowed. To try it out I taught it on lots 0 to 2 and judged on lot 3, all lots to learn from: *plain* 8.0%, *everything* 10.7%, and 1.5% with the counts taken from other landings. So a second look alone teaches more than I expected. The marks stay. No lot from 4 up has been read.

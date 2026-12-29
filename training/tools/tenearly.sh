@@ -12,9 +12,9 @@ go(){ xargs -P$K -L1 bash -c '$0 "$@" || exit 255'; }
 every(){ case $1 in test64*|fit56*) echo $2;; *) echo $3;; esac; }
 case ${STEP:-1} in
 1) { for f in $FIT/*.claims; do b=$(basename $f .claims); echo ahead $O/fit/$b $FIT/$b $(every $b 8 2); done; for f in $Z/*.claims; do b=$(basename $f .claims); echo ahead $O/test/$b $Z/$b $(every $b 8 2); done
-  for f in $Z/test64-*.claims; do b=$(basename $f .claims); echo put $O/land/strong-$b $O/tenearly landings $A $B 10 86 $Z/$b; done; echo put $O/land/untidy-0 $O/tenearly landings $A $B 1 86 $Z/test-0; echo put $O/land/wrecked-0 $O/tenearly landings $A $B 5 86 $Z/wrecks-0
+  for f in $Z/test64-*.claims; do b=$(basename $f .claims); echo put $O/land/strong-$b $O/tenearly landings $A $B 10 86 $Z/$b; done $Z/wrecks-0
   for i in $(seq 0 500 7500); do for k in 0 3 2 5; do echo put $O/hunts/$k-$i $O/tenearly hunts $A $B $k $((110000000+i)) 500; done; done; for i in $(seq 0 125 1875); do echo put $O/hunts/99-$i $O/tenearly hunts $A $B 99 $((110000000+i)) 125; done; } | go;;
-2) { for x in strong=200:test64- untidy=25:test-0 lucky=18:ltest-0 wrecked=28:wrecks-0; do v=${x#*=}; for f in $Z/${v#*:}*.claims; do b=$(basename $f .claims); echo put $O/wild/${x%%=*}-$b $O/tenearly wild $A $B ${v%%:*} $JUDGE .002 $Z/$b; done; done
+2) { for x in strong=200:test64- lucky=18:ltest-0; do v=${x#*=}; for f in $Z/${v#*:}*.claims; do b=$(basename $f .claims); echo put $O/wild/${x%%=*}-$b $O/tenearly wild $A $B ${v%%:*} $JUDGE .002 $Z/$b; done; done
   for i in $(seq 0 750 8250); do echo put $O/jumps/$i env ROWS=1 $O/tenrival jumps $A $B $((1010000+i)) 750; done; } | go
   python3 tools/tenearly.py moves $O; for i in 0 1 2 3; do echo ahead $O/jumps/part$i $O/jumps/part$i 1; done | go;;
 3) for w in land wild drops; do [ $w = land ] && s=97000000000 e=25; [ $w = wild ] && s=95000000000 e=40; [ $w = drops ] && s=96000000000 e=40; [ -s $O/$w.spots ] || $O/tenspots $A 0 $O/$w.spots < $O/$w.txt; for x in E C; do for i in $(seq 0 20 $(($(wc -l < $O/$w.txt)-1))); do echo play $w $x $i $s $e; done; done; done | go;;

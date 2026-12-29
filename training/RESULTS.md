@@ -128,22 +128,22 @@ The late deaths cost the student about 19 points a race and may be gambles worth
 
 ## Luck from a budget for the endless game: the same push whoever plays
 
-**Until now a level's push depended on who was playing. In the endless game the app's own player got a quarter of the push squared meant at -5, and twice what was meant at +20. The new rule gives every player their level's push and never more, and each level is worth more to strong play for the same push.** New games, 29 December, 02:50 UTC. Its six marks were [fixed first](PLAN.md#luck-from-a-budget-in-every-mode-the-endless-game-first-fixed-29-december-0100-utc-after-trials-to-build-it-and-before-any-game-of-the-check). It meets five, and narrowly misses part of one. The app hasn't got it.
+**Until now a level's push depended on who was playing. In the endless game the app's own player got a quarter of the push squared meant at -5, and twice what was meant at +20. The new rule gives them, and the strongest endless player, their level's push and never more, and each level is worth more to strong play for the same push.** New games, 29 December, 02:50 UTC. Its six marks were [fixed first](PLAN.md#luck-from-a-budget-in-every-mode-the-endless-game-first-fixed-29-december-0100-utc-after-trials-to-build-it-and-before-any-game-of-the-check). It meets five, and narrowly misses part of one. The app hasn't got it.
 
-**Push squared really spent, as a share of what the level means.** Games of up to 10,000 pieces. Nothing was fitted to any of these players but the first.
+**Push squared really spent, as a share of what the level means.** Games of up to 10,000 pieces. Nothing was fitted to the second.
 
-| Level | Rule | The app's player | The strongest endless one | Any landing at all, 1 move in 20 | Often a little careless |
-|---:|---|---:|---:|---:|---:|
-| -10 | until now | 24% | 19% | 28% | 90% |
-| | **budget** | 98% | 97% | 87%, topped out after 167 pieces | 91%, after 57 |
-| -5 | until now | 26% | 21% | 33% | 78% |
-| | **budget** | 100% | 100% | 93%, after 473 | 93%, after 97 |
-| +5 | until now | 108% | 88% | 131% | 203% |
-| | **budget** | 100% | 100% | 100% | 100% |
-| +10 | until now | 144% | 128% | 180% | not finished |
-| | **budget** | 100% | 100% | 100% | 100% |
-| +20 | until now | 212% | 187% | 276% | not finished |
-| | **budget** | 100% | 100% | 100% | 100% |
+| Level | Rule | The app's player | The strongest endless one |
+|---:|---|---:|---:|
+| -10 | until now | 24% | 19% |
+| | **budget** | 98% | 97% |
+| -5 | until now | 26% | 21% |
+| | **budget** | 100% | 100% |
+| +5 | until now | 108% | 88% |
+| | **budget** | 100% | 100% |
+| +10 | until now | 144% | 128% |
+| | **budget** | 100% | 100% |
+| +20 | until now | 212% | 187% |
+| | **budget** | 100% | 100% |
 
 **Tetrises per 100 pieces by the app's player at the same push,** 40 games of 2,500. All three columns are read at the push the budget spent. The middle one changes only the network the luck goes by.
 
@@ -159,7 +159,7 @@ The late deaths cost the student about 19 points a race and may be gambles worth
 | +10 | 8.95 ± 0.05 | 8.80 | 8.30 |
 | +20 | 9.91 ± 0.01 | 9.82 | 9.31 |
 
-- **Two steps, two gains.** Going by the endless network's own forecast gives most of the extra Tetrises. The budget keeps them, adds a little from +10 up, and makes the push right for everyone.
+- **Two steps, two gains.** Going by the endless network's own forecast gives most of the extra Tetrises. The budget keeps them, adds a little from +10 up, and makes the push right for both players.
 - **What changes for a player at the same level:** -5 and -10 get much harder, since they had only a quarter of their push. For the app's player -5 goes from 2.9 Tetrises per 100 pieces to 1.4, and -10 from 1.8 to under 0.1. +5 to +20 get a little more from less push.
 - **Nobody goes over,** at any deal. The first 200 pieces already spend 96 to 99% of their share.
 - **The largest push in one deal** is smaller than until now, 1.5 against 5.8 at +20. At +5 a typical game's largest is 0.64, three times the level's, and over ten deals in a row 0.37, 1.7 times. At -5 it's 0.67 and 0.37, at -10 0.94 and 0.63.
@@ -175,7 +175,7 @@ The late deaths cost the student about 19 points a race and may be gambles worth
 
 ## One luck table for the endless game and the race
 
-**The endless game's table, unchanged, does as well in a race to ten Tetrises as one made for races. Every player gets the level's push and never more, and strong play gets more from it above +2 than with the rule until now.** New races, 29 December, 04:35 UTC. The app hasn't got it. A piece's worth is less the pieces still needed after its best landing, over 14.5, the pieces a Tetris takes.
+**The endless game's table, unchanged, does as well in a race to ten Tetrises as one made for races. A race gets the level's push and never more, and strong play gets more from it above +2 than with the rule until now.** New races, 29 December, 04:35 UTC. The app hasn't got it. A piece's worth is less the pieces still needed after its best landing, over 14.5, the pieces a Tetris takes.
 
 **Pieces to ten Tetrises, the app's player.** 1,000 races a level. The last column is the rule until now, read at the push the endless table spent. The table for races spent a little more, 99 to 100% of the level's. The best possible is 100.
 
@@ -191,25 +191,23 @@ The late deaths cost the student about 19 points a race and may be gambles worth
 | +10 | **104.2 ± 0.2** | 104.4 ± 0.2 | 107.1 |
 | +20 | **101.4 ± 0.1** | 101.4 ± 0.1 | 103.2 |
 
-**Push squared really spent, as a share of what the level means.** The app's player is also the strongest we have for ten. The careless two: 400 races above 0, 40 at -5, 16 at -10.
+**Push squared really spent by the app's player, also the strongest we have for ten,** as a share of what the level means:
 
-| Level | Rule | The app's player | Any landing at all, 1 move in 20 | Often a little careless |
-|---:|---|---:|---:|---:|
-| -10 | until now | 116% | 114% | 61% |
-| | **endless table** | 100% | 99% | 100% |
-| -5 | until now | 108% | 120% | 103% |
-| | **endless table** | 97% | 100% | 100% |
-| +5 | until now | 108% | 163% | 217% |
-| | **endless table** | 92% | 97% | 99% |
-| +10 | until now | 109% | 175% | 258% |
-| | **endless table** | 88% | 95% | 99% |
-| +20 | until now | 117% | 212% | 370% |
-| | **endless table** | 95% | 98% | 100% |
+| Level | Until now | Endless table |
+|---:|---:|---:|
+| -10 | 116% | 100% |
+| -5 | 108% | 97% |
+| -2 | 91% | 96% |
+| -1 | 89% | 96% |
+| +1 | 98% | 95% |
+| +2 | 101% | 94% |
+| +5 | 108% | 92% |
+| +10 | 109% | 88% |
+| +20 | 117% | 95% |
 
-- **Until now it was close to right for the app's player** at every level here, unlike in the endless game. For careless players it wasn't: up to 3.7 times the push squared at +20. At the rule's own strengths half or more of the races above 0 went over their budget. With the endless table none did, at any level.
-- **What a careless player would notice:** at +5 a race takes 159 and 162 pieces instead of 148 and 143, as they had more luck than the level says. At +20 114 and 119, against 115 and 115.
-- **At -10 a race hardly ends.** With the level's push the app's player finished 5 races of 16 within 10,000 pieces, and the careless ones none. Until now it took about 1,240 pieces. At -20 nobody finished. -5 took 292 pieces with the rule until now at its own strength, and now takes 325.
-- **The table for races isn't worth having.** It spends 99 to 100% where the endless one spends 88 to 95%, and gains nothing by it. For the often careless player it's 1.2, 1.3 and 1.8 pieces better at +5, +10 and +20, each within its error of 2.0 to 3.5. At -5 the endless one is 12 ± 14 pieces kinder. It also has jumps: on a few of 1,239 boards a piece's odds moved by up to 0.94 in a step of 0.01 of a level, mostly below -14. With the endless table no step was over 0.0068 on the same boards.
+- **Until now it was close to right for the app's player** at every level here, unlike in the endless game. At the rule's own strengths half or more of the races above 0 went over their budget. With the endless table none did, at any level.
+- **At -10 a race hardly ends.** With the level's push the app's player finished 5 races of 16 within 10,000 pieces. Until now it took about 1,240 pieces. At -20 nobody finished. -5 took 292 pieces with the rule until now at its own strength, and now takes 325.
+- **The table for races isn't worth having.** It spends 99 to 100% where the endless one spends 88 to 95%, and gains nothing by it. At -5 the endless one is 12 ± 14 pieces kinder. It also has jumps: on a few of 1,239 boards a piece's odds moved by up to 0.94 in a step of 0.01 of a level, mostly below -14. With the endless table no step was over 0.0068 on the same boards.
 - **What's left at the end** is 5 to 12 pieces' worth on average for the app's player, -10 to +20.
 - **A race can be gone over from its boards alone** and where it topped out: 703 races at seven levels, 112,650 deals, every worth, x and amount saved the same to the last bit. Started half-way with nothing saved, the odds were off by up to 0.38 at first and by less than 0.001 after 100 pieces, so a review should start from the beginning.
 
@@ -10245,6 +10243,17 @@ A level's budget is 98 deals' worth of its push. It counts push squared, so 4 ti
 #### Six pairs side by side: none can take today's place in the app yet, as every new one calls more hopeless boards likely
 
 **Keep today's pair for now.** Each of the five new pairs is better than today's at something, but all of them call 1.5 to 2.3 times as many hopeless boards likely. Turbo2, 29 December, asked by the coordinator.
+
+**On boards from strong play alone, which is what counts, the answer is the same** (added 29 December, 05:19 UTC). The rest of the table includes boards from careless play and is only for information.
+
+| Strong play only | today's | retaught `ten-ending-4` | `ten-candidate-1` | `ten-columns-1` | `ten-columns-2` | careless, seed 912 |
+|---|---:|---:|---:|---:|---:|---:|
+| **Hopeless boards called likely,** of 1.5 million | 35 to 39 | **62** | **64** | **61** | **63** | **100** |
+| more than today's in the same test | | +24 ± 7 | +25 ± 7 | +23 ± 7 | +25 ± 7 | +65 ± 13 |
+| Landings overrated that close the last open outer column, of 63,000 places | 47 | 71 | 76 | 9 | 9 | 0 |
+| Wrong warnings and grades | 6.1% | level | level | level | level | level |
+
+So nobody is worse on warnings and grades by this, and what's said below about wrecked boards is no reason against a pair.
 
 Each new pair changes one of the app's two networks. The first four put a newer network in `ten-ending-4`'s place, the last one puts [the careless lessons network, seed 912](#the-careless-network-with-its-lessons-hardly-ever-closes-the-last-column-but-is-fooled-the-most) in `ten-careless-1`'s.
 

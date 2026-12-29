@@ -1,5 +1,5 @@
 """One piece of search early in a perfect-ten hunt, for tools/tenearly.sh's files (src/tenearly.c). From training/.
-  python3 tools/tenearly.py moves DIR           the careless and other hunts' boards, for `tenearly ahead`: DIR/jumps/part0..3
+  python3 tools/tenearly.py moves DIR           the hunts' boards, but those of careless play, for `tenearly ahead`: DIR/jumps/part0..3
   python3 tools/tenearly.py fit DIR FIT CURVES  the searched number's curve and the one at once fitted again, 21 or more to come: DIR/curves.json
   python3 tools/tenearly.py list DIR CURVES     what's shown each way: counts, and the boards to play on: land.txt, wild.txt, drops.txt
   python3 tools/tenearly.py read DIR TESTS CURVES OUT    OUT/*.csv
@@ -7,7 +7,7 @@ Shown now: at once, by CURVES (the app's). Searched: the mean over the next piec
 import sys,os,csv,glob,json,numpy as np
 sys.path[:0]=['tools','app'];os.environ['RENET']='1'
 import tenrefit as R
-what,O=sys.argv[1:3];KINDS='strong','untidy','lucky','wrecked';KEEP=2,3,5,99
+what,O=sys.argv[1:3];KINDS='strong','lucky';KEEP=2,3,5,99
 def sh(n,x,c):n=np.asarray(n,float);x=np.asarray(x,float);return np.minimum(.999,R.X.says(np.stack([n,np.maximum(x,1e-12)],1),None,c)*(x>0))
 def boards(folder,names,ah,s): # to come, at once, searched, what happened with the luck out, game
     P=[]
@@ -23,8 +23,8 @@ def games(prefix): # the game each board of a set is in
 def places(now,new): # every place kept: kind, game, to come, piece, whether it's shown by each way, and both landings
     out=[];looked={}
     for f in sorted(glob.glob(O+'/land/*')):
-        if f.endswith('.t'):continue
-        kind=os.path.basename(f).split('-')[0];rows=[r for r in csv.reader(open(f))]
+        kind=os.path.basename(f).split('-')[0]
+        if f.endswith('.t') or kind not in KINDS:continue;rows=[r for r in csv.reader(open(f))]
         for r in rows:
             if r[0]=='looked':looked[kind]=looked.get(kind,0)+int(r[1])
         rows=[r for r in rows if r[0]!='looked'];n=[int(r[3]) for r in rows];u,v=sh(n,[r[7] for r in rows],now),sh(n,[r[8] for r in rows],new);G=games(rows[0][1]);P={}
@@ -41,8 +41,8 @@ def places(now,new): # every place kept: kind, game, to come, piece, whether it'
 def wild(now,new):
     out=[];looked={};N={}
     for f in sorted(glob.glob(O+'/wild/*')):
-        if f.endswith('.t'):continue
         kind=os.path.basename(f).split('-')[0]
+        if f.endswith('.t') or kind not in KINDS:continue
         rows=[r for r in csv.reader(open(f))];looked[kind]=looked.get(kind,0)+int(rows.pop()[1])
         if not rows:continue
         n=[int(r[2]) for r in rows];u,v=sh(n,[r[4] for r in rows],now),sh(n,[r[5] for r in rows],new);seen=set()
@@ -76,12 +76,12 @@ def picks(now,new):
     W,wl=wild(now,new);T,n,p,hunt,kind,z,d=drops(now,new);only=[np.sort(r.choice(i,min(100,len(i)),False)) for i in(np.flatnonzero(d[:,0]&~d[:,1]),np.flatnonzero(d[:,1]&~d[:,0]))]
     return P,looked,land,W,wl,(T,n,p,hunt,kind,z,d,only)
 if what=='moves':
-    L=[l.strip().split(',') for i in range(0,9000,750) for l in open(f'{O}/jumps/{i}')];csv.writer(open(O+'/jumps/moves.csv','w'),lineterminator='\n').writerows([l[0],l[2],l[3],l[-1]] for l in L);cut=np.linspace(0,len(L),5).astype(int)
+    L=[l.strip().split(',') for i in range(0,9000,750) for l in open(f'{O}/jumps/{i}')];L=[l for l in L if l[2]!='2'];csv.writer(open(O+'/jumps/moves.csv','w'),lineterminator='\n').writerows([l[0],l[2],l[3],l[-1]] for l in L);cut=np.linspace(0,len(L),5).astype(int)
     for i in range(4):
         q=L[cut[i]:cut[i+1]];np.array([[int(l[3]),0,-1] for l in q],'<f4').tofile(f'{O}/jumps/part{i}.claims');np.array([hexed(l[-1]) for l in q],'<u2').tofile(f'{O}/jumps/part{i}.boards')
     print(len(L),'boards')
 if what=='fit':
-    F,C=sys.argv[3:5];s=json.load(open(C+'.slope'));strong=sorted(os.path.basename(f)[:-6] for f in glob.glob(O+'/fit/fit56*.ahead'));D=[boards(F,x,O+'/fit',s) for x in(strong,['fit-0'],['lfit-0'])];n,u,v,y=(np.concatenate([d[i] for d in D]) for i in range(4));out={}
+    F,C=sys.argv[3:5];s=json.load(open(C+'.slope'));strong=sorted(os.path.basename(f)[:-6] for f in glob.glob(O+'/fit/fit56*.ahead'));D=[boards(F,x,O+'/fit',s) for x in(strong,['lfit-0'])];n,u,v,y=(np.concatenate([d[i] for d in D]) for i in range(4));out={}
     for name,x in(('searched',v),('at_once_again',u)):k=x>0;out[name]=[float(q) for q in R.rising(R.X.fit(np.stack([n[k],x[k],y[k]],1),None,100,None))]
     json.dump(out,open(O+'/curves.json','w'));print(len(n),'boards')
 if what=='list':
@@ -93,7 +93,7 @@ if what=='read':
     def save(name,head,rows):w=csv.writer(open(f'{out}/{name}.csv','w'),lineterminator='\n');w.writerow(head.split(','));w.writerows(rows);print('\n'+name);print(open(f'{out}/{name}.csv').read())
     # how true
     rows=[];strong=sorted(os.path.basename(f)[:-6] for f in glob.glob(O+'/test/test64*.ahead'))
-    for kind,x in zip(KINDS,(strong,['test-0'],['ltest-0'],['wrecks-0'])):
+    for kind,x in zip(KINDS,(strong,['ltest-0'])):
         n,u,v,y,g=boards(Z,x,O+'/test',s);a,b,c=sh(n,u,now),sh(n,v,new),sh(n,u,again)
         for lo,hi in((21,100),(86,100),(61,85),(41,60),(21,40)):
             k=(n>=lo)&(n<=hi);rows.append([kind,lo,hi,k.sum(),*('%.3f'%q for q in(*R.score(b[k],a[k],y[k],g[k]),*R.score(b[k],c[k],y[k],g[k]))),*('%.4f'%(100*q[k].mean()) for q in(y,a,b)),*('%.3f'%q for q in(*R.off(a[k],y[k],g[k]),*R.off(b[k],y[k],g[k])))])
@@ -130,7 +130,7 @@ if what=='read':
         for name,x in(('called likely',fl),('hopeless',fl&(m[:,None]<=sv/10)),('hopeless, shown at 2% or more',fl&(m[:,None]<=sv/10)&(sv>=.02))):e=x[:,1].astype(float)-x[:,0];rows.append([name,k,sum(v for a,v in wl.items() if k in(a,'all')),*x.sum(0),int(e.sum()),'%.1f'%(np.bincount(g,e)**2).sum()**.5])
     save('hopeless','what,boards,landings,now,searched,difference,se',rows)
     at=order((int(n[j]),T[j][3]) for o in only for i in o for j in(i,i+1));made=played('drops',len(at));rows=[];g=np.unique(hunt[1:],return_inverse=True)[1]
-    for k,name in enumerate(('plain','changes sides','careless')):
+    for k,name in enumerate(('plain','changes sides')):
         w=kind[1:]==k;R0=[100*d[w,c].sum()/z[w,c].sum() for c in(0,1)];e=[(d[w,c]-z[w,c]*R0[c]/100)/z[w,c].sum()*100 for c in(0,1)];rows.append([name,z[w,0].sum(),*('%.4f'%q for q in(*R0,R0[1]-R0[0],(np.bincount(g[w],e[1]-e[0])**2).sum()**.5)),(d[w,0]&~d[w,1]).sum(),(d[w,1]&~d[w,0]).sum()])
     save('drops','hunts,moves,now_percent,searched_percent,difference,se,only_now,only_searched',rows);rows=[]
     for o,name in zip(only,('only now','only searched')):

@@ -19,8 +19,11 @@ def won(a,b,lead=2,hold=10):
             else:who=s[t];k=0
         if not w[i]:w[i]=.5*np.sign(d[-1])
     return w,long
-_,fair,_=load(sys.argv[2]);print('rule,matches_won,se,open,seconds,push,push_max_over_budget,score_at_20,score_at_60,score_at_150,topped')
+def share(name,E,dealt,spent): # a name ends in its level: the push spent over the first 100 pieces, as a share of the level's, and the games that were ever over their budget
+    c=(.0425*float(re.search(r'-?\d+$',name)[0]))**2;return '%.3f'%(E[:,:100].sum()/dealt[:,:100].sum()/c)**.5,'%.3f'%((spent>c*(1+np.arange(N))*(1+1e-5)).any(1).mean())
+_,fair,_=load(sys.argv[2]);print('rule,matches_won,se,open,seconds,push,push_max_over_budget,score_at_20,score_at_60,score_at_150,topped,share_of_push_first_100,ever_over')
+import re
 for q in sys.argv[3:]:
     name,f=q.split('=');n,s,e=load(f);m=min(len(s),len(fair));w,l=won(s[:m],fair[:m]);v=(np.sign(w)+1)/2
     dealt=np.arange(N)[None]<n[:,None];E=np.where(dealt,e,0);spent=np.cumsum(E,1);g=s-s[:,:1]
-    print(name,'%.3f'%v.mean(),'%.3f'%(v.std()/m**.5),'%.3f'%(abs(w)<1).mean(),'%.0f'%l.mean(),'%.4f'%(E.sum()/dealt.sum())**.5,'%.3f'%np.max(spent[:,59]/60)**.5,*('%.3f'%(s[:m,k]-fair[:m,k]).mean() for k in (20,60,150)),'%.3f'%(n<N).mean(),sep=',')
+    print(name,'%.3f'%v.mean(),'%.3f'%(v.std()/m**.5),'%.3f'%(abs(w)<1).mean(),'%.0f'%l.mean(),'%.4f'%(E.sum()/dealt.sum())**.5,'%.3f'%np.max(spent[:,59]/60)**.5,*('%.3f'%(s[:m,k]-fair[:m,k]).mean() for k in (20,60,150)),'%.3f'%(n<N).mean(),*share(name,E,dealt,spent),sep=',')

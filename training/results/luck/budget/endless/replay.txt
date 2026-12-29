@@ -1,0 +1,1 @@
+game 5: 100000 deals gone over, 0 differ, rounding of what's saved at most 1.5e-13 of a piece's worth; a thousandth off: 7.1e-05 5e-16 5e-16 5e-16; from nothing: 0.025 5e-16 5e-16 5e-16

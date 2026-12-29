@@ -10,7 +10,7 @@
 #include <string.h>
 #include "luckrace.h"
 enum{Rec=27,W=8,J=10,M=41,U=(W-1)*M};
-static const double wk[W]={0,5,10,20,40,70,110,150},sk[J]={0,1,2,4,8,16,32,64,128,256},Later=.998;static double s[M];
+static const double wk[W]={0,5,10,20,40,70,110,150},sk[J]={0,1,2,4,8,16,32,64,128,256};static double Later=.998,s[M];
 static void hat(const double*x,int n,double a,int*i,double*f){int k=0;while(k<n-2&&a>x[k+1])k++;*i=k;*f=(a-x[k])/(x[k+1]-x[k]);} // goes on straight past the last
 typedef struct{double w;float next[7];}Sample;
 static double invert(double*A,int n,double*b,int many){for(int i=0;i<n;i++){int t=i;for(int j=i;j<n;j++)if(fabs(A[j*n+i])>fabs(A[t*n+i]))t=j;for(int k=0;k<n;k++){double z=A[i*n+k];A[i*n+k]=A[t*n+k];A[t*n+k]=z;}for(int k=0;k<many;k++){double z=b[i*many+k];b[i*many+k]=b[t*many+k];b[t*many+k]=z;}
@@ -38,6 +38,7 @@ static double row(const Sample*d,int n,double level,double*u,double g[W][J],doub
   if(getenv("LOUD"))fprintf(stderr,"  %d %.2g %.3f %.3f\n",turn,far,V[W-2][0],V[W-2][M-1]);}
  double by=(110+V[6][0])/110;*whole=wk[W-1]+V[W-1][0];for(int a=0;a<W;a++){u[a]=(wk[a]+V[a][0])/by;for(int k=0;k<J;k++){int j=0;while(s[j]<sk[k])j++;g[a][k]=(V[a][0]-V[a][j])/level/by;}}return far;}
 int main(int argc,char**argv){
+ if(getenv("LATER"))Later=atof(getenv("LATER"));
  {double z=0;for(int j=0;j<M;j++){s[j]=z;z+=z<16?1:z<32?2:z<64?4:z<128?16:32;}assert(s[M-1]==256);}
  int kind=atoi(argv[1]),most=atoi(argv[2]),L=argc-4;static double u[PL][W],g[PL][W][J];double level[PL];
  for(int a=0;a<L;a++){

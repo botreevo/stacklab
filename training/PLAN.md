@@ -9892,6 +9892,8 @@ Asked by the coordinator. The app looks one piece ahead only from 20 to come. Be
 
 **Read 28 December, 22:47 UTC, once: *kept* is the new best player.** +0.0054 ± 0.0010 points, 5.3 errors, on 60,000 fresh deals, at 1.016 ± 0.002 times the time a move. [The result](RESULTS.md#the-new-best-perfect-ten-player-searches-to-the-end-04-more-tens-in-about-the-same-time).
 
+**Tests 3 and 4 read 29 December, 06:56 UTC: both *better*.** Truer by 0.116 ± 0.006 on strong boards and 0.174 ± 0.019 on lucky ones, all of it from 85 to come down. Hints with 2 landings searched make 0.913% tens against 0.749%, +0.163 ± 0.028, and are 0.039 ± 0.021 behind 5. [How true](results/tens/early-search/how-true.csv), [tens](results/tens/early-search/tens.csv). Tests 1 and 2 are still running, after a slip in my script stopped them at 06:53 UTC. These are for the present pair, which [the mended one](RESULTS.md#with-late-boards-held-in-place-the-mended-pair-passes-every-mark-truer-chances-and-about-9-more-perfect-tens-without-search) is replacing.
+
 ## Proving that a board can't make ten (fixed 28 December, 23:01 UTC, after trials to build it and before any count below)
 
 Turbo3, asked by the coordinator. The app is to end a hunt at a hole only if the hole provably can't be opened in time, and the app's pairs of networks sometimes call hopeless boards likely. [`src/counted.h`](src/counted.h) has a proof for up to three Tetrises to make, and Turbo2's [`tenholes.c`](src/tenholes.c) carries it on to any number. This makes it stronger and checks that it's never wrong.

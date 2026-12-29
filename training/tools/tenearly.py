@@ -2,7 +2,7 @@
   python3 tools/tenearly.py moves DIR           the hunts' boards, but those of careless play, for `tenearly ahead`: DIR/jumps/part0..3
   python3 tools/tenearly.py fit DIR FIT CURVES  the searched number's curve and the one at once fitted again, 21 or more to come: DIR/curves.json
   python3 tools/tenearly.py list DIR CURVES     what's shown each way: counts, and the boards to play on: land.txt, wild.txt, drops.txt
-  python3 tools/tenearly.py read DIR TESTS CURVES OUT    OUT/*.csv
+  python3 tools/tenearly.py read DIR TESTS CURVES OUT [part]    OUT/*.csv; part: only how true and the tens
 Shown now: at once, by CURVES (the app's). Searched: the mean over the next piece's best, by the fitted curve. Best of K: the best searched among the K best at once. Errors by game"""
 import sys,os,csv,glob,json,numpy as np
 sys.path[:0]=['tools','app'];os.environ['RENET']='1'
@@ -108,6 +108,7 @@ if what=='read':
         x=np.array(list(h.values()));z=np.array(list(adj[K].values()));c=sorted(h.keys()&H[0].keys());d=np.array([adj[K][g]-adj[0][g] for g in c]);c5=sorted(h.keys()&H[5].keys());e=np.array([adj[K][g]-adj[5][g] for g in c5]);per=x[:,3].sum()/x[:,4].sum()
         rows.append([{0:'none',99:'all'}.get(K,K),len(h),*('%.4f'%q for q in(100*x[:,0].mean(),z.mean(),z.std(ddof=1)/len(z)**.5,d.mean(),d.std(ddof=1)/len(d)**.5,e.mean(),e.std(ddof=1)/len(e)**.5)),round(per),int(x[:,5].max())])
     save('tens','searched,hunts,tens_percent,luck_out_percent,se,less_none,se,less_5,se,boards_a_move,most',rows)
+    if len(sys.argv)>6:sys.exit() # tests 3 and 4 alone
     P,looked,land,W,wl,(T,n,p,hunt,kind,z,d,only)=picks(now,new)
     # closed columns
     at=order((q['n'],h) for q,K in land for h in q['ways'][K][2:]);made=played('land',len(at));rows=[]

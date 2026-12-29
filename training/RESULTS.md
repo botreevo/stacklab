@@ -10756,6 +10756,30 @@ Same deals for both, 75,000,000 on, each led by its own favourite landings witho
 
 [Counts](results/tens/app-new/early.csv), [its hunts](results/tens/app-new/early-alone.csv.gz), [the present network's](results/tens/app-new/early-present.csv.gz), [`tools/earlyloss.py`](tools/earlyloss.py).
 
+#### Luck in hunts by the mended pair: the push is right, but at +10 it makes 3 points fewer tens than the present pair
+
+**With its own strengths [the mended pair](#with-late-boards-held-in-place-the-mended-pair-passes-every-mark-truer-chances-and-about-9-more-perfect-tens-without-search) deals within 1.5% of the set push at every level from +1 to +20. But for the same push it makes 3.0 ± 0.7 points fewer perfect tens at +10, 1.8 ± 0.5 at +12 and 0.55 ± 0.15 at +20.** Turbo1, 29 December, 06:39 UTC. The rule for luck is the approved one, unchanged. ± is one standard error. [The plan](PLAN.md#strengths-of-the-approved-luck-rule-for-the-hunters-new-pair-fixed-29-december-0539-utc-with-the-hunts-started-and-none-read).
+
+| Level | Player | Tens, mended pair, % | Tens, present pair, % | Difference |
+|---:|---|---:|---:|---:|
+| +5 | `ten-ending-4` | 27.4 | 27.1 | +0.3 |
+| +7 | `ten-ending-4` | 48.7 | 48.7 | 0.0 |
+| +10 | `ten-ending-4` | 80.1 | 83.1 | **-3.0 ± 0.7** |
+| +10 | `ten-candidate-1` | 79.7 | 82.7 | **-3.0 ± 0.7** |
+| +12 | `ten-ending-4` | 91.5 | 93.3 | **-1.8 ± 0.5** |
+| +12 | `ten-candidate-1` | 91.1 | 92.8 | **-1.7 ± 0.5** |
+| +20 | `ten-ending-4` | 99.2 | 99.8 | **-0.55 ± 0.15** |
+
+4,000 hunts for each number, both pairs on the same deals, both players with 1.5 ms of search. +5 and +7 are the hunts of each pair's own check, from 760,000. The others are new hunts from 764,000 and 768,000, played because most levels from +8 up had come out lower in the check.
+
+- **It isn't the player's kinship.** `ten-ending-4` is half of the present pair, so that pair's luck might suit its own plans. The strongest player, `ten-candidate-1`, came from `ten-ending-4`, but the mended pair came from it in turn, and it shows the same.
+- **I don't know why.** The mended pair is truer about single boards and makes more tens by itself, without luck. Under strong luck another thing counts: how far apart it puts the seven pieces, deal after deal.
+- **Strengths** are 6% over the present pair's at +1, 5% at +5, 3% at +10 and 2% at +20. There are none below 0.
+- **The pair is asked as `r:FIRST+r:SECOND`,** which gives the same chances as two other programs to within 4 parts in a million.
+- **Only the approved rule.** Whether the budget rule loses tens with this pair as well isn't measured here.
+
+[For the app](app-luck/ten-mended/README.md), [strengths and first piece](app-luck/ten-mended/strengths.csv), [how they were fitted](results/luck/strengths/ten-mended/hunts.csv), [every level](results/luck/strengths/ten-mended/levels.csv), [the tens compared](results/luck/strengths/ten-mended/tens.csv).
+
 #### Luck in hunts by the app's next pair: within 1.7% of the set push
 
 **With its own strengths the next pair, `ten-ending-4` and `ten-careless-1` ([`app-luck/ten-deep90`](app-luck/ten-deep90/README.md)), deals within 1.7% of the set push at every level from +1 to +20, and 0.7 to 2.5% under it from -1 to -10.** 27 December, Turbo7. The mark was 3% or two errors. The rule for luck is the approved one, unchanged.

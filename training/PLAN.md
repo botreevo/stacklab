@@ -10135,3 +10135,4 @@ Turbo3, asked by the coordinator after the app's coordinator found it. No board 
   4. On one in 100 of its deals no piece's odds move by more than 0.05 when the level moves by 0.01, from -20 to +20, with what was saved then.
 - **If so,** new worked examples for both modes. **Time:** about 4 core-hours.
 - **Changed at 06:34 UTC, with 12 of 240 batches played and none read:** going over every deal again took longer than the games. One batch in four is gone over, a quarter of every cell. The games are the same.
+- **Read 29 December, 07:25 UTC, once: every mark is met.** The programs now go without the limit unless `LIMIT=1`. [The result](RESULTS.md#luck-on-rough-boards-in-the-race-and-co-op-it-no-longer-goes-silent).

@@ -5,9 +5,10 @@ The rule and the table are [the endless game's](../endless/README.md), unchanged
 | File | What it is |
 |---|---|
 | [`../endless/table.txt`](../endless/table.txt) | The table, 704 bytes |
-| [`examples-matches.csv`](examples-matches.csv), [`examples-coop.csv`](examples-coop.csv) | 78 and 114 deals at levels from -20 to +20 with their exact answers |
+| [`examples-matches.csv`](examples-matches.csv), [`examples-coop.csv`](examples-coop.csv) | 78 and 100 deals at levels from -20 to +20 with their exact answers |
 | [`tools/pursedeal.py`](../../../../tools/pursedeal.py) | The rule in plain Python: `deal(table, worths, push there is, level)`. It gives every x and cost here to 13 places |
 | [`check-matches.csv`](check-matches.csv), [`check-coop.csv`](check-coop.csv) | Every cell of the check: what was won, the push spent, who was over |
+| [`limit.csv`](limit.csv), [`limit-jumps.txt`](limit-jumps.txt) | Rough boards: with the limit at an empty board and without, and how the odds move with the level |
 | [`skips.csv`](skips.csv) | Co-op games with skipped turns |
 | [`marks.txt`](marks.txt), [`replay.txt`](replay.txt) | The check read against its marks, and the deals gone over again |
 | [`src/luckmatch.c`](../../../../src/luckmatch.c), [`src/luckcoop.c`](../../../../src/luckcoop.c) | What played the games. `oddsOn` in each is one whole deal, from the board on |
@@ -25,7 +26,7 @@ The rule and the table are [the endless game's](../endless/README.md), unchanged
 It's the best over the piece's landings of:
 
 - **Matches:** the Tetris the landing makes, 1 or 0, plus the Tetrises `record-value` expects in the next 100 pieces. With y its output told 100, that's x = y / 1.2, and then (x + root(x² + 0.01)) / 2, so never below 0. It isn't rounded to tenths as the match's score is. A landing that tops out has nothing to come. No landing at all is worth 0.
-- **Co-op:** less the pieces still needed after the landing, over 14.5, the pieces a Tetris takes. They come from the race network's second output, for the Tetrises then still to make, at least 1. Value the board both ways round and read it from the side whose first output is higher. A landing that makes the last Tetris needs 0. One that tops out, or no landing at all, counts as an empty board with the whole goal to make. That's milder than what happens, as a full board ends a co-op game.
+- **Co-op:** less the pieces still needed after the landing, over 14.5, the pieces a Tetris takes. They come from the race network's second output, for the Tetrises then still to make, at least 1. Value the board both ways round and read it from the side whose first output is higher. A landing that makes the last Tetris needs 0. **However bad a landing's forecast is, it counts,** so long as the board lives. Until 29 December none counted as worse than an empty board, and on rough boards the deal was often exactly even ([why it changed](../../../../RESULTS.md#luck-on-rough-boards-in-the-race-and-co-op-it-no-longer-goes-silent)). **A piece that can't live,** as all its landings top out or it has none, counts as an empty board with the whole goal to make, or as the worst of the seven if that's worse. Otherwise the piece that ends it would look like the best one on a bad board. If some landings of a piece live, only those count. An empty board is milder than what happens, as a full board ends a co-op game.
 
 ## A line of the examples
 
@@ -35,8 +36,11 @@ It's the best over the piece's landings of:
 - `push_there_is`: that seat's savings, with this piece's share added already.
 - `worth0` to `worth6`, `x0` to `x6`: the pieces in the order IOJLSZT. The odds go as e^x.
 - `cost`: the mean square of the x's. What's left is `push_there_is` less this.
+- `cannot_live` (co-op): 1 for each of the seven pieces that can't live. The lines take in rough boards on purpose.
 
 ## The check
+
+*Played with the limit at an empty board, which has gone since. The games without it are in `limit.csv`.*
 
 [In full](../../../../RESULTS.md#the-endless-games-luck-table-in-matches-and-co-op-it-keeps-its-budget-and-beats-todays-rule-above-0-but-misses-two-of-six-marks), 29 December. **Four of six marks hold and two miss.**
 

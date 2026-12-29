@@ -9851,6 +9851,32 @@ Below 0, better means the game takes longer, which is the point of a level below
 
 [Everything needed for a port](results/luck/budget/shared/README.md) · [matches](results/luck/budget/shared/check-matches.csv) · [co-op](results/luck/budget/shared/check-coop.csv) · [today's rule at the same push](results/luck/budget/shared/today-at-equal-push.csv). [`src/luckmatch.c`](src/luckmatch.c), [`src/luckcoop.c`](src/luckcoop.c), [`tools/luckshared.py`](tools/luckshared.py). About 13 core-hours for this and the look at today's rule, trials included.
 
+#### Luck on rough boards in the race and co-op: it no longer goes silent
+
+29 December, Turbo3, by [marks fixed beforehand](PLAN.md#luck-on-rough-boards-in-the-race-and-co-op-without-the-limit-at-an-empty-board-fixed-29-december-0616-utc-after-a-look-at-the-forecast-before-any-of-these-games). **Every mark is met, so the limit goes.** Until now no board counted as needing more pieces than an empty one. On a rough board all seven pieces were then often worth the same, the deal was exactly even and nothing was spent. Now a landing that lives counts by the network's forecast, however bad. The table and the rest are unchanged.
+
+**The forecast knows which rough boards are worse,** and needs no bend: the more pieces it says a board needs, the more often even play tops out from there. Going to three, against the 47 an empty board needs: at 0.8 to 1 times 0% top out, at 1 to 1.2 3%, to 1.5 10%, to 2 35%, to 3 59%.
+
+| | Level | Exactly even deals: limit | None | Reached the goal: limit | None | Top-outs a game: limit | None |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Co-op to three | -10 | 15.9% | 0.17% | 44% | 30% | 0.47 | 0.70 |
+| | -5 | 2.8% | 0.04% | 94% | 91% | 0.06 | 0.09 |
+| Co-op to ten | -10 | 11.4% | 0.10% | 1% | 1% | 0.81 | 0.95 |
+| | -5 | 1.0% | 0.02% | 65% | 66% | 0.32 | 0.31 |
+| Race to ten | -10 | 11.9% | 0.09% | 4% | 2% | 3.2 | 5.0 |
+| | -5 | 0.8% | 0.02% | 99% | 100% | 0.49 | 0.44 |
+
+The app's player, 800 games of co-op a cell and 400 races, in at most 400 and 1,000 pieces. The strongest, with a look at 10 landings in place of 3, comes out the same within the errors.
+
+- **At -10 bad luck does what it's for.** Co-op to three takes 28 ± 5 pieces longer, a top-out counting as 400, and a race tops out 5 times in place of 3.
+- **At -5 it's felt to three only,** 9 ± 3 pieces longer. To ten and in the race nothing moves by more than its error.
+- **Above 0 nothing changes:** +2, +5 and +20 are the same to within a fifth of a piece. Strong play with good luck is hardly ever on such boards.
+- **The deals that are still even,** 1 in 2,000 over everything and 1 in 600 at the most, in co-op to three at -10.
+- **Budgets and replays:** nobody goes over, and 1,887,749 deals of a quarter of the games came out the same to the last bit. **No jumps:** the odds never move by more than 0.004 for a step of 0.01 in level, on 5,522 deals.
+- **A piece that can't live** counts as an empty board or as the worst of the seven, whichever is worse.
+
+[Every cell](results/luck/budget/shared/limit.csv), [jumps](results/luck/budget/shared/limit-jumps.txt), new examples from real boards for [the race](results/luck/budget/race/examples-boards.csv) and [co-op](results/luck/budget/shared/examples-coop.csv). About 4 core-hours.
+
 #### The hunter's new pair needs no new luck table
 
 29 December, Turbo3, by [marks fixed beforehand](PLAN.md#does-todays-small-luck-table-do-for-the-hunters-new-pair-fixed-29-december-0524-utc-before-the-pairs-files-were-here). The table the hunt's luck goes by, [`up.txt`](results/luck/budget/small/up.txt), was made with an older network's chances. With Turbo4's new pair saying the chances it does as well, and a table refitted for the pair does no better. So it stays. 2,000 hunts a cell by the strongest player, `ten-candidate-1` with 1.5 ms of search; perfect tens, in %:

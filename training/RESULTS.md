@@ -9991,10 +9991,10 @@ Figures: [checks](results/tens/proof/checks.txt), [by Tetrises to make](results/
 | The pair, with a narrower search | 1.249 ± 0.023% | **-0.049 ± 0.028** | -0.021 ± 0.054 |
 
 - **The mark was a lead of one error, luck out.** The halves lead by 0.1. *Careless* is 2.2 errors ahead with the luck left in, but that figure wasn't the one marked. It has nearly twice the error, and it's one of three.
-- **What it can't rule out:** a gain or loss of up to about 2%. The errors came out at 1.1% of the tens, not the 0.7% I expected. The mended networks learned to claim less for some boards, and their claims take out less of the luck.
+- **What it can't rule out:** a gain or loss of up to about 2%. The errors came out at 1.1% of the tens, not the 0.7% I expected. The mended networks' claims take out less of the luck; I didn't look into why.
 - **Why the pair is behind:** two networks take 1.44 times as long, so its search was cut to fit. I didn't play it with the full one.
 - **The choices agree.** With the best player's full search the three pick another landing on only 21, 20 and 18 of 1,402 played-out boards. A move there costs -0.013 ± 0.035, -0.034 ± 0.036 and -0.029 ± 0.035% of the chance against `ten-candidate-1`. The boards were played on by `ten-candidate-1`'s network, which favours it a little.
-- **Better than I expected of the halves.** They were taught to be right about hopeless boards, not from this search, and without search a pair of them is only a little ahead of `ten-candidate-1`'s. They cost the best player nothing measurable, but give it nothing either.
+- **Better than I expected of the halves.** They were taught to be right about hopeless boards, not from this search, and without search a pair of them is only a little ahead of `ten-candidate-1`'s, on other games (0.854 against 0.824%). They cost the best player nothing measurable, but give it nothing either.
 
 About 5.5 core-hours of the 12, a few minutes of it wasted on boards that had no playouts. Data: [games](results/tens/app-new/pairs/mended/search/quick-games.csv), [each deal with a chance](results/tens/app-new/pairs/mended/search/quick-games-chances.csv), [choices](results/tens/app-new/pairs/mended/search/choices.csv), [times](results/tens/app-new/pairs/mended/search/time-quick.csv). Games with their traces are in the shared store: `turbo4/tens-mended-quick-games-46800k.tgz`. Code: [`tools/tenchoices.py`](tools/tenchoices.py), [`src/tenlostone.c`](src/tenlostone.c).
 

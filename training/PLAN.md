@@ -9874,6 +9874,18 @@ Turbo1, asked by the coordinator for Andrew. A level is its push, 0.0425 x level
 
 **Held 29 December, 01:40 UTC, at the coordinator's request.** The price of push here hardly depends on what's saved, so how hard a deal leans is still nearly fixed for each level, and set on one player's boards. A player whose pieces differ less would leave push unspent for ever. The games were played and meet the marks for the player they were made with, but the rule isn't done until the price settles to whoever plays.
 
+**The price settles now: fixed 29 December, 02:26 UTC, before any game of this check.** Everything above stands but the table. When it's solved, a Tetris a piece later now counts 0.99 as much, which is how far the endless network itself looks. What's saved is then worth less the more there is, as it takes longer to spend, so the price falls until spending meets income, whoever plays.
+
+- **Seen in trials** (+5 and -5, games of up to 10,000 pieces, the table made only from the app's player): the app's player, the strongest endless one, one that takes any landing on 1 move in 20 and one that's often a little careless all spend 94 to 100% of the budget. The held table's four spent 64 to 100%, and up to 826 pieces' worth was left at the end. The Tetrises are the same. Counting .98 or .995 instead changes little. Two others were tried: a price that goes as the root of what's saved, and worths counted by how much the game's own deals differ. Neither did better.
+- **Four players,** nothing refitted: *app* (the endless network, the app's search), *strongest* (`steady40-61-long`, 115,670 weights, the same search), *slips* (any landing at all on 1 move in 20, else *app*), *loose* (landings at odds e^(Tetrises made and forecast / 0.06), by the network at once). At -10, -5, +5, +10 and +20: 4 games of 10,000 pieces for the first two, 16 and 60 for the others, from 700,000. The rule until now at its own strengths beside it.
+- **Marks:**
+  1. No game is ever over its budget.
+  2. *App* spends at least 95% at every level, and the other three at +5, +10 and +20.
+  3. *App* spends at least 80% over the first 200 pieces at every level.
+  4. At the same push it's not behind the held table, nor the rule until now, in Tetrises, by two errors anywhere: 40 games of 2,500 from 100,000, as above.
+  5. More Tetrises at each higher level. No piece's odds move by over 0.02 in 0.01 of a level. Python gives the C's x's to six places.
+  6. Gone over again from its boards alone, a game of 100,000 pieces gives every worth, x and amount saved to the last bit.
+
 - [`src/tenscreen.c`](src/tenscreen.c), [`src/tenown.c`](src/tenown.c), [`src/tenscreenfit.c`](src/tenscreenfit.c).
 - *00:08 UTC, 29 December:* the fit is now in C, as the first one in Python would have taken 20 times the time allowed. To try it out I taught it on lots 0 to 2 and judged on lot 3, all lots to learn from: *plain* 8.0%, *everything* 10.7%, and 1.5% with the counts taken from other landings. So a second look alone teaches more than I expected. The marks stay. No lot from 4 up has been read.
 - **Read 29 December, 00:27 UTC, closed:** [everything learns 15.6%, but only 4.7 more than *plain*](RESULTS.md#what-our-networks-cant-see-the-balance-of-a-chessboards-colours-but-it-explains-too-little-for-our-mark). Nearly all of it is the balance of the chessboard's colours, which four networks miss alike. I expected 3 to 6% in all, mostly from *plain*.

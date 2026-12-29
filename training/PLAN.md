@@ -9753,6 +9753,39 @@ Asked by the coordinator. The best player, `ten-candidate-1` with `deep80-12-85-
 - **A weakness:** half the noise is shared with the reading above, which is known and over zero. So the two readings aren't independent.
 - **Read once,** at the end, luck taken out. **+0.5% or more with the interval over zero: route 1 goes on. Otherwise it's closed.**
 
+#### Four times the search over the other stretches (written 29 December, 20:45 UTC, before any score is read; not started, the coordinator sees the cost first)
+
+The last 25 pieces gave +0.29 ± 0.27%. Is there more to find earlier?
+
+- **Players:** today's, and one that uses `f4` in [`stretches.txt`](results/tens/last/stretches.txt) over one stretch, at 3.7 to 4 times today's time there. Chosen by time only.
+- **Only games that part are played on.** Both play the stretch from the same board with the same pieces. If their boards are the same after it, the difference is nothing. If not, today's player goes on from both, 8 times with the same pieces ([`tenlast stretch`](src/tenlast.c), read by [`tenstretch.py`](tools/tenstretch.py)).
+- **Boards** at 75 and 50 to come from the same 4,000 games as before; the empty board for the first stretch.
+
+| Pieces to come | Games that part | Games to play | Error to expect, 95% | Core-hours |
+|---|---:|---:|---:|---:|
+| 100 to 76 | 25% | 6,000 | ± 0.7% | 4.7 |
+| 75 to 51 | 11% | 10,000 | ± 0.25% | 3.9 |
+| 50 to 26 | 10% | 10,000 | ± 0.3% | 3.3 |
+| Boards | | | | 0.5 |
+
+The errors come from about 700 practice games each, their results not printed.
+
+- **A stretch has more to find** if its gain is +0.5% or more with the interval over zero.
+- **It has clearly more than another** if the difference of their gains is over zero by its own 95% interval.
+- **Under +0.5% at the top of the interval:** no more search there.
+- **None passes:** search is finished as a way to more perfect tens with this network, at anything near today's time.
+- **What it can't say:** what better values would give. Both players rest on the same network's.
+
+#### What do the network's values cost? (costed 29 December, 20:45 UTC; not started)
+
+[Asked once already](RESULTS.md#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them), over the whole game: shown outright, 2 ± 4% (± SE), and by a model 30 to 44%. In the stretch from 25 to 13 to come it was 3.1 ± 1.6% (± SE) on 281 boards.
+
+| Judge | Cost for one stretch | Trouble |
+|---|---:|---|
+| Playouts by the network alone, as then, on ten times the boards (2,800), for about ± 1% at 95% | roughly 2 core-hours, not timed yet | the bare network's play says which landing is better *for it*. And what's shown outright is too low: a made-up loss of 21% showed as 6% |
+| Playouts by today's player | about 75 core-hours for 500 near ties | too dear. Telling two landings 2% apart takes about 700 games each |
+| Teach a network for that stretch and play it | about 6 to teach, 2 to play | it answers only for that way of teaching |
+
 ### Is the network too small to hold more of the lessons? (fixed 29 December, 16:41 UTC, before any reading in it)
 
 **Step 1 read 29 December, 16:53 UTC: [it fails](RESULTS.md#the-error-left-after-the-search-doesnt-tell-which-perfect-ten-network-plays-better-so-it-cant-be-used-to-choose-one).** The correlation is +0.18, not -0.6 or stronger. So by this plan step 2 isn't run: its mark would be read with a yardstick that doesn't work.

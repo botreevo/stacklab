@@ -2,6 +2,8 @@
      tenlast save FIRST GAMES SETTINGS PLAYER MODEL > BOARDS     games of that player (its line in SETTINGS is from:setting,from:setting, as tools/tentime.txt), until AT (25) pieces are to come: int32 game, to come, float32 the network's chance, the board. Lost games aren't written.
      tenlast play BOARDS DRAWS SETTINGS MODEL PLAYER...          DRAWS games (PART=i,n takes every n-th) from boards drawn by that chance, evenly spaced, so a game counts as its chance over the board's. Every player gets the same pieces.
    A line a game: draw,board,to come,the board's chance, then for each player its exact chance at the end, the luck of its pieces with over 12 to come and after (by the network, as src/tentime.c), and seconds.
+     tenlast stretch BOARDS DRAWS SETTINGS MODEL PLAYER OTHER END AGAIN   both play from the boards until END are to come. Where their boards differ, PLAYER goes on from both, AGAIN times with the same pieces. Where they're the same so is the rest, and it's played, once, in every fourth draw only, for the mean.
+   A line a game: draw,board,to come,the board's chance,0 the same/1 not, then for PLAYER and OTHER the mean chance (-1: not played), the luck of the stretch, the mean luck after with over 12 to come and from there; then seconds of PLAYER's stretch, OTHER's, and all after.
    Built as src/tentime.c, with its variables BELIEVE, FLOOR, PRUNE, PRUNER_NET, TEN_TABLE, MARGIN. TABLE=10 and LASTDEEP=1 are fixed.
    STOP=n: games end with n to come, to time a stretch; the chance is then 1 for a game that got there.
    TENTIME=seed deals as src/tentime.c does with FROM, EACH=1 and SEED, to check one against the other.
@@ -32,13 +34,19 @@ static double game(Board b,int h,Pieces r,const Way**by,int stop,double*luck,Boa
   bigMost=by[h]->count;double all=countedFar(a,m,h-1,u);if(all>=0){for(int j=best=0;j<m;j++)if(u[j]>u[best])best=j;}else if(u[best]>least10)best=pickBy(by[h],a,u,m,h-1);
   b=a[best];float known;if(all>=0||tenKnown(&b,h-1,&known)||h<=4)return all>=0?all:exact(&b,h-1);}
  return 0;}
+static void stretch(const Start*s,long i,long d,const Way**one,const Way**two,const Way**on,int end,int again){
+ Board to[2]={{0}};double l[2][2]={{0}},r[2][3]={{0}},spent[3];uint64_t deal=mix64(d+0x1a57ull*(1+(getenv("SEED")?atol(getenv("SEED")):0)));int lives[2];Pieces p={deal};
+ for(int k=0;k<2;k++){double t=clocked();lives[k]=game(s[i].b,s[i].n,p,k?two:one,end,l[k],to+k)>0;spent[k]=clocked()-t;}
+ int differ=lives[0]!=lives[1]||(lives[0]&&memcmp(to[0].rows,to[1].rows,sizeof to[0].rows)),many=differ?again:d%4==0;double t=clocked();
+ for(int q=0;q<many;q++)for(int k=0;k<2;k++){if(k&&!differ){memcpy(r[1],r[0],sizeof*r);continue;}double u[2]={0};if(lives[k])r[k][0]+=game(to[k],end,(Pieces){mix64(deal+q+1)},on,0,u,0)/many;r[k][1]+=u[0]/many;r[k][2]+=u[1]/many;}
+ spent[2]=clocked()-t;printf("%ld,%ld,%d,%.6g,%d",d,i,s[i].n,s[i].v,differ);for(int k=0;k<2;k++)printf(",%.7g,%.6g,%.6g,%.6g",many?r[k][0]:-1,l[k][0]+l[k][1],r[k][1],r[k][2]);printf(",%.4f,%.4f,%.4f\n",spent[0],spent[1],spent[2]);fflush(stdout);}
 int main(int argc,char**argv){
  int save=!strcmp(argv[1],"save");assert(argc>=7);char*mine[3]={0,0,argv[save?6:5]};setup(3,mine);tenSetup();searchSetup();tenDepth=10;countUpTo(16,20000);lastDeep=1;if(getenv("BELIEVE"))believeSetup(atof(getenv("BELIEVE")));held=calloc(1<<HeldBits,sizeof*held);least10=getenv("FLOOR")?atof(getenv("FLOOR"))*TENPAY:-1;waysOf(argv[4]);
  long most_=0;for(int i=0;i<ways;i++)if(path[i].count>most_)most_=path[i].count;if(most_){int bits=16;while(most_>=(long)(((1ull<<bits)-1)*3/4))bits++;bigMask=(1ull<<bits)-1;big=calloc(bigMask+1,sizeof*big);assert(big);}
  if(save){const Way*by[RACE_H+1]={0};playerOf(argv[4],argv[5],by);int at=getenv("AT")?atoi(getenv("AT")):25,first=atoi(argv[2]);for(int g=first;g<first+atoi(argv[3]);g++){Start s={g,at,0,{0}};Board zero={0};if(game(zero,RACE_H,(Pieces){mix64((uint64_t)g+0x7e4ull)},by,at,0,&s.b)&&(s.v=value(s.b,at)/TENPAY)>0)fwrite(&s,sizeof s,1,stdout);}return ferror(stdout)||fflush(stdout);}
- const Way*by[16][RACE_H+1]={{0}};int players=argc-6;assert(players<=16);for(int i=0;i<players;i++)playerOf(argv[4],argv[6+i],by[i]);
+ const Way*by[16][RACE_H+1]={{0}};int apart=!strcmp(argv[1],"stretch"),players=apart?2:argc-6;assert(players<=16&&(!apart||argc==10));for(int i=0;i<players;i++)playerOf(argv[4],argv[6+i],by[i]);
  FILE*f=fopen(argv[2],"rb");assert(f&&!fseek(f,0,SEEK_END));long n=ftell(f)/sizeof(Start);rewind(f);Start*s=malloc(n*sizeof*s);assert(fread(s,sizeof*s,n,f)==(size_t)n);fclose(f);
  double sum=0,to=0;for(long i=0;i<n;i++)sum+=s[i].v;int stop=getenv("STOP")?atoi(getenv("STOP")):0;Board end;long draws=atol(argv[3]),i=-1;int part=0,parts=1;if(getenv("PART"))sscanf(getenv("PART"),"%d,%d",&part,&parts);
- for(long d=0;d<draws;d++){double x=(d+.5)/draws*sum;while(to<=x)to+=s[++i].v;if(d%parts!=part)continue;printf("%ld,%ld,%d,%.6g",d,i,s[i].n,s[i].v);
+ for(long d=0;d<draws;d++){double x=(d+.5)/draws*sum;while(to<=x)to+=s[++i].v;if(d%parts!=part)continue;if(apart){stretch(s,i,d,by[0],by[1],by[0],atoi(argv[8]),atoi(argv[9]));continue;}printf("%ld,%ld,%d,%.6g",d,i,s[i].n,s[i].v);
   for(int k=0;k<players;k++){double l[2]={0},t=clocked(),c=game(s[i].b,s[i].n,(Pieces){getenv("TENTIME")?mix64(1000ull*s[i].game+atol(getenv("TENTIME"))+0x7e4):mix64(d+0x1a57ull*(1+(getenv("SEED")?atol(getenv("SEED")):0)))},by[k],stop,l,&end);printf(",%.7g,%.6g,%.6g,%.4f",c,l[0],l[1],clocked()-t);}puts("");fflush(stdout);}
  return 0;}

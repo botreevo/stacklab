@@ -10250,3 +10250,17 @@ Turbo1, asked by the coordinator, 5 core-hours at most. On five boards picked by
 - [`tools/tenunder.sh`](tools/tenunder.sh), [`tools/tenunder.py`](tools/tenunder.py).
 
 **Read 29 December, 10:12 UTC, once.** 1: the mended pair is *nearer*, by 23.0 ± 3.3. 2: it *underrates* boards the old one likes, 1.354 ± 0.022, and the old one underrates the others, 3.03 ± 0.14. 3: smooth stacks pass the mark, 1.368 ± 0.030, but rough ones are as underrated, so it's no kind worth having. 4: *not cured*: 1.204 ± 0.016 searched. 5: right on plain boards at +10, 0.990 ± 0.009. About 5.4 core-hours, over the 5 allowed. [The result](RESULTS.md#the-mended-pair-underrates-some-late-boards-by-about-a-quarter-but-the-pair-before-it-is-much-further-off-the-other-way-round).
+
+## Do the two kinds of lesson add up? (fixed 29 December, 10:24 UTC, after 200 updates to time it, before any training that counts)
+
+Turbo3, asked by the coordinator, target A. Learning from the search in self-play [made 2.8% more tens](RESULTS.md#learning-from-the-search-helps-our-best-network-too-28-more-perfect-tens-on-two-new-seeds), and `ten-candidate-1` came of it. Turbo4's played-out lessons with looser pulls, gone through once, then bring its ordinary choices [18.0% nearer the playouts](#can-the-same-lessons-be-learned-faster-fixed-29-december-0850-utc-before-any-of-these-fits-not-in-the-coordinators-brief-but-inside-its-12-core-hours). But boards outside those lessons may have drifted. Self-play with the search's lessons visits all kinds, so it should mend them. Does it keep the 18%? Nothing in the results answers that.
+
+- **Four runs,** `KINDS=lesson BELIEVE=10` [`tools/tenseek.sh`](tools/tenseek.sh), one core each, side by side: *both*, from the one-pass network, and *control*, from `ten-candidate-1`, each with deals 921 and 922. Two hours of training, read after one and after two.
+- **The reading:** the share of the playouts' correction learned, on Turbo4's kept-out lots 56 to 59, as [`fitted/tenleaffit.c`](fitted/tenleaffit.c) has it. Its 18.0% comes out the same here. **What's kept** is *both* less *control* with the same deals, board by board, as the search's lessons may move the figure by themselves.
+- **After one hour it stops** if less than 6 points are kept, a third, by the mean of the two seeds.
+- **After two hours it goes on to games** if 9 points or more are kept, half, by the mean, and by each seed at least 6. Between that and nothing I say what's left, and it stops.
+- **Then** all four are taught the ending by [`tools/tenending.sh`](tools/tenending.sh), and Turbo1 plays them under the marks for the faster lessons.
+- **Also given:** what each says of the empty board, beside `ten-candidate-1`. If the one-pass network does worse in Turbo1's games, this goes on, as mending that is the point.
+- **What it can't say:** the kept-out boards have been read for about 20 networks, and they're ordinary boards from good games.
+- **I expect** most of it to be lost: self-play pulls every value towards what its own search says, and the search from these values sees only a few pieces ahead.
+- **Time:** about 3 hours on four cores with the ending.

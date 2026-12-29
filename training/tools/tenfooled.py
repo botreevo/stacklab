@@ -36,8 +36,9 @@ if what=='read':
         m=(kind==k)|(k=='all')
         for name,z in(('called likely',fl),('hopeless',bad)):
             d=np.bincount(game[m],z[m,1].astype(float)-z[m,0]);e=(d**2).sum()**.5;out.append([name,k,looked.get(k,sum(looked.values())),*([''] if only else [int(z[m,0].sum())]),*([''] if only else [int(z[m,1].sum())]),'' if only else int(d.sum()),'%.1f'%e])
-    J=[np.array([[float(v) for v in l.split(',')] for f in sorted(glob.glob(f'{O}/jumps-{s}-*'),key=lambda f:int(f.split('-')[-1])) for l in open(f)]) for s in 'ab'];C=[R.read(f)[0] for f in sys.argv[3:5]]
-    for k,name in enumerate(('plain','changes sides','careless')):
+    if not glob.glob(O+'/jumps-a-*'):C=J=[] # no hunts were asked for
+    else:J=[np.array([[float(v) for v in l.split(',')] for f in sorted(glob.glob(f'{O}/jumps-{s}-*'),key=lambda f:int(f.split('-')[-1])) for l in open(f)]) for s in 'ab'];C=[R.read(f)[0] for f in sys.argv[3:5]]
+    for k,name in enumerate(('plain','changes sides','careless')) if J else ():
         q=[]
         for c,j in zip(C,J):
             p=np.minimum(.999,R.X.says(np.stack([j[:,3],np.maximum(j[:,7],1e-12)],1),None,c)*(j[:,7]>0));z=(j[1:,0]==j[:-1,0])&(j[1:,2]==k)&(p[:-1]>1e-3);f=(p[1:]<.2*p[:-1])[z].astype(float);g=np.unique(j[:-1,0],return_inverse=True)[1][z];q.append((100*f.mean(),100*(np.bincount(g,f-f.mean())**2).sum()**.5/len(f),len(f)))

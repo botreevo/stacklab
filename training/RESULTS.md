@@ -9877,6 +9877,31 @@ The app's player, 800 games of co-op a cell and 400 races, in at most 400 and 1,
 
 [Every cell](results/luck/budget/shared/limit.csv), [jumps](results/luck/budget/shared/limit-jumps.txt), new examples from real boards for [the race](results/luck/budget/race/examples-boards.csv) and [co-op](results/luck/budget/shared/examples-coop.csv). About 4 core-hours.
 
+#### A dealer that searches: the pair's own search makes no more tens for the same push
+
+29 December, Turbo3, by [marks fixed beforehand](PLAN.md#does-the-hunts-luck-do-more-when-it-judges-the-pieces-better-fixed-29-december-0733-utc-after-a-trial-of-20-hunts-for-time-before-any-hunt-that-counts). **The hunt's luck stays as it is.** One piece of search on the 2 landings the mended pair likes best makes its chances truer, but the luck does no more with them. Even judged by the best network three pieces ahead, which no phone could do, it gains about 3 points at +5, a sixth of a level.
+
+The same table, budget and deals, only the worth of each piece differs. Tens in 100 hunts, the gain with the luck drawn taken out:
+
+| Judge | Player | Level | At once, as now | Searched | Gain |
+|---|---|---:|---:|---:|---:|
+| `ten-candidate-1`, 3 pieces ahead, 3 landings | strongest | +5 | 44.6 | 48.3 | 2.75 ± 0.82 |
+| the pair, 1 piece ahead, 2 landings, 99 to 21 to come | strongest | +2 | 7.8 | 7.8 | -0.04 ± 0.21 |
+| | | +5 | 46.0 | 46.7 | 0.39 ± 0.48 |
+| | | +10 | 97.2 | 96.8 | -0.45 ± 0.27 |
+| | the app's own hunter | +2 | 6.3 | 6.6 | 0.17 ± 0.19 |
+| | | +5 | 40.1 | 41.3 | 0.82 ± 0.49 |
+| | | +10 | 95.4 | 95.6 | 0.17 ± 0.34 |
+
+- **The mark:** the strongest player had to gain over two errors at +5 or +10. It gains 0.8 of an error at +5 and is behind by 1.7 at +10. Nobody loses by over two errors.
+- **The ceiling wasn't low enough to close it by itself:** 2.75 with two errors added is 4.4, over the 3 set beforehand. So there's something to be had from a better judge, but little. It has a better network as well as a deeper search, and this doesn't say which of them gives the gain.
+- **Why so little:** a searched chance is mostly the same as the one at once. Their logarithms differ by 0.05 with 70 or more pieces to come and 0.17 with 21 to 39, where the best network's differ by 0.13 and 0.68.
+- **The budget held** in every hunt, and those that reached the end used as much of it, within 0.2%.
+- **What it would cost a phone:** 2,162 boards a deal on average and 3,261 at most, on top of 163.
+- **No new table was made,** as (b) didn't win. One made for searched chances might do a little better: these were only put back on the scale of the present one.
+
+2,000 hunts for the first row, 4,000 for each of the others. About 8.5 core-hours. [Every figure](results/luck/budget/small/searching-dealer.csv), [`src/dealsearch.h`](src/dealsearch.h), [`tools/dealsearch.py`](tools/dealsearch.py).
+
 #### The hunter's new pair needs no new luck table
 
 29 December, Turbo3, by [marks fixed beforehand](PLAN.md#does-todays-small-luck-table-do-for-the-hunters-new-pair-fixed-29-december-0524-utc-before-the-pairs-files-were-here). The table the hunt's luck goes by, [`up.txt`](results/luck/budget/small/up.txt), was made with an older network's chances. With Turbo4's new pair saying the chances it does as well, and a table refitted for the pair does no better. So it stays. 2,000 hunts a cell by the strongest player, `ten-candidate-1` with 1.5 ms of search; perfect tens, in %:

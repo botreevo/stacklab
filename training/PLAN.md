@@ -10183,6 +10183,7 @@ A searched chance is put back on the at-once scale the table was made for, by it
 - **I expect** (c) to gain a few points at most: most of a hunt's push goes where the pieces differ plainly.
 - **Time:** at most 10 core-hours in all. [`src/dealsearch.h`](src/dealsearch.h).
 - **Read (c) 29 December, 08:45 UTC, once: not closed.** It gains 2.75 ± 0.82 points with the luck drawn taken out (3.76 ± 1.16 as played), so up to 4.4 with two errors. (b) is being played, from 08:46 UTC.
+- **Read (b) 29 December, 09:43 UTC, once: not worth having.** The strongest player gains 0.39 ± 0.48 points at +5 and -0.45 ± 0.27 at +10. No table is made for it. [The result](RESULTS.md#a-dealer-that-searches-the-pairs-own-search-makes-no-more-tens-for-the-same-push).
 
 ## Luck in the race and co-op: the forecast from both sides of the board (fixed 29 December, 09:05 UTC, after a trial of 30 races on how often it matters, before any game by the new rule is compared)
 

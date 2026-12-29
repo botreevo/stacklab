@@ -9821,7 +9821,11 @@ The errors come from about 700 practice games each, their results not printed.
 - **None passes:** search is finished as a way to more perfect tens with this network, at anything near today's time.
 - **What it can't say:** what better values would give. Both players rest on the same network's.
 
+**Read 29 December, 23:12 UTC: [neither passes](RESULTS.md#four-times-the-search-from-75-to-26-pieces-to-come-gives-no-more-perfect-tens-that-we-can-see).** +0.18 ± 0.28% from 75 to 51, -0.23 ± 0.24% from 50 to 26. So 100 to 76 isn't played, as agreed with the coordinator beforehand.
+
 #### Does the cheap test also work between two networks? (fixed 29 December, 21:00 UTC, before any score is read)
+
+**Not started: paused 29 December.** [How to run it](handover/turbo4.md).
 
 So far it has compared searches with one network. A network of its own for the last 25 pieces would be judged by it, so first two networks whose whole games we know: `ten-candidate-1` makes 1.8 ± 0.5% more tens than `ten-ending-4`.
 

@@ -9819,6 +9819,22 @@ About 4 core-hours. [The figures](results/tens/teach/both-lessons.csv).
 
 Under 1 core-hour. [Every network](results/tens/teach/left-ranks.csv). Code: [`tools/tenrank.py`](tools/tenrank.py).
 
+#### Four times the search from 75 to 26 pieces to come gives no more perfect tens that we can see
+
+29 December, Turbo4. **Four times the time over one stretch gives the best player +0.18 ± 0.28% from 75 to 51 to come, and -0.23 ± 0.24% from 50 to 26 (95%, a share of its tens).** [The mark](PLAN.md#four-times-the-search-over-the-other-stretches-written-29-december-2045-utc-before-any-score-is-read-not-started-the-coordinator-sees-the-cost-first) was +0.5%, and both intervals end below it. So more search there isn't worth trying.
+
+| Pieces to come, with four times the time | Games | Boards that differ after it | More perfect tens, luck out | Luck left in |
+|---|---:|---:|---:|---:|
+| 75 to 51 | 10,000 | 9.4% | +0.18 ± 0.28% | +0.33 ± 0.68% |
+| 50 to 26 | 10,000 | 8.9% | -0.23 ± 0.24% | -0.16 ± 0.57% |
+| [25 to the end](#nearly-four-times-the-search-over-the-last-25-pieces-gives-only-03-more-perfect-tens) | 8,000 | not counted | +0.29 ± 0.27% | +0.50 ± 0.62% |
+
+- **What's left of search with this network is small.** The three add up to about +0.2 ± 0.5% for four times the time over the last 75 pieces, if gains simply add. The first 25 pieces, 100 to 76, weren't played this way.
+- **It says nothing about better values.** Both players rest on the same network's.
+- **The test is cheap:** ± 0.24 to 0.28% for 3.5 to 3.8 core-hours. Only games whose boards differ after the stretch are played on, 8 times with the same pieces.
+
+[Every game from 75](results/tens/last/four-times-from-75.csv.gz) and [from 50](results/tens/last/four-times-from-50.csv.gz). [`tenlast.sh`](tools/tenlast.sh) plays, [`tenstretch.py`](tools/tenstretch.py) reads.
+
 #### Nineteen times the search over the last 25 pieces gives about 1% more perfect tens, just over the mark
 
 29 December, Turbo4. **With 19 times the time over the last 25 pieces the best player makes 0.98 ± 0.94% more perfect tens (95%, a share of its tens).** [The mark](PLAN.md#sixteen-times-fixed-29-december-1842-utc-before-any-score-of-it-is-read) was +0.5% with the interval over zero, so it passes, by a hair: the interval starts at +0.04%.

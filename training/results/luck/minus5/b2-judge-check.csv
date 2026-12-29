@@ -1,0 +1,3 @@
+file,boards,forecast,came,se,corr,rms
+minus5-B2-judge.bin,33376,0.9070,0.9025,0.0135,0.655,0.921
+minus5-B2-third.bin (training's),33376,0.8700,0.9025,0.0135,0.652,0.925

@@ -9716,6 +9716,22 @@ Asked by the coordinator. The best player, `ten-candidate-1` with `deep80-12-85-
 
 **The first step for both 1 and 2 is the same, about 1 core-hour:** save 20,000 boards at 25 to come from fresh games of the best player, play on from them with today's player and with one that has far more time there (4 and 16 times). That gives the ceiling of route 1 directly, and the error of this design. **If 16 times the time gains under 0.5% there, route 1 is closed** and only 2 is left for that stretch.
 
+#### Four times the search over the last 25 pieces (fixed 29 December, 17:22 UTC, before any score is read)
+
+"About 1 core-hour" was wrong. The boards that matter are the good ones, where today's search takes about 0.5 s a game, not 0.1. So the coordinator set the order: four times the time first, within 6 core-hours, and 16 times only if that leaves it open.
+
+- **Boards:** 4,000 games of the best player from deal 102,000,000, saved at 25 to come ([`tenlast.c`](src/tenlast.c)). It repeats `tentime.c`'s games: 84 of 84 the same from saved boards.
+- **Games:** 8,000, boards drawn in proportion to the network's chance and each game counted as its exact chance over that. Both players get the same pieces. Every ten passes through such a board, so a gain here is a share of all tens.
+- **Players:** today's, and one with 3.7 times its time, chosen by time only: `.95` of the odds for `.85`, five replies for three and wider near ties (`b4` in [`ways.txt`](results/tens/last/ways.txt)). They end differently in only 7% of games.
+- **Error to expect:** ± 0.35%, from 380 practice games that gave ± 1.6% (their result wasn't printed). It has long tails, so that's a guess.
+- **Read once,** at the end, luck taken out, by [`tenlast.py`](tools/tenlast.py).
+
+| Reading, 95% | Then |
+|---|---|
+| +0.5% or more, and the interval over zero | route 1 goes on: 3 core-hours of choosing at equal time |
+| zero or less, and the interval all under +0.5% | route 1 is closed |
+| anything else | 16 times the time is played, on the same boards |
+
 ### Is the network too small to hold more of the lessons? (fixed 29 December, 16:41 UTC, before any reading in it)
 
 **Step 1 read 29 December, 16:53 UTC: [it fails](RESULTS.md#the-error-left-after-the-search-doesnt-tell-which-perfect-ten-network-plays-better-so-it-cant-be-used-to-choose-one).** The correlation is +0.18, not -0.6 or stronger. So by this plan step 2 isn't run: its mark would be read with a yardstick that doesn't work.

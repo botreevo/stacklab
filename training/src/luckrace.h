@@ -1,4 +1,5 @@
-/* luckpurse.h's budget for a race, where push that's left at the end is worth nothing. A piece's worth is less the pieces still needed after it, w: 0 if it ends the race, else at least 1. With s pieces' worth of push saved the race takes  V = u(w) - level x g(w, s)  more (nothing if w is 0), u and g two small
+/* NOT THE RULE TAKEN: the endless game's table does as well in a race and has no jumps (RESULTS.md, "One luck table for the endless game and the race").
+   luckpurse.h's budget for a race, where push that's left at the end is worth nothing. A piece's worth is less the pieces still needed after it, w: 0 if it ends the race, else at least 1. With s pieces' worth of push saved the race takes  V = u(w) - level x g(w, s)  more (nothing if w is 0), u and g two small
    tables for each level made by tools/luckrace.c. Straight lines between levels; smooth curves that never overshoot (Fritsch and Carlson) over w, then over s, going on straight past the last. A deal is luckpurse.h's with V for the worth, and its slope for the price, averaged over the odds. */
 #pragma once
 #include "luckpurse.h"

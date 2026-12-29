@@ -9660,7 +9660,7 @@ Turbo2, asked by the coordinator. Turbo4 [found today](#can-the-same-lessons-be-
 
 **Trial read 29 December, 12:36 UTC, once: [it stops](RESULTS.md#played-out-lessons-with-ten-times-the-weight-on-the-gaps-teach-the-apps-pair-more-but-give-only-3-more-tens-so-the-mended-pair-stays).** The best setting, *a*, makes 3.3 ± 1.8% more tens than the mended pair (95%), under the 5%. No seed 2, no fresh games. About 4 core-hours.
 
-### Four times through at the full setting, a first look (fixed 29 December, 14:55 UTC, before any game of it there)
+### Four times through at the full setting, a first look (fixed 29 December, 14:51 UTC, before any game of it there)
 
 Turbo4, asked by the coordinator. The quick setting turned out a poor guide: twice through, seed 1, leads by 0.030 ± 0.011 points there and by 0.009 ± 0.007 at the full one (± one standard error). So this is an exception to the plan above, where only the better length at the quick setting goes on.
 
@@ -10383,6 +10383,11 @@ Turbo3, asked by the coordinator, target A. Turbo4's twice-through network, seed
 - **The teaching waits** for Turbo1's first fresh answer. If the twice-through network isn't ahead of `ten-candidate-1` there, I ask the coordinator before any fit.
 - **I expect** *new* ahead by 1 to 3 points, so most likely closed.
 - **Cost:** games 3.2 core-hours, lessons 1.3, fits 3, tries 1. About 8.5 of the 16 allowed. The lessons are ready about 13:20 UTC.
+- **The second judge has to be measured another way (Turbo4, 15:36 UTC, before its reading that way).** As fixed above it reads 0.00 for all four fits. Gaps are shares of the board's mean by the twice-through network, and it thinks some boards nearly lost that the judge doesn't: one board carries 74% of the reading and three 99.6%. Two rules mend that, and neither looks at the fits:
+  - each board is measured by the larger of the two means, the network's and the judge's ([`tools/tenbounded.py`](tools/tenbounded.py));
+  - boards whose playouts' own noise is over .05 are left out, the rule I already give as information elsewhere.
+  - Checked on the starting network alone, the largest gap then carries 0.6%. The first rule by itself leaves one board with 51%.
+  - **What I'd seen by then:** the main reading, both ways, has *new* ahead. So the second judge decides, and the marks for it stay: both seeds ahead, and over two errors.
 
 ## An endless player trained for −5 luck, against a fixed dealer and against its own (fixed 29 December, 12:31 UTC, after 300 updates to time it and two lives of today's player, before any training or game that counts)
 

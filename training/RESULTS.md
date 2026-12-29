@@ -9656,6 +9656,42 @@ All are % of the player's tens, ± one standard error. The table leaves out four
 
 Counts: [every landing judged](results/tens/lost/landings.csv.gz) · [as fixed](results/tens/lost/stretches.csv) · [without the right-hand column](results/tens/lost/stretches-no-right.csv) · [second model](results/tens/lost/lopsided.csv) · [the blind spot](results/tens/lost/right-column.csv). Programs: [`tenlost.c`](src/tenlost.c), [`tenlost.py`](tools/tenlost.py), [`tenlost2.py`](tools/tenlost2.py), [`tenlostsim.py`](tools/tenlostsim.py), [`tenrightplay.c`](tools/tenrightplay.c). Cost: 3 hours on four cores, about 12.5 core-hours in all.
 
+#### What our networks can't see: the balance of a chessboard's colours, but it explains too little for our mark
+
+29 December, Turbo3, by [marks fixed beforehand](PLAN.md#what-our-networks-cant-see-fixed-28-december-2355-utc-before-any-count-was-set-against-a-playout). **Closed: the counts add 4.7 points to what a second look learns, and the mark was 6.25.** Almost all of it is one thing, and that part is real: how the blocks fall on a chessboard's two colours.
+
+Turbo4's playouts say how much better one landing is than another. A small model was taught to correct the network's values towards them, from counts on the boards two pieces on. *Learned* is the share of the network's error in those gaps that goes away. 311,395 positions to learn from, 24,187 to choose by, and 48,313 from other games to test, read once. The errors are one standard error.
+
+| what the model is told | learned, on `ten-candidate-1` (seeds 1, 2) | more than *plain* |
+|---|---:|---:|
+| *plain:* heights, buried cells, steps, pieces to come, the network's own value | 10.7, 11.1% | |
+| and empty areas, their sizes over fours | 11.5, 12.2 | 0.8 ± 0.8, 1.1 ± 0.7 |
+| and empty cells in each four rows | 10.4, 11.8 | −0.4 ± 0.6, 0.7 ± 0.5 |
+| **and the balance of colours** | **15.4, 15.1** | **4.6 ± 0.7, 4.0 ± 0.7** |
+| and the proof's orders | 11.6, 13.3 | 0.9 ± 0.7, 2.2 ± 1.2 |
+| and what a bar would do next | 11.9, 10.6 | 1.1 ± 0.6, −0.5 ± 0.6 |
+| the counts without *plain* | 11.8, 11.3 | 1.1 ± 1.4, 0.2 ± 1.0 |
+| everything | 16.2, 15.0 | 5.4 ± 1.1, 3.9 ± 0.9 |
+
+| more than *plain*, on other networks (one seed) | colours | everything |
+|---|---:|---:|
+| Turbo4's network 1, without the column's lessons | 4.1 ± 0.7 | 4.0 ± 1.0 |
+| Turbo4's network 2, without the column's lessons | 4.0 ± 0.7 | 3.9 ± 1.2 |
+| `ten-careless-1`, of the app's pair | 3.5 ± 0.5 | 3.5 ± 0.7 |
+
+- **The marks:** everything learns 15.6%, over the 12.5 asked for, but 4.7 more than *plain*, under 6.25. On Turbo4's networks it adds 3.9, under 6.25. Neither holds.
+- **Why colours matter.** Colour the board like a chessboard. Every piece but the T covers two cells of each colour. A T covers three and one. A perfect ten leaves nothing over, so in the end the colours must balance, and Tetrises don't change the pattern. If they're out by two cells, an odd number of T's must still come. Out by four, at least two T's, and an even number.
+- **What the network gets wrong:** in a table of the balance alone, boards out by four cells should be worth about 6 to 10% less than it says, and those out by two 2 to 11% more. Such a table learns 2.5 ± 0.3% on the lots to choose by. Only 1% of the value is on boards out by four, as good play avoids them already. Stripes across and up add the rest: they say something about how many J's, L's, I's and T's must stand or lie.
+- **It isn't in the lessons either.** Four networks miss it by nearly the same amount, two of them after 671,066 positions of lessons. So more lessons of that kind don't seem to teach it.
+- **A second look is worth a lot by itself:** *plain* learns 11% on `ten-candidate-1` from what the network sees already, about as much as Turbo4's lessons did, and 6% on top of them. That's not something it can't see, but it's still there to be had.
+- **Holes and areas add nothing we can tell** here. The proof's lost boards are rare in good play.
+- **What it's worth, on paper:** by the scale of Turbo4's lessons (12.5% learned, about 1% more tens), the colours are worth about a third of a percent more tens. No game was played.
+- **Check:** with the counts taken from another landing, everything learns 7.7%, 3.1 less than *plain*. So counts that say nothing cost something here, and "everything" is held back by those that don't help.
+- **One at a time** (one seed, half the training): the chessboard adds 1.8 ± 0.3, stripes up 1.3 ± 0.3, whether an odd number of T's is needed 1.0 ± 0.6, stripes across 0.7 ± 0.4. Of 44 tried, the best of the others adds 0.9 ± 0.3.
+- **Time:** 3.0 core-hours, 0.8 of it counting.
+
+Data: [`results/tens/unseen/`](results/tens/unseen/). Code: [`src/tenscreen.c`](src/tenscreen.c), [`src/tenown.c`](src/tenown.c), [`src/tenscreenfit.c`](src/tenscreenfit.c), [`tools/tencolours.py`](tools/tencolours.py).
+
 #### A proof that a board can't make ten: never wrong in 7 million boards that could, and it closes seven in ten holes with four Tetrises to make
 
 28 December, Turbo3, by [marks fixed beforehand](PLAN.md#proving-that-a-board-cant-make-ten-fixed-28-december-2301-utc-after-trials-to-build-it-and-before-any-count-below). `provenLost(rows, n)` in [`src/tenproof.h`](src/tenproof.h): 1 if the board can't make ten whatever the pieces, for any number of Tetrises to make. 0 says nothing.

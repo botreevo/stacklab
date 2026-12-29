@@ -10029,3 +10029,16 @@ With unequal levels, passing so that the luckier seat is dealt more pieces does 
 - **Dropped at 05:15 UTC, before any of its games:** the rule stands as it is, and co-op gets no table of its own. The skips go on with the app's AI at +5 for both, -5 for both and +5 beside -5, the last only as a wrong payer would show there. +5 beside 0 is left out.
 - **Read 05:22 UTC, once:** marks 1 to 3 hold. 4 is missed once in eight: with 1 turn in 5 passed on, both at +5, a game to three is 0.38 ± 0.14 pieces quicker, 2.7 errors. With half of them passed on it's 0.05 ± 0.13 slower, so I take it for chance. **To find out, fixed before they're played:** the same on 4,000 new games from 1,250,000. It's chance if it isn't quicker there by over two errors.
 - **05:23 UTC: 0.05 ± 0.10 pieces, so chance.** [The result](RESULTS.md#skipped-pieces-in-co-op-the-seat-a-piece-was-dealt-to-pays-and-skipping-gains-nothing).
+
+## Does today's small luck table do for the hunter's new pair? (fixed 29 December, 05:24 UTC, before the pair's files were here)
+
+Turbo3, asked by the coordinator. [The small table](results/luck/budget/small/README.md) was made with another network's chances. Turbo4's second-try pair may go into the app, and it doesn't wait for that test's verdict. If the table does as well with it as with today's pair, it isn't refitted.
+
+- **The hunts:** 2,000 at each of +1, +2, +5, +10 and +20 from 1,340,000, the same deals for both pairs. The strongest player the luck program has: `ten-candidate-1` with 1.5 ms of search, the same under both. Only the pair that says the chances to the dealer differs. The new pair is asked the way its test asks it, with its own curves.
+- **It does as well if:**
+  1. No hunt goes over its budget.
+  2. At no level does it make fewer tens than with today's pair by more than two errors, paired, and also by more than 1 point.
+  3. No level makes fewer tens than a lower one by more than two errors.
+  4. Hunts that reach the end use 90% or more of the budget from +1 to +10, all of them together.
+  5. With the level in steps of 0.01 no piece's odds move by more than 0.05 in a step, on one in 100 of its boards with hope left.
+- **If one is missed** the table is refitted, once the pair has passed its own test and the coordinator says so. **Time:** one to two core-hours.

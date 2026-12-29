@@ -9835,6 +9835,29 @@ Under 1 core-hour. [Every network](results/tens/teach/left-ranks.csv). Code: [`t
 
 [Every game from 75](results/tens/last/four-times-from-75.csv.gz) and [from 50](results/tens/last/four-times-from-50.csv.gz). [`tenlast.sh`](tools/tenlast.sh) plays, [`tenstretch.py`](tools/tenstretch.py) reads.
 
+#### Taught by the exact count, a perfect-ten network has half the error left after the search with 9 to 12 pieces to come; no games yet
+
+29 December, Turbo3. **The first gate of route 2 opens. After the best player's own late search, the error between good landings is 0.54 of `ten-candidate-1`'s (0.44 to 0.71, 95%; the mark was 0.7), by both seeds. On paper its choices there lose 0.6 ± 0.4% fewer of the tens (one standard error).** [The plan and marks](PLAN.md#gate-1-on-8-to-11-to-come-fixed-29-december-2237-utc-after-24-boards-to-time-it-and-before-any-lesson-that-counts-or-any-fit). It stops here: the work is paused, and no game has been played.
+
+The lessons are positions with 8 to 11 to come whose landings are all counted out, 179,810 of them from about 2,300 boards. No playouts, and no network's opinion. The judge is 1,761 positions of other games, counted the night before; 881 of them have two good landings or more, which the error needs.
+
+| To come after the landing | Error after the search, of `ten-candidate-1`'s, seeds 1 and 2 | Tens lost by its choices: `ten-candidate-1` | Seed 1 | Seed 2 | Gain, one standard error |
+|---:|---:|---:|---:|---:|---:|
+| 9 | 0.82, 0.85 | 0.12% | 0.17% | 0.19% | -0.05 ± 0.04 |
+| 10 | 0.94, 0.90 | 0.26% | 0.29% | 0.20% | +0.01 ± 0.05 |
+| 11 | 0.50, 0.33 | 0.29% | 0.21% | 0.11% | +0.13 ± 0.10 |
+| 12 | 0.39, 0.40 | 0.73% | 0.27% | 0.20% | +0.50 ± 0.35 |
+| **All** | **0.58, 0.49** | **1.40%** | **0.93%** | **0.70%** | **+0.59 ± 0.37** |
+
+- **Nearly all the gain is at 12 to come, on 50 positions,** so it could be luck: it's 1.6 errors from nothing. With 9 to come both seeds choose a little worse.
+- **A reading mended after I'd seen it.** The first print gave seed 2 a loss of 11% with 9 to come. All of it was one position where every counted landing is worth nothing, and it chose one marked -1, which means *not counted* and not a chance. It now counts as nothing. The mark on tens lost would have failed on that print.
+- **What it can't say:** [error after the search didn't rank 17 whole networks](#the-error-left-after-the-search-doesnt-tell-which-perfect-ten-network-plays-better-so-it-cant-be-used-to-choose-one). Only games will tell.
+- **The network itself** has 0.63 of the error without search (0.56 to 0.70). On boards with 12 to 25 to come it was held where it was, and moved by 0.3 in the log of the chance. So it isn't ready to play a whole game or even the last 25 pieces without a look at that.
+- **The setting:** eight were tried on two lots kept from the learning. The gaps between good landings had to count 100 times as much as the plain error, and .3 for the error in the log.
+- **Cost:** about 4 core-hours, 2.7 of them counting.
+
+Networks and lessons are in the store: `turbo3/ten-counted-1.bin`, `-2.bin`, `ten-counted-lessons.tgz`, `ten-counted-judge.tgz`. [The reading](results/tens/counted/gate-1.txt), [every fit](results/tens/counted/fits.txt). Code: [`src/tencounts.c`](src/tencounts.c), [`fitted/tencountfit.c`](fitted/tencountfit.c), [`tools/tencounted.sh`](tools/tencounted.sh), [`tools/tencountread.py`](tools/tencountread.py). How to go on is in [my handover](handover/turbo3.md).
+
 #### Nineteen times the search over the last 25 pieces gives about 1% more perfect tens, just over the mark
 
 29 December, Turbo4. **With 19 times the time over the last 25 pieces the best player makes 0.98 ± 0.94% more perfect tens (95%, a share of its tens).** [The mark](PLAN.md#sixteen-times-fixed-29-december-1842-utc-before-any-score-of-it-is-read) was +0.5% with the interval over zero, so it passes, by a hair: the interval starts at +0.04%.

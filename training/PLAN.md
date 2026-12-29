@@ -9759,6 +9759,8 @@ The hours for 1 and 2 are guesses, not timed.
 
 ##### Gate 1, on 8 to 11 to come (fixed 29 December, 22:37 UTC, after 24 boards to time it and before any lesson that counts or any fit)
 
+**Read 29 December, 23:36 UTC: [it opens](RESULTS.md#taught-by-the-exact-count-a-perfect-ten-network-has-half-the-error-left-after-the-search-with-9-to-12-pieces-to-come-no-games-yet).** Error 0.54 of `ten-candidate-1`'s (0.44 to 0.71), both seeds under 1; tens lost by the choices 0.59 ± 0.37% fewer, one standard error, after one mend to the reading. Nothing further is started: the work is paused.
+
 The coordinator gave the go. Turbo3.
 
 - **Simpler than proposed:** up to 11 to come the count itself is quick enough, so no lesson rests on another network. 12 and 13 go to the next step. A lesson costs more than I guessed, so this gate takes about 4 core-hours and not 1.

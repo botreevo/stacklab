@@ -1,0 +1,64 @@
+== base
+179810 lessons, 28139 to check, 5600 held; old values agree to 1.6e-05
+step 0 gaps left: 8 1.000 9 1.000 10 1.000 11 1.000 all 1.000; whole error: 1.000 1.000 1.000 1.000; held moved 0.000, mean -0.000; fit 0.0000
+step 10000 gaps left: 8 0.883 9 0.846 10 0.895 11 1.053 all 0.874; whole error: 0.638 0.785 0.746 0.645; held moved 0.175, mean +0.062; fit 0.2183
+step 20000 gaps left: 8 0.976 9 0.868 10 0.870 11 1.127 all 0.944; whole error: 0.481 0.734 0.734 0.768; held moved 0.166, mean +0.000; fit 0.2105
+step 30000 gaps left: 8 0.842 9 0.805 10 0.849 11 1.131 all 0.832; whole error: 0.487 0.716 0.717 0.749; held moved 0.159, mean -0.006; fit 0.2084
+step 40000 gaps left: 8 0.813 9 0.801 10 0.863 11 1.162 all 0.812; whole error: 0.515 0.708 0.702 0.733; held moved 0.158, mean +0.011; fit 0.2067
+== gap
+179810 lessons, 28139 to check, 5600 held; old values agree to 1.6e-05
+step 0 gaps left: 8 1.000 9 1.000 10 1.000 11 1.000 all 1.000; whole error: 1.000 1.000 1.000 1.000; held moved 0.000, mean -0.000; fit 0.0000
+step 10000 gaps left: 8 0.542 9 0.602 10 0.649 11 0.999 all 0.562; whole error: 0.817 1.018 0.983 0.953; held moved 0.202, mean +0.008; fit 0.2357
+step 20000 gaps left: 8 0.569 9 0.597 10 0.607 11 1.066 all 0.578; whole error: 0.745 1.036 1.017 1.098; held moved 0.197, mean +0.031; fit 0.2286
+step 30000 gaps left: 8 0.509 9 0.562 10 0.605 11 0.968 all 0.527; whole error: 0.752 0.980 0.969 1.018; held moved 0.182, mean +0.013; fit 0.2266
+step 40000 gaps left: 8 0.514 9 0.576 10 0.620 11 0.999 all 0.535; whole error: 0.757 0.992 0.977 1.053; held moved 0.178, mean +0.007; fit 0.2248
+== soft
+179810 lessons, 28139 to check, 5600 held; old values agree to 1.6e-05
+step 0 gaps left: 8 1.000 9 1.000 10 1.000 11 1.000 all 1.000; whole error: 1.000 1.000 1.000 1.000; held moved 0.000, mean -0.000; fit 0.0000
+step 10000 gaps left: 8 0.871 9 0.819 10 0.857 11 0.961 all 0.857; whole error: 0.560 0.777 0.746 0.584; held moved 0.372, mean +0.111; fit 0.2185
+step 20000 gaps left: 8 0.966 9 0.860 10 0.879 11 1.082 all 0.935; whole error: 0.459 0.714 0.703 0.680; held moved 0.360, mean +0.007; fit 0.2093
+step 30000 gaps left: 8 0.829 9 0.786 10 0.828 11 1.110 all 0.818; whole error: 0.456 0.700 0.694 0.676; held moved 0.345, mean +0.022; fit 0.2063
+step 40000 gaps left: 8 0.795 9 0.775 10 0.833 11 1.116 all 0.791; whole error: 0.478 0.693 0.686 0.668; held moved 0.347, mean +0.038; fit 0.2041
+== both
+179810 lessons, 28139 to check, 5600 held; old values agree to 1.6e-05
+step 0 gaps left: 8 1.000 9 1.000 10 1.000 11 1.000 all 1.000; whole error: 1.000 1.000 1.000 1.000; held moved 0.000, mean -0.000; fit 0.0000
+step 10000 gaps left: 8 0.529 9 0.582 10 0.637 11 0.950 all 0.547; whole error: 0.823 1.080 1.037 0.934; held moved 0.379, mean +0.036; fit 0.2384
+step 20000 gaps left: 8 0.552 9 0.563 10 0.583 11 0.976 all 0.557; whole error: 0.749 1.050 1.022 1.045; held moved 0.392, mean +0.027; fit 0.2299
+step 30000 gaps left: 8 0.504 9 0.533 10 0.566 11 0.973 all 0.514; whole error: 0.739 0.963 0.934 0.903; held moved 0.403, mean +0.073; fit 0.2269
+step 40000 gaps left: 8 0.496 9 0.542 10 0.585 11 0.975 all 0.511; whole error: 0.747 0.992 0.967 0.983; held moved 0.392, mean +0.037; fit 0.2244
+== g100
+179810 lessons, 28139 to check, 5600 held; old values agree to 1.6e-05
+step 0 gaps left: 8 1.000 9 1.000 10 1.000 11 1.000 all 1.000; whole error: 1.000 1.000 1.000 1.000; held moved 0.000, mean -0.000; fit 0.0000
+step 20000 gaps left: 8 0.456 9 0.515 10 0.534 11 0.952 all 0.475; whole error: 0.975 1.412 1.316 1.358; held moved 0.225, mean +0.060; fit 0.2557
+step 40000 gaps left: 8 0.420 9 0.482 10 0.523 11 0.949 all 0.440; whole error: 0.976 1.401 1.293 1.375; held moved 0.206, mean +0.008; fit 0.2492
+step 60000 gaps left: 8 0.409 9 0.468 10 0.512 11 0.913 all 0.428; whole error: 0.945 1.369 1.288 1.426; held moved 0.203, mean +0.003; fit 0.2451
+== fast
+179810 lessons, 28139 to check, 5600 held; old values agree to 1.6e-05
+step 0 gaps left: 8 1.000 9 1.000 10 1.000 11 1.000 all 1.000; whole error: 1.000 1.000 1.000 1.000; held moved 0.000, mean -0.000; fit 0.0000
+step 20000 gaps left: 8 0.480 9 0.546 10 0.596 11 1.011 all 0.502; whole error: 0.771 1.056 1.051 1.094; held moved 0.233, mean +0.101; fit 0.2322
+step 40000 gaps left: 8 0.489 9 0.550 10 0.644 11 0.922 all 0.510; whole error: 0.712 0.908 0.929 1.076; held moved 0.198, mean -0.013; fit 0.2212
+step 60000 gaps left: 8 0.436 9 0.504 10 0.602 11 0.928 all 0.460; whole error: 0.702 0.907 0.955 1.129; held moved 0.196, mean -0.004; fit 0.2149
+== g100f
+179810 lessons, 28139 to check, 5600 held; old values agree to 1.6e-05
+step 0 gaps left: 8 1.000 9 1.000 10 1.000 11 1.000 all 1.000; whole error: 1.000 1.000 1.000 1.000; held moved 0.000, mean -0.000; fit 0.0000
+step 20000 gaps left: 8 0.460 9 0.526 10 0.582 11 0.975 all 0.482; whole error: 1.017 1.448 1.320 1.144; held moved 0.318, mean +0.192; fit 0.2591
+step 40000 gaps left: 8 0.415 9 0.460 10 0.526 11 0.843 all 0.431; whole error: 0.903 1.353 1.269 1.311; held moved 0.235, mean +0.010; fit 0.2486
+step 60000 gaps left: 8 0.390 9 0.435 10 0.506 11 0.858 all 0.406; whole error: 0.891 1.347 1.309 1.410; held moved 0.228, mean -0.011; fit 0.2414
+== log
+179810 lessons, 28139 to check, 5600 held; old values agree to 1.6e-05
+step 0 gaps left: 8 1.000 9 1.000 10 1.000 11 1.000 all 1.000; whole error: 1.000 1.000 1.000 1.000; held moved 0.000, mean -0.000; fit 0.0000
+step 20000 gaps left: 8 0.384 9 0.451 10 0.526 11 0.880 all 0.407; whole error: 0.981 1.310 1.240 1.010; held moved 0.360, mean +0.172; fit 0.2574
+step 40000 gaps left: 8 0.354 9 0.401 10 0.522 11 0.857 all 0.373; whole error: 0.882 1.259 1.197 1.289; held moved 0.283, mean -0.025; fit 0.2478
+step 60000 gaps left: 8 0.346 9 0.390 10 0.500 11 0.822 all 0.363; whole error: 0.862 1.180 1.148 1.209; held moved 0.278, mean -0.010; fit 0.2410
+== last-1
+179810 lessons, 28139 to check, 5600 held; old values agree to 1.6e-05
+step 0 gaps left: 8 1.000 9 1.000 10 1.000 11 1.000 all 1.000; whole error: 1.000 1.000 1.000 1.000; held moved 0.000, mean -0.000; fit 0.0000
+step 40000 gaps left: 8 0.387 9 0.431 10 0.537 11 0.918 all 0.404; whole error: 0.862 1.221 1.145 1.094; held moved 0.317, mean -0.032; fit 0.2537
+step 80000 gaps left: 8 0.338 9 0.393 10 0.500 11 0.885 all 0.358; whole error: 0.789 1.042 1.024 0.949; held moved 0.291, mean +0.022; fit 0.2407
+step 120000 gaps left: 8 0.328 9 0.381 10 0.487 11 0.910 all 0.348; whole error: 0.793 1.035 1.027 1.021; held moved 0.289, mean -0.001; fit 0.2350
+== last-2
+179810 lessons, 28139 to check, 5600 held; old values agree to 1.6e-05
+step 0 gaps left: 8 1.000 9 1.000 10 1.000 11 1.000 all 1.000; whole error: 1.000 1.000 1.000 1.000; held moved 0.000, mean -0.000; fit 0.0000
+step 40000 gaps left: 8 0.371 9 0.418 10 0.508 11 0.856 all 0.389; whole error: 0.896 1.285 1.264 1.443; held moved 0.349, mean -0.095; fit 0.2532
+step 80000 gaps left: 8 0.326 9 0.390 10 0.519 11 0.940 all 0.350; whole error: 0.821 1.060 1.068 1.080; held moved 0.328, mean -0.005; fit 0.2411
+step 120000 gaps left: 8 0.328 9 0.382 10 0.511 11 0.898 all 0.348; whole error: 0.766 1.005 1.026 0.990; held moved 0.320, mean +0.024; fit 0.2331

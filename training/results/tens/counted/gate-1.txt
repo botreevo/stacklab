@@ -1,0 +1,11 @@
+after the search, seed-1: 9: 0.819 10: 0.940 11: 0.503 12: 0.392  all 0.581
+after the search, seed-2: 9: 0.846 10: 0.897 11: 0.331 12: 0.402  all 0.494
+  mean of the seeds: 0.538 (95% 0.441-0.711), 881 positions
+the network's own, seed-1: 9: 0.462 10: 0.572 11: 0.753 12: 0.718  all 0.624
+the network's own, seed-2: 9: 0.467 10: 0.562 11: 0.744 12: 0.799  all 0.632
+  mean of the seeds: 0.628 (95% 0.564-0.697), 881 positions
+9 to come: tens lost, %: old 0.124 seed-1 0.169 seed-2 0.187; gain -0.054 +- 0.043
+10 to come: tens lost, %: old 0.260 seed-1 0.287 seed-2 0.204; gain +0.014 +- 0.053
+11 to come: tens lost, %: old 0.286 seed-1 0.205 seed-2 0.112; gain +0.127 +- 0.102
+12 to come: tens lost, %: old 0.733 seed-1 0.271 seed-2 0.196; gain +0.499 +- 0.348
+all: gain +0.587 +- 0.369% of the tens (one standard error)

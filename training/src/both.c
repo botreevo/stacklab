@@ -248,6 +248,12 @@ static Pair seek(const Board *b,int piece,const Base *base,Board *out){
  return kept;
 }
 static double pointsError,riskError,reward;
+#if LUCKY // pieces come by the budget rule of luck, and the targets average over its odds
+#if THREADS>1 || BUDGETS || CLOCKED || DIAL || NES || REBORN
+#error "LUCKY is for one thread and one price"
+#endif
+#include "luckytrain.h"
+#endif
 #if CLOCKED
 static Net *held;static Table heldTable; // HOLD=1: a clock board's target is what this network, the one begun from, makes of it
 #endif
@@ -352,6 +358,9 @@ static void collectBoth(void){
 #if BUDGETS
   if(b.budget){modOdds(&b,odds);for(int p=0;p<7;p++)odds[p]*=7;}
 #endif
+#if LUCKY
+  luckLeft=luckOdds(&b,odds);int dealt=luckDeal(odds);for(int p=0;p<7;p++)odds[p]*=7;
+#endif
   for(int p=0;p<7;p++){
 #if THREADS>1
    Pair x=round[j].x[p];next[p]=round[j].next[p];
@@ -365,6 +374,9 @@ static void collectBoth(void){
 #else
   int piece=nextPiece(&stream[j]);
 #endif
+#if LUCKY
+  piece=dealt;for(int p=0;p<7;p++)next[p].saved=luckLeft;long before=spoiled;
+#endif
   if(dealerRisks)piece=dealTilted(bad,strength,&spite);
 #if BUDGETS
   if(b.budget)piece=dealAt(odds);
@@ -373,6 +385,9 @@ static void collectBoth(void){
 #endif
   if(playedAt>0){double was=price;Base from;Cache again;price=playedAt;ready(&b,&s.target,&slow,&from,&again);seek(&b,piece,&from,next+piece);price=was;}
   live[j]=follow(b,next[piece],piece,j,buf[i].alive);
+#if LUCKY
+  if(j>=bankStreams)watch(j,&b,next[piece].score>b.score,next[piece].finished,spoiled>before);
+#endif
  }
 }
 static void learnBoth(void){

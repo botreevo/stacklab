@@ -85,6 +85,9 @@ typedef struct {
 #if NES
   int last; // 1 + the piece dealt last, 0 if unknown, which sets the odds of the next
 #endif
+#if LUCKY
+  float saved; // the dealer's push not yet spent: luckytrain.h
+#endif
 } Board;
 
 static int bitLength(uint32_t v) { return v ? 32 - __builtin_clz(v) : 0; }

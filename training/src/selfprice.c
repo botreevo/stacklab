@@ -102,7 +102,12 @@ static void measure(void){
   Board b=play[i].b,a=play[i].a;Pair x=play[i].x;
 #else
   Board b=m.b[g],a;b.horizon=1;Base base;Cache c;ready(&b,&s.target,&slow,&base,&c);
+#if LUCKY
+  double odds[7],left=luckOdds(&b,odds);int piece=luckDeal(odds);
+  Pair x=seek(&b,piece,&base,&a);a.saved=left;watch(Streams+g,&b,a.score>b.score,a.finished,0);
+#else
   Pair x=seek(&b,nextLongPiece(m.rng+g),&base,&a);
+#endif
 #endif
   m.pieces++;m.total++;
   if(a.finished){m.seen++;m.died++;m.b[g]=(Board){0};continue;}
@@ -229,7 +234,11 @@ static void begin(const char *from){
 // As keepState in live.c, with the measurements and the price as well.
 static void keep(const char *name,Progress p){
  char tmp[100];sprintf(tmp,"%s.tmp",name);m.price=price;
- FILE *f=fopen(tmp,"wb");assert(f&&fwrite(&p,sizeof p,1,f)==1&&fwrite(&m,sizeof m,1,f)==1&&(!risky||fwrite(&store,sizeof store,1,f)==1)&&(!corrects||fwrite(&regions,sizeof regions,1,f)==1)&&(!aim||fwrite(&lately,sizeof lately,1,f)==1)&&(!averages||fwrite(&averaged,sizeof averaged,1,f)==1));parts(f,1);assert(!fclose(f)&&!rename(tmp,name));
+ FILE *f=fopen(tmp,"wb");assert(f&&fwrite(&p,sizeof p,1,f)==1&&fwrite(&m,sizeof m,1,f)==1&&(!risky||fwrite(&store,sizeof store,1,f)==1)&&(!corrects||fwrite(&regions,sizeof regions,1,f)==1)&&(!aim||fwrite(&lately,sizeof lately,1,f)==1)&&(!averages||fwrite(&averaged,sizeof averaged,1,f)==1));
+#if LUCKY
+ assert(fwrite(&lucky,sizeof lucky,1,f)==1);
+#endif
+ parts(f,1);assert(!fclose(f)&&!rename(tmp,name));
 }
 #if DIAL
 static void drawAsRace(void){ // the share RACE_DRAW of the settings drawn as a race of 10,000 pieces goes through them, from the rate table RATES
@@ -267,7 +276,11 @@ int main(int argc,char **argv){
  if(getenv("TRACE")){fprintf(stderr,"TRACE deals evenly\n");return 2;}
 #endif
  if(getenv("TILT")){fprintf(stderr,"selfprice does not deal by TILT: use both.c run\n");return 2;}
- init(seed);openBank(seed);assert(!bankStreams||(bankOwn&&!trace&&!risky)); // live.c's bank: BANK_FROM=own only
+ init(seed);
+#if LUCKY
+ luckOpen(seed);assert(!trace&&!sought&&!risky);
+#endif
+ openBank(seed);assert(!bankStreams||(bankOwn&&!trace&&!risky)); // live.c's bank: BANK_FROM=own only
  chance.state=seed^0x91e10da5u;store.dice.state=seed^0x5bd1e995u;Progress p={0};char resume[80],name[80];
  for(int g=0;g<Games;g++)m.rng[g].state=mix64(900000ull+seed*1000ull+g);
  sprintf(resume,"resume-%u.bin",seed);sprintf(name,"log-%u.csv",seed);FILE *f=fopen(resume,"rb"),*log;
@@ -275,11 +288,19 @@ int main(int argc,char **argv){
 #if CLOCKED
   if(getenv("HOLD")&&atoi(getenv("HOLD")))begin(argv[7]); // for the network held to. The rest is read over it
 #endif
-  assert(fread(&p,sizeof p,1,f)==1&&fread(&m,sizeof m,1,f)==1&&(!risky||fread(&store,sizeof store,1,f)==1)&&(!corrects||fread(&regions,sizeof regions,1,f)==1)&&(!aim||fread(&lately,sizeof lately,1,f)==1)&&(!averages||fread(&averaged,sizeof averaged,1,f)==1));parts(f,0);assert(fgetc(f)==EOF);fclose(f);price=m.price;
+  assert(fread(&p,sizeof p,1,f)==1&&fread(&m,sizeof m,1,f)==1&&(!risky||fread(&store,sizeof store,1,f)==1)&&(!corrects||fread(&regions,sizeof regions,1,f)==1)&&(!aim||fread(&lately,sizeof lately,1,f)==1)&&(!averages||fread(&averaged,sizeof averaged,1,f)==1));
+#if LUCKY
+  assert(fread(&lucky,sizeof lucky,1,f)==1);
+#endif
+  parts(f,0);assert(fgetc(f)==EOF);fclose(f);price=m.price;
   log=fopen(name,"r+");assert(log&&!ftruncate(fileno(log),p.logged)&&!fseek(log,0,SEEK_END));
  }else{
   begin(argv[7]);log=fopen(name,"w");assert(log);
-  fprintf(log,"update,seconds,height,points_error,risk_error,price_tetrises,worth_tetrises,calibration,tetrises_per_piece,predicted_pieces_per_life,clean_pieces,clean_deaths,clean_tetrises\n");
+  fprintf(log,"update,seconds,height,points_error,risk_error,price_tetrises,worth_tetrises,calibration,tetrises_per_piece,predicted_pieces_per_life,clean_pieces,clean_deaths,clean_tetrises"
+#if LUCKY
+   ",push_spent,most_over,worth_sd,forecast,came,forecast_error"
+#endif
+   "\n");
  }
 #if CLOCKED
  if(held)build(held,&heldTable);
@@ -291,6 +312,9 @@ int main(int argc,char **argv){
  if(!p.update){dialLuck.state=seed^0x7a3c91e5u;for(int j=0;j<Streams;j++)live[j].horizon=firstSetting(j);}
 #endif
  if(bankStreams&&!bank.filled[0])fillBank();
+#if LUCKY
+ if(ownJudge)judgeNow();
+#endif
  double start=now()-p.seconds,saved=now();
  const float rate=getenv("TRAIN_RATE")?atof(getenv("TRAIN_RATE")):baseRate;const long stop=getenv("TRAIN_STOP")?atol(getenv("TRAIN_STOP")):0;
  if(stop%100){fprintf(stderr,"TRAIN_STOP must be a multiple of 100\n");return 1;}
@@ -304,13 +328,25 @@ int main(int argc,char **argv){
   trail();
 #endif
   long before=m.tetrises;measure();
+#if LUCKY
+  luckNext(r);
+#endif
   if(aim){double keep=exp2(-1./Recent);lately.pieces=lately.pieces*keep+Clean;lately.tetrises=lately.tetrises*keep+m.tetrises-before;}
   if(r%100)continue;
   if(adapt)adjust();
-  fprintf(log,"%ld,%.1f,%.2f,%.3f,%.3f,%.0f,%.0f,%.3f,%.5f,%.0f,%ld,%ld,%ld\n",r,now()-start,heightSum/1e5,sqrt(pointsError/1e5),sqrt(riskError/1e5),
-   price/1200,worth()/1200,calibration(),m.points/1200/m.pieces,m.pieces/m.risk,m.total,m.died,m.tetrises);fflush(log);
+  fprintf(log,"%ld,%.1f,%.2f,%.3f,%.3f,%.0f,%.0f,%.3f,%.5f,%.0f,%ld,%ld,%ld",r,now()-start,heightSum/1e5,sqrt(pointsError/1e5),sqrt(riskError/1e5),
+   price/1200,worth()/1200,calibration(),m.points/1200/m.pieces,m.pieces/m.risk,m.total,m.died,m.tetrises);
+#if LUCKY
+  fprintf(log,",%.4f,%.2g,%.4f,%.4f,%.4f,%.4f",lucky.spent/lucky.pieces/luckAdd,lucky.over,lucky.spread/lucky.pieces,lucky.forecast/lucky.judged,lucky.came/lucky.judged,sqrt(lucky.square/lucky.judged));
+  lucky.spent=lucky.pieces=lucky.over=lucky.spread=lucky.forecast=lucky.came=lucky.square=lucky.judged=0;
+#endif
+  fputc('\n',log);fflush(log);
   deaths=0;heightSum=reward=pointsError=riskError=0;p.logged=ftell(log);p.seconds=now()-start;
-  if(every&&r%every==0){sprintf(name,"model-%u-%ld-%.0f.bin",seed,r,price);save(name);if(averages)saveAverages(seed,r);}
+  if(every&&r%every==0){sprintf(name,"model-%u-%ld-%.0f.bin",seed,r,price);save(name);if(averages)saveAverages(seed,r);
+#if LUCKY
+   sprintf(name,"third-%u-%ld.bin",seed,r);saveThird(name);
+#endif
+  }
   if(now()-saved>SAVE_EVERY||r==stop){keep(resume,p);saved=now();}
   if(r==stop){
 #if TOGETHER
@@ -323,5 +359,8 @@ int main(int argc,char **argv){
  if(risky)printf("%ld jumps\n",store.jumps);
  if(corrects)for(int k=0;k<Regions;k++)printf("region %d: clean %.3g, training %.3g, weight %.3g\n",k,regions.clean[k],regions.train[k],regions.weight[k]);
  fclose(log);if(averages)saveAverages(seed,p.update);sprintf(name,"final-%u-%.0f.bin",seed,price);save(name);
+#if LUCKY
+ sprintf(name,"third-%u-final.bin",seed);saveThird(name);
+#endif
 }
 #endif

@@ -13,6 +13,7 @@
    REPLAY=1       at the end of each game its boards alone are gone over again, and every worth, x and amount saved compared, to the last bit. Then again from half-way with what's saved 1 part in 1,000 off, and with nothing saved: the largest change in any
                   odds after 0, 10, 100 and 1,000 more pieces. A line each on stderr
    MARKS=file     every 500 pieces of every game: game, pieces, push spent so far, saved
+   JUDGE=file JUDGE_LIB=lib JUDGE_PRICE=p JUDGE_HEAD=file       with WORTH=look: the dealer judges by this network, whoever plays (luckjudge.c)
    KEEP=file      every deal: int32 game and piece number, float32 the push left before it, its push, then int32 the piece dealt, float32 seven worths of each kind, 24 numbers and one more, 1 if the piece topped out */
 #define main endlessMain
 #include "endlessapp.c"
@@ -35,6 +36,7 @@ static Worths worthsOf(const Board*b,int piece,int kinds){
   a+=made;d+=made;if(!i||a>w.look)w.look=a;if(!i||d>w.come)w.come=d;}
  if(PICKED)w.come=at;
  return w;}
+static void(*judgeWorth)(const uint16_t*,const uint32_t*,double*); // JUDGE: another network's word for what a piece is worth
 static FILE*ask,*told_;
 #include <unistd.h>
 static void other(const char*cmd){int a[2],b[2];assert(!pipe(a)&&!pipe(b));if(!fork()){dup2(a[0],0);dup2(b[1],1);close(a[1]);close(b[0]);execl("/bin/sh","sh","-c",cmd,(char*)0);_exit(1);}close(a[0]);close(b[1]);ask=fdopen(a[1],"w");told_=fdopen(b[0],"r");}
@@ -61,11 +63,14 @@ int main(int argc,char**argv){
  {Board e={0};double a,b;e.horizon=1;none=0;seen(&e,&a,&b);none=b;}
  const char*kind=getenv("WORTH")?getenv("WORTH"):"nes";int k=!strcmp(kind,"nes")?0:!strcmp(kind,"look")?1:2;double pull=getenv("PULL")?atof(getenv("PULL")):0,level=getenv("LEVEL")?atof(getenv("LEVEL")):0,add=.0425*.0425*level*level,start=getenv("START")?atof(getenv("START"))*add:0;
  slip=getenv("SLIP")?atof(getenv("SLIP")):0;loose=getenv("LOOSE")?atof(getenv("LOOSE")):0;if(getenv("OTHER"))other(getenv("OTHER"));FILE*marks=getenv("MARKS")?fopen(getenv("MARKS"),"w"):0;double own=getenv("OWN")?atof(getenv("OWN")):0,power[3];int pow_=getenv("POWER")&&sscanf(getenv("POWER"),"%lf,%lf,%lf",power,power+1,power+2)==3;
+ if(getenv("JUDGE")){assert(k==1&&!getenv("KEEP")&&!getenv("REPLAY"));void*lib=dlopen(getenv("JUDGE_LIB"),RTLD_NOW|RTLD_LOCAL);if(!lib){fprintf(stderr,"%s\n",dlerror());return 1;}
+  static Net other_;float third[D+1];f=fopen(getenv("JUDGE"),"rb");assert(f&&fread(&other_,sizeof other_,1,f)==1&&fgetc(f)==EOF);fclose(f);f=fopen(getenv("JUDGE_HEAD"),"rb");assert(f&&fread(third,4,D+1,f)==D+1);fclose(f);
+  ((void(*)(const void*,double,const float*))dlsym(lib,"judgeSet"))(&other_,atof(getenv("JUDGE_PRICE")),third);judgeWorth=(void(*)(const uint16_t*,const uint32_t*,double*))dlsym(lib,"judgeWorth");}
  static Purse t;int tab=getenv("TABLE")!=0;if(tab)purseRead(&t,getenv("TABLE"));FILE*keep=getenv("KEEP")?fopen(getenv("KEEP"),"wb"):0;int kinds=keep?3:k?2:1;long pieces=atol(argv[3]);
  for(int g=atoi(argv[1]),e=g+atoi(argv[2]);g<e;g++){
   LongPieces r={mix64(g+0x51d3ull)};Board b=clean((Board){0});long n=0;int made=0,other=0,out=0;dice=mix64(g*7919ull+17);double usual=purseUsual(&t,level),fair=usual;double spent=0,most=0,over=-1e9,left=start;
   while(n<pieces&&!out){
-   double w[3][7],x[7],p[7],m=0,mean=0;for(int i=0;i<7;i++){Worths v=worthsOf(&b,i,kinds);w[0][i]=v.nes;w[1][i]=v.look;w[2][i]=v.come;}
+   double w[3][7]={{0}},x[7],p[7],m=0,mean=0;if(judgeWorth)judgeWorth(b.rows,b.cols,w[1]);else for(int i=0;i<7;i++){Worths v=worthsOf(&b,i,kinds);w[0][i]=v.nes;w[1][i]=v.look;w[2][i]=v.come;}
    left+=add;double had=left;
    double sq=0,z7[7];for(int i=0;i<7;i++)mean+=w[k][i]/7;for(int i=0;i<7;i++)sq+=(w[k][i]-mean)*(w[k][i]-mean)/7;mean=0;
    if(own&&tab){usual+=(sq-usual)/own;double r=sqrt(fair/usual);for(int i=0;i<7;i++)z7[i]=w[k][i]*r;m=purseDeal(&t,z7,left,level,x);}

@@ -84,6 +84,9 @@ typedef struct {uint16_t rows[20];
 #if NES
  uint16_t last;
 #endif
+#if LUCKY
+ float saved;
+#endif
 } Rows;
 typedef struct {Rows at[Trail];int age;} Path;
 static int bankStreams;
@@ -128,6 +131,9 @@ static Board unpack(const Rows *r){Board b={0};for(int i=0;i<20;i++)for(int j=0;
 #if NES
  b.last=r->last;
 #endif
+#if LUCKY
+ b.saved=r->saved;
+#endif
  return b;}
 static void shelve(const Rows *rows,int distance){
  int k=0;while(k<Shelves-1&&distance>shelfEnd[k+1])k++;
@@ -140,6 +146,9 @@ static void walk(Path *p,const Board *b){
 #endif
 #if NES
  r->last=b->last;
+#endif
+#if LUCKY
+ r->saved=b->saved;
 #endif
 }
 // After a death, keep one board from each shelf's distances that the path reaches back to.
@@ -204,6 +213,9 @@ static void fillBank(void){ // once, at the start of a run
  for(int j=0;j<bankStreams;j++)live[j]=withdraw(bank.path+j);
 }
 static int spoil[Streams];static Pieces chance;
+#if LUCKY
+static double luckLeft; // what the deal just made left saved
+#endif
 static double heightSum,errorSum;static long deaths,spoiled;
 // The board stream j goes on from: a, the move chosen, or a random landing during a spell. The dead copy another stream.
 static Board follow(Board b,Board a,int piece,int j,double target){
@@ -229,6 +241,9 @@ static Board follow(Board b,Board a,int piece,int j,double target){
   spoil[j]--;spoiled++;
   Board c[MAXC];int n=choices(&b,piece,c),k=0;for(int x=0;x<n;x++)if(!c[x].finished)c[k++]=c[x];
   if(k)a=c[(int)(uniform(&chance)*k)];
+#if LUCKY
+  a.saved=luckLeft;
+#endif
  }
  int turned=a.finished;
  if(a.finished){

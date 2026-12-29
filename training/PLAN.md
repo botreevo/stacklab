@@ -9917,6 +9917,19 @@ Turbo1, asked by the coordinator for Andrew. A level is its push, 0.0425 x level
 
 **Read 29 December, 02:50 UTC.** 1, 2, 3, 5 and 6 are met. 4 is met against the rule until now at every level, and against the held table everywhere but +10, where it's behind by about 0.14 ± 0.07 Tetrises per 100 pieces at the same push. [The result](RESULTS.md#luck-from-a-budget-for-the-endless-game-the-same-push-whoever-plays).
 
+**The race to ten Tetrises: fixed 29 December, 02:59 UTC, after trials and before any race of the check.** The same rule and the same 0.99, with an end in sight. A piece is worth less the pieces still needed after its best landing: 0 if it ends the race, else at least 1, by the race network, both ways round. A top-out leaves an empty board with all to make. What saved push is worth now goes by the pieces needed too, and is nothing once the race is over. [`src/luckrace.h`](src/luckrace.h), [`tools/luckrace.c`](tools/luckrace.c), [`src/luckrace.c`](src/luckrace.c), and [the table](results/luck/budget/race/table.txt).
+
+- **Players:** *app* (the race network with the app's search, also the strongest we have for ten), *slips* (any landing at all on 1 move in 20) and *loose* (landings at odds e^(-pieces needed / 1), by the network at once). Nothing is fitted to the last two.
+- **Races from 700,000:** *app* 1,000 at -5, -2, -1, 0, +1, +2, +5, +10 and +20; the others 400 at +5, +10 and +20 and 40 at -5. At -10 and -20 16 each, stopped at 10,000 pieces, as few end there. The rule until now beside it at its own strengths, and for *app* also at two strengths a little under and over the push the budget spent.
+- **Marks:**
+  1. No race is ever over its budget.
+  2. *App* spends at least 95% from -5 up, and the other two at +5, +10 and +20.
+  3. At the same push *app* needs no more pieces than with the rule until now above 0, and no fewer below, by two errors.
+  4. Fewer pieces at each higher level.
+  5. On 300 or more deals from races at all levels, at the amounts saved that races really have, no piece's odds move by over 0.05 in 0.01 of a level. Python gives the C's x's to six places.
+  6. Gone over again from its boards alone, every race gives each worth, x and amount saved to the last bit.
+- **Seen in trials:** everyone spends 100% from +5 up. The first table had to be mended twice. Its row for -10 was made where no race ends, so saved push was worth nothing and the odds jumped; -5's row now does for all levels below. And it thought a race could take less than one more piece, so with much saved it sometimes preferred another piece to the one that ends the race.
+
 - [`src/tenscreen.c`](src/tenscreen.c), [`src/tenown.c`](src/tenown.c), [`src/tenscreenfit.c`](src/tenscreenfit.c).
 - *00:08 UTC, 29 December:* the fit is now in C, as the first one in Python would have taken 20 times the time allowed. To try it out I taught it on lots 0 to 2 and judged on lot 3, all lots to learn from: *plain* 8.0%, *everything* 10.7%, and 1.5% with the counts taken from other landings. So a second look alone teaches more than I expected. The marks stay. No lot from 4 up has been read.
 - **Read 29 December, 00:27 UTC, closed:** [everything learns 15.6%, but only 4.7 more than *plain*](RESULTS.md#what-our-networks-cant-see-the-balance-of-a-chessboards-colours-but-it-explains-too-little-for-our-mark). Nearly all of it is the balance of the chessboard's colours, which four networks miss alike. I expected 3 to 6% in all, mostly from *plain*.

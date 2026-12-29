@@ -7,6 +7,7 @@
          pick     less those needed after the landing it would play at once
    SLIP=p         any landing at all on that share of moves. LOOSE=t: landings at odds e^(-pieces still needed / t), by the network at once
    PULL=s, TABLE=file LEVEL=l START=n as src/luckendless.c. PLAIN=file: a table of luckpurse.h's instead of luckrace.h's
+   REPLAY=1       at the end of each race its boards alone, and where it topped out, are gone over again, and every worth, x and amount saved compared, to the last bit. Then from half-way with nothing saved: the largest change in any odds from there, and after 10, 100 and 1,000 more pieces. To stderr
    KEEP=file      every deal: int32 race and piece number, float32 the push left before it, its push, then int32 the piece dealt, float32 seven worths of each kind and 1 if it topped out, 2 if the race was won */
 #define main totensMain
 #include "totens.c"
@@ -23,6 +24,13 @@ static void worthsOf(const Board*b,int piece,int go,int kinds,double*o){
   if(kinds&1){double v=0;if(!c[i].finished){float z=nes(c+i,100);v=.5*(z+sqrt(z*z+.01));}v=((int[]){0,40,100,300,1200}[c[i].linesCleared]+1000*v)/3700;if(!i||v>o[0])o[0]=v;}
   if(kinds&2&&!c[i].finished){int k=go-(c[i].tetrises>0);if(!k){few=pick=0;top=INFINITY;continue;}double v=needs(c+i,k,&y);y-=base[k];few=fmin(few,v);if(y>top)top=y,pick=v;}}
  o[1]=-few;o[2]=-pick;}
+typedef struct{Board b;int out;double left,x[7],w[7];}Past;static Past*past;static long pasts,room_;
+static void replay(const RacePurse*t,int g,int to,int kinds,int k,double level,double add,double start){
+ long bad=0;double left=start,far[4]={0},part=0;int go=to;
+ for(long n=0;n<pasts;n++){Past*a=past+n;if(n)go=past[n-1].out?to:go-(a->b.tetrises>0);double o[3],w[7],x[7],m;for(int i=0;i<7;i++){worthsOf(&a->b,i,go,kinds,o);w[i]=o[k];}
+  left+=add;m=racePurseDeal(t,w,left,level,x);bad+=left!=a->left||memcmp(w,a->w,sizeof w)||memcmp(x,a->x,sizeof x);left-=m;
+  if(n>=pasts/2){double y[7],p[7],q[7],d=0;part+=add;part-=racePurseDeal(t,w,part,level,y);purseOdds(x,p);purseOdds(y,q);for(int i=0;i<7;i++)d=fmax(d,fabs(p[i]-q[i]));long since=n-pasts/2;for(int j=0;j<4;j++)if(since>=(int[]){0,10,100,1000}[j])far[j]=fmax(far[j],d);}}
+ fprintf(stderr,"race %d: %ld deals gone over, %ld differ; from nothing half-way: %.2g %.2g %.2g %.2g\n",g,pasts,bad,far[0],far[1],far[2],far[3]);}
 static uint64_t dice;static double dieRoll(void){return(mix64(dice+=0x9e3779b97f4a7c15ull)>>11)*0x1p-53;}
 static double slip,loose;
 static void lands(const Board*b,int piece,int go,Board*o){
@@ -45,10 +53,12 @@ int main(int argc,char**argv){
    if(by==1)m=purseDeal(&plain,w[k],left,level,x);else if(by==2)m=racePurseDeal(&tab,w[k],left,level,x);
    else{for(int i=0;i<7;i++)mean+=w[k][i]/7;for(int i=0;i<7;i++)x[i]=pull*(w[k][i]-mean),m+=x[i]*x[i]/7;}
    purseOdds(x,p);left-=m;spent+=m;most=fmax(most,m);over=fmax(over,-left);
+   if(getenv("REPLAY")){if(!n)pasts=0;if(pasts==room_)past=realloc(past,(room_=2*room_+1024)*sizeof*past);Past*a=past+pasts++;a->b=b;a->out=0;a->left=had;memcpy(a->x,x,sizeof x);memcpy(a->w,w[k],sizeof a->w);}
    uint64_t z=mix64(r.state+=0x9e3779b97f4a7c15ull);double u=(z>>11)*0x1p-53;int q=0;for(;q<6&&(u-=p[q])>=0;q++);
-   Board a;lands(&b,q,go,&a);n++;int out=a.finished;if(out){outs++;go=to;a=(Board){0};}else if(a.tetrises)go--;b=a;
+   Board a;lands(&b,q,go,&a);n++;int out=a.finished;if(getenv("REPLAY"))past[pasts-1].out=out;if(out){outs++;go=to;a=(Board){0};}else if(a.tetrises)go--;b=a;
    if(keep){int32_t h[2]={g,n-1};float y[2]={had,m};int32_t q4=q;float v[22];for(int c=0;c<3;c++)for(int i=0;i<7;i++)v[7*c+i]=w[c][i];v[21]=out?1:go?0:2;fwrite(h,4,2,keep);fwrite(y,4,2,keep);fwrite(&q4,4,1,keep);fwrite(v,4,22,keep);}
   }
+  if(getenv("REPLAY"))replay(&tab,g,to,kinds,k,level,add,start);
   printf("%d,%ld,%d,%d,%d,%.6f,%.6f,%.3g,%.6f\n",g,n,go,outs,0,spent,most,over,left);fflush(stdout);
  }
  if(keep)fclose(keep);return 0;

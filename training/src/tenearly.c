@@ -1,6 +1,6 @@
 /* One piece of search in the perfect-ten app before 20 to come: what the pair says of a landing at once, and as the mean over the next piece's best landing. PLAN.md, "Search early in a hunt, on a phone".
    Both numbers are src/tenrival.c's rival 4 (the two networks averaged in the logarithm, by the lower edge), x 12.25, before any curve.
-     tenearly ahead A.bin B.bin EVERY FROM OUT PREFIX          one in EVERY of PREFIX.claims' boards with FROM or more to come: 4 float32 each, its number, to come, at once, searched
+     tenearly ahead A.bin B.bin EVERY FROM OUT PREFIX          one in EVERY of PREFIX.claims' boards with FROM or more to come: 4 float32 each, its number, to come, at once, searched (ONCE=1: 0 for that)
      tenearly landings A.bin B.bin EVERY FROM PREFIX...        places (a board and each piece) where an outer column is empty and some landing that leaves a cell in both has .2 of the best at once: all its landings with .2 or more, or that close and have .05
        place,prefix,board,to come,piece,rank at once (0 the best),closes,at once,searched,rows. Last for a prefix: looked,places,prefix
      tenearly wild A.bin B.bin EVERY JUDGE.bin LEAST PREFIX... every landing on one in EVERY boards with 21 or more to come after it: those with LEAST at once are searched, and kept if either number is .003 or more and 3 times the judge (another network, both ways, the larger)
@@ -21,7 +21,7 @@ static void shut(void){fclose(claimed);fclose(drawn);}
 int main(int argc,char**argv){
  assert(argc>=7);init(1);loadNet(0,argv[2]);loadNet(1,argv[3]);Board x;int n;
  if(!strcmp(argv[1],"ahead")){int every=atoi(argv[4]),least=atoi(argv[5]);from(argv[7]);FILE*o=fopen(argv[6],"wb");assert(o);
-  for(long at=0;read1(&x,&n);at++){if(at%every||n<least)continue;float v[4]={at,n};if(!dead(&x,n))v[2]=ask(4,&x,n),v[3]=oneOn(&x,n);fwrite(v,4,4,o);}
+  for(long at=0;read1(&x,&n);at++){if(at%every||n<least)continue;float v[4]={at,n};if(!dead(&x,n))v[2]=ask(4,&x,n),v[3]=getenv("ONCE")?0:oneOn(&x,n);fwrite(v,4,4,o);}
   assert(!fclose(o));return 0;}
  if(!strcmp(argv[1],"landings")){int every=atoi(argv[4]),least=atoi(argv[5]);long id=0;
   for(int p=6;p<argc;p++){from(argv[p]);long places=0,seen=0;

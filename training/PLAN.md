@@ -10157,3 +10157,17 @@ A searched chance is put back on the at-once scale the table was made for, by it
 - **If (b) wins,** a table is made again for it, as [last time](#does-todays-small-luck-table-do-for-the-hunters-new-pair-fixed-29-december-0524-utc-before-the-pairs-files-were-here), if there's time left.
 - **I expect** (c) to gain a few points at most: most of a hunt's push goes where the pieces differ plainly.
 - **Time:** at most 10 core-hours in all. [`src/dealsearch.h`](src/dealsearch.h).
+
+## Does the mended pair underrate a kind of good board? (fixed 29 December, 08:47 UTC, before any of its hunts)
+
+Turbo1, asked by the coordinator, 5 core-hours at most. On five boards picked by hand the old pair showed 1.3 to 1.7% and the mended one 0.5 to 0.6% on three, and about 1% ended in ten. Underrating some good boards could also be why its luck makes [3 points fewer tens at +10](RESULTS.md#luck-in-hunts-by-the-mended-pair-the-push-is-right-but-at-10-it-makes-3-points-fewer-tens-than-the-present-pair). Only the best player plays.
+
+- **Boards:** 12,000 new hunts by `ten-candidate-1` with 1.5 ms of search: 4,000 with even pieces from 1,760,000, and 4,000 from 1,764,000 at +10 dealt by each pair with its own strength. Every board with 9 to 85 to come is asked about, before its piece is dealt.
+- **The rule:** each pair's number *at once*, by its own curve, since luck goes by claims at once. Where the higher shows 0.5% or more, the 100 boards where the two are the most times apart, one a hunt, for each of the three kinds of hunt, 9 to 20 and 21 to 85 to come, and each way round. Beside them 150 plain ones, drawn evenly from the same boards. 2,100 in all.
+- **Played on** 60 times each with even pieces by the best player as it is now (`deep80-12-85-t80-last`), luck out. If that takes over 4 core-hours, fewer games a board, set by time alone.
+1. **Which is nearer?** The app's score on the 1,200 boards furthest apart, the same number each way. *Nearer* is better by over two errors.
+2. **Does the mended one underrate?** On those the old pair shows higher, what's made over what the mended one shows, and the same for the old pair where the mended one is higher. *Underrates* is over 1 by two errors. Picked for being far apart, both should be somewhat wrong, so the two are set side by side.
+3. **A kind of board:** seven things, fixed now, each split at its median: Tetrises made, height, roughness, covered cells, whether the outer column is empty, how much lower the lowest outer column is than the highest, and depth of wells. The split with the clearest underrating in hunts with even numbers is tried once on those with odd ones. It's *a kind* if over 1 there by two errors.
+4. **Does early search cure it?** The same numbers with the mended pair's searched number, 21 to 85 to come by [the new table](app-luck/ten-early/README.md) and 9 to 20 as the app already does. *Cured* if within two errors of 1 where it wasn't at once. The boards are picked by the numbers at once, which favours the searched one a little.
+5. **At +10:** is the mended pair's number still right on the plain boards of those hunts? This is about the 3 points, but can't prove their cause.
+- [`tools/tenunder.sh`](tools/tenunder.sh), [`tools/tenunder.py`](tools/tenunder.py).

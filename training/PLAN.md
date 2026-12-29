@@ -9728,6 +9728,35 @@ Asked by the coordinator. The best player, `ten-candidate-1` with `deep80-12-85-
 
 **The first step for both 1 and 2 is the same, about 1 core-hour:** save 20,000 boards at 25 to come from fresh games of the best player, play on from them with today's player and with one that has far more time there (4 and 16 times). That gives the ceiling of route 1 directly, and the error of this design. **If 16 times the time gains under 0.5% there, route 1 is closed** and only 2 is left for that stretch.
 
+#### How I'd teach route 2: backwards from the end that can be counted (Turbo3, 29 December, 22:10 UTC; a proposal, nothing started)
+
+The coordinator asked for a way that doesn't end in the network's own opinions, as [the second round's lessons](RESULTS.md#a-second-round-of-played-out-lessons-teaches-the-network-its-own-opinions-a-judge-that-isnt-a-relative-puts-it-behind-so-its-closed) did.
+
+**Not by playouts to the end, though they have no opinion in them.** From 25 to come that's about 15 pieces. [A playout of 24 pieces has 15 times the noise of 6 and takes 4 times as long](#what-lessons-would-teach-what-a-deep-search-doesnt-already-see-29-december-closed). They also say what a board is worth to the network playing without search. I'd keep them for the judge.
+
+**Backwards instead, in three steps:** 9 to 13 to come, then 14 to 18, then 19 to 25.
+
+- **A board's lesson** is the average over all seven pieces of its best landing, valued with one fewer to come. At the bottom that's the exact count (8 to come, 10 with one Tetris to make). Higher up it's the step just taught. `ten-candidate-1`'s values are never in it, and there's no luck in it, so no noise from the pieces.
+- **The known trap:** the best of many slightly wrong values is too high, and each step learns from the last. In races [one network taught like this fell apart by 20 pieces, and two didn't](RESULTS.md#fitted-values-depth-by-depth-to-20-pieces-for-race-endings): one picks the landing, the other values it. So two networks a step, taught on different games.
+- **Start and shape:** from `ten-candidate-1`, same shape. In play one of the two is used, so a move takes no longer. The races gave one of the two about four fifths of the pair's gain.
+- **Boards:** the 18,000 games I made for the second round have about 7,000 positions a thousand from 9 to 25 to come, counted on one lot, so about 126,000 in all, and their other good landings. Most games have lost their ten before that. If it's too few, more games cost 0.18 core-hours a thousand.
+
+**Gates, cheapest first. Each stops it.**
+
+| | Gate | Core-hours |
+|---|---|---:|
+| 1 | **Only 9 to 13 to come.** Two or three pieces of plain search reach the count from there, so the truth is nearly free. The new network's value after today's search has to have clearly less error than `ten-candidate-1`'s after the same search | 1 |
+| 2 | All three steps. The error after today's search on the stored boards from 13 to 25 to come, 1,600 playouts a landing to the count. There are only about 280, so they can show harm but hardly a small gain | 3 |
+| 3 | 8,000 games from the saved boards at 25 to come, same pieces, against today's player, if [the cheap test works between networks](#does-the-cheap-test-also-work-between-two-networks-fixed-29-december-2100-utc-before-any-score-is-read) | 1 to 2 |
+| 4 | Fresh whole games, only if 3 is over zero | 11 |
+
+The hours for 1 and 2 are guesses, not timed.
+
+- **What speaks against it:** [the error after the search didn't say which network plays better](RESULTS.md#the-error-left-after-the-search-doesnt-tell-which-perfect-ten-network-plays-better-so-it-cant-be-used-to-choose-one). So gates 1 and 2 can only stop it, and games decide.
+- **Also against it:** [today's search already gets most of what teaching the ending of one-Tetris boards brings](RESULTS.md#teaching-the-perfect-ten-network-the-boards-where-the-search-ends-most-of-the-gain-is-gone-once-it-searches). Nineteen times the search there finds about 1%, and better values could find more than that or less.
+- **What I expect:** gate 1 passes, gate 2 is level, and the games show 0 to 1%. About 1 in 4 that it's worth keeping.
+- **If another stretch turns out to hold more,** this doesn't carry over: from 50 to come the steps are too many. There I'd have no better idea than playouts.
+
 #### Four times the search over the last 25 pieces (fixed 29 December, 17:22 UTC, before any score is read)
 
 "About 1 core-hour" was wrong. The boards that matter are the good ones, where today's search takes about 0.5 s a game, not 0.1. So the coordinator set the order: four times the time first, within 6 core-hours, and 16 times only if that leaves it open.

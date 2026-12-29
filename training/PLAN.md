@@ -10182,3 +10182,13 @@ A searched chance is put back on the at-once scale the table was made for, by it
 - **I expect** (c) to gain a few points at most: most of a hunt's push goes where the pieces differ plainly.
 - **Time:** at most 10 core-hours in all. [`src/dealsearch.h`](src/dealsearch.h).
 - **Read (c) 29 December, 08:45 UTC, once: not closed.** It gains 2.75 ± 0.82 points with the luck drawn taken out (3.76 ± 1.16 as played), so up to 4.4 with two errors. (b) is being played, from 08:46 UTC.
+
+## Luck in the race and co-op: the forecast from both sides of the board (fixed 29 December, 09:05 UTC, after a trial of 30 races on how often it matters, before any game by the new rule is compared)
+
+Turbo3, asked by the coordinator. The pieces a board still needs are read from whichever way round the race network likes better. When the two are all but level, two copies of the network can pick different sides: with the app's smaller packed copy 2 of 190 worked examples were off by over 1.5 points, one by 46. One copy deals a whole game, so it does no harm today, but a rule with no such step would be better.
+
+- **The rule tried: the plain average of the two ways round.** It doesn't ask which side is better, so it can't jump there. Weighting the two by how close they are (`SIDES` in [`src/luckcoop.c`](src/luckcoop.c) and [`src/luckrace.c`](src/luckrace.c)) isn't tried in games: on the trial's races at +20 it moved the odds more, not less, for the same small change in the network, at each of the three widths I looked at.
+- **How often it matters:** in strong games of the race to ten, and co-op to three and to ten, at -10, -5, +2, +5 and +20, the share of deals where a piece's odds move by more than 1, 5 and 20 points when one side's score is moved by .001, .003, .01 and .03 either way.
+- **Games:** those of [the last test](#luck-on-rough-boards-in-the-race-and-co-op-without-the-limit-at-an-empty-board-fixed-29-december-0616-utc-after-a-look-at-the-forecast-before-any-of-these-games) again, by the average: the same levels, deals, two strong players and counts. Today's rule has played them already, so it isn't played again.
+- **It takes the present rule's place if** that test's four marks hold with the present rule in place of the limit: nothing over budget and every replay exact, under 1 deal in 1,000 exactly even, luck helps or hurts no less, and no jump by level. If it's behind, the rule stays.
+- **If it wins,** new worked examples in the same two files. **Time:** at most 3 core-hours, after the hunts above.

@@ -1,0 +1,27 @@
+new_pair,what,where,looked_at,a,b,b_less_a,se
+ten-columns-1,called likely,lucky,1433080,498,701,203,20.8
+ten-columns-1,hopeless,lucky,1433080,107,156,49,9.7
+ten-columns-1,called likely,strong,1504510,376,749,373,28.3
+ten-columns-1,hopeless,strong,1504510,38,61,23,6.7
+ten-columns-1,called likely,untidy,1412297,262,343,81,11.9
+ten-columns-1,hopeless,untidy,1412297,62,86,24,6.5
+ten-columns-1,called likely,wrecked,1453036,204,284,80,10.3
+ten-columns-1,hopeless,wrecked,1453036,45,64,19,5.0
+ten-columns-1,called likely,all,5802923,1340,2077,737,38.5
+ten-columns-1,hopeless,all,5802923,252,367,115,14.4
+ten-columns-1,drops_percent,plain,131481,0.0129,0.0168,0.0039,0.0049
+ten-columns-1,drops_percent,changes sides,127883,0.1587,0.1790,0.0203,0.0171
+ten-columns-1,drops_percent,careless,113623,0.4418,0.6272,0.1853,0.0318
+ten-columns-2,called likely,lucky,1433080,497,698,201,20.8
+ten-columns-2,hopeless,lucky,1433080,107,156,49,9.6
+ten-columns-2,called likely,strong,1504510,376,764,388,28.5
+ten-columns-2,hopeless,strong,1504510,38,63,25,7.0
+ten-columns-2,called likely,untidy,1412297,263,344,81,11.8
+ten-columns-2,hopeless,untidy,1412297,62,87,25,6.6
+ten-columns-2,called likely,wrecked,1453036,204,284,80,10.4
+ten-columns-2,hopeless,wrecked,1453036,45,64,19,5.0
+ten-columns-2,called likely,all,5802923,1340,2090,750,38.6
+ten-columns-2,hopeless,all,5802923,252,370,118,14.5
+ten-columns-2,drops_percent,plain,131481,0.0129,0.0145,0.0016,0.0047
+ten-columns-2,drops_percent,changes sides,127883,0.1587,0.1473,-0.0115,0.0165
+ten-columns-2,drops_percent,careless,113623,0.4418,0.6276,0.1858,0.0316

@@ -9345,7 +9345,54 @@ Turbo4, asked by the coordinator, target A. `ten-candidate-1` came from `ten-end
 
 **Read 14:53 UTC, once: [it passes and is the new best player](RESULTS.md#the-new-best-perfect-ten-player-looks-up-its-last-tetris-07-more-tens-for-nothing).** +0.0093 ± 0.0011 points (one standard error), 8.7 errors, 0.7% more tens; with no luck taken out +0.0076 ± 0.0016.
 
+## Mending the app's pair with played-out lessons (step 1 fixed 28 December, 22:59 UTC, before any count of a new pair)
+
+Turbo4, asked by the coordinator. [Played-out lessons on filled outer columns](RESULTS.md#played-out-lessons-teach-the-best-perfect-ten-network-a-little-under-our-mark-for-games-but-they-mend-its-blind-spot) mended `ten-candidate-1` there. The app's pair, `ten-ending-4` and `ten-careless-1`, has the same fault, and other boards it's fooled by. Can such lessons mend those too?
+
+**Step 1: are `ten-columns-1` and `-2`, each beside `ten-careless-1`, already good enough?** I expect not. `ten-candidate-1`'s pair called 386 hopeless boards likely against today's 254, and nothing in the column lessons was about those.
+
+- **The fooled test,** as [Turbo2 ran it](#is-the-retaught-pair-fooled-more-often-than-todays-fixed-28-december-1445-utc-before-any-count-of-its-test): the same boards, hunts and unrelated network, each new pair with curves of its own, its network's claims divided by 1.65. Turbo2 fits the curves and counts the closed columns.
+- **The same two players judge** as for `ten-candidate-1`, `ten-ending-4` and `ten-candidate-1`, 40 games each. So a board already played on there keeps its result, and only new ones are played.
+- **Marks:** no more hopeless boards called likely than today's pair, all kinds together, and no more sudden drops in any of the three ways of playing, by over two errors.
+- **The drops** come from hunts each pair leads itself, which Turbo2 has found isn't quite fair. I give those as before, and go by its count on the same moves where there is one.
+- **What it decides:** if a pair meets both marks, it goes on to the pair's other tests. If not, the first half is taught from `ten-ending-4`, unless a new pair is within two errors of today's on the hopeless boards.
+- **Time:** about 2 core-hours. Step 2's marks are fixed after this is read and before any lesson that counts.
+
+**Step 1, read 28 December, 23:43 UTC: [neither pair passes](RESULTS.md#the-two-networks-with-mended-columns-still-call-too-many-hopeless-boards-likely-in-the-apps-pair).** 367 and 370 hopeless boards called likely, against 252. They do [pass the closed-column count](RESULTS.md#turbo4s-two-networks-taught-on-closed-outer-columns-no-longer-overrate-them-in-the-apps-pair).
+
+### Step 2: lessons for both halves of the pair (fixed 28 December, 23:44 UTC, after a trial on fitting games and before any lesson that counts)
+
+- **Boards,** none from a test game: the fitting games (strong, untidy, lucky), 6,000 careless hunts of today's pair from 3,000,000 and 24,000 wrecked boards from 7,000,000. Only boards with 14 or more to come where the best is given 0.05% or more ([`src/tenpairasks.c`](src/tenpairasks.c)). Each is turned as the app turns it, so the two ways round are one.
+- **Three kinds of lesson:**
+  1. *Rivals:* two to four landings of a piece within 30% of the pair's best.
+  2. *Closing:* the best landing that closes the last open outer column, if the pair gives it 30% of its best or more, beside the best that doesn't. 40 or more to come.
+  3. *Doubted:* a landing the pair gives 0.3% or more and five times what an unrelated network says. The unrelated one is the fooled test's own, so I may mend mostly the faults that test can see.
+- **Played on** 4 to 8 times each by `ten-ending-4` and `ten-candidate-1` alone, luck out: rivals for 6 pieces, the others to the exact end. So on the last two no network's opinion is in the lesson ([`src/tenpairplays.c`](src/tenpairplays.c)).
+- **The fit** ([`fitted/tenpairfit.c`](fitted/tenpairfit.c)) teaches only differences between landings, and holds each board's level. Closing and doubted ones have .02 of a rival's weight, as [too much of the columns drowned the rest](RESULTS.md#played-out-lessons-teach-the-best-perfect-ten-network-a-little-under-our-mark-for-games-but-they-mend-its-blind-spot) before. The last eighth of each kind of game is kept out.
+- **The trial** (18,000 groups to learn from, 8,000 kept out): `ten-ending-4` learned 8% of the rivals' gaps, 79% of the closing ones' and 55% of the doubted boards' faults, `ten-careless-1` 9, 49 and 61%.
+- **Holes are left out.** Turbo2 found today's pair shows next to nothing on them, and teaches the ones that could open itself.
+- **I change one rule of step 1.** It said to start the first half from `ten-ending-4` if the new pairs failed. The trial shows the doubted boards can be taught, and `ten-columns` makes more tens than `ten-ending-4`. So both are taught, two seeds each, as well as two of `ten-careless-1`: seed 1 with seed 1, 2 with 2, from `ten-columns-1` and `-2`.
+- **Which start goes on,** by the kept-out fitting boards only: the one whose pairs come nearer the playouts on rivals, both seeds together, unless it's behind on the doubted boards by over two errors. Its seed with the better rivals takes the test.
+- **Added 23:56 UTC, before the lessons were finished or any fit: a fourth kind, *lost*.** Landings the pair gives 0.3% or more that [Turbo3's proof](#proving-that-a-board-cant-make-ten-fixed-28-december-2301-utc-after-trials-to-build-it-and-before-any-count-below) says can't make ten, with 10 to 29 to come, from every untidy and lucky fitting board and one in four strong ones. What they make is 0, with no playing on and no other network's word. On a sample the unrelated network gave most of them nearly as much as the pair does, so the doubted ones miss these. Same weight as the doubted, and counted with them on the kept-out boards.
+- **Added 23:52 UTC, asked by the coordinator, before the lessons were finished or any fit: a second start for the careless half,** [Turbo2's network taught by its own searches](RESULTS.md#the-careless-networks-lessons-make-17-more-tens-where-the-pairs-differ-so-one-of-the-two-goes-on), seed 912, two seeds like the others. That makes four kinds of pair, each start of one half with each of the other. The same rule picks among them: the kind nearest the playouts on rivals, both seeds together, unless it's behind the best kind on the doubted boards by over two errors, and then the next. If 912 isn't here when the fits start it's taught afterwards, and if that would hold up the test by over an hour it's left out.
+
+**The marks, for one pair, read once on the test games,** against today's pair:
+
+1. **Hopeless boards called likely** ([`tools/tenfooled.sh`](tools/tenfooled.sh)): fewer, all kinds together, by over two errors.
+2. **Closing landings** ([`tools/tenblocked.sh`](tools/tenblocked.sh)): at most half as many overrated ones where the best is shown at 0.1% or more, by over two errors.
+3. **As true on ordinary boards:** what's shown, with curves fitted on the fitting games, not behind by over two errors on strong, untidy, lucky or wrecked boards.
+4. **Tens with no search:** 40,000 deals from 84,000,000, not behind by over two errors.
+5. **Wrong calls between landings** on the 4,000 judged boards, not more by over two errors by both judges. Andrew cares most about the differences, so I give this one even if another fails.
+
+- **Added 23:48 UTC, asked by the coordinator, before any lesson was finished: a check the unrelated network has no part in.** Landings on the test games' boards, drawn at random by what a pair shows, 0.1 to 1% and over 1%, half by today's pair and half by the new one, all four kinds of game alike. Each is played to its exact end by the fooled test's two players, and what each pair shows is held to what was made. If [Turbo3's proof](#proving-that-a-board-cant-make-ten-fixed-28-december-2301-utc-after-trials-to-build-it-and-before-any-count-below) is ready, also how many of them are surely lost. It's reported beside the marks.
+- **Sudden drops aren't a mark:** [asked about the same moves the pairs drop about equally often](RESULTS.md#asked-about-the-same-careless-moves-the-pairs-drop-about-equally-often).
+- **If it fails 1 or 2,** it's reported and not taught again on the same tests without asking. If it passes all five, it goes to the coordinator. Nothing goes in the app without Andrew's yes, and luck would have to be fitted again.
+- **What I expect:** 1 and 2 pass, 3 and 4 level. On 5 I don't know.
+- **Cost:** lessons about 8 core-hours, fits 1, tests 5. The cap is 30, with 3 used by now.
+
 ## Can `ten-candidate-1` learn better values from played-out results? On paper first (fixed 28 December, 18:34 UTC, before any of these sums)
+
+**Read on 28 December: [no games, and closed for tens](RESULTS.md#played-out-lessons-teach-the-best-perfect-ten-network-a-little-under-our-mark-for-games-but-they-mend-its-blind-spot).** The best pair learned 12.5% where 13.3% was the mark. With the column's lessons at a tenth, the blind spot is mended on boards as they are, and the ordinary choices still improve.
 
 Turbo4, asked by the coordinator. In [the last study](RESULTS.md#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them) I guessed that better values would have to come from played-out results. This asks whether that could give about 1% more tens for 30 core-hours. **If the sums say no, nothing is trained.**
 
@@ -9413,6 +9460,8 @@ A lesson's playout goes *H* pieces by the network alone, luck out, and ends in t
 - **If A fails too,** the column isn't the reason, and played-out lessons of this kind don't better this network's ordinary choices. Then it's closed.
 - **Cost:** about 4.5 core-hours, 17 in all by then of the 30. Read about 23:00 UTC.
 - **What I expect:** A learns 5 to 15%, B a little less, so more likely than not no games.
+
+**Read 28 December, 22:53 UTC: both pairs miss the mark, so it's closed for tens.** A learned 12.4 ± 0.5 and 12.6 ± 0.6%, B 9.4 ± 0.9 and 9.4 ± 1.0% (± one standard error), and B has the column's gaps at 83%. *My reading for "if A fails" above was wrong:* A failed the mark, but it learned where the first four lost ground, so the column's lessons were the reason.
 
 ## Where does the new best perfect-ten player still lose the most tens? (fixed 28 December, 15:11 UTC, before any board that counts; 80 were judged to try the program and size it)
 
@@ -9540,6 +9589,8 @@ Turbo2, asked by the coordinator. The app goes by two networks, averaged: `ten-e
 - **The players** for each landing are the two networks that differ, `ten-careless-1` and the seed's own, averaged.
 - **Mark 1** is read on untidy and wrecked boards with the same number of hunts of each. The strong ones are only reported.
 - **If mark 1 fails, that's the end of it:** the later marks aren't played.
+- **Marks 1 and 4 read, 28 December, 23:44 UTC: [both passed](RESULTS.md#the-careless-networks-lessons-make-17-more-tens-where-the-pairs-differ-so-one-of-the-two-goes-on).** Seed 912 goes on. +0.0075 ± 0.0029 for the two, and the ending's error is 0.0437 against 0.0441.
+- **Mark 3, changed before any count for 912:** drops in careless play are read on [the same 6,000 hunts for every pair](RESULTS.md#asked-about-the-same-careless-moves-the-pairs-drop-about-equally-often), led by today's pair and the retaught one, as the fooled test's own careless hunts turned out to be different games for each pair. The closed-column count is run beside it and only reported.
 
 ## Which pair's favourite landings make more tens, played on from boards where they differ? (fixed 28 December, 10:47 UTC, before any result but the size of a pilot's errors)
 
@@ -9594,6 +9645,23 @@ Turbo2, asked by the coordinator. [The retaught pair](RESULTS.md#where-the-two-p
 - **Added 17:10 UTC, before any of these games were read or any count for `ten-candidate-1`:** the retaught pair has now failed the fooled test, so winning here can't put it in the app. `ten-candidate-1`'s pair takes the same test next, whichever wins: same boards, same hunts, same marks against today's pair, with `ten-ending-4` and `ten-candidate-1` playing the boards on. If it fails too, the app keeps today's pair, unless [the search's lessons for `ten-careless-1`](#the-searchs-lessons-for-the-careless-network-fixed-28-december-1028-utc-before-any-of-its-training) change the other half. **Time:** about 4 core-hours.
   - **Done, 21:48 UTC:** [it fails too](RESULTS.md#ten-candidate-1s-pair-is-fooled-more-often-than-todays-too-so-the-app-keeps-todays-pair-for-now), by the same two marks.
 
+## Can a network learn to open a hole? The pilot (fixed 28 December, 23:24 UTC, before any of its training)
+
+Turbo2, asked by the coordinator. [Every player we have gives a hunt up at the first hole](RESULTS.md#on-boards-with-holes-todays-pair-shows-next-to-nothing-and-near-the-end-thats-right), so nobody knows what boards with a hole and 14 or more to come are worth. That some are worth something is known from [boards made backwards](RESULTS.md#boards-made-backwards-no-route-to-a-perfect-ten-that-our-networks-miss): with 10 to come, four rows ready for a Tetris over a covered gap have more than half the chance of an ordinary board, and the network calls nine in ten of them hopeless.
+
+- **Training:** `ten-careless-1` goes on by its own recipe (half the games with slips, exact endings), but half the games start from a board with a hole, and no game is given up. Two seeds, 921 and 922, two hours each on one core. No search. [`tools/tenopening.sh`](tools/tenopening.sh).
+- **Where they start,** none provably lost ([`src/tenholes.c`](src/tenholes.c)):
+  - half from **good boards spoiled by one landing:** a good board without a hole from the fitting games, an even piece, and any landing that leaves one to four cells of hole. 14 to 90 to come.
+  - a tenth from Turbo6's boards made backwards with 10 to come, and four tenths from boards stepped back from those, 11 to 40 to come. A way to finish surely exists on these, so their exact endings are what the rest can learn from. Most have larger gaps.
+- **Judged on boards kept back:** 14,956 good boards spoiled the same way, from the test games, 4 games each, and 3,994 stepped back from 500 other endings, 14 to 40 to come, 10 games each. Each player alone by its own favourites, no search, the same pieces for all: each seed's last network, and today's pair as the app asks it. Chances are exact at the end, luck left in, errors by board.
+- **The mark:** on the spoiled good boards the two seeds' average makes more than today's pair, by over three errors. The boards stepped back are reported beside it. If only those pass, a network can learn to open holes, but ordinary ones aren't worth it.
+- **How much it's worth** is read against the same good boards before the landing that spoiled them, played by today's pair, by pieces to come. That's a first look and no mark. If it's under half a percent of theirs I'd say so before spending the 20 core-hours.
+- **Ordinary boards** aren't judged in the pilot, only reported: 14,956 of those same good boards by each seed. A network for the app would have to pass every test of the pair's.
+- **Seen so far:** 1,500 trial games of today's pair from spoiled fitting boards: one ended with a chance. That's how the number of games was set. A training trial of 500 updates showed its speed.
+- **Added 28 December, 23:54 UTC, during training and before any judged game:** the reader and its judging script are written and tried on 150 fitting boards only ([`tools/tenopens.sh`](tools/tenopens.sh), [`tools/tenopens.py`](tools/tenopens.py)). The good boards are all 16,000 drawn, not 14,956 of them. The spoiled boards' worth is a share of what today's pair makes of good boards with one more piece to come, matched piece by piece.
+- **What I expect:** the boards stepped back pass easily. For the spoiled ones, better than even odds to pass, at a few percent of the unspoiled boards' chance at most.
+- **Time:** four core-hours of training once the careless networks' test is done, one of games. `slips` and `opens` in [`src/tenrival.c`](src/tenrival.c), [`tools/tenopenstarts.py`](tools/tenopenstarts.py).
+
 ## How true is the shown chance on boards with holes? (fixed 28 December, 22:08 UTC, before any shown chance was set against a result)
 
 Turbo2, asked by the coordinator, and done before [the careless drops](#are-the-extra-drops-in-careless-play-right-fixed-28-december-2153-utc-before-any-count-but-a-trials), which are paused for it. In the app a hunt has ended at the first hole, so nobody saw a chance on a board with one. That's to change. Is today's pair (`ten-ending-4` and `ten-careless-1`) right there?
@@ -9608,9 +9676,12 @@ Turbo2, asked by the coordinator, and done before [the careless drops](#are-the-
 - **Part 5, the best play, added 22:34 UTC, after parts 1 and 2 were read and before any exact count's result:** the pair shows next to nothing on every holed board, open or lost, and so do the players that part 1's games come from. A player that thinks a board is lost doesn't try to open it, so those games give only a lower limit. So also: every board from the test games that could open, 9 to 13 to come, with its exact chance by the best play ([`src/tenopen.c`](src/tenopen.c), up to 25 million boards each), beside what's shown. As many boards with no hole, drawn at random with the same pieces to come. A trial on 21 fitting boards sized it. I didn't look at its chances.
 - **Reading:** what's shown is called right for a group if it's within 10% of what's made or within two errors, and otherwise too high or too low. The pair likes holes too much if over all places of part 4 the landings without one make more, by over two errors.
 - **Seen so far:** on fitting games, how many boards fall in each group and how often the best landing makes a hole (about 8% of untidy boards, 2% of strong ones). No shown chance against a result.
+- **Read, 28 December, 23:15 UTC: [next to nothing is shown on any holed board, and near the end that's right](RESULTS.md#on-boards-with-holes-todays-pair-shows-next-to-nothing-and-near-the-end-thats-right).** The boards with no hole were cut short at 12 to come and left out at 13, for time, before any result was read.
 - **Time:** about an hour and a quarter on two cores. [`tools/tenholes.sh`](tools/tenholes.sh), [`tools/tenholes.py`](tools/tenholes.py), [`src/tenholes.c`](src/tenholes.c), `holed` in [`src/tenrival.c`](src/tenrival.c).
 
 ## Are the extra drops in careless play right? (fixed 28 December, 21:53 UTC, before any count but a trial's)
+
+**Stopped, 28 December, 23:20 UTC, by the coordinator:** [on the same moves the new pairs drop a little less often](RESULTS.md#asked-about-the-same-careless-moves-the-pairs-drop-about-equally-often), so there are no extra drops to explain. The first reading is done, the second was never played to the end or read.
 
 Turbo2, asked by the coordinator. The retaught pair and `ten-candidate-1`'s [failed the fooled test](RESULTS.md#ten-candidate-1s-pair-is-fooled-more-often-than-todays-too-so-the-app-keeps-todays-pair-for-now) partly because what they show collapses more often in careless play. A careless move can really ruin a board, so some of those drops may be right. This doesn't reopen the verdict: the hopeless boards fail both pairs without it.
 
@@ -9632,6 +9703,11 @@ Turbo2, asked by the coordinator. Turbo4 found that [`ten-candidate-1` badly ove
 - **`ten-candidate-1`'s pair is plainly fooled, and out,** if over all kinds it has at least twice as many of them as today's, by over two errors, and they're worth less than half of what's shown, by over two errors. The retaught pair is read the same way, though it's out already.
 - **Seen so far:** trials on the fitting games, 30 boards played on, to size it. **Time:** about 2 core-hours.
 - **Read, 28 December, 18:45 UTC: [`ten-candidate-1`'s pair isn't out by this, but all three pairs have the fault](RESULTS.md#all-three-of-the-apps-pairs-overrate-landings-that-close-the-last-open-outer-column-todays-too).**
+- **Two more networks, fixed 22:55 UTC, before any count with them:** Turbo4's `ten-columns-1` and `-2`, `ten-candidate-1` taught on from played-out results with some of these boards among them. Each takes `ten-ending-4`'s place beside `ten-careless-1`, claims divided by 1.65, with curves of its own from the same fitting games. The same boards and count, beside today's pair and `ten-candidate-1`'s, with 25 plays each as before.
+  - **Read, 28 December, 23:34 UTC: [both are mended](RESULTS.md#turbo4s-two-networks-taught-on-closed-outer-columns-no-longer-overrate-them-in-the-apps-pair).** 12 and 13 against 107.
+  - **Mended** if, where the pair's best landing is shown at 0.1% or more (all kinds together), it has under half as many as `ten-candidate-1`'s pair, by over two errors. That part of the count was only looked at afterwards the first time, but it's the one hopeless boards don't swamp.
+  - **Next, fixed 23:34 UTC, before any of its numbers:** how true each pair's shown chance is, on the test games, by [mark 5](#should-a-lessons-network-take-ten-ending-4s-place-in-the-apps-pair-fixed-28-december-0905-utc-before-any-number-of-a-new-pair): each range of pieces to come within 3% or two errors, overhangs within 5% or two errors. Beside it, whether it's truer than today's refitted pair on strong, untidy, lucky and wrecked boards; not behind on any by over two errors. The tens where the pairs differ are played only if Turbo4's fooled test passes. **Read 23:44 UTC: [both pass, and are truer than today's](RESULTS.md#what-the-pairs-with-turbo4s-column-networks-show-is-true-and-truer-than-todays).**
+  - Passing only sends a network on to the pairs' other tests: tens where the pairs differ, truth, hopeless boards, drops. If both pass, Turbo4 or a rule fixed beforehand picks one.
 - [`tools/tenblocked.sh`](tools/tenblocked.sh), [`tools/tenblocked.py`](tools/tenblocked.py), `blocked` in [`src/tenrival.c`](src/tenrival.c).
 
 ## How much further can exact endings go? (fixed 28 December, 17:03 UTC, before any scored game with either change)
@@ -9716,3 +9792,48 @@ Asked by the coordinator. The app looks one piece ahead only from 20 to come. Be
 - **Time:** about 8 core-hours, 15 at most. [`src/tenearly.c`](src/tenearly.c), [`tools/tenearly.sh`](tools/tenearly.sh), [`tools/tenearly.py`](tools/tenearly.py).
 
 **Read 28 December, 22:47 UTC, once: *kept* is the new best player.** +0.0054 ± 0.0010 points, 5.3 errors, on 60,000 fresh deals, at 1.016 ± 0.002 times the time a move. [The result](RESULTS.md#the-new-best-perfect-ten-player-searches-to-the-end-04-more-tens-in-about-the-same-time).
+
+## Proving that a board can't make ten (fixed 28 December, 23:01 UTC, after trials to build it and before any count below)
+
+Turbo3, asked by the coordinator. The app is to end a hunt at a hole only if the hole provably can't be opened in time, and the app's pairs of networks sometimes call hopeless boards likely. [`src/counted.h`](src/counted.h) has a proof for up to three Tetrises to make, and Turbo2's [`tenholes.c`](src/tenholes.c) carries it on to any number. This makes it stronger and checks that it's never wrong.
+
+**The rule** ([`src/tenproof.h`](src/tenproof.h)). A perfect ten clears lines only four at a time, so every row leaves in a four. Look for an order in which they can go:
+
+1. **The four.** Four rows that touch at that moment go together, with an upright I in a column that's empty in all of them. The I comes from above, so that column is also empty in the next three rows up, and an I can get down there.
+2. **The rest of those rows** was filled before. So a piece could reach every other empty cell in them, sliding and turning past the blocks there are now, with the rows that had gone by then taken out.
+3. **The count.** All the other empty cells are filled by whole pieces. So each area of them that hangs together, counting rows as neighbours once those between them have gone, is a multiple of four.
+
+If no order does all three, the board is lost whatever the pieces. The old proof had 3 and the first half of 1.
+
+- **Added 23:07 UTC, before any count but a trial on 500 stored games:** the I also has to stand on something, or it falls on past the four. If there's a row under them, its cell in that column is a block by then: one now, or one a piece could reach, and it's not kept for a later I. That was missing here, and the coordinator passed it on from another proof of the same thing. All the tests were started again with it.
+- **Also changed, by the coordinator:** a hole no longer ends a hunt in the app. The proof is for looking back at a hunt, so a phone's time doesn't matter, and the best player's search stays on paper.
+
+- **It must never call a winnable board lost. One such board and it isn't used.** Tried on: over 5 million boards made backwards from finished tens, each step led forward again by the game's own landings; every board in the 120,000 stored games from 96,000,000 whose exact chance in the end was above nothing; and 100,000 small boards against every way to play them, with no rule used in the count. "Not lost" is all it says if it gives up, after 20,000 steps.
+- **What it catches,** beside the old proof, by Tetrises to make: of boards with a hole, and with up to three to make, of boards whose exact chance is nothing. Boards from untidy, lucky and wrecked starts and from strong games, one a game for the errors.
+- **The fooled test:** of the landings that each pair called likely in [the last two tests](RESULTS.md#ten-candidate-1s-pair-is-fooled-more-often-than-todays-too-so-the-app-keeps-todays-pair-for-now), how many are proven lost. *It removes most* if that's over half of the hopeless ones for every pair. The marks those pairs failed aren't changed by it: a new test would have to be fixed first.
+- **Time a board,** in C on one core, the mean and the worst.
+- **The best player:** on paper first, how much of its search goes to landings that are proven lost, and what share of the chance the network gives them. It's played only if that says over 0.3% more tens at equal time.
+- **Seen so far:** in trials, none of 250,000 winnable boards was called lost, and 2,078 of 2,104 small lost ones were. No count on real boards. **Time:** up to 15 core-hours.
+- [`src/tenproof.c`](src/tenproof.c).
+
+**Read 28 December, 23:34 UTC: it passes, and it doesn't remove most of the fooled test's hopeless landings.** No winnable board was called lost. Of the hopeless landings it proves 41 to 45%, where over half was needed. In the best player's search there's at most 0.17% to be had, so that wasn't played. [The result](RESULTS.md#a-proof-that-a-board-cant-make-ten-never-wrong-in-7-million-boards-that-could-and-it-closes-seven-in-ten-holes-with-four-tetrises-to-make).
+
+## What our networks can't see (fixed 28 December, 23:55 UTC, before any count was set against a playout)
+
+Turbo3, asked by the coordinator. [The proof that a board is lost](RESULTS.md#a-proof-that-a-board-cant-make-ten-never-wrong-in-7-million-boards-that-could-and-it-closes-seven-in-ten-holes-with-four-tetrises-to-make) caught the pairs' hopeless favourites almost only by an empty area that isn't a multiple of four cells. A network of rows and columns can hardly count that. Is there something about a board that's easy to work out but hard for our networks to see, and that explains part of what they get wrong?
+
+- **What's wrong is measured** as in [Turbo4's lessons](RESULTS.md#played-out-lessons-teach-the-best-perfect-ten-network-a-little-under-our-mark-for-games-but-they-mend-its-blind-spot): the gaps between a position's good landings, played 8 times for 6 pieces, against `ten-candidate-1`'s look two pieces on. *Learned* is how much nearer a change brings the gaps, the playouts' noise taken off. Whole games are kept apart: every second position of lots 0 to 51 to learn from, 52 to 55 to choose the best pass over the data by, and 56 to 59 to test, read once.
+- **The counts,** for each of the 49 boards where a landing's look ends:
+  - *Areas:* how many separate empty areas there are in the rows to be filled, how many aren't in fours, the smallest, with and without the well's column.
+  - *Fours:* empty cells in each four rows from the bottom, and under the stack's top, and what's left of each over fours.
+  - *Colours:* the balance of the blocks on a chessboard, across and up in stripes. Only a T changes the chessboard's, by two.
+  - *Orders:* from the proof, up to 300 steps: surely lost or not, in which columns the lowest four can still go, and how many first fours there are.
+  - *Bars:* tricks a bar would make now, rows full but for one, their run and where it starts, the well's floor.
+  - *Plain,* to compare: heights, buried cells, steps between columns, changes along the rows, pieces and Tetrises to come, the network's own value. It sees those, so what they teach is only a second look.
+- **The model:** says how much each of the 49 boards should move, from one number a step of each count, through 64 and 32 units. Trained on the gaps as the lessons were. With *plain* alone, with each kind of count added, with the counts alone and with everything, two seeds each.
+- **The scale:** Turbo4's lessons learned 12.5%, on paper about 1% more tens.
+- **Marks,** the mean of two seeds, on `ten-candidate-1`: *everything* learns at least 12.5%, and at least 6.25 of it over *plain*, by over two errors. Or, on top of the two networks taught without the column's lessons (seed 1 on each), *everything* adds at least 6.25 over *plain*, by over two errors. If either holds, I propose how to give the counts to a network, what they cost, and a training plan of up to 25 core-hours, before any training. If neither, it's closed.
+- **Also given:** the same on `ten-careless-1`, the other half of the app's pair, whose level is brought to the lessons' in each position. It decides nothing.
+- **Those four test lots have been read for eight fits,** though not by me and not for anything like this.
+- **What I expect:** 3 to 6% for everything, most of it from *plain*, so closed. **Time:** about 3 core-hours.
+- [`src/tenscreen.c`](src/tenscreen.c), [`src/tenown.c`](src/tenown.c), [`tools/tenscreen.py`](tools/tenscreen.py).

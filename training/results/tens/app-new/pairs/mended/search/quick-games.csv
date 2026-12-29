@@ -1,0 +1,15 @@
+luck,what,percent_points,se,ci95,errors
+out,cand,1.2988,0.0085,0.0166,152.93
+out,ending,1.2978,0.0116,0.0227,111.82
+out,ending less cand,0.0011,0.0138,0.0271,0.08
+out,careless,1.2897,0.0121,0.0237,106.54
+out,careless less cand,0.0008,0.0143,0.0281,0.06
+out,pair,1.2489,0.0118,0.0231,106.16
+out,pair less cand,-0.0488,0.0145,0.0284,-3.38
+in,cand,1.2774,0.0232,0.0454,55.14
+in,ending,1.3059,0.0234,0.0459,55.79
+in,careless,1.3322,0.0241,0.0473,55.19
+in,pair,1.2562,0.0232,0.0454,54.19
+in,ending less cand,0.0284,0.0256,0.0502,1.11
+in,careless less cand,0.0548,0.0253,0.0496,2.17
+in,pair less cand,-0.0212,0.0275,0.0538,-0.77

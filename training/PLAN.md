@@ -9512,6 +9512,8 @@ A lesson's playout goes *H* pieces by the network alone, luck out, and ends in t
 
 ## Do the mended networks make the best perfect-ten player better? (fixed 29 December, 05:48 UTC, before any choice or game of theirs with search but 40 games each for the time)
 
+**Read 29 December, 07:08 UTC, once: [closed](RESULTS.md#the-mended-networks-dont-make-the-best-perfect-ten-player-better-each-half-is-level-with-it-and-the-pair-is-4-behind).** The halves are level with `ten-candidate-1`, +0.001 ± 0.027 and +0.001 ± 0.028 points, and the pair is behind, -0.049 ± 0.028 (95%).
+
 Turbo4, asked by the coordinator, target A. [The mended pair](RESULTS.md#with-late-boards-held-in-place-the-mended-pair-passes-every-mark-truer-chances-and-about-9-more-perfect-tens-without-search) was made for the app's chances and makes 0.854% with no search. `ten-candidate-1` with its search makes [1.38%](RESULTS.md#the-new-best-perfect-ten-player-searches-to-the-end-04-more-tens-in-about-the-same-time). Does *ending* (`ten-mended-ending`), *careless* (`ten-mended-careless`) or the pair of them do better in that search at equal time?
 
 - **The same for all:** `TABLE=10 LASTDEEP=1 BELIEVE=10 FLOOR=1e-6 SCRATCH=columns PRUNE=8,.85`, the pruner `ten-ending-4-by-chance-1`. The mended ones need `SHAPE=-DCLOCK=340`. That build plays 40 games of `ten-ending-4` as the ordinary one does, line for line.
@@ -9520,7 +9522,7 @@ Turbo4, asked by the coordinator, target A. [The mended pair](RESULTS.md#with-la
 - **3. Quick games, which decide.** 20,000 fresh deals from 46,800,000, the same for all four, at equal time, luck out. The best of the three goes on if it's ahead of `ten-candidate-1` by one error or more. One error should be about 0.7% of the tens. Otherwise it's closed, with the range.
 - **4. The best player's setting, only for the one that goes on.** The 20,000 development deals from 50,000,000 against the best player's stored games there, its search trimmed to equal time by time alone. Over two errors ahead: I ask for fresh deals to confirm it. Otherwise closed. Taking the best of three flatters it a little, and those deals also helped choose the present best player.
 - **Not a mark:** anything about games by weakened players.
-- **Steps 1 and 2 read, 06:02 UTC, before any quick game was.** *Time:* the halves take 0.97 and 0.98 of `ten-candidate-1`'s time at `taught85`, so they play that. The pair takes 1.44 and gets `taught85-n2`, at 0.97 ([times](results/tens/app-new/pairs/mended/search/time-quick.csv)).
+- **Steps 1 and 2 read, 05:59 UTC, before any quick game was.** *Time:* the halves take 0.97 and 0.98 of `ten-candidate-1`'s time at `taught85`, so they play that. The pair takes 1.44 and gets `taught85-n2`, at 0.97 ([times](results/tens/app-new/pairs/mended/search/time-quick.csv)).
   *Choices:* with the full search they pick another landing on only 21, 20 and 18 of the 1,402 boards, and all of those had been played out before. A move costs -0.013 ± 0.035, -0.034 ± 0.036 and -0.029 ± 0.035% of the chance against `ten-candidate-1` (*ending*, *careless*, the pair; 95%), so level or a little behind ([by stretch](results/tens/app-new/pairs/mended/search/choices.csv)).
   *My noise figure above was wrong:* I took it that they'd differ on a quarter of the boards. It's 0.018% a move for one standard error, or about 1.6% of the tens in a game. It still doesn't decide, as marked.
 - **Cost:** time 0.5 core-hours, choices 0.7, quick games 4.5, the last step 4 to 5. The cap is 12.

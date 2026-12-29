@@ -1953,7 +1953,7 @@ cut -d, -f1-6 games/deep80-12-56000000.csv | sha1sum    # e88cdd45ada68b76c71909
 
 With this network and pruner, more search has little left to give: 2 to 3% on paper, for far more time.
 
-- **Spending 17 or 4.4 ms better:** [no mix gains 1%](#perfect-tens-17-ms-a-move-spent-where-the-gain-is-on-paper-fixed-26-december-2339-utc-before-any-of-it-was-scored) out of 477 that fit the time. A fifth piece ahead shows nothing. 12 landings for the last 25 pieces is the only widening that shows.
+- **Spending 17 or 4.4 ms better:** [no mix gains 1%](#perfect-tens-17-ms-a-move-spent-where-the-gain-is-on-paper-fixed-26-december-2339-utc-before-any-of-it-was-scored) out of 477 that fit the time. a fifth piece ahead shows nothing. 12 landings for the last 25 pieces is the only widening that shows.
 - **Sharing time by chance and closeness:** [nothing that shows](RESULTS.md#perfect-tens-sharing-the-search-time-by-chance-and-closeness-gains-nothing-that-shows-by-pieces-to-come-it-might). By pieces to come it does pay, and that's `late50`.
 - **Averages of networks:** [no gain with search](RESULTS.md#averaging-networks-gains-nothing-with-search), and [little for the newest](RESULTS.md#averaging-the-newest-networks-gains-little-with-search-the-same-time-spent-looking-gains-as-much).
 - **Playouts at close calls, restarts in mind, giving up earlier:** [TENS.md](TENS.md#ruled-out-or-not-worth-it) has the list.
@@ -2035,7 +2035,7 @@ Asked for by the coordinator. `deep90` spends three quarters of its extra time o
 
 - **No mix gains 1% more** than the player whose time it takes, out of 366 and 111 that fit. So a stronger player isn't there to be had by spending 17 ms better.
 - **The ± leaves out the picking.** Picked on three of the lots, the best mix gained 0.44 ± 0.15 and 0.78 ± 0.35 on the other three against `deep90`, and 0.33 ± 0.21 and 0.75 ± 0.38 against `late50`. `deep80-12` and `near067-12` were chosen after reading, the first for its time.
-- **Following 12 landings, not 8, is the only widening that shows.** At the end, with 25 or fewer to come, it costs next to nothing. A fifth piece ahead (`d90`) shows nothing over the same without it.
+- **Following 12 landings, not 8, is the only widening that shows.** At the end, with 25 or fewer to come, it costs next to nothing. a fifth piece ahead (`d90`) shows nothing over the same without it.
 - **.85 and .80 lose nothing that shows in the deep search:** -0.03 ± 0.06 and -0.04 ± 0.16 against `g12-4`, for 18% and 32% less time on these boards. In `taught90` they do lose a little on paper: 0.22 ± 0.06 and 0.30 ± 0.11. Turbo3's games are the better word on that.
 - **My guess was** 0.3% and .85 for free. The second held.
 - **What the games might show:** twice so far the games gave more than the boards, 4.0% against 2.3% to 2.9%, and 3.0% against 1.7% to 1.9%. So `deep80-12` should be level with `deep90` or up to 1% above it.
@@ -9622,6 +9622,20 @@ Turbo4, asked by the coordinator, target A. On paper, no games. [Played-out less
 
 **Point 2 read 29 December, 14:46 UTC, once: ahead, but the gain *doesn't survive* the full search by the mark.** Seed 1 makes 1.384 ± 0.006% against 1.375 ± 0.006%, +0.009 ± 0.007 points with the luck out: 1.3 errors, 0.7 ± 0.5% more tens. On the quick deals it was +0.030. A move takes 0.95 ± 0.04 of the time by turns, seed 2's 1.03 ± 0.07, or 1.02 with its quick timing. Seed 1 isn't behind, so seed 2 is played. Two of Turbo4's lots and one of Turbo2's came out the same on both machines. [Figures](results/tens/lost/faster-lessons/fresh-games.csv).
 
+**Points 3 and 4 read 29 December, 18:40 UTC, once: no new best player.** Seed 2 makes 1.389 ± 0.006%, +0.014 ± 0.007 points on `ten-candidate-1`. The two seeds' mean is +0.012 ± 0.007, 1.7 errors where the mark was over two. The finer way of taking the luck out gives +0.013 ± 0.007, just under two as well, and wasn't to decide. [What came of the lessons](RESULTS.md#lessons-from-played-out-landings-learned-faster-perhaps-1-more-perfect-tens-but-not-shown), [figures](results/tens/lost/faster-lessons/fresh-games.csv).
+
+**One last quick match, only with cores that would be idle (fixed 29 December, 18:45 UTC, before any game there; asked for by the coordinator).** Both seeds of twice through against `ten-candidate-1` with `taught85` and the settings above, as a gain of 1% would cost no time a move.
+
+- **Deals:** 103,000,000 to 103,119,999, 120,000 whole games each, never used. The coordinator suggested 80,000. At a true lead of 0.012 points that passes the mark about two times in three, and 120,000 about four in five.
+- **Luck out by stretches** (`STRETCHES=1` in [`tools/tensturdypair.py`](tools/tensturdypair.py)) decides this one. I expect an error near 0.004 points.
+- **Better quick player** if the two seeds' mean is over two errors ahead on these deals alone. The earlier matches aren't added in. If it is, the player is seed 1, the one ahead on the first quick deals. Their time a move is settled: 1.01 ± 0.04 and 1.03 ± 0.05 of `ten-candidate-1`'s.
+- **One reading,** when all three have all 120,000. The three go side by side, lot by lot. If it has to end early, it's read on the lots all three have, and the reason for ending mustn't be the scores, which nobody looks at.
+- **It says nothing about the best player with the full search.** About 24 core-hours, and it stops for any other job.
+
+**The four-times fits read 29 December, 15:35 UTC, once: no better than twice through, so twice goes on.** On the quick deals seed 1 leads `ten-candidate-1` by 0.035 ± 0.012 points and seed 2 by 0.010 ± 0.012, so 0.023 ± 0.011 together. Twice through had 0.028 ± 0.011. Four times less twice is -0.006 ± 0.008. They had learned 26% of the lessons and not 21%, so more of the lessons brought no more tens here. **The quick player's match is therefore between twice through, both seeds, and `ten-candidate-1`,** and Turbo2 and Turbo1 finish seed 2 of it at the full setting.
+
+**Said 29 December, 16:58 UTC, before any of these games is opened:** Turbo4 has added a finer way of taking the luck out (`STRETCHES=1` in `tools/tensturdy.py` and `tools/tensturdypair.py`: six stretches of the game counted apart). The marks above were set with the old way, so for both the quick player's match and the two seeds at the full setting **the old way decides**. The finer one is given beside it and changes no verdict.
+
 **Times at the quick setting put right, 15:20 UTC, before the four-times fits are read.** My first timings had each of four processes play the same 400 deals and counted them as four times the evidence. So the errors given above for the quick setting, 0.02 and 0.06, are up to half of what they should be. On 400 deals the four-times seed 2 looked 10% slower. Played once each on 1,600 new deals, 46,900,400 to 46,901,999, all by turns, the four networks take 0.99 to 1.03 of `ten-candidate-1`'s time, each ± 0.04 to 0.05 ([times](results/tens/lost/faster-lessons/times.csv)). So none gets a narrower setting. A 3% limit can't be settled by so few games; it only catches a network that's plainly slower. The times at the full setting were on different deals each and stand.
 
 **The quick player on fresh deals (fixed 29 December, 14:47 UTC, before any game there and before the four-times fits are read; asked for by the coordinator).** Most of the lead is at the quick setting, so is it a better quick player?
@@ -9633,6 +9647,8 @@ Turbo4, asked by the coordinator, target A. On paper, no games. [Played-out less
 - **What it would mean:** more tens than `ten-candidate-1` at about 2.8 ms a move. It says nothing about the best player with the full search, which has its own match.
 - **If four times wins,** both its seeds also play the 40,000 from 100,000,000 at the full setting, by the marks already fixed for a new best. By then twice through, seed 1 has been read there and seed 2 may have been. So there would be two lengths with a chance at it, and I'd ask for 2.3 errors from either, not 2.
 - **Time:** about 6.5 core-hours for the three.
+
+**Read 29 December, 17:19 UTC, once: not confirmed.** With the luck out, `ten-candidate-1` makes 1.310 ± 0.006% perfect tens and twice through 1.324 and 1.322 ± 0.006%. Both seeds together lead by 0.013 ± 0.007 points, 1.8 errors where the mark was over two. Seed 1 leads by 0.015 ± 0.008 and seed 2 by 0.012 ± 0.008. The finer way of taking the luck out gives 0.014 ± 0.007, also just under two, and wasn't to decide. So `ten-candidate-1` stays the quick player too. The lead is about half of what the first quick deals showed (0.028 ± 0.011), where the length was chosen, though the two are within 1.2 errors of each other. A gain of about 1% isn't ruled out; it's just not shown ([figures](results/tens/lost/faster-lessons/fresh-quick.csv)).
 
 ## Can the app's pair learn its lessons faster too? (fixed 29 December, 11:36 UTC, before any of these fits)
 
@@ -9662,7 +9678,9 @@ Turbo2, asked by the coordinator. Turbo4 [found today](#can-the-same-lessons-be-
 
 **Trial read 29 December, 12:36 UTC, once: [it stops](RESULTS.md#played-out-lessons-with-ten-times-the-weight-on-the-gaps-teach-the-apps-pair-more-but-give-only-3-more-tens-so-the-mended-pair-stays).** The best setting, *a*, makes 3.3 ± 1.8% more tens than the mended pair (95%), under the 5%. No seed 2, no fresh games. About 4 core-hours.
 
-### Four times through at the full setting, a first look (fixed 29 December, 14:55 UTC, before any game of it there)
+### Four times through at the full setting, a first look (fixed 29 December, 14:51 UTC, before any game of it there)
+
+**Dropped 29 December, 15:39 UTC, unread, with 22 of 160 lots played.** The coordinator's call: at the quick setting four times makes no more tens than twice, and 32 and 34 changed choices against 26 and 24 isn't striking. The cores play twice through, seed 2, at the full setting instead.
 
 Turbo4, asked by the coordinator. The quick setting turned out a poor guide: twice through, seed 1, leads by 0.030 ± 0.011 points there and by 0.009 ± 0.007 at the full one (± one standard error). So this is an exception to the plan above, where only the better length at the quick setting goes on.
 
@@ -9673,13 +9691,128 @@ Turbo4, asked by the coordinator. The quick setting turned out a poor guide: twi
 - **I expect** +0.005 to +0.015 points, so most likely between nothing and the middle.
 - **Cost:** 7 core-hours.
 
-### What lessons would teach what a deep search doesn't already see? (a proposal, 29 December; nothing started)
+## What's left for target A: more perfect tens (Turbo4, 29 December, 16:58 UTC; nothing here is started)
 
-- **What may be wrong with these:** a lesson's playouts go 6 pieces on and end in the network's own value. The full search looks 4 pieces past the next one on close calls. So most of what a lesson knows beyond the network's glance, the search finds by itself. At the quick setting, which looks less far, the same lessons brought more. That fits, but it isn't shown.
-- **So lessons would have to reach further than the search:** 15 to 20 pieces, on positions where the full search's own values of the best landings are close, as only those can change its choice.
-- **Why it wasn't done at first:** in the pilot the noise of a playout went from 62 at 6 pieces to thousands at 12, *from a few wild ones*, where the luck correction ran away. Those can be told by their own two halves, as today's 56 boards were, or stopped by a bound on the correction. That's what to solve first.
-- **A cheap first check, about 1 core-hour, on what we have:** the 1,402 boards have landings played 1,600 times to the very end. Take the full search's value of each landing with `ten-candidate-1` and with four times through, and measure the error of the gaps against those playouts, their noise taken out by groups. That says how much error is left after the full search at all, and whether today's lessons took any of it off. If little is left, no lessons help and it's closed there. Then the pilot again, at 6, 12, 18 and 24 pieces with a bound on the correction: how much of *that* error does each length take off, for its noise?
-- **If both look good:** a quarter of the positions was enough at equal steps. About 170,000 positions, 24 playouts of 16 pieces, comes to about 10 core-hours, and the fits to 6 more.
+Asked by the coordinator. The best player, `ten-candidate-1` with `deep80-12-85-t80-last`, makes about 1.38%. All figures are shares of its tens, 95% unless said.
+
+**How far off the ceiling are we?**
+
+- **More search with this network: 2 to 3% at most, by what we have.** [6.5 times the time gave a quick player 4.0 ± 1.3%](RESULTS.md#the-strongest-perfect-ten-player-1338-at-17-ms-a-move), and [half of that time gave as much](RESULTS.md#as-many-perfect-tens-as-the-strongest-player-in-half-the-time-1344-at-78-ms-a-move). That's where today's player is. [Judges of its own line](RESULTS.md#by-judges-of-its-own-line-our-best-player-gives-up-only-about-2-of-its-tens) see 2.2 ± 1.8% left, and [a much wider search](RESULTS.md#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them) 1.4 ± 2.4%.
+- **4 and 16 times the time have never been played with today's player.** So that's a bound pieced together, not a measurement.
+- **Better values: more, but nobody knows how much.** The estimates of what's lost by the network's values run from 2 to 44%, with 20 to 30% my best guess. No way of learning since the search's lessons has got at it.
+
+**What it takes to see a gain now.** ± half-width, two networks at the full setting, 0.65 s a game:
+
+| To see | Deals, luck out as until now | With luck counted by stretch | Core-hours a side |
+|---|---:|---:|---:|
+| ± 1.0% | 40,000 | about 30,000 | 5 |
+| ± 0.5% | 160,000 | about 115,000 | 21 |
+| ± 0.3% | 440,000 | about 320,000 | 58 |
+
+- **By stretch is free.** `STRETCHES=1` in [`tools/tensturdy.py`](tools/tensturdy.py) counts the luck of six stretches of the game apart, both players' for both. On three stored matches of 20,000 deals the paired error falls from 0.0138, 0.0143 and 0.0145 to 0.0118, 0.0121 and 0.0125. That's worth about 27% fewer games. I've only shown it between networks at the quick setting. **Corrected 29 December, 18:48 UTC: don't count on it.** On Turbo1's two matches of 40,000 fresh deals it took only 3% off the error, quick and at the full setting. That's about 6% fewer games, so the table's last two columns are too hopeful: for ± 0.3% it's about 410,000 deals and 75 core-hours a side.
+- **The same network with another search is far cheaper to compare,** as most games go the same way: [60,000 deals gave ± 0.15%](RESULTS.md#the-new-best-perfect-ten-player-searches-to-the-end-04-more-tens-in-about-the-same-time) for a change to the last 12 pieces.
+- **So the cheapest design is one stretch at a time.** Boards are saved once from the best player's games, at 25 to come, and every candidate plays on from there with the same pieces, as [`tentime.c`](src/tentime.c) can (`FROM`, `EACH`). The first 75 pieces, with most of the time and the noise, are shared. A game from there costs roughly 0.1 s and not 0.65. How small the error gets has to be measured first.
+
+**What's left, best first:**
+
+| | Route | What it could give | Cost to settle |
+|---|---|---|---:|
+| **1** | **The last 25 pieces, searched better.** Not `.90` for `.85` of the odds, [which gained nothing](RESULTS.md#keeping-85-of-the-odds-in-the-last-25-pieces-too-no-tens-lost-and-the-slowest-moves-are-18-shorter), but more landings, wider near ties and a fifth piece at 11 to 20 to come, where it reaches the exact table. Near ties earlier on are narrowed to pay for the time | 0.3 to 1%. The search's error is largest there, 12.2 against 1.9 to 5.0 in the other stretches (that measure doesn't rank networks, so it's a hint). A much wider search gained 1.0 ± 2.0% in that stretch | 3 core-hours to choose, 11 for fresh deals |
+| **2** | **A network of its own for the last 25 pieces.** Taught only there, by playouts to the countable end, which are cheap and much less noisy late. The early network stays as it is. A move takes no longer | 0 to 2%. The network used now has to know all 100 pieces, and [the last pieces were forgotten](RESULTS.md#played-out-lessons-mend-the-apps-pair-on-hopeless-boards-and-closed-columns-but-it-forgets-the-last-20-pieces) when the app's was taught others. Against it: [teaching the ending of one-Tetris boards is mostly gained by search already](RESULTS.md#teaching-the-perfect-ten-network-the-boards-where-the-search-ends-most-of-the-gain-is-gone-once-it-searches) | 6 to teach, 2 to play from saved boards, 11 for fresh deals |
+| 3 | **Played-out lessons, twice through,** at the full setting | -0.4 to +1.7% by seed 1 | under way tonight |
+| 4 | **A larger network with those lessons** | unknown; size was level twice | 4 a seed to teach and look; about 40 to see 0.5%. Only if 3 is clearly ahead |
+| 5 | **A faster program,** its time spent on search | 1 to 1.5% for each doubling of speed, less at today's depth | hours of work; its games are the same, so only time is measured |
+| 6 | **Counting two-Tetris endings at 9 to come, faster** | 0.3 ± 0.5%, [measured](PLAN.md#how-much-further-can-exact-endings-go-fixed-28-december-1703-utc-before-any-scored-game-with-either-change) | part of 1 |
+
+**Closed, so not here:** more of the search's lessons, deeper ones, or early ones; ordinary training for longer; a second round, longer or more played-out lessons; averages; wandering or searching training games; a new pruner; other shapes of search at equal time over the whole game; boards made backwards.
+
+**The first step for both 1 and 2 is the same, about 1 core-hour:** save 20,000 boards at 25 to come from fresh games of the best player, play on from them with today's player and with one that has far more time there (4 and 16 times). That gives the ceiling of route 1 directly, and the error of this design. **If 16 times the time gains under 0.5% there, route 1 is closed** and only 2 is left for that stretch.
+
+#### Four times the search over the last 25 pieces (fixed 29 December, 17:22 UTC, before any score is read)
+
+"About 1 core-hour" was wrong. The boards that matter are the good ones, where today's search takes about 0.5 s a game, not 0.1. So the coordinator set the order: four times the time first, within 6 core-hours, and 16 times only if that leaves it open.
+
+- **Boards:** 4,000 games of the best player from deal 102,000,000, saved at 25 to come ([`tenlast.c`](src/tenlast.c)). It repeats `tentime.c`'s games: 84 of 84 the same from saved boards.
+- **Games:** 8,000, boards drawn in proportion to the network's chance and each game counted as its exact chance over that. Both players get the same pieces. Every ten passes through such a board, so a gain here is a share of all tens.
+- **Players:** today's, and one with 3.7 times its time, chosen by time only: `.95` of the odds for `.85`, five replies for three and wider near ties (`b4` in [`ways.txt`](results/tens/last/ways.txt)). They end differently in only 7% of games.
+- **Error to expect:** ± 0.35%, from 380 practice games that gave ± 1.6% (their result wasn't printed). It has long tails, so that's a guess.
+- **Read once,** at the end, luck taken out, by [`tenlast.py`](tools/tenlast.py).
+
+| Reading, 95% | Then |
+|---|---|
+| +0.5% or more, and the interval over zero | route 1 goes on: 3 core-hours of choosing at equal time |
+| zero or less, and the interval all under +0.5% | route 1 is closed |
+| anything else | 16 times the time is played, on the same boards |
+
+**Read 29 December, 18:38 UTC: [+0.29 ± 0.27%](RESULTS.md#nearly-four-times-the-search-over-the-last-25-pieces-gives-only-03-more-perfect-tens), so 16 times is next.**
+
+#### Sixteen times (fixed 29 December, 18:42 UTC, before any score of it is read)
+
+- **Player:** 15 times today's time by the practice boards: 16 landings, `.97` of the odds, eight replies, wider near ties and a fourth round (`d16` in [`ways.txt`](results/tens/last/ways.txt)).
+- **Games:** 4,000, every second one of the 8,000 above, same boards and same pieces, against today's player's games there. About 7 core-hours. I expect about ± 0.5%.
+- **A weakness:** half the noise is shared with the reading above, which is known and over zero. So the two readings aren't independent.
+- **Read once,** at the end, luck taken out. **+0.5% or more with the interval over zero: route 1 goes on. Otherwise it's closed.**
+
+### Is the network too small to hold more of the lessons? (fixed 29 December, 16:41 UTC, before any reading in it)
+
+**Step 1 read 29 December, 16:53 UTC: [it fails](RESULTS.md#the-error-left-after-the-search-doesnt-tell-which-perfect-ten-network-plays-better-so-it-cant-be-used-to-choose-one).** The correlation is +0.18, not -0.6 or stronger. So by this plan step 2 isn't run: its mark would be read with a yardstick that doesn't work.
+
+Turbo4, asked by the coordinator, target A. [The lessons could take over half off the search's error and took an eighth](RESULTS.md#longer-lessons-dont-pay-for-a-deep-search-either-12-pieces-find-all-it-has-wrong-but-at-equal-time-theyre-worth-half-of-6), and more of them doesn't help. Would a larger network take more?
+
+**What's known about size for perfect tens:** [larger columns](RESULTS.md#the-larger-lessons-network-with-its-ending-isnt-ahead-of-our-best-at-equal-time) (80,632 weights against 51,898) were level after the search's lessons at equal search, 1.312 against 1.309%, and 0.010 ± 0.011 points behind `ten-candidate-1` at equal time with the ending taught. They never had the played-out lessons.
+
+**1. Can the error after the search say which network is better?** First, on networks whose games are known.
+
+- **The networks:** all 18 I can find that played the 20,000 deals from 50,000,000 by the one setting, `taught90` with `BELIEVE=10`, luck out: `ten-ending-4`, the lessons and ordinary networks from it at five and ten core-hours (eight), the average, the larger columns with lessons and ordinary training (four), and Turbo7's four from the older start. For each the squared error after the search, as above, on the same 844 boards.
+- **`ten-candidate-1` is left out of the sums,** as the boards are from its games and it plays them on.
+- **It can decide if both hold:** its correlation with the perfect tens over the other 17 is -0.6 or stronger (the games' own luck, about 0.009 points each, would keep a perfect yardstick to about -0.9), **and** it isn't unfair to size: the two larger lessons networks, level in games with the ordinary ones, aren't behind the three ordinary lessons networks from `ten-ending-4` by over two errors, nor ahead.
+- **If either fails it doesn't decide anything about size,** and I say so. The lean to expect is against the larger ones, which aren't relatives of the judge.
+- **For information:** the glance's error in the same place, and the networks played at the full setting.
+
+**2. The first test, only if step 1 holds: the same twice-through lessons for the larger network** (`les7-ending`, seed 7 with lessons from the search and its ending taught).
+
+- **The fit:** as twice through was: all the first round's lessons, weight 200, rate .0004, 83,882 steps of 16, seed 1. The value each board is held to is the larger network's own, worked out anew. The playouts stay as they are, so they end in `ten-candidate-1`'s values.
+- **Equal time:** the larger one searches at `t60`, the small at `t80`, as they were timed then. A landing's value is that of the last round it gets to with those near ties, so a narrower search shows in the error.
+- **The mark, "clearly below":** its error, read that way, is under twice-through seed 1's by 0.5 or more (about what twice through took off `ten-candidate-1`, which was worth 0.009 ± 0.014 points at the full setting), and by over two errors, boards drawn afresh. Then seed 2, a time check, and I ask before games. **Otherwise size is closed for these lessons.**
+- **Also read:** how much the lessons take off the larger network's own error, against the small one's 0.54. If the larger one takes off no more, size isn't what holds the lessons back.
+- **Cost:** about 0.3 core-hours for new values, 2.3 for the fit, 0.2 to read. Under the 4 allowed. It starts when the games of twice through, seed 2, are done.
+- **What I expect:** step 1 holds, at about one in two. Step 2 fails, at about four in five: size was level twice before.
+
+### What lessons would teach what a deep search doesn't already see? (29 December; closed)
+
+**Read 29 December, 16:38 UTC: [closed](RESULTS.md#longer-lessons-dont-pay-for-a-deep-search-either-12-pieces-find-all-it-has-wrong-but-at-equal-time-theyre-worth-half-of-6).** 12 pieces, the best of the longer ones, are worth 0.50 (0.37 to 0.73) of 6 at equal time, against a mark of 2.
+
+- **What's wrong with today's:** a lesson's playouts go 6 pieces on and end in the network's own value.
+  - The full search looks 4 pieces past the next one on close calls, so it finds much of that by itself. That fits the smaller lead at the full setting (+0.009 ± 0.014 points, against +0.030 ± 0.022 at the quick one; seed 1, 95%), but it isn't shown.
+  - Ending in its own value partly teaches it to agree with itself. [The second round](RESULTS.md#a-second-round-of-played-out-lessons-teaches-the-network-its-own-opinions-a-judge-that-isnt-a-relative-puts-it-behind-so-its-closed) mostly did that, by a judge that isn't a relative.
+- **So better lessons do three things:** they're played to where the end can be counted exactly, or much further than 6 pieces; they're on boards where the full search itself finds two landings close; and they correct the *search's* values, not the network's glance.
+- **Is there anything to win?** Probably. [My earlier look](RESULTS.md#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them) puts what the best player loses by its values at very roughly 20 to 30% of its tens, with a wide error. A wider search didn't find it.
+
+**First check, about 3 core-hours, nothing trained.** 848 of the 1,402 boards have their good landings played 1,600 times to the countable end, in 8 groups. That's a judge with no network's opinion in it.
+
+1. **What's left after the search (under 1 core-hour).** The full search's value of each of those landings, with `ten-candidate-1`, twice and four times through (both seeds). The error is how far the gaps between landings are from the playouts', as shares of the larger of the two means, with the playouts' noise taken off by groups. *It stops here* if the search leaves under a quarter of the error of the network's own glance: then hardly any lesson can help. Beside it, information only: whether today's lessons took any of the search's error off, or only the glance's.
+2. **Which lesson finds it (about 2 core-hours).** On the same landings, playouts of 6, 12, 18 and 24 pieces and to the countable end, from other seeds, with a bound on the luck correction. For each length: how much of the search's remaining error one lesson would take off, for its time. *It goes on* if some length brings at least twice what 6 pieces does for the same time, by over two errors.
+
+- **The hard part is noise.** In the pilot a playout's noise went from 62 at 6 pieces to thousands at 12, from a few where the luck correction ran away. The bound has to be set on other boards than these.
+- **If both pass:** about 170,000 positions (a quarter was enough at equal steps), 24 playouts of 16 pieces, is about 10 core-hours, and two fits 6 more. The first mark is the search's error on kept-out boards by playouts to the end. Then games at the full setting, not the quick one.
+- **What I expect:** step 1 passes, as a wider search didn't find the losses. Step 2 is about even.
+- **What it can't tell:** 848 boards are enough to see error in values, not to show more tens. Only games do that.
+
+**The first check goes ahead, and this is how it's read (fixed 29 December, 15:44 UTC, before any value of the search on these landings).** The coordinator asked for it.
+
+- **The judge:** the [stored playouts](results/tens/lost/landings.csv.gz), 846 boards with two or more landings, 1,600 a landing in 8 groups, played until the end can be counted. Luck out by slopes fitted on the other half of the boards, as [`tools/tenlost.py`](tools/tenlost.py) does. No network's opinion of a board is in it. The moves are the network's own without search, though: playouts that search every move would cost over 1,000 core-hours. The four landings with a block in the right-hand column are left out, as in the main table there.
+- **The error of a player's values on a board:** each landing's value less its playouts', less the mean of that over the landings, squared, and its mean. In shares of the board's mean, the largest of the playouts' and of every player's here, so that no board can blow up and all are measured alike. Boards count by how many they stand for. The playouts' noise is taken out by multiplying separate groups.
+- **Each player's level doesn't count:** its values are first scaled to the playouts' mean over each of the five stretches of the game.
+- **Step 1.** *Glance* is the network's value, *search* its deepest look (`top12-85` or `g9.6-3.2-80`, third round) at every one of those landings, also at those the real search drops earlier. **It stops if the search of `ten-candidate-1` leaves under a quarter of its glance's squared error.** 95% by drawing boards afresh. Twice and four times through beside it, for information.
+- **The landings were picked by a look of `ten-candidate-1`** as being close, so its values lie closer together on them than the true ones may.
+- **Step 2.** New playouts of those landings, from other seeds: 6, 12, 18 and 24 pieces, ending in the network's own value, and played to the countable end. What a lesson says is wrong with the search is the search's value less the lesson's. A length's worth is the squared correlation, over boards and landings, of that with what the 1,600 playouts say is wrong with it (their noise taken out), **at equal time for all lengths**: the time of 8 playouts of 6 pieces.
+- **One chance only at the mark.** The longer length is chosen on the boards with even numbers: the best of 12, 18, 24 and the end. On the odd ones that one alone is set against 6. **It goes on if it's worth at least twice what 6 is there, and ahead by over two errors.** The other lengths are given as information.
+- **The bound on the luck correction** is chosen on other boards, before step 2, and written here.
+- **Step 1 read, 15:46 UTC: it passes, narrowly.** The search leaves 4.5 (3.5 to 5.6) of its glance's 16.7 (14.1 to 19.8), so 26.7% (21.7 to 31.9%, 95%), against a mark of 25%.
+- **The bound, chosen 16:14 UTC on 311 other boards by noise alone: 3** ([`src/tenfar.c`](src/tenfar.c)). Bounds of 1.25 to 2 made playouts noisier; 3 is level with none (544 and 541 squared %, the geometric mean over the lengths), and none of those boards ran wild. I take 3 as a guard that costs nothing. A first trial of 238 boards had only late ones by my mistake, and there 2 and 3 were a little better than none.
+- **Step 2 plays 128 a landing and length,** 8 groups of 16. The shorter lengths are the beginnings of the same playouts.
+- **What the noise already says:** a playout of 24 pieces has 15 times the noise of 6 and takes 4 times as long. So the longer ones must find far more to win.
+- **A lean I can't remove:** the judge plays as "to the end" does, so that one has no error of its own by it, only noise.
 
 ## Do the mended networks make the best perfect-ten player better? (fixed 29 December, 05:48 UTC, before any choice or game of theirs with search but 40 games each for the time)
 
@@ -10373,6 +10506,8 @@ Turbo3, asked by the coordinator, target A. Learning from the search in self-pla
 
 ## A second round of played-out lessons, by the network they taught (fixed 29 December, 11:52 UTC, after 1,000 practice games to time it, before any lesson or fit that counts)
 
+**Read 29 December, 15:36 UTC: [closed](RESULTS.md#a-second-round-of-played-out-lessons-teaches-the-network-its-own-opinions-a-judge-that-isnt-a-relative-puts-it-behind-so-its-closed).** *New* leads by 5.8 ± 3.7 points on the main reading, but is behind by 1.2 ± 0.6 by the second judge (95%). What each says of the empty board wasn't read, as nothing goes on.
+
 Turbo3, asked by the coordinator, target A. Turbo4's twice-through network, seed 1, learned from boards, playouts and values of `ten-candidate-1`, [21.3% of what the playouts would correct](#can-the-same-lessons-be-learned-faster-fixed-29-december-0850-utc-before-any-of-these-fits-not-in-the-coordinators-brief-but-inside-its-12-core-hours). Now it makes its own. Do they bring its choices nearer than the same extra steps on the old lessons do? For perfect tens nothing in the results answers that. At 340 pieces [a second round gained nothing](RESULTS.md#a-second-round-of-labels-from-a-taught-network-no-gain), but it added only a fifth to what had been learned, at a tighter setting.
 
 - **New lessons,** as Turbo4 made the first: its own games at the best player's setting, `deep80-12-85-t80-last`, 18,000 from 101,000,000, in lots of 1,000. Positions drawn by their chance, 8 playouts of 6 pieces by the network itself, ending in its own values. About 11,700 ordinary positions a lot. Lots 0 to 13 to learn from, about 165,000 positions, a quarter of round one. **Lots 14 to 17 are kept out.** No result of those games is read.
@@ -10385,6 +10520,11 @@ Turbo3, asked by the coordinator, target A. Turbo4's twice-through network, seed
 - **The teaching waits** for Turbo1's first fresh answer. If the twice-through network isn't ahead of `ten-candidate-1` there, I ask the coordinator before any fit.
 - **I expect** *new* ahead by 1 to 3 points, so most likely closed.
 - **Cost:** games 3.2 core-hours, lessons 1.3, fits 3, tries 1. About 8.5 of the 16 allowed. The lessons are ready about 13:20 UTC.
+- **The second judge has to be measured another way (Turbo4, 15:36 UTC, before its reading that way).** As fixed above it reads 0.00 for all four fits. Gaps are shares of the board's mean by the twice-through network, and it thinks some boards nearly lost that the judge doesn't: one board carries 74% of the reading and three 99.6%. Two rules mend that, and neither looks at the fits:
+  - each board is measured by the larger of the two means, the network's and the judge's ([`tools/tenbounded.py`](tools/tenbounded.py));
+  - boards whose playouts' own noise is over .05 are left out, the rule I already give as information elsewhere.
+  - Checked on the starting network alone, the largest gap then carries 0.6%. The first rule by itself leaves one board with 51%.
+  - **What I'd seen by then:** the main reading, both ways, has *new* ahead. So the second judge decides, and the marks for it stay: both seeds ahead, and over two errors.
 
 ## An endless player trained for −5 luck, against a fixed dealer and against its own (fixed 29 December, 12:31 UTC, after 300 updates to time it and two lives of today's player, before any training or game that counts)
 

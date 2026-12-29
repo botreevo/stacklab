@@ -1283,6 +1283,25 @@ With the luck left in, +0.011 ± 0.018. ([Table](results/tens/falling-rate-28100
 - **It costs nothing extra to train,** but that's no reason to call it a gain.
 - **What it leaves out:** a fall that starts or ends elsewhere, and a larger network. Turbo4's shorter fall, from 48,000 to 60,000 updates, showed nothing either, without search.
 
+## Lessons from played-out landings, learned faster: perhaps 1% more perfect tens, but not shown
+
+**Teaching `ten-candidate-1` on played-out landings puts it ahead in every match, but on fresh deals never by enough. It stays the best perfect-ten player, with a full search and as a quick player.** Turbo4 made the networks, Turbo1, Turbo2 and Turbo4 played the games, 29 December.
+
+- **The lessons** are the gaps between a position's good landings, played out 8 times for six pieces, as in [Turbo4's first lessons](#played-out-lessons-teach-the-best-perfect-ten-network-a-little-under-our-mark-for-games-but-they-mend-its-blind-spot). Here the gaps weigh 200 against the pull to the old values, not 20. "Learned" is how much nearer the fit brings the gaps on positions kept back: 12% at 20, and at 200 18% in one pass, 21% in two and 26% in four at twice the rate.
+- **The matches** are whole games on the same deals as `ten-candidate-1`, luck out, ± one error. The mark, set beforehand: the two seeds' mean over two errors ahead on fresh deals.
+
+| match | `ten-candidate-1` | twice, seed 1 | twice, seed 2 | both seeds' lead, points | errors |
+|---|---:|---:|---:|---:|---:|
+| 2.5 ms a move, 20,000 deals used to pick the length | 1.299% | 1.329% | 1.325% | +0.028 ± 0.011 | 2.7 |
+| 2.5 ms a move, 40,000 fresh deals | 1.310% | 1.324% | 1.322% | +0.013 ± 0.007 | 1.8 |
+| full search, 40,000 fresh deals | 1.375% | 1.384% | 1.389% | +0.012 ± 0.007 | 1.7 |
+
+- **More learning didn't mean more tens.** Four passes led by 0.023 ± 0.011 on the first deals, against 0.028 for two: -0.006 ± 0.008 between them.
+- **The first deals flattered it.** The lead on fresh ones is about half as large, in both matches.
+- **A gain near 1% is still likely.** Both seeds lead in both fresh matches. The two matches are on separate deals, and put together they give +0.012 ± 0.005 points, 2.5 errors. But I put them together only after seeing them, they're the same two networks, and they're two settings. So that's a reason to expect a small gain, not a result.
+- **It costs no time that we can see:** 1.01 ± 0.04 and 1.03 ± 0.05 of `ten-candidate-1`'s time at the quick setting.
+- **For next time:** to show a gain of 0.012 points at three errors takes about 120,000 fresh deals a player, three times these. [The plan and its marks](PLAN.md), [figures](results/tens/lost/faster-lessons).
+
 ## The same boards taught by playouts: clearly better values, but no more perfect tens that we can see
 
 **With search the taught pair makes 0.7 ± 0.7% more perfect tens than `d1`: 0.9 errors, so by [the rule](PLAN.md#the-same-boards-taught-by-playouts-fixed-25-december-2251-utc-before-any-network-was-taught-by-them) it isn't better, and no more games are played.** That's though its values are nearer the truth by five errors, and it makes 6% more without search.
@@ -9729,9 +9748,97 @@ The readings at 1,000 and 3,000 were added after the hour's was in, to see how f
 
 About 4 core-hours. [The figures](results/tens/teach/both-lessons.csv).
 
+#### The error left after the search doesn't tell which perfect-ten network plays better, so it can't be used to choose one
+
+29 December, Turbo4. **On 17 networks whose games are known, the error left after the search and the perfect tens have a correlation of +0.18 (95%: -0.58 to +0.66). The mark was -0.6 or stronger. So it doesn't decide whether a larger network would learn more, and the test it was meant for isn't run.** [The plan and marks](PLAN.md#is-the-network-too-small-to-hold-more-of-the-lessons-fixed-29-december-1641-utc-before-any-reading-in-it).
+
+| | Perfect tens | Error of the bare network | Error after the search |
+|---|---:|---:|---:|
+| Networks taught by the search's lessons (8, `ten-candidate-1` left out) | 1.296 to 1.314% | 14.3 to 16.6 | 4.1 to 4.5 |
+| The others (9) | 1.261 to 1.284% | 16.7 to 21.1 | 4.0 to 4.4 |
+
+- **It misses the one difference the games are sure of:** the search's lessons make about 2 to 3% more tens, and the error after the search has those networks level or a little worse, 4.30 against 4.23.
+- **So what I wrote below about it is taken back.** It agreed with the games on twice against four times through, but that was one agreement.
+- **It isn't unfair to size:** the two larger lessons networks are 0.20 ahead of the ordinary ones, 1.6 errors.
+- **The bare network's error does rank them, -0.86,** but this wasn't the planned reading, and most of it is the gap between the two kinds: within each it's -0.45 (taught) and -0.02 (the others). It has the taught networks a little ahead of `ten-candidate-1`, and twice and four times through level, as the games do. To be trusted it would have to pass on networks it hasn't seen.
+- **Why it may fail:** the boards and playouts are `ten-candidate-1`'s without search, and the judged landings are close ones on boards from good play. What the lessons improve may lie elsewhere, for instance in which landings get searched at all.
+
+Under 1 core-hour. [Every network](results/tens/teach/left-ranks.csv). Code: [`tools/tenrank.py`](tools/tenrank.py).
+
+#### Nearly four times the search over the last 25 pieces gives only 0.3% more perfect tens
+
+29 December, Turbo4. **With 3.7 times the time over the last 25 pieces, the best player makes 0.29 ± 0.27% more perfect tens (95%).** That's a share of its tens, not points: at 1.38% it would be about 1.384%. The mark was 0.5%, so it isn't reached, and by [the plan](PLAN.md#four-times-the-search-over-the-last-25-pieces-fixed-29-december-1722-utc-before-any-score-is-read) 16 times the time is next.
+
+| Over the last 25 pieces | Seconds a game | More perfect tens, luck out | Luck left in |
+|---|---:|---:|---:|
+| today's search | 0.41 | | |
+| 3.7 times its time | 1.51 | +0.29 ± 0.27% | +0.50 ± 0.62% |
+
+- **How:** the best player played 4,000 new games. In 1,869 it still had a chance with 25 pieces to come, and 8,000 games went on from there, 1,570 boards used, better ones more often. Both players got the same pieces.
+- **Few games change.** 94% end with exactly the same chance.
+- **So search changes can be compared far more cheaply this way:** ± 0.27% for 5 core-hours. Whole games at this setting need about 75 core-hours a side for ± 0.3% between two networks. That's for a different search with the same network; two networks part more often, and I haven't measured that.
+- **What it doesn't say:** how much a better search would give in the *same* time.
+
+[Every game](results/tens/last/four-times.csv.gz), [the settings](results/tens/last/ways.txt), [`tenlast.c`](src/tenlast.c) plays and [`tenlast.py`](tools/tenlast.py) reads.
+
+#### Longer lessons don't pay for a deep search either: 12 pieces find all it has wrong, but at equal time they're worth half of 6
+
+29 December, Turbo4. **After its full search `ten-candidate-1` still keeps about a quarter of its values' error. Playouts of 6 pieces see a little over half of that and playouts of 12 see about all, but 12 are so much noisier and slower that at equal time they teach half as much. So no longer lessons are made.** [The plan and marks](PLAN.md#what-lessons-would-teach-what-a-deep-search-doesnt-already-see-29-december-closed). 844 boards whose close landings were played on 1,600 times to where the end can be counted, so no network's opinion is in the judge.
+
+**What's left after the search.** Squared error of the gaps between landings, in squared % of the board's chance (95%):
+
+| Network | Without search | After the full search | Less than `ten-candidate-1`'s, after search |
+|---|---:|---:|---:|
+| `ten-candidate-1` | 16.7 (14.1 to 19.8) | 4.5 (3.5 to 5.6) | |
+| Twice through, two seeds | 15.5, 15.7 | 3.9, 3.9 | 0.54 (0.34 to 0.78), 0.55 (0.34 to 0.80) |
+| Four times through, two seeds | 15.4, 15.3 | 4.0, 3.9 | 0.51 (0.30 to 0.73), 0.53 (0.30 to 0.77) |
+
+- **26.7% is left (21.7 to 31.9%).** The mark was to stop under 25%, so step 1 passed narrowly.
+- **Today's lessons do reach through the search,** by about 12% of its error. Four times through brings no more than twice, as in the quick games, though "nearer the playouts" had it well ahead. **Taken back at 16:53 UTC:** I took this for a better thing to read before playing games, but [it doesn't rank other networks as their games did](#the-error-left-after-the-search-doesnt-tell-which-perfect-ten-network-plays-better-so-it-cant-be-used-to-choose-one).
+
+**Which length finds it.** *Worth* is the squared correlation of what a lesson says is wrong with the search and what the 1,600 playouts say, for the time of 8 playouts of 6 pieces:
+
+| Pieces | Of the search's error, seen with no noise (all boards) | Noise of a playout | ms | Worth, odd boards (95%) |
+|---:|---:|---:|---:|---:|
+| **6** | 55% | 65 | 2.1 | **14.4% (7.9 to 23.2)** |
+| **12** | 100% | 268 | 4.4 | **7.2% (4.8 to 10.3)** |
+| 18 | 99% | 490 | 6.5 | 2.8% (1.9 to 4.1) |
+| 24 | 104% | 771 | 8.2 | 1.5% (1.0 to 2.2) |
+| To the end | 60%, too noisy to say | 8,642 | 15.0 | 0.1% (0.0 to 0.2) |
+
+- **12 was chosen on the even boards, and read on the odd ones it's worth 0.50 of 6 (0.37 to 0.73).** The mark was 2 or more. Closed.
+- **The lessons may not be what holds this back.** By this measure those of 6 pieces could take over half off the search's error, and the networks taught with them took 12%. More positions [didn't help](#the-same-played-out-lessons-teach-twice-as-much-with-looser-pulls-and-more-steps-26-nearer-from-12), and more steps don't any more. My guess is that the network can't hold more in its size, but that isn't tested.
+- **A limit:** the playouts are played by the bare network. Part of the search's "error" may be the search rightly counting on better play later.
+
+About 2.5 core-hours with the trials. [After the search](results/tens/teach/left-after-search.csv), [by length](results/tens/teach/longer-lessons.csv), [the playouts](results/tens/teach/longer-playouts.csv.gz). Code: [`src/tenleft.c`](src/tenleft.c), [`src/tenfar.c`](src/tenfar.c), [`tools/tenleft.py`](tools/tenleft.py), [`tools/tenfar.py`](tools/tenfar.py).
+
+#### A second round of played-out lessons teaches the network its own opinions: a judge that isn't a relative puts it behind, so it's closed
+
+29 December, Turbo3 (lessons) and Turbo4 (fits). The twice-through network played its own games and made its own lessons. **By its own values the new lessons teach 5.8 points more than the same steps on the old ones. By two networks that aren't its relatives they teach 1.2 points less, in both seeds. The marks ask for both, so it's closed, and no games are played.** [The plan and marks](PLAN.md#a-second-round-of-played-out-lessons-by-the-network-they-taught-fixed-29-december-1152-utc-after-1000-practice-games-to-time-it-before-any-lesson-or-fit-that-counts).
+
+| *New* lessons less *old*, points (95%) | Seed 1 | Seed 2 | Together |
+|---|---:|---:|---:|
+| Main reading: playouts end in the network's own values | +3.1 ± 2.3 | +6.9 ± 5.8 | +5.8 ± 3.7 |
+| The same, measured as the second judge is | +4.5 ± 1.5 | +4.6 ± 1.5 | +4.6 ± 1.4 |
+| **Second judge: they end in the unrelated networks' values** | **-1.1 ± 0.6** | **-1.4 ± 0.6** | **-1.2 ± 0.6** |
+| The first round's kept-out boards, ending in `ten-candidate-1`'s values | +1.0 ± 1.6 | +0.4 ± 2.1 | +0.5 ± 1.7 |
+
+- **The second judge was measured another way than first planned.** As planned, one board was 74% of the reading and all four fits read 0.00. The two rules that mend it don't look at the fits and were pushed before this reading, but after the main one was seen.
+- **The same judge on round one's networks,** for information. How much nearer than `ten-candidate-1` they come, in points of the playouts' correction to the twice-through network:
+
+| Network | By the twice-through network's values | By the unrelated ones |
+|---|---:|---:|
+| Twice through (seed 2; seed 1 made these lessons) | +30.1 ± 2.0 | +4.9 ± 0.7 |
+| Four times through (two seeds) | +36.0, +35.6 ± 2.4 | +7.9, +6.9 ± 0.8 |
+
+- **So round one did teach something real, but far less of it shows to a stranger.** The two columns can't be compared in size: the unrelated networks are weaker and their own mistakes count as distance. Four times through is ahead of twice by both, and still [makes no more tens](PLAN.md#can-the-same-lessons-be-learned-faster-fixed-29-december-0850-utc-before-any-of-these-fits-not-in-the-coordinators-brief-but-inside-its-12-core-hours) at the quick setting: -0.006 ± 0.016 points (Turbo1's games, two seeds each, 95%).
+- **What to take from it:** "nearer the playouts" isn't tens. Playouts that end in the network's own values partly teach it to agree with itself. [What lessons could do instead](PLAN.md#what-lessons-would-teach-what-a-deep-search-doesnt-already-see-29-december-closed).
+
+About 3 core-hours of fits. [Every reading](results/tens/teach/second.csv). Code: [`tools/tenbounded.py`](tools/tenbounded.py).
+
 #### The same played-out lessons teach twice as much with looser pulls and more steps: 26% nearer, from 12%
 
-29 December, Turbo4. **`ten-candidate-1`'s ordinary choices come 26% nearer the playouts, where [yesterday's fit](#played-out-lessons-teach-the-best-perfect-ten-network-a-little-under-our-mark-for-games-but-they-mend-its-blind-spot) of the very same 671,066 positions got 12%. More positions weren't what was missing.** This is on paper. Turbo1 plays the games, and whether it makes a better player is settled on fresh deals. [The plan and marks](PLAN.md#do-more-played-out-lessons-keep-paying-fixed-29-december-0713-utc-before-any-of-these-fits).
+29 December, Turbo4. **`ten-candidate-1`'s ordinary choices come 26% nearer the playouts, where [yesterday's fit](#played-out-lessons-teach-the-best-perfect-ten-network-a-little-under-our-mark-for-games-but-they-mend-its-blind-spot) of the very same 671,066 positions got 12%. More positions weren't what was missing.** **That's on paper: four times through makes no more tens than twice** at the quick setting, -0.006 ± 0.016 points (Turbo1's games, two seeds each, 95%). Whether twice through makes a better player with the full search is being played on fresh deals. [The plan and marks](PLAN.md#do-more-played-out-lessons-keep-paying-fixed-29-december-0713-utc-before-any-of-these-fits).
 
 | Weight of the lessons' gaps | Rate | Times through | Nearer the playouts | Without 56 wild boards |
 |---:|---:|---:|---:|---:|

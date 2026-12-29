@@ -31,7 +31,7 @@ static void believeSetup(float x){static const float at[]={12,16,20,25,30,40,50,
 static long looked,lookMost;static int cut;static uint64_t era; // WORK=n: a move looks at n boards at most, and plays the best of the last round it finished (0: no limit). Then nothing is remembered from one move to the next, so the landing doesn't depend on that
 static float sane(Board b,int h){looked++;float v=value(b,h);return believed[0]&&v>believed[h]?0:v;}
 #define value sane
-enum{Deep=4,HeldBits=18};typedef struct{float mass[Deep],within[Deep];int replies[Deep];uint64_t id;}Shape;
+enum{Deep=5,HeldBits=18};typedef struct{float mass[Deep],within[Deep];int replies[Deep];uint64_t id;}Shape;
 static Shape shape[3];static struct{uint64_t key;float v;}*held;
 static float lookOn(const Board*b,int n,int more,const Shape*s){ // the mean over the next piece of its best reply, `more` further pieces ahead for the best of them
  float v,sum=0;if(tenKnown(b,n,&v))return TENPAY*v;

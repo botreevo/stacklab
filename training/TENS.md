@@ -180,6 +180,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 1,286,000 | Turbo2: lucky hunts (`src/pushten.c`, whose deals aren't the ones above) for the luck solver with three kinds of player, to 1,287,999. Read 29 December, 02:19 UTC. Used |
 | 46,800,000 | Turbo4: `ten-candidate-1` and the mended networks at a quick setting, 20,000 whole games each, to 46,819,999. Read once 29 December, 07:08 UTC. Then Turbo1: Turbo4's faster-lessons networks there, read 10:33 and 11:21 UTC. Used. 46,900,000 to 46,900,399 only for the time a move |
 | 100,000,000 | Turbo1: Turbo4's faster-lessons networks against `ten-candidate-1` at the best player's setting, 40,000 whole games each, to 100,039,999. The rest, to 100,099,999, is kept for the same question. Started 29 December |
+| 101,000,000 | Turbo3: 18,000 games of Turbo4's twice-through network at the best player's setting, to 101,017,999, only for the boards they pass through (a second round of played-out lessons), and 1,000 for practice from 101,900,000. No result of theirs is read. No player is to be compared there |
 
 **The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.
 

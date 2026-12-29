@@ -9569,6 +9569,8 @@ Turbo4, asked by the coordinator, target A. On paper, no games. [Played-out less
 
 **Read 11:01 UTC, seed 1, against the one-pass network's 18.0%, ± 95%:** 200 twice through learned **21.3%**, 3.3 ± 1.0 more, and 200 at .0008 once through 19.3%, 1.3 ± 1.0 more. So twice through goes to the games. The second seeds of both have been running since 10:19 UTC, asked for by the coordinator. *By the sum above,* 25% is about one more doubling of the steps away, a few core-hours and not 60, if it brings nearly as much. It needs no new playouts.
 
+**The second seeds, read 11:49 UTC, agree:** 200 twice through learned 21.2% (seed 1: 21.3%), and 200 at .0008 once through 19.7% (19.3%).
+
 **Longer still, and looser (fixed 11:06 UTC, before any of these; the coordinator cleared them, about 7.5 core-hours):**
 
 - **Two long fits:** 200 at .0008, four times through, seeds 1 and 2. Kept at every third of a pass, so the curve shows where the playouts' noise is learned. One that's worse at the end of a pass than a whole pass earlier, by over two errors, is stopped.
@@ -9601,6 +9603,32 @@ Turbo4, asked by the coordinator, target A. On paper, no games. [Played-out less
    **Which of the two it is:** the one ahead on the quick deals, fixed before the fresh games are read. Its own figure is given beside the mean.
 - **Allowing for the choosing:** the length and the seed are picked on other deals, so the fresh ones owe nothing to it. The quick deals' own leads are flattered, and aren't added in. There are two looks at the fresh deals, but only the last can make a new best.
 - **Speed:** one machine for all, by turns for the time.
+
+## Can the app's pair learn its lessons faster too? (fixed 29 December, 11:36 UTC, before any of these fits)
+
+Turbo2, asked by the coordinator. Turbo4 [found today](#can-the-same-lessons-be-learned-faster-fixed-29-december-0850-utc-before-any-of-these-fits-not-in-the-coordinators-brief-but-inside-its-12-core-hours) that `ten-candidate-1` learns played-out lessons faster when the gaps between landings weigh 200 and not 20. [The mended pair](RESULTS.md#with-late-boards-held-in-place-the-mended-pair-passes-every-mark-truer-chances-and-about-9-more-perfect-tens-without-search) was taught with 20. It learned 8.5 and 8.6% of what the playouts would correct between good landings. Another change of pair is only worth it if it's **clearly better** than the mended one. No games by weakened players are played, and none decide.
+
+**1. Trial, on lessons and games already used.** Same starts, same lessons, seed 1.
+
+- **First the mended fit again,** which should give the same 8.5 and 8.6%.
+- **Three settings:** *a*, gaps 200, late boards held at 10, closed and doubted boards at .002, so that everything but the two loose pulls stays as strong as it was. *b*, the same for twice the steps. *c*, gaps 600, late boards at 30, the others at .00067.
+- **Looked at in this order,** beside the mended pair, with curves fitted to each pair on the same fitting games: the last 20 pieces on strong and lucky fitting games, then the share learned on the kept-back lessons, then tens with no search on the 40,000 deals from 84,100,000, which have been read before.
+- **It goes on** with the setting that makes most tens, if it makes 5% more than the mended pair with the luck out, by over two errors, and the last 20 aren't behind by over two errors on either kind. **Otherwise it stops there.** The mended pair made about 9% more than the pair before it, and early search already brings more than that, so less than 5% isn't worth another change.
+- **Then seed 2** of that setting. The two seeds aren't chosen between: seed 1 is the pair tested, and seed 2 has to show that it isn't one lucky fit.
+
+**2. The test, on fresh games, read once.** Turbo4's six marks against the mended pair, set higher where "clearly better" asks it. All must pass:
+
+1. *Tens with no search,* 40,000 fresh deals, luck out: 5% more or better, over two errors ahead, and seed 2 over two errors ahead as well.
+2. *Tens with the early search from 85,* 40,000 fresh hunts, luck out: 3% more or better and over two errors ahead.
+3. *Hopeless boards called likely:* no more than the mended pair by over two errors, strong and lucky games.
+4. *Closing the last open outer column:* no more than 2 overrated landings in the strong games, where the mended pair has none.
+5. *Wrong calls* on the 986 strong judged boards: not behind by over two errors.
+6. *Shown chances,* at once and with early search, on strong and on lucky games: not behind by over two errors, over all and in the last 20 by themselves.
+
+**Beside the marks:** the late boards [the mended pair underrates](RESULTS.md#the-mended-pair-underrates-some-late-boards-by-about-a-quarter-but-the-pair-before-it-is-much-further-off-the-other-way-round), and tens at +10 under the approved luck rule, where it makes 3 points fewer than the pair before it.
+
+- **Cost:** about 3 core-hours for the trial and 10 for the test. The limit is 20.
+- **What I expect:** 14 to 18% learned and a few per cent more tens with no search. I'd give it 1 in 4 to pass the 5%, and less to pass everything.
 
 ## Do the mended networks make the best perfect-ten player better? (fixed 29 December, 05:48 UTC, before any choice or game of theirs with search but 40 games each for the time)
 
@@ -9833,6 +9861,7 @@ Turbo2, for Andrew by way of the coordinator. Co-op stops at ten today, as its n
    - **The odds don't jump as the goal nears.** With each count from 10 to 1 to go, the mean push of a deal is between half and twice the level's share. And on the same board with the same savings, one Tetris fewer to go changes the seven x by less than a quarter of their usual size on average, at each count from 1 to 30.
 - **Then a folder** with a README and exact examples. Nothing goes into the app without Andrew's yes.
 - **What I expect:** the race network best at 15 and this one at 50 and 100, with 25 close. The forecast is hardest with one or two to go, where one number for all counts can't be right.
+- **Read, 29 December, 11:30 UTC:** [all marks met but one, the odds at the last Tetris](RESULTS.md#co-op-to-a-hundred-tetrises-ready-to-port-and-nearly-every-strong-game-finishes). By the rule in 3 the race network wins at 15, 25 and 50 and the price of 150 at 100. I advise this network all the same, and say why there.
 - **Time:** two and a half hours. [`src/coopfar.c`](src/coopfar.c). It repeats `anyrace.c`'s games exactly, and 23 of 25 of `races.c`'s with the race network, the others parting at a near tie.
 
 ## Opening holes, the longer run (fixed 29 December, 02:25 UTC, before any of its training)
@@ -10289,3 +10318,19 @@ Turbo3, asked by the coordinator, target A. Learning from the search in self-pla
 - **What it can't say:** the kept-out boards have been read for about 20 networks, and they're ordinary boards from good games.
 - **I expect** most of it to be lost: self-play pulls every value towards what its own search says, and the search from these values sees only a few pieces ahead.
 - **Time:** about 3 hours on four cores with the ending.
+- **Read 29 December, 11:31 UTC, after one hour: it stops.** 1.0 and 1.5 points are kept, where 6 were needed. [The result](RESULTS.md#the-two-kinds-of-lesson-dont-add-up-self-play-undoes-the-played-out-ones-within-the-hour).
+
+## A second round of played-out lessons, by the network they taught (fixed 29 December, 11:52 UTC, after 1,000 practice games to time it, before any lesson or fit that counts)
+
+Turbo3, asked by the coordinator, target A. Turbo4's twice-through network, seed 1, learned from boards, playouts and values of `ten-candidate-1`, [21.3% of what the playouts would correct](#can-the-same-lessons-be-learned-faster-fixed-29-december-0850-utc-before-any-of-these-fits-not-in-the-coordinators-brief-but-inside-its-12-core-hours). Now it makes its own. Do they bring its choices nearer than the same extra steps on the old lessons do? For perfect tens nothing in the results answers that. At 340 pieces [a second round gained nothing](RESULTS.md#a-second-round-of-labels-from-a-taught-network-no-gain), but it added only a fifth to what had been learned, at a tighter setting.
+
+- **New lessons,** as Turbo4 made the first: its own games at the best player's setting, `deep80-12-85-t80-last`, 18,000 from 101,000,000, in lots of 1,000. Positions drawn by their chance, 8 playouts of 6 pieces by the network itself, ending in its own values. About 11,700 ordinary positions a lot. Lots 0 to 13 to learn from, about 165,000 positions, a quarter of round one. **Lots 14 to 17 are kept out.** No result of those games is read.
+- **Four fits, all from the twice-through network,** two seeds each, 41,941 steps of 16 positions, rate .0004, gaps' weight 200, without the right-hand-column lessons: *new* on the new lots, *old* on Turbo4's lots 0 to 13, as many positions.
+- **The old lots have been gone through twice before,** so a lead of *new* can come from fresh positions as well as from the better network. Turbo4's own four times through, on all the old lessons, is given beside it when it's there.
+- **Main reading:** the share of the playouts' correction learned on the new kept-out lots, *new* less *old* with the same seed, board by board, and the mean of the two.
+- **A second judge that isn't a relative:** the same playouts on the kept-out lots, but the board each ends on is worth what two other networks say, columns 8 and 9, trained apart from random weights (`JUDGE` in [`src/tenleaves.c`](src/tenleaves.c)). Their values run lower, so each stretch of pieces to come is brought to the first judge's mean.
+- **The second round pays if** *new* leads *old* by 3 points or more by the main reading, about what twice the steps brought in round one, and by over two errors there and by the second judge too, with both seeds ahead by both. Then it goes to Turbo1 for games. **Otherwise it's closed,** and more steps on the old lessons are the cheaper way.
+- **Also given:** Turbo4's old kept-out lots, which end in the older network, so they lean towards *old*; and what each says of the empty board.
+- **The teaching waits** for Turbo1's first fresh answer. If the twice-through network isn't ahead of `ten-candidate-1` there, I ask the coordinator before any fit.
+- **I expect** *new* ahead by 1 to 3 points, so most likely closed.
+- **Cost:** games 3.2 core-hours, lessons 1.3, fits 3, tries 1. About 8.5 of the 16 allowed. The lessons are ready about 13:20 UTC.

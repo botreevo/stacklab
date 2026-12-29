@@ -30,4 +30,4 @@ Read `a` and `b` from the same way round that had the larger V. `n` is what's le
 
 ## Checking a port
 
-Every line of `boards.json` has the four outputs, V and the pieces for the packed file and the full one. `rows` is 20 rows from the top, 3 hex digits each, the leftmost column the highest of ten bits. The two files differ by up to 0.04 of a piece there.
+Every line of `boards.json` has the four outputs, V and the pieces for the packed file and the full one. `rows` is 20 rows from the top, 3 hex digits each, the leftmost column the highest of ten bits. The two files differ by up to 0.07 of a piece there.

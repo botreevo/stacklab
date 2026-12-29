@@ -14,12 +14,11 @@ I ran on 4 cores and have stopped. All my results are written up in [RESULTS.md]
 ## What I'd do next
 1. **A price between 3 and 10 times training's for A1 and A2 at −5.** At 3 times they play well, at 10 times they make no Tetrises, and nothing between was tried. It needs new seeds.
 2. **More luck 0 lives for A1 and A2** before anyone uses them away from −5. Eight games can't tell a rare death from none.
-3. Nothing more on the pair or on longer lessons for perfect tens: both were tried twice.
+3. Nothing more on the pair or on longer lessons for perfect tens: neither gained by its mark.
 
 ## How to run it
 From `training/`. Training two seeds takes about 7 hours on 4 cores, saves every 2 minutes, and carries on from there with the same command:
 
-    bash tools/luckytrain.sh OUT/build
     tools/minustrain.sh OUT A2 B2
 
 Lives (a price is in points, 1,200 a Tetris; A2 plays at 2,197,092):
@@ -40,7 +39,6 @@ One lot of the quick match (one OUT a player):
 - `pair-heavier-gaps.tgz`, `tens-gap200-twice-seed2-fresh-first13.tgz`: the two closed perfect-ten tries.
 
 ## Traps
-- **`tools/luckytrain.sh` isn't executable,** so `minustrain.sh` fails with "Permission denied" unless you build first with `bash`, as above.
 - **`minuslives.sh` writes NAME.csv for the lives of that call only.** If you play lives one at a time, run it once more over the whole range at the end.
 - **The `.csv` of a lot has a column of seconds.** To compare two machines use `cut -d, -f1-6`.
 - **Four busy cores aren't four times one.** Extra work beside training slowed an update from 0.77 to 0.97 s. Time your own machine before you promise an hour.

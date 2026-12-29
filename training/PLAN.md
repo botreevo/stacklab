@@ -10155,3 +10155,4 @@ A searched chance is put back on the at-once scale the table was made for, by it
 - **If (b) wins,** a table is made again for it, as [last time](#does-todays-small-luck-table-do-for-the-hunters-new-pair-fixed-29-december-0524-utc-before-the-pairs-files-were-here), if there's time left.
 - **I expect** (c) to gain a few points at most: most of a hunt's push goes where the pieces differ plainly.
 - **Time:** at most 10 core-hours in all. [`src/dealsearch.h`](src/dealsearch.h).
+- **Read (c) 29 December, 08:45 UTC, once: not closed.** It gains 2.75 ± 0.82 points with the luck drawn taken out (3.76 ± 1.16 as played), so up to 4.4 with two errors. (b) is being played, from 08:46 UTC.

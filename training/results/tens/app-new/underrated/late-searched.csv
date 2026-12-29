@@ -1,0 +1,4 @@
+boards_where,boards,made_percent,old_searched_percent,mended_searched_percent,made_over_old,se,made_over_mended,se,mended_truer_than_old,se
+old higher,300,5.782,6.588,4.697,0.878,0.014,1.231,0.017,-0.891,0.529
+mended higher,300,2.510,1.178,2.344,2.130,0.083,1.071,0.032,27.925,4.521
+plain,450,4.840,4.821,4.861,1.004,0.007,0.996,0.006,-0.002,0.061

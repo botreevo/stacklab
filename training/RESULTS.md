@@ -9877,6 +9877,65 @@ The app's player, 800 games of co-op a cell and 400 races, in at most 400 and 1,
 
 [Every cell](results/luck/budget/shared/limit.csv), [jumps](results/luck/budget/shared/limit-jumps.txt), new examples from real boards for [the race](results/luck/budget/race/examples-boards.csv) and [co-op](results/luck/budget/shared/examples-coop.csv). About 4 core-hours.
 
+#### Luck in the race and co-op: averaging both sides of the board makes it do less, so the rule stays
+
+29 December, Turbo3, by [marks fixed beforehand](PLAN.md#luck-in-the-race-and-co-op-the-forecast-from-both-sides-of-the-board-fixed-29-december-0905-utc-after-a-trial-of-30-races-on-how-often-it-matters-before-any-game-by-the-new-rule-is-compared). A board's pieces still needed are read from the way round the race network likes better. When the two are nearly level, two copies of the network can pick different ones and deal by different odds. **Taking the average of both can't do that, but luck then helps less at the same level, though it spends more push. The rule stays as it is.**
+
+Mean pieces to the goal with luck above 0, the strongest player, 800 games of co-op and 400 races a cell on the same deals (a lower number is more help):
+
+| Game | Level | Better side, as now | Average | Behind by |
+|---|---:|---:|---:|---:|
+| Co-op to three | +5 | 37.6 | 38.1 | 0.5 ± 0.2 |
+| | +20 | 31.5 | 32.5 | 1.0 ± 0.1 |
+| Co-op to ten | +5 | 113.8 | 115.2 | 1.3 ± 0.4 |
+| | +20 | 101.4 | 102.6 | 1.2 ± 0.1 |
+| Race to ten | +5 | 113.4 | 115.4 | 2.0 ± 0.6 |
+| | +20 | 101.3 | 102.7 | 1.3 ± 0.1 |
+
+- **The mark missed:** averaged over the levels above 0 it's behind by over two errors in five of the six pairs of game and player, and by over three errors in 11 single cells. Below 0 nothing is clear either way. The app's player shows the same.
+- **The other marks:** no game over its budget, all 743,922 deals gone over again the same to the last bit, and 0.05% of deals exactly even. The jumps by level weren't checked, as the rule had already lost.
+- **Why, probably:** the network likes the better side because it reads it right. The average mixes in the side it reads worse. That wasn't checked by itself.
+
+**How often a tie matters today: seldom.** The strongest player's games, all three kinds together. One side's score is moved by .01 either way, a guess at how far a copy might be off. These are the deals where a piece's odds move by more than that many points:
+
+| Level | Deals | Over 1 point | Over 5 | Over 20 | Most |
+|---:|---:|---:|---:|---:|---:|
+| -10 | 46,671 | 0.71% | 0.28% | 0.04% | 42 |
+| -5 | 29,295 | 0.11% | 0.01% | none | 8 |
+| +2 | 16,041 | 0.02% | none | none | 3 |
+| +5 | 14,180 | 0.08% | none | none | 3 |
+| +20 | 12,315 | 0.45% | 0.20% | 0.09% | 71 |
+
+- **So worked examples should be compared with the same network, or the few ties left out.** As one copy deals a whole game, a replay isn't touched.
+- **Not tried:** the lower of the two forecasts. It has no such step either, but it's another rule and needs a test of its own.
+
+About 2.2 core-hours. [Every cell](results/luck/budget/shared/both-sides.csv), [ties](results/luck/budget/shared/both-sides-ties.csv). `SIDES` and `TIES` in [`src/luckcoop.c`](src/luckcoop.c) and [`src/luckrace.c`](src/luckrace.c).
+
+#### A dealer that searches: the pair's own search makes no more tens for the same push
+
+29 December, Turbo3, by [marks fixed beforehand](PLAN.md#does-the-hunts-luck-do-more-when-it-judges-the-pieces-better-fixed-29-december-0733-utc-after-a-trial-of-20-hunts-for-time-before-any-hunt-that-counts). **The hunt's luck stays as it is.** One piece of search on the 2 landings the mended pair likes best makes its chances truer, but the luck does no more with them. Even judged by the best network three pieces ahead, which no phone could do, it gains about 3 points at +5, a sixth of a level.
+
+The same table, budget and deals, only the worth of each piece differs. Tens in 100 hunts, the gain with the luck drawn taken out:
+
+| Judge | Player | Level | At once, as now | Searched | Gain |
+|---|---|---:|---:|---:|---:|
+| `ten-candidate-1`, 3 pieces ahead, 3 landings | strongest | +5 | 44.6 | 48.3 | 2.75 ± 0.82 |
+| the pair, 1 piece ahead, 2 landings, 99 to 21 to come | strongest | +2 | 7.8 | 7.8 | -0.04 ± 0.21 |
+| | | +5 | 46.0 | 46.7 | 0.39 ± 0.48 |
+| | | +10 | 97.2 | 96.8 | -0.45 ± 0.27 |
+| | the app's own hunter | +2 | 6.3 | 6.6 | 0.17 ± 0.19 |
+| | | +5 | 40.1 | 41.3 | 0.82 ± 0.49 |
+| | | +10 | 95.4 | 95.6 | 0.17 ± 0.34 |
+
+- **The mark:** the strongest player had to gain over two errors at +5 or +10. It gains 0.8 of an error at +5 and is behind by 1.7 at +10. Nobody loses by over two errors.
+- **The ceiling wasn't low enough to close it by itself:** 2.75 with two errors added is 4.4, over the 3 set beforehand. So there's something to be had from a better judge, but little. It has a better network as well as a deeper search, and this doesn't say which of them gives the gain.
+- **Why so little:** a searched chance is mostly the same as the one at once. Their logarithms differ by 0.05 with 70 or more pieces to come and 0.17 with 21 to 39, where the best network's differ by 0.13 and 0.68.
+- **The budget held** in every hunt, and those that reached the end used as much of it, within 0.2%.
+- **What it would cost a phone:** 2,162 boards a deal on average and 3,261 at most, on top of 163.
+- **No new table was made,** as (b) didn't win. One made for searched chances might do a little better: these were only put back on the scale of the present one.
+
+2,000 hunts for the first row, 4,000 for each of the others. About 8.5 core-hours. [Every figure](results/luck/budget/small/searching-dealer.csv), [`src/dealsearch.h`](src/dealsearch.h), [`tools/dealsearch.py`](tools/dealsearch.py).
+
 #### The hunter's new pair needs no new luck table
 
 29 December, Turbo3, by [marks fixed beforehand](PLAN.md#does-todays-small-luck-table-do-for-the-hunters-new-pair-fixed-29-december-0524-utc-before-the-pairs-files-were-here). The table the hunt's luck goes by, [`up.txt`](results/luck/budget/small/up.txt), was made with an older network's chances. With Turbo4's new pair saying the chances it does as well, and a table refitted for the pair does no better. So it stays. 2,000 hunts a cell by the strongest player, `ten-candidate-1` with 1.5 ms of search; perfect tens, in %:
@@ -10883,6 +10942,36 @@ Same deals for both, 75,000,000 on, each led by its own favourite landings witho
 **The pair underrates some good boards, and search mends part of it.** An outside network calls 487 landings a tenth or less of what the searched number shows, against 276 at once. That looked like a fault until they were played on: the 258 that only the searched number has make 1.46%, shown as 0.87% at once and 1.15% searched. They were picked for being shown higher with search, so this is a hint, not a measure.
 
 [For the app](app-luck/ten-early/README.md), and all the counts: [tens](results/tens/early-search/mended/tens.csv), [how true](results/tens/early-search/mended/how-true.csv), [closed columns](results/tens/early-search/mended/closed-column.csv), [hopeless boards](results/tens/early-search/mended/hopeless.csv), [drops](results/tens/early-search/mended/drops.csv) and [those played on](results/tens/early-search/mended/drops-played.csv), [the last 20](results/tens/early-search/mended/last-20.csv). [`src/tenearly.c`](src/tenearly.c), [`tools/tenearly.sh`](tools/tenearly.sh).
+
+#### The mended pair underrates some late boards by about a quarter, but the pair before it is much further off the other way round
+
+**Where the two pairs disagree most, the mended one is nearer over all, but it does underrate boards that the old one likes. Early search takes away about 4 tenths of that, not all.** Boards like these are rare, and on plain ones the mended pair is right to within 1%. Turbo1, 29 December, by [marks fixed beforehand](PLAN.md#does-the-mended-pair-underrate-a-kind-of-good-board-fixed-29-december-0847-utc-before-any-of-its-hunts). 2,100 boards from 12,000 new hunts, with even pieces and at +10, each played on 60 times by the best player.
+
+| Boards, 9 to 85 to come | Boards | Made | Old pair, at once | Mended pair, at once | Mended pair, searched |
+|---|---:|---:|---:|---:|---:|
+| Furthest apart, old pair higher | 600 | 3.32% | 3.66% | 2.45% | 2.75% |
+| Furthest apart, mended pair higher | 600 | 1.66% | 0.55% | 1.41% | 1.57% |
+| Plain | 900 | 3.54% | 3.50% | 3.55% | 3.54% |
+
+What was made over what was shown, 1 being right, ± one standard error:
+
+| Boards | To come | Old pair, at once | Mended pair, at once | Mended pair, searched |
+|---|---|---:|---:|---:|
+| Old pair higher | 9 to 20 | 0.92 ± 0.02 | **1.40 ± 0.03** | 1.23 ± 0.02 |
+| | 21 to 85 | 0.85 ± 0.02 | **1.10 ± 0.02** | 1.05 ± 0.02 |
+| Mended pair higher | 9 to 20 | **4.2 ± 0.3** | 1.25 ± 0.05 | 1.07 ± 0.03 |
+| | 21 to 85 | **1.62 ± 0.04** | 1.00 ± 0.02 | 1.01 ± 0.02 |
+| Plain | all | 1.011 ± 0.006 | 0.997 ± 0.005 | 0.999 ± 0.005 |
+
+- **Nearer: the mended pair,** by 23.0 ± 3.3 on the app's score, in all three kinds of hunt. That comes from boards the old pair all but writes off. Where the old pair is higher with 9 to 20 to come, the old one is the nearer.
+- **What a player sees there:** the app searches from 20 down already. Searched, the old pair's 0.88 ± 0.01 and the mended pair's 1.23 ± 0.02 are about as far off on the boards the old one likes. On the others it's 2.13 ± 0.08 against 1.07 ± 0.03.
+- **Being picked makes both look worse.** Boards where two numbers are furthest apart are ones where at least one is wrong. So 1.40 is not how far off the pair usually is. Half of all boards with 9 to 20 to come have the two within 4% of each other, and 1 in 100 has them 1.5 times apart or more.
+- **Early search is part of the cure.** From 21 to 85 to come it goes from 1.10 to 1.047 ± 0.016, still 2.9 errors from right, so by the mark it's *not cured*.
+- **No kind of board that would help.** By the mark there's one, smooth stacks: 1.37 ± 0.03 in the hunts it was tried on. But rough ones are underrated as much, 1.54 ± 0.15, so it explains nothing. What does repeat in both halves is height: stacks of 12 rows or less give 1.35 and 1.41, taller ones 1.00 and 1.07. I saw that afterwards, and plain boards show none of it.
+- **The 3 points at +10 aren't explained.** In hunts at +10 dealt by the mended pair, it's right on plain boards, 0.990 ± 0.009, and nearer than the old one where they disagree. That makes rare underrated boards an unlikely cause, but nothing here tests it.
+- **It took about 5.4 core-hours, over the 5 allowed.** I had timed it on its first boards, which had fewer pieces to come and went quicker.
+
+[Made and shown](results/tens/app-new/underrated/made.csv), [which is nearer](results/tens/app-new/underrated/nearer.csv), [kinds](results/tens/app-new/underrated/kinds.csv), [both searched, looked at afterwards](results/tens/app-new/underrated/late-searched.csv), [every board](results/tens/app-new/underrated/boards.csv). [`tools/tenunder.sh`](tools/tenunder.sh), [`tools/tenunder.py`](tools/tenunder.py).
 
 #### Luck in hunts by the app's next pair: within 1.7% of the set push
 

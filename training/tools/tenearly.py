@@ -2,12 +2,12 @@
   python3 tools/tenearly.py moves DIR           the hunts' boards, but those of careless play, for `tenearly ahead`: DIR/jumps/part0..3
   python3 tools/tenearly.py fit DIR FIT CURVES  the searched number's curve and the one at once fitted again, 21 or more to come: DIR/curves.json
   python3 tools/tenearly.py list DIR CURVES     what's shown each way: counts, and the boards to play on: land.txt, wild.txt, drops.txt
-  python3 tools/tenearly.py read DIR TESTS CURVES OUT    OUT/*.csv
+  python3 tools/tenearly.py read DIR TESTS CURVES OUT [part]    OUT/*.csv; part: only how true and the tens
 Shown now: at once, by CURVES (the app's). Searched: the mean over the next piece's best, by the fitted curve. Best of K: the best searched among the K best at once. Errors by game"""
 import sys,os,csv,glob,json,numpy as np
 sys.path[:0]=['tools','app'];os.environ['RENET']='1'
 import tenrefit as R
-what,O=sys.argv[1:3];KINDS='strong','lucky';KEEP=2,3,5,99
+what,O=sys.argv[1:3];KINDS='strong','lucky';KEEP=tuple(map(int,os.environ.get('KEEPS','2,3,5,99').split(',')));NEAR=tuple(k for k in KEEP if k%100!=85);BASE=int(os.environ.get('BASE','5')) # 285: 2, but only from 85 to come
 def sh(n,x,c):n=np.asarray(n,float);x=np.asarray(x,float);return np.minimum(.999,R.X.says(np.stack([n,np.maximum(x,1e-12)],1),None,c)*(x>0))
 def boards(folder,names,ah,s): # to come, at once, searched, what happened with the luck out, game
     P=[]
@@ -31,7 +31,7 @@ def places(now,new): # every place kept: kind, game, to come, piece, whether it'
         for r,a,b in zip(rows,u,v):P.setdefault(r[0],[]).append((int(r[5]),int(r[6]),a,b,r))
         for L in P.values():
             r=L[0][4];p=dict(kind=kind,game=os.path.basename(r[1])+':'+str(G[int(r[2])]),n=int(r[3]),piece=r[4],ways={})
-            for K in(0,*KEEP):
+            for K in(0,*NEAR):
                 j=2 if not K else 3;best=max((x for x in L if not K or x[0]<K),key=lambda x:x[j]);shut=[x for x in L if x[1]]
                 if not shut:continue
                 c=max(shut,key=lambda x:x[j])
@@ -90,7 +90,7 @@ if what=='list':
     for f in('land','wild','drops'):print(f,sum(1 for _ in open(f'{O}/{f}.txt')),'boards to play on')
 if what=='read':
     Z,C,out=sys.argv[3:6];os.makedirs(out,exist_ok=True);now=R.read(C)[0];s=json.load(open(C+'.slope'));new,again=curves()
-    def save(name,head,rows):w=csv.writer(open(f'{out}/{name}.csv','w'),lineterminator='\n');w.writerow(head.split(','));w.writerows(rows);print('\n'+name);print(open(f'{out}/{name}.csv').read())
+    def save(name,head,rows):f=open(f'{out}/{name}.csv','w');w=csv.writer(f,lineterminator='\n');w.writerow(head.split(','));w.writerows(rows);f.close();print('\n'+name);print(open(f'{out}/{name}.csv').read())
     # how true
     rows=[];strong=sorted(os.path.basename(f)[:-6] for f in glob.glob(O+'/test/test64*.ahead'))
     for kind,x in zip(KINDS,(strong,['ltest-0'])):
@@ -100,14 +100,25 @@ if what=='read':
     save('how-true','games,from,to,boards,truer_than_now,se,truer_than_at_once_refitted,se,happened_percent,now_percent,searched_percent,happened_over_now,se,happened_over_searched,se',rows)
     # tens by the hints
     H={};rows=[]
-    for K in(0,*KEEP):H[K]={int(r['game']):[float(r[q]) for q in('chance','luck','fell','asked','moves','most')] for f in glob.glob(f'{O}/hunts/{K}-*') if not f.endswith('.t') for r in csv.DictReader(open(f))}
+    for K in(0,*KEEP):H[K]={int(r['game']):[float(r[q]) for q in('chance','luck','fell','asked','moves','most',*(('looks','at20','luck20') if 'at20' in r else ()))] for f in glob.glob(f'{O}/hunts/{K}-*') if not f.endswith('.t') for r in csv.DictReader(open(f))}
     adj={}
     for K,h in H.items():
         x=np.array(list(h.values()));b=np.cov(x[:,0],x[:,1])[0,1]/x[:,1].var(ddof=1);adj[K]={g:100*(q[0]-b*q[1]) for g,q in h.items()}
     for K,h in H.items():
-        x=np.array(list(h.values()));z=np.array(list(adj[K].values()));c=sorted(h.keys()&H[0].keys());d=np.array([adj[K][g]-adj[0][g] for g in c]);c5=sorted(h.keys()&H[5].keys());e=np.array([adj[K][g]-adj[5][g] for g in c5]);per=x[:,3].sum()/x[:,4].sum()
+        x=np.array(list(h.values()));z=np.array(list(adj[K].values()));c=sorted(h.keys()&H[0].keys());d=np.array([adj[K][g]-adj[0][g] for g in c]);c5=sorted(h.keys()&H[BASE].keys());e=np.array([adj[K][g]-adj[BASE][g] for g in c5]);per=x[:,3].sum()/max(1,x[:,6 if x.shape[1]>6 else 4].sum())
         rows.append([{0:'none',99:'all'}.get(K,K),len(h),*('%.4f'%q for q in(100*x[:,0].mean(),z.mean(),z.std(ddof=1)/len(z)**.5,d.mean(),d.std(ddof=1)/len(d)**.5,e.mean(),e.std(ddof=1)/len(e)**.5)),round(per),int(x[:,5].max())])
-    save('tens','searched,hunts,tens_percent,luck_out_percent,se,less_none,se,less_5,se,boards_a_move,most',rows)
+    save('tens','searched,hunts,tens_percent,luck_out_percent,se,less_none,se,less_base,se,boards_a_move,most',rows)
+    if x.shape[1]>6: # the last 20: what's shown with 20 to come and what happened, in the hints' hunts, and on the best player's boards
+        near=R.read(C)[1];rows=[]
+        for K,h in H.items():x=np.array(list(h.values()));k=x[:,7]>0;y=x[k,0]-s[5]*x[k,8];p=np.minimum(.999,sh(np.full(k.sum(),20),x[k,7],near));rows.append([{0:'hints, none searched'}.get(K,f'hints, {K} searched'),20,20,k.sum(),*('%.4f'%q for q in(100*y.mean(),100*p.mean(),*R.off(p,y,np.arange(len(y)))))])
+        for kind,x in zip(KINDS,(strong,['ltest-0'])):
+            P=[]
+            for j,f in enumerate(x):
+                c=np.fromfile(f'{Z}/{f}.claims','f4').reshape(-1,3).astype(float);m=np.fromfile(f'{Z}/{f}.more','f4').reshape(-1,2).astype(float);v=np.fromfile(f'{O}/test/{f}.last','f4').reshape(-1,5).astype(float);k=(c[:,0]>=9)&(c[:,0]<=20);b=np.array(s)[R.band(c[k,0])];P.append(np.stack([c[k,0],v[k,4],12.25*(c[k,2]-b*m[k,0]),m[k,1]+j*1e7],1))
+            P=np.concatenate(P);g=np.unique(P[:,3],return_inverse=True)[1];p=sh(P[:,0],P[:,1],near)
+            for lo,hi in((9,20),(16,20),(12,15),(9,11)):k=(P[:,0]>=lo)&(P[:,0]<=hi);rows.append([kind,lo,hi,k.sum(),*('%.4f'%q for q in(100*P[k,2].mean(),100*p[k].mean(),*R.off(p[k],P[k,2],g[k])))])
+        save('last-20','boards_from,from,to,boards,happened_percent,shown_percent,happened_over_shown,se',rows)
+    if len(sys.argv)>6:sys.exit() # tests 3 and 4 alone
     P,looked,land,W,wl,(T,n,p,hunt,kind,z,d,only)=picks(now,new)
     # closed columns
     at=order((q['n'],h) for q,K in land for h in q['ways'][K][2:]);made=played('land',len(at));rows=[]
@@ -115,7 +126,7 @@ if what=='read':
         tot=sum(v for a,v in looked.items() if k in(a,'all'))
         for least in(0,.001):
             G=[q for q in P if k in(q['kind'],'all')];g=np.unique([q['game'] for q in G],return_inverse=True)[1];hit=lambda K:np.array([K in q['ways'] and q['ways'][K][1]>=least for q in G],float)
-            for K in(0,*KEEP):
+            for K in(0,*NEAR):
                 x=hit(K)-hit(0);row=[k,least*100,{0:'now',99:'all'}.get(K,K),tot,int(hit(K).sum()),int(x.sum()),'%.1f'%(np.bincount(g,x)**2).sum()**.5];q=[u for u,j in land if j==K and k in(u['kind'],'all')] if least and K in(0,3) else []
                 if q:
                     for a,b in((0,2),(1,3)):

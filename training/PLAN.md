@@ -9894,6 +9894,22 @@ Asked by the coordinator. The app looks one piece ahead only from 20 to come. Be
 
 **Read 28 December, 22:47 UTC, once: *kept* is the new best player.** +0.0054 ± 0.0010 points, 5.3 errors, on 60,000 fresh deals, at 1.016 ± 0.002 times the time a move. [The result](RESULTS.md#the-new-best-perfect-ten-player-searches-to-the-end-04-more-tens-in-about-the-same-time).
 
+**Tests 3 and 4 read 29 December, 06:56 UTC: both *better*.** Truer by 0.116 ± 0.006 on strong boards and 0.174 ± 0.019 on lucky ones, all of it from 85 to come down. Hints with 2 landings searched make 0.913% tens against 0.749%, +0.163 ± 0.028, and are 0.039 ± 0.021 behind 5. [How true](results/tens/early-search/how-true.csv), [tens](results/tens/early-search/tens.csv). Tests 1 and 2 are still running, after a slip in my script stopped them at 06:53 UTC. These are for the present pair, which [the mended one](RESULTS.md#with-late-boards-held-in-place-the-mended-pair-passes-every-mark-truer-chances-and-about-9-more-perfect-tens-without-search) is replacing.
+
+## Search early in a hunt with the mended pair (fixed 29 December, 06:58 UTC, before any of its hunts or test boards)
+
+Turbo1, asked by the coordinator. [The mended pair](RESULTS.md#with-late-boards-held-in-place-the-mended-pair-passes-every-mark-truer-chances-and-about-9-more-perfect-tens-without-search) is what's being ported, so the old pair's tests 1 and 2 are stopped, unread, and all four are done with this one. Boards, deals, judge and players are [those of the study above](#search-early-in-a-hunt-on-a-phone-truer-chances-and-hints-fixed-28-december-2251-utc-before-any-count-on-the-test-games), strong play and lucky games only. *Now* is the mended pair with its own curves. The searched number gets a curve of its own from the fitting games.
+
+- **Ways to search:** the hints look at 2 or 3 of the landings liked best, from 99 to 21 to come, and 2 from 85 to 21 only. 8,000 hunts each, and none searched beside them.
+1. **Closed columns,** strong games: not more than now by two errors. The mended pair shows next to none.
+2. **Hopeless boards called likely and sudden drops:** not more than now by two errors.
+3. **How true, 21 to 100 to come:** better on strong games by over two errors, and not behind on lucky ones by over two.
+4. **Tens made when the hints are followed:** better than with none by over two errors, luck out.
+5. **The last 20 pieces.** What's shown there is as now, since the app searches there already. The boards that early search leads to are new, though. So in the hint-led hunts, with 20 to come: what happened over what's shown is within two errors of the same without early search. The best player's test boards with 9 to 20 to come, and lucky ones, are given beside it.
+- **What I'd suggest:** searching only from 85 if it's within two errors of the whole range on 4, and if 3 shows no gain above 85, and the fewest landings that are within two errors of 3.
+- **Cost:** boards asked about in a searched move, on average and at most.
+- **Not fresh:** the test games were read once for the old pair, where 3 and 4 were both better, so I expect the same here, perhaps less. The hunts from 110,000,000 are the same deals.
+
 ## Proving that a board can't make ten (fixed 28 December, 23:01 UTC, after trials to build it and before any count below)
 
 Turbo3, asked by the coordinator. The app is to end a hunt at a hole only if the hole provably can't be opened in time, and the app's pairs of networks sometimes call hopeless boards likely. [`src/counted.h`](src/counted.h) has a proof for up to three Tetrises to make, and Turbo2's [`tenholes.c`](src/tenholes.c) carries it on to any number. This makes it stronger and checks that it's never wrong.
@@ -10068,6 +10084,7 @@ Turbo3, asked by the coordinator. [The small table](results/luck/budget/small/RE
 - **Practice from 3,180,000:** 1,000 hunts at each of +1, +2, +3, +5, +7, +10, +15 and +20 by today's table, and a first table from them. The same deals at +2 to +20 by that table, and a second from both. Then 2,000 new ones at +10, +15 and +20 from 3,182,000 by the second, and the last table from all three.
 - **The check, read once:** 2,000 new hunts at each of +1, +2, +5, +7, +10, +15 and +20 from 1,345,000, by the new table and by today's, both through the new pair. The five marks above, with today's table in the place of today's pair.
 - **If the new table misses no mark** it takes the old one's place. **If it misses only 5, and on no fewer boards than today's table,** today's stays, as the table isn't the cause, and I say what would mend the solver.
+- **Read 29 December, 06:28 UTC, once: today's table stays.** The new one makes as many tens and misses only 5, on 4 of 12,583 boards, against 2 of 12,530 for today's. [The result](RESULTS.md#the-hunters-new-pair-needs-no-new-luck-table).
 
 ## Strengths of the approved luck rule for the hunter's new pair (fixed 29 December, 05:39 UTC, with the hunts started and none read)
 
@@ -10076,3 +10093,24 @@ Turbo1, asked by the coordinator. [The mended pair](RESULTS.md#with-late-boards-
 - **How:** [`tools/luckfit.sh`](tools/luckfit.sh) as for the present pair, above level 0 only (`DOWN=`): 16 strengths, 3,000 hunts each from 750,000, the same curve, then fresh hunts from 760,000, 4,000 at +5, +7 and +12 and 1,000 at the others. The player is `ten-ending-4` with 1.5 ms of search, as before, so only the pair has changed.
 - **Mark:** push within 3% of 0.0425 x level, or two errors, at every level from +1 to +20. Tens are reported beside the present pair's on the same hunts and decide nothing.
 - **Checked first:** the pair as `r:FIRST+r:SECOND` gives the same chances in the hunts' own dealer, in `tensays` and in `tenrival says`, a program of its own: within 0.000004 of each other as a share, on 800 played boards and 754 deals.
+- **Read 29 December, 06:18 UTC: every level passes,** all within 1.5%. Tens from +8 up came out lower than the present pair's on the same hunts by 1 to 4 points in most levels, so I play 4,000 more for each pair at +10, +12 and +20, from 764,000, fixed 06:18 UTC before any of them. Tens still decide nothing about the strengths.
+- **Those say it's real,** 3.0 ± 0.7, 1.8 ± 0.5 and 0.55 ± 0.15 points fewer at +10, +12 and +20. **Why, fixed 06:30 UTC before any of these hunts:** the player is `ten-ending-4`, half of the present pair. That pair's luck gives it the pieces it has plans for itself, so the comparison may favour the present pair. The strongest player, `ten-candidate-1` with 1.5 ms of search, plays 4,000 hunts for each pair at +10 and +12 from 768,000. If the present pair leads there too, by over two errors, it deals better luck. If not, it was the player.
+- **Read 06:39 UTC: the present pair leads there too,** by 3.0 ± 0.7 and 1.7 ± 0.5 points. The strongest player isn't as neutral as I wrote: it came from `ten-ending-4`, and the mended pair's first half came from it. So any kinship should help the mended pair at least as much. [The result](RESULTS.md#luck-in-hunts-by-the-mended-pair-the-push-is-right-but-at-10-it-makes-3-points-fewer-tens-than-the-present-pair).
+
+## Luck on rough boards in the race and co-op: without the limit at an empty board (fixed 29 December, 06:16 UTC, after a look at the forecast, before any of these games)
+
+Turbo3, asked by the coordinator after the app's coordinator found it. No board counts as needing more pieces than an empty one. So on a rough board all seven pieces are often worth the same, the deal is exactly even and nothing is spent, just where luck matters.
+
+**Does the forecast order such boards? Yes, so it needs no bend.** On 186 rough deals of co-op games at -5 (1,240,000 to 1,241,999, to three and to ten; as many as seven minutes gave), the boards after the best and the worst piece were each played on 40 times with even pieces. Going to three, by what the forecast says a board needs against an empty one's 47 pieces: at 0.8 to 1 times 0% top out, at 1 to 1.2 3%, to 1.5 10%, to 2 35%, to 3 59%. Where all seven are at the limit and could live, 34 deals, the worst piece tops out 31% of the time and the best 12%, a gap of 19.5 ± 3.2 points.
+
+**The change:** a landing that lives counts by the forecast, however bad. A piece none of whose landings live counts as starting over, as now, or as the worst of the seven if that's more pieces: else a piece that ends the game would be the best of them on a bad board. `LIMIT=3` in [`src/luckcoop.c`](src/luckcoop.c), `LIMIT=0` in [`src/luckrace.c`](src/luckrace.c). The table and the rest are unchanged.
+
+- **Games:** the app's player, and the strongest, the same with a look at 10 landings in place of 3. At -10, -5, +2, +5 and +20, each with the limit and without on the same pieces. Co-op to three and to ten, 800 games from 1,260,000, at most 400 pieces, both seats at the same level. The race to ten, 400 from 720,000, at most 1,000 pieces.
+- **Reported:** push spent, pieces needed, games that top out, and the share of deals with no push at all.
+- **It takes the limit's place if:**
+  1. No game is over its budget, and gone over again from the boards every x, cost and amount saved is the same to the last bit.
+  2. Fewer than 1 deal in 1,000 is exactly even.
+  3. It does as well: averaged over the levels above 0, and over those below, luck helps, or hurts, no less by over two errors, in each of the three kinds of game and for each player. And nowhere less by over three errors. Pieces are counted with a co-op game that tops out as 400, and a race cut off as 1,000.
+  4. On one in 100 of its deals no piece's odds move by more than 0.05 when the level moves by 0.01, from -20 to +20, with what was saved then.
+- **If so,** new worked examples for both modes. **Time:** about 4 core-hours.
+- **Changed at 06:34 UTC, with 12 of 240 batches played and none read:** going over every deal again took longer than the games. One batch in four is gone over, a quarter of every cell. The games are the same.

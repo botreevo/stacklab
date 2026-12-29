@@ -9918,7 +9918,6 @@ Turbo1, asked by the coordinator for Andrew. A level is its push, 0.0425 x level
 - [`src/tenscreen.c`](src/tenscreen.c), [`src/tenown.c`](src/tenown.c), [`src/tenscreenfit.c`](src/tenscreenfit.c).
 - *00:08 UTC, 29 December:* the fit is now in C, as the first one in Python would have taken 20 times the time allowed. To try it out I taught it on lots 0 to 2 and judged on lot 3, all lots to learn from: *plain* 8.0%, *everything* 10.7%, and 1.5% with the counts taken from other landings. So a second look alone teaches more than I expected. The marks stay. No lot from 4 up has been read.
 - **Read 29 December, 00:27 UTC, closed:** [everything learns 15.6%, but only 4.7 more than *plain*](RESULTS.md#what-our-networks-cant-see-the-balance-of-a-chessboards-colours-but-it-explains-too-little-for-our-mark). Nearly all of it is the balance of the chessboard's colours, which four networks miss alike. I expected 3 to 6% in all, mostly from *plain*.
-
 ## Luck in matches and co-op: what today's rule really spends (fixed 29 December, 01:59 UTC, after trials to build it, before these games)
 
 Turbo3, asked by the coordinator for Andrew. First what today's rule spends in the app's matches with different players, then the same in co-op, then the solver with [Turbo1's price](#luck-from-a-budget-in-every-mode-the-endless-game-first-fixed-29-december-0100-utc-after-trials-to-build-it-and-before-any-game-of-the-check) once that's settled.
@@ -9934,3 +9933,20 @@ Turbo3, asked by the coordinator for Andrew. First what today's rule spends in t
 - **For the solver, a mark from the app's side:** what a deal costs is settled before the piece is drawn, and the push left can be worked out again from the boards of the game alone. Whole games will be replayed from their boards, and every deal must match.
 - **Seen so far, on other games** (400 at each level from 5,100,000 and 800 from 5,110,000, the app's AI): with today's strengths cut to the level's push, it wins 74, 85% of matches at +2, +5. Spending the level's push at every deal wins 77 and 96%, and an endless table like Turbo1's 83 and 98%.
 - [`src/luckmatch.c`](src/luckmatch.c), [`src/luckprice.h`](src/luckprice.h) and [`tools/luckprice.c`](tools/luckprice.c) (a table of my own, only for trials), [`tools/luckmatch.py`](tools/luckmatch.py).
+- **Read 29 December, 03:02 UTC:** [today's rule spends 0.76 to 2.3 times the level's push, by player, level and mode](RESULTS.md#under-todays-rule-a-levels-push-depends-on-who-plays-at-20-a-match-gets-over-twice-the-levels-and-wins-no-more-than-at-10).
+
+## The endless game's luck table in matches and co-op (fixed 29 December, 03:03 UTC, after trials, before any game of the check)
+
+Turbo3, asked by the coordinator for Andrew. Can matches and co-op use the rule and the very table of [the endless game](#luck-from-a-budget-in-every-mode-the-endless-game-first-fixed-29-december-0100-utc-after-trials-to-build-it-and-before-any-game-of-the-check), [`table.txt`](results/luck/budget/endless/table.txt) as of 02:13 UTC, 704 bytes, with nothing refitted?
+
+- **The rule in both modes:** each seat has its own savings, empty when a game starts. Each piece dealt to a seat adds (0.0425 x its level)² to them. The deal's cost, the mean square of its seven x's, comes off before the piece is drawn. Other seats' levels and savings play no part, and nothing carries over from earlier games.
+- **A piece's worth, in matches:** the Tetrises its best landing makes plus those `record-value` forecasts for the next 100 pieces, as the match is scored. **In co-op:** less the fewest pieces still needed after any of its landings, by the race network, over 14.5, the pieces a Tetris takes. A top-out is an empty board with all still to make.
+- **Matches:** 400 games of 150 pieces from 5,200,000 at -20, -10, -5, -2, -1, +1, +2, +5, +10 and +20, for the app's AI, the one with any landing on 1 move in 20, and the loose one, and 100 for the deep one at -10, -5, +5, +10 and +20. **Co-op:** 400 games from 1,200,000 to three and to ten Tetrises, the same levels, both seats alike, for its four players. Then a seat at 0 beside one at +5 or -5, and +5 beside -5, for the app's AI. Beside it today's rule at its own strengths, and for the app's AI today's rule with strengths cut to spend the same push, found on other games.
+- **Marks:**
+  1. No seat is ever over its budget.
+  2. Gone over again from the boards alone, and whose turn it was, every x, cost and amount saved is the same to the last bit: 40 games at each level in each mode.
+  3. At the same push the app's AI wins at least as many matches as with today's rule above 0 on average, and at most as many below, and isn't behind by two errors anywhere. The same for the pieces a co-op game takes, those that end early counting as 400.
+  4. More luck never does worse, by more than two errors, from one level to the next.
+  5. Above 0, every kind of player spends at least 85% of the level's push over a match's first 100 pieces and over a co-op game to ten, and at least 80% over one to three. Below 0 it's given.
+  6. A seat's push at +5 and -5 moves by at most 5 points between a partner at 0 and one at the same level.
+- **Seen in trials:** at +5 it spent 92% over 150 pieces of a match, and 90% in co-op to three, which took 37.4 pieces against 38.1 for exactly the level's push at every deal. 91% at -5. +5 beside -5 spent 97 and 76%, so mark 6 is a real question. **Time:** about 6 core-hours.

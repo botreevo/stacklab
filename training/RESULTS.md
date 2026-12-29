@@ -9656,6 +9656,46 @@ All are % of the player's tens, ± one standard error. The table leaves out four
 
 Counts: [every landing judged](results/tens/lost/landings.csv.gz) · [as fixed](results/tens/lost/stretches.csv) · [without the right-hand column](results/tens/lost/stretches-no-right.csv) · [second model](results/tens/lost/lopsided.csv) · [the blind spot](results/tens/lost/right-column.csv). Programs: [`tenlost.c`](src/tenlost.c), [`tenlost.py`](tools/tenlost.py), [`tenlost2.py`](tools/tenlost2.py), [`tenlostsim.py`](tools/tenlostsim.py), [`tenrightplay.c`](tools/tenrightplay.c). Cost: 3 hours on four cores, about 12.5 core-hours in all.
 
+#### Under today's rule a level's push depends on who plays: at +20 a match gets over twice the level's, and wins no more than at +10
+
+29 December, Turbo3, for Andrew, [as planned](PLAN.md#luck-in-matches-and-co-op-what-todays-rule-really-spends-fixed-29-december-0159-utc-after-trials-to-build-it-before-these-games). A level should mean a push of 0.0425 x level for anyone. The app's strengths were set on one player playing for points, so it doesn't in matches or in co-op. The tables give the push really spent as a share of the level's: 1 is right.
+
+**Matches,** the first 100 pieces of 200 games a cell (100 for the deep one). The last two columns: matches won by the app's AI against itself at level 0.
+
+| Level | The app's AI | Any landing 1 move in 20 | Loose | Two pieces deep | Won, today's rule | Won, exactly the level's push at every deal |
+|---:|---:|---:|---:|---:|---:|---:|
+| -20 | 0.90 | 0.76 | 0.82 | 0.90 | 2 ± 1% | 0 ± 0% |
+| -10 | 0.97 | 0.80 | 0.87 | 0.96 | 4 ± 1% | 1 ± 1% |
+| -5 | 1.04 | 0.84 | 0.94 | 1.06 | 12 ± 2% | 8 ± 2% |
+| -1 | 1.22 | 0.98 | 1.10 | 1.21 | 38 ± 3% | 36 ± 3% |
+| +1 | 1.47 | 1.23 | 1.36 | 1.47 | 64 ± 3% | 64 ± 3% |
+| +5 | 1.39 | 1.17 | 1.30 | 1.37 | 84 ± 2% | 97 ± 1% |
+| +10 | 1.58 | 1.37 | 1.50 | 1.59 | 86 ± 2% | 100 ± 0% |
+| +20 | 2.30 | 2.06 | 2.20 | 2.32 | 76 ± 3% | 100 ± 0% |
+
+- **Above 0 every player gets too much,** by 17 to 59% at +1 to +10, and at +20 more than double. Below 0 it's from 0.76 to 1.23.
+- **More luck stops helping.** Today's +20 wins 76% of the matches of the app's AI and its +10 86%. Today's rule leans towards points, and in a match only Tetrises count. The error on each is 2 to 3 points, so whether +20 is really behind +10 isn't sure, but it's no better.
+- **Less push, better spent, wins more.** With exactly the level's push at every deal, by the forecast that matches are scored with, +5 wins 97% and +10 all 200.
+
+**Co-op,** both seats the same player at the same level, 400 games a cell:
+
+| Level | To 3: the app's AI | Any landing 1 in 20 | Loose | Wider look | To 10: the app's AI | Any landing 1 in 20 | Loose | Wider look |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| -20 | 1.08 | 1.02 | 1.06 | 1.08 | 1.14 | 1.03 | 1.10 | 1.15 |
+| -10 | 1.00 | 1.04 | 1.07 | 0.99 | 1.10 | 1.04 | 1.12 | 1.11 |
+| -5 | 0.92 | 1.02 | 1.08 | 0.91 | 1.02 | 1.12 | 1.13 | 1.03 |
+| -1 | 0.80 | 1.07 | 1.06 | 0.77 | 0.90 | 1.22 | 1.10 | 0.90 |
+| +1 | 0.89 | 1.19 | 1.16 | 0.90 | 0.95 | 1.28 | 1.17 | 0.95 |
+| +5 | 1.00 | 1.22 | 1.21 | 1.00 | 1.04 | 1.29 | 1.23 | 1.04 |
+| +10 | 1.02 | 1.31 | 1.29 | 1.04 | 1.04 | 1.31 | 1.25 | 1.04 |
+| +20 | 1.15 | 1.53 | 1.56 | 1.15 | 1.10 | 1.46 | 1.40 | 1.10 |
+
+- **It's nearly right for a tidy player and up to 1.57 times for the others.**
+- **It depends on the partner too.** For the app's AI at +5, going to three, a seat spends 1.20 beside a partner at 0 and 1.01 beside one at +5. At -5 it's 0.71 and 0.93. My guess is that a partner with luck keeps the board tidier, so the pieces differ less.
+- **What it does to a game to three,** the app's AI: 47.7 pieces with no luck, 38.8 with both at +5, 35.3 at +10. With both at -10 only 55% get there.
+
+All figures: [matches](results/luck/matches/), [co-op](results/luck/coop/players.csv). [`src/luckmatch.c`](src/luckmatch.c), [`src/luckcoop.c`](src/luckcoop.c). About 5 core-hours, trials included.
+
 #### What our networks can't see: the balance of a chessboard's colours, but it explains too little for our mark
 
 29 December, Turbo3, by [marks fixed beforehand](PLAN.md#what-our-networks-cant-see-fixed-28-december-2355-utc-before-any-count-was-set-against-a-playout). **Closed: the counts add 4.7 points to what a second look learns, and the mark was 6.25.** Almost all of it is one thing, and that part is real: how the blocks fall on a chessboard's two colours.

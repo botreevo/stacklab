@@ -1,0 +1,897 @@
+{
+ "boards": [
+  {
+   "to_go": 1,
+   "rows": "0000000000000000000060030830830e30fb0ff0ff1ff1ff1ff1ff1ff1ff",
+   "packed": {
+    "outputs": [
+     23.97352,
+     -6.69685,
+     -128.23217,
+     29.98408
+    ],
+    "outputs_mirrored": [
+     24.92145,
+     -6.78329,
+     -146.33668,
+     39.14222
+    ],
+    "worth": 19.183,
+    "worth_mirrored": 20.0388,
+    "read_mirrored": 1,
+    "pieces_needed": 6.424
+   },
+   "full": {
+    "outputs": [
+     23.97384,
+     -6.69753,
+     -128.28708,
+     30.02273
+    ],
+    "outputs_mirrored": [
+     24.92398,
+     -6.78237,
+     -146.38442,
+     39.21098
+    ],
+    "worth": 19.1838,
+    "worth_mirrored": 20.0402,
+    "read_mirrored": 1,
+    "pieces_needed": 6.445
+   }
+  },
+  {
+   "to_go": 1,
+   "rows": "00000000000000000000000000000000000000000200e00d0ef1ef1ff1ff",
+   "packed": {
+    "outputs": [
+     23.37902,
+     -7.02562,
+     -125.96182,
+     33.97269
+    ],
+    "outputs_mirrored": [
+     23.43014,
+     -6.99271,
+     -127.04691,
+     32.64472
+    ],
+    "worth": 18.9103,
+    "worth_mirrored": 18.9338,
+    "read_mirrored": 1,
+    "pieces_needed": 19.216
+   },
+   "full": {
+    "outputs": [
+     23.37888,
+     -7.0261,
+     -125.95744,
+     33.97097
+    ],
+    "outputs_mirrored": [
+     23.42993,
+     -6.99288,
+     -127.0251,
+     32.63106
+    ],
+    "worth": 18.9105,
+    "worth_mirrored": 18.9337,
+    "read_mirrored": 1,
+    "pieces_needed": 19.225
+   }
+  },
+  {
+   "to_go": 2,
+   "rows": "00000000000000000000000000000000000400c0cc07c0fc3fe3fe3fe3fb",
+   "packed": {
+    "outputs": [
+     23.37254,
+     -7.00428,
+     -125.89849,
+     24.787
+    ],
+    "outputs_mirrored": [
+     23.06049,
+     -7.01676,
+     -121.00154,
+     22.28721
+    ],
+    "worth": 18.8926,
+    "worth_mirrored": 18.6398,
+    "read_mirrored": 0,
+    "pieces_needed": 36.861
+   },
+   "full": {
+    "outputs": [
+     23.37263,
+     -7.00508,
+     -125.89078,
+     24.79978
+    ],
+    "outputs_mirrored": [
+     23.06165,
+     -7.01735,
+     -121.00105,
+     22.33154
+    ],
+    "worth": 18.8931,
+    "worth_mirrored": 18.6411,
+    "read_mirrored": 0,
+    "pieces_needed": 36.875
+   }
+  },
+  {
+   "to_go": 2,
+   "rows": "00000000000000000000000200300303f37f1ff0ff0ff0ff0ff1ff1ff1ff",
+   "packed": {
+    "outputs": [
+     23.5402,
+     -6.293,
+     -130.22554,
+     31.40698
+    ],
+    "outputs_mirrored": [
+     24.51581,
+     -6.37659,
+     -138.65066,
+     24.40527
+    ],
+    "worth": 18.4264,
+    "worth_mirrored": 19.3349,
+    "read_mirrored": 1,
+    "pieces_needed": 23.918
+   },
+   "full": {
+    "outputs": [
+     23.53742,
+     -6.29363,
+     -130.12938,
+     31.20898
+    ],
+    "outputs_mirrored": [
+     24.51451,
+     -6.37962,
+     -138.60638,
+     24.27363
+    ],
+    "worth": 18.4249,
+    "worth_mirrored": 19.3371,
+    "read_mirrored": 1,
+    "pieces_needed": 23.897
+   }
+  },
+  {
+   "to_go": 3,
+   "rows": "0000000000000000000000001801801e03c03f03f33f73f73f73f73f73fe",
+   "packed": {
+    "outputs": [
+     24.07452,
+     -6.83006,
+     -132.84002,
+     31.7632
+    ],
+    "outputs_mirrored": [
+     23.14849,
+     -6.83403,
+     -121.56328,
+     22.60753
+    ],
+    "worth": 19.3663,
+    "worth_mirrored": 18.5974,
+    "read_mirrored": 0,
+    "pieces_needed": 51.526
+   },
+   "full": {
+    "outputs": [
+     24.07591,
+     -6.83272,
+     -132.8637,
+     31.75211
+    ],
+    "outputs_mirrored": [
+     23.14847,
+     -6.83446,
+     -121.57231,
+     22.61588
+    ],
+    "worth": 19.3694,
+    "worth_mirrored": 18.5977,
+    "read_mirrored": 0,
+    "pieces_needed": 51.499
+   }
+  },
+  {
+   "to_go": 4,
+   "rows": "0000000000000000000000000000000000000000001003003803e43fe3fe",
+   "packed": {
+    "outputs": [
+     24.74812,
+     -7.01886,
+     -142.61088,
+     41.93671
+    ],
+    "outputs_mirrored": [
+     24.08113,
+     -7.03098,
+     -133.9265,
+     37.86491
+    ],
+    "worth": 20.0474,
+    "worth_mirrored": 19.4985,
+    "read_mirrored": 0,
+    "pieces_needed": 59.409
+   },
+   "full": {
+    "outputs": [
+     24.74848,
+     -7.01922,
+     -142.61963,
+     41.94344
+    ],
+    "outputs_mirrored": [
+     24.08092,
+     -7.03185,
+     -133.92719,
+     37.87186
+    ],
+    "worth": 20.0479,
+    "worth_mirrored": 19.4988,
+    "read_mirrored": 0,
+    "pieces_needed": 59.401
+   }
+  },
+  {
+   "to_go": 5,
+   "rows": "0000000000000000000000000000000000000000000000000040060170b3",
+   "packed": {
+    "outputs": [
+     23.2567,
+     -7.04018,
+     -123.13531,
+     33.25812
+    ],
+    "outputs_mirrored": [
+     23.33595,
+     -7.04987,
+     -122.96279,
+     30.35268
+    ],
+    "worth": 18.8167,
+    "worth_mirrored": 18.8882,
+    "read_mirrored": 1,
+    "pieces_needed": 93.325
+   },
+   "full": {
+    "outputs": [
+     23.25649,
+     -7.04178,
+     -123.12603,
+     33.17456
+    ],
+    "outputs_mirrored": [
+     23.3362,
+     -7.05091,
+     -122.96621,
+     30.34546
+    ],
+    "worth": 18.8174,
+    "worth_mirrored": 18.8889,
+    "read_mirrored": 1,
+    "pieces_needed": 93.321
+   }
+  },
+  {
+   "to_go": 6,
+   "rows": "00000000000000000000000003001601f03f07f07f07f1ff1ff1ff1ff1ff",
+   "packed": {
+    "outputs": [
+     24.28404,
+     -6.91877,
+     -138.03475,
+     39.89748
+    ],
+    "outputs_mirrored": [
+     25.4121,
+     -6.88771,
+     -151.58173,
+     46.69952
+    ],
+    "worth": 19.6,
+    "worth_mirrored": 20.52,
+    "read_mirrored": 1,
+    "pieces_needed": 80.653
+   },
+   "full": {
+    "outputs": [
+     24.28375,
+     -6.9188,
+     -138.02819,
+     39.8794
+    ],
+    "outputs_mirrored": [
+     25.40951,
+     -6.88732,
+     -151.54928,
+     46.64611
+    ],
+    "worth": 19.5998,
+    "worth_mirrored": 20.5176,
+    "read_mirrored": 1,
+    "pieces_needed": 80.684
+   }
+  },
+  {
+   "to_go": 8,
+   "rows": "0000000000000000000000200f00d01f03f03f83fc3fe3fe3fe3fe3fe3fe",
+   "packed": {
+    "outputs": [
+     24.72723,
+     -6.80707,
+     -143.13662,
+     35.97405
+    ],
+    "outputs_mirrored": [
+     23.96313,
+     -6.73445,
+     -132.26905,
+     34.14519
+    ],
+    "worth": 19.8941,
+    "worth_mirrored": 19.2037,
+    "read_mirrored": 0,
+    "pieces_needed": 119.424
+   },
+   "full": {
+    "outputs": [
+     24.72652,
+     -6.80708,
+     -143.13291,
+     35.9506
+    ],
+    "outputs_mirrored": [
+     23.96296,
+     -6.73527,
+     -132.26854,
+     34.1263
+    ],
+    "worth": 19.8935,
+    "worth_mirrored": 19.2042,
+    "read_mirrored": 0,
+    "pieces_needed": 119.428
+   }
+  },
+  {
+   "to_go": 10,
+   "rows": "0000000000000000000000000000000003003893fd3fe3fe3fe3fe3fe3fe",
+   "packed": {
+    "outputs": [
+     25.04815,
+     -6.84705,
+     -148.33906,
+     46.07298
+    ],
+    "outputs_mirrored": [
+     24.22729,
+     -6.88239,
+     -137.95244,
+     39.82265
+    ],
+    "worth": 20.1894,
+    "worth_mirrored": 19.5291,
+    "read_mirrored": 0,
+    "pieces_needed": 145.06
+   },
+   "full": {
+    "outputs": [
+     25.0476,
+     -6.84706,
+     -148.34324,
+     46.04945
+    ],
+    "outputs_mirrored": [
+     24.22712,
+     -6.88335,
+     -137.93866,
+     39.802
+    ],
+    "worth": 20.189,
+    "worth_mirrored": 19.5296,
+    "read_mirrored": 0,
+    "pieces_needed": 145.056
+   }
+  },
+  {
+   "to_go": 11,
+   "rows": "00000000000000000000000000020020030030039c3e63e63ee3ee3fe3fe",
+   "packed": {
+    "outputs": [
+     24.02477,
+     -6.96612,
+     -133.4149,
+     34.86144
+    ],
+    "outputs_mirrored": [
+     23.26816,
+     -6.93698,
+     -123.6688,
+     32.0479
+    ],
+    "worth": 19.4134,
+    "worth_mirrored": 18.7649,
+    "read_mirrored": 0,
+    "pieces_needed": 175.364
+   },
+   "full": {
+    "outputs": [
+     24.0255,
+     -6.96493,
+     -133.40899,
+     34.8471
+    ],
+    "outputs_mirrored": [
+     23.27042,
+     -6.93756,
+     -123.68343,
+     31.99626
+    ],
+    "worth": 19.4133,
+    "worth_mirrored": 18.7672,
+    "read_mirrored": 0,
+    "pieces_needed": 175.37
+   }
+  },
+  {
+   "to_go": 12,
+   "rows": "0000000000000000000000002003003073a73e73e73f73df1ff33f1ff3ef",
+   "packed": {
+    "outputs": [
+     21.3082,
+     -7.00943,
+     -96.12563,
+     9.21343
+    ],
+    "outputs_mirrored": [
+     21.99166,
+     -6.97237,
+     -104.13873,
+     18.70364
+    ],
+    "worth": 17.1753,
+    "worth_mirrored": 17.7229,
+    "read_mirrored": 1,
+    "pieces_needed": 220.002
+   },
+   "full": {
+    "outputs": [
+     21.30684,
+     -7.00705,
+     -96.15969,
+     9.14937
+    ],
+    "outputs_mirrored": [
+     21.99263,
+     -6.97195,
+     -104.14528,
+     18.69566
+    ],
+    "worth": 17.1728,
+    "worth_mirrored": 17.7235,
+    "read_mirrored": 1,
+    "pieces_needed": 219.996
+   }
+  },
+  {
+   "to_go": 15,
+   "rows": "0000000000000000000300200600603f03fc3fc3fe3fe3fe3fe3fe3fe3fe",
+   "packed": {
+    "outputs": [
+     25.3076,
+     -6.76893,
+     -149.65045,
+     42.97801
+    ],
+    "outputs_mirrored": [
+     24.43027,
+     -6.59703,
+     -139.39254,
+     43.80265
+    ],
+    "worth": 20.35,
+    "worth_mirrored": 19.4802,
+    "read_mirrored": 0,
+    "pieces_needed": 220.37
+   },
+   "full": {
+    "outputs": [
+     25.30502,
+     -6.76831,
+     -149.66818,
+     43.05996
+    ],
+    "outputs_mirrored": [
+     24.43111,
+     -6.5979,
+     -139.42626,
+     43.86365
+    ],
+    "worth": 20.3474,
+    "worth_mirrored": 19.4817,
+    "read_mirrored": 0,
+    "pieces_needed": 220.352
+   }
+  },
+  {
+   "to_go": 20,
+   "rows": "00000000000000000000000000000000000000000c0cf0ff0ff0ff1ff1ff",
+   "packed": {
+    "outputs": [
+     24.34084,
+     -7.01147,
+     -136.96467,
+     38.18499
+    ],
+    "outputs_mirrored": [
+     25.13221,
+     -6.99073,
+     -147.70776,
+     43.58925
+    ],
+    "worth": 19.7037,
+    "worth_mirrored": 20.351,
+    "read_mirrored": 1,
+    "pieces_needed": 298.142
+   },
+   "full": {
+    "outputs": [
+     24.34115,
+     -7.01166,
+     -136.97169,
+     38.18624
+    ],
+    "outputs_mirrored": [
+     25.13257,
+     -6.99127,
+     -147.71154,
+     43.59628
+    ],
+    "worth": 19.7041,
+    "worth_mirrored": 20.3516,
+    "read_mirrored": 1,
+    "pieces_needed": 298.138
+   }
+  },
+  {
+   "to_go": 25,
+   "rows": "0000000000000000000000200200200200713f93bb3fe3fe3fe3fe3fe3fe",
+   "packed": {
+    "outputs": [
+     23.79453,
+     -6.11835,
+     -132.24966,
+     37.60576
+    ],
+    "outputs_mirrored": [
+     23.08237,
+     -6.05944,
+     -122.56309,
+     30.75531
+    ],
+    "worth": 18.4112,
+    "worth_mirrored": 17.7317,
+    "read_mirrored": 0,
+    "pieces_needed": 389.189
+   },
+   "full": {
+    "outputs": [
+     23.79335,
+     -6.11985,
+     -132.23086,
+     37.61242
+    ],
+    "outputs_mirrored": [
+     23.08138,
+     -6.05823,
+     -122.55526,
+     30.80077
+    ],
+    "worth": 18.4123,
+    "worth_mirrored": 17.7291,
+    "read_mirrored": 0,
+    "pieces_needed": 389.208
+   }
+  },
+  {
+   "to_go": 30,
+   "rows": "0000000000000000000000000000010013c13c93df3fb1ff1ff1ff1ff1ff",
+   "packed": {
+    "outputs": [
+     23.88209,
+     -6.90018,
+     -132.45899,
+     36.22849
+    ],
+    "outputs_mirrored": [
+     24.43676,
+     -6.88904,
+     -140.32093,
+     41.34936
+    ],
+    "worth": 19.2531,
+    "worth_mirrored": 19.7081,
+    "read_mirrored": 1,
+    "pieces_needed": 456.8
+   },
+   "full": {
+    "outputs": [
+     23.88176,
+     -6.89913,
+     -132.44667,
+     36.20382
+    ],
+    "outputs_mirrored": [
+     24.43731,
+     -6.88768,
+     -140.33768,
+     41.32541
+    ],
+    "worth": 19.2521,
+    "worth_mirrored": 19.7076,
+    "read_mirrored": 1,
+    "pieces_needed": 456.784
+   }
+  },
+  {
+   "to_go": 40,
+   "rows": "0000000000000000000000000000000000203603f03f83f83f83f83fc3fe",
+   "packed": {
+    "outputs": [
+     25.07912,
+     -6.97707,
+     -146.84703,
+     45.06329
+    ],
+    "outputs_mirrored": [
+     24.13516,
+     -7.0242,
+     -134.41155,
+     36.19379
+    ],
+    "worth": 20.2986,
+    "worth_mirrored": 19.5397,
+    "read_mirrored": 0,
+    "pieces_needed": 602.057
+   },
+   "full": {
+    "outputs": [
+     25.07939,
+     -6.97673,
+     -146.84986,
+     45.05165
+    ],
+    "outputs_mirrored": [
+     24.13522,
+     -7.02329,
+     -134.41985,
+     36.20923
+    ],
+    "worth": 20.2987,
+    "worth_mirrored": 19.5392,
+    "read_mirrored": 0,
+    "pieces_needed": 602.054
+   }
+  },
+  {
+   "to_go": 50,
+   "rows": "0000000000000000000000801c10c10f12fd3f71ff3db35b3fb2ff3bf3fe",
+   "packed": {
+    "outputs": [
+     19.31942,
+     -2.09838,
+     -77.07654,
+     29.94442
+    ],
+    "outputs_mirrored": [
+     19.32227,
+     -2.18775,
+     -77.0409,
+     31.95593
+    ],
+    "worth": -62.8592,
+    "worth_mirrored": -56.1067,
+    "read_mirrored": 1,
+    "pieces_needed": 823.829
+   },
+   "full": {
+    "outputs": [
+     19.3178,
+     -2.09365,
+     -77.05935,
+     29.85088
+    ],
+    "outputs_mirrored": [
+     19.32024,
+     -2.19018,
+     -76.97351,
+     31.96552
+    ],
+    "worth": -63.2353,
+    "worth_mirrored": -55.9327,
+    "read_mirrored": 1,
+    "pieces_needed": 823.896
+   }
+  },
+  {
+   "to_go": 60,
+   "rows": "0000000000000000000000000000000001003803003403f03f83fc3fe3fe",
+   "packed": {
+    "outputs": [
+     24.4078,
+     -6.99516,
+     -139.8297,
+     38.17734
+    ],
+    "outputs_mirrored": [
+     23.90529,
+     -7.00062,
+     -133.1813,
+     36.19274
+    ],
+    "worth": 19.75,
+    "worth_mirrored": 19.3344,
+    "read_mirrored": 0,
+    "pieces_needed": 912.858
+   },
+   "full": {
+    "outputs": [
+     24.40806,
+     -6.99398,
+     -139.84263,
+     38.19302
+    ],
+    "outputs_mirrored": [
+     23.90517,
+     -7.00005,
+     -133.18333,
+     36.19526
+    ],
+    "worth": 19.7495,
+    "worth_mirrored": 19.334,
+    "read_mirrored": 0,
+    "pieces_needed": 912.845
+   }
+  },
+  {
+   "to_go": 75,
+   "rows": "0000000000000000000000000001803883f83f03f03f03f83fb3fb3fb3fb",
+   "packed": {
+    "outputs": [
+     24.88607,
+     -6.99001,
+     -144.63817,
+     38.84876
+    ],
+    "outputs_mirrored": [
+     23.85715,
+     -6.9553,
+     -132.71979,
+     34.40545
+    ],
+    "worth": 20.1455,
+    "worth_mirrored": 19.2671,
+    "read_mirrored": 0,
+    "pieces_needed": 1135.313
+   },
+   "full": {
+    "outputs": [
+     24.88709,
+     -6.99034,
+     -144.64413,
+     38.85423
+    ],
+    "outputs_mirrored": [
+     23.85652,
+     -6.95811,
+     -132.68862,
+     34.43508
+    ],
+    "worth": 20.1465,
+    "worth_mirrored": 19.2683,
+    "read_mirrored": 0,
+    "pieces_needed": 1135.308
+   }
+  },
+  {
+   "to_go": 90,
+   "rows": "0000000000000000000003013013c33f13f13fd3f71ff1ff1ff1ff1ff1ff",
+   "packed": {
+    "outputs": [
+     23.17367,
+     -5.26418,
+     -125.52675,
+     43.14505
+    ],
+    "outputs_mirrored": [
+     23.81034,
+     -5.13391,
+     -132.08354,
+     49.01434
+    ],
+    "worth": 15.9809,
+    "worth_mirrored": 16.048,
+    "read_mirrored": 1,
+    "pieces_needed": 1374.667
+   },
+   "full": {
+    "outputs": [
+     23.17221,
+     -5.26221,
+     -125.50191,
+     43.10486
+    ],
+    "outputs_mirrored": [
+     23.80917,
+     -5.13161,
+     -132.08306,
+     49.14786
+    ],
+    "worth": 15.9731,
+    "worth_mirrored": 16.0383,
+    "read_mirrored": 1,
+    "pieces_needed": 1374.668
+   }
+  },
+  {
+   "to_go": 100,
+   "rows": "00000000000000000000000000000000000000002003003407e1fe3fe3fe",
+   "packed": {
+    "outputs": [
+     24.57256,
+     -6.99765,
+     -141.82557,
+     42.0432
+    ],
+    "outputs_mirrored": [
+     24.08432,
+     -7.00222,
+     -135.3924,
+     39.38146
+    ],
+    "worth": 19.8887,
+    "worth_mirrored": 19.4846,
+    "read_mirrored": 0,
+    "pieces_needed": 1515.951
+   },
+   "full": {
+    "outputs": [
+     24.57288,
+     -6.99768,
+     -141.8291,
+     42.0358
+    ],
+    "outputs_mirrored": [
+     24.08412,
+     -7.00291,
+     -135.38762,
+     39.37891
+    ],
+    "worth": 19.889,
+    "worth_mirrored": 19.4848,
+    "read_mirrored": 0,
+    "pieces_needed": 1515.947
+   }
+  }
+ ],
+ "empty_board_needs": {
+  "1": 24.049,
+  "5": 83.611,
+  "10": 159.868,
+  "11": 175.261,
+  "15": 236.493,
+  "20": 312.323,
+  "25": 387.912,
+  "30": 463.595,
+  "50": 767.343,
+  "75": 1146.425,
+  "100": 1524.25
+ }
+}

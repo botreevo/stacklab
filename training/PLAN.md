@@ -10264,3 +10264,4 @@ Turbo3, asked by the coordinator, target A. Learning from the search in self-pla
 - **What it can't say:** the kept-out boards have been read for about 20 networks, and they're ordinary boards from good games.
 - **I expect** most of it to be lost: self-play pulls every value towards what its own search says, and the search from these values sees only a few pieces ahead.
 - **Time:** about 3 hours on four cores with the ending.
+- **Read 29 December, 11:31 UTC, after one hour: it stops.** 1.0 and 1.5 points are kept, where 6 were needed. [The result](RESULTS.md#the-two-kinds-of-lesson-dont-add-up-self-play-undoes-the-played-out-ones-within-the-hour).

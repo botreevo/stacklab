@@ -9666,6 +9666,32 @@ The ordinary pair had all five core-hours: 1.275 ± 0.008%.
 
 [The figures](results/tens/seek/from-ten-ending-4.csv), [the empty board by update](results/tens/seek/from-ten-ending-4-empty-board.csv). To train one: `tools/tenturn.py models/hundred/ten-ending-4.bin START same`, then `KINDS=lesson` [`tools/tenseek.sh`](tools/tenseek.sh) `OUT START 5`. Networks, states and games are in the shared store as `turbo1/tens-lessons-from-ten-ending-4-*.tgz`.
 
+#### The two kinds of lesson don't add up: self-play undoes the played-out ones within the hour
+
+29 December, Turbo3, by [marks fixed beforehand](PLAN.md#do-the-two-kinds-of-lesson-add-up-fixed-29-december-1024-utc-after-200-updates-to-time-it-before-any-training-that-counts). Turbo4's one pass of played-out lessons brings `ten-candidate-1`'s ordinary choices 18.0% nearer the playouts. **After an hour more of self-play with the search's lessons, 1.2 of those 18 points are left. The mark to go on was 6, so it stopped there: no second hour, no ending, no games.**
+
+The share of the playouts' correction learned, on Turbo4's kept-out boards. *Kept* is the first less the second, board by board, ± 95%:
+
+| Updates | Minutes | Deals | From the one-pass network | From `ten-candidate-1`, the control | Kept |
+|---:|---:|---|---:|---:|---:|
+| 0 | 0 | | 18.0% | 0% | 18.0 ± 2.1 |
+| 1,000 | 9 | 921 | 11.3% | -1.0% | 12.3 ± 2.4 |
+| | | 922 | 11.4% | -0.1% | 11.5 ± 1.2 |
+| 3,000 | 28 | 921 | 1.7% | -1.4% | 3.1 ± 2.6 |
+| | | 922 | 1.4% | -0.7% | 2.1 ± 1.5 |
+| **6,000** | **56** | 921 | -1.1% | -2.1% | **1.0 ± 2.6** |
+| | | 922 | -3.7% | -5.2% | **1.5 ± 5.1** |
+
+The readings at 1,000 and 3,000 were added after the hour's was in, to see how fast it went.
+
+- **Order matters:** played-out lessons have to come last, or go on during self-play. Any more self-play after them takes them out again.
+- **Why isn't settled.** Self-play may pull the values back to what its own short search says, or may simply forget at its rate of .001, two and a half times the lessons'.
+- **The search's lessons don't move `ten-candidate-1` nearer the playouts either,** and if anything a little further off, though five hours of the same made it a better player. So this measure and tens made aren't the same thing.
+- **Of the empty board** `ten-candidate-1` says 0.93%, the one-pass network 0.96%, and all four after the hour 0.88 to 0.89%.
+- **Not shown:** whether the one-pass network has drifted elsewhere, or plays better. Turbo1's games answer that.
+
+About 4 core-hours. [The figures](results/tens/teach/both-lessons.csv).
+
 #### Played-out lessons teach the best perfect-ten network a little, under our mark for games, but they mend its blind spot
 
 28 December, Turbo4. **Lessons from played-out boards brought `ten-candidate-1`'s ordinary choices 12% nearer the playouts. The mark was 13.3%, so no games were played, and more tens aren't shown. A few lessons on filled outer columns do mend its [blind spot](#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them) there, and the choices still get 9% nearer.** [The plan and its marks](PLAN.md#can-ten-candidate-1-learn-better-values-from-played-out-results-on-paper-first-fixed-28-december-1834-utc-before-any-of-these-sums).

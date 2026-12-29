@@ -9567,6 +9567,16 @@ Turbo4, asked by the coordinator, target A. On paper, no games. [Played-out less
 - **Three pass the 2 points,** and the best goes twice through, as marked. The largest weight tried is the best, so the best weight may be larger still.
 - **Added now, 09:32 UTC, not marked before:** 200 with the rate at .0008, once through, as there's room in the 12 core-hours. Both are read about 11:00 UTC.
 
+**The games, by Turbo1 for the coordinator, marks agreed with Turbo4 (fixed 10:16 UTC, before any game that counts).** Do the faster lessons make a better player, or do boards outside the lessons drift?
+
+- **Setting:** `taught85` with `TABLE=10 LASTDEEP=1 BELIEVE=10 FLOOR=1e-6 PRUNE=8,.85`, as in the quick games of the mended networks. A network over 3% slower than `ten-candidate-1`, by turns on 46,900,000 to 46,900,399, gets the widest of `taught85-n1` to `-n4` within 3%.
+- **Drift, looked at first:** what it says of the empty board, and how many boards `BELIEVE` throws away, against `ten-candidate-1`. If its values have grown enough for that to cost it games, its claims are scaled before any score is read.
+- **1. The one-pass network** (gaps' weight 200, rate .0004, seed 1) on the 20,000 deals from 46,800,000, luck out by `tensturdy.py`, against `ten-candidate-1`'s stored games there. *Drifted* if it's over two errors behind. It can't become the best player from this.
+- **2. The longer fits,** the same way: the better one by Turbo4's marks. Over two errors ahead, or over one with the one-pass network ahead too: I ask the coordinator for fresh deals. Otherwise it stops.
+- **Those deals have been read against three other players,** so a lead there is only a reason for fresh ones.
+- **Checked:** 250 stored games of `ten-candidate-1` come out the same here, in all but the seconds.
+- **Seen already:** in 250 games on the timing deals, from 46,900,000, I printed what each made, 1.27 and 0.85% with an error near 0.2 each. That was a slip, as no score should be read there. It decides nothing.
+
 ## Do the mended networks make the best perfect-ten player better? (fixed 29 December, 05:48 UTC, before any choice or game of theirs with search but 40 games each for the time)
 
 **Read 29 December, 07:08 UTC, once: [closed](RESULTS.md#the-mended-networks-dont-make-the-best-perfect-ten-player-better-each-half-is-level-with-it-and-the-pair-is-4-behind).** The halves are level with `ten-candidate-1`, +0.001 ± 0.027 and +0.001 ± 0.028 points, and the pair is behind, -0.049 ± 0.028 (95%).
@@ -10238,3 +10248,5 @@ Turbo1, asked by the coordinator, 5 core-hours at most. On five boards picked by
 4. **Does early search cure it?** The same numbers with the mended pair's searched number, 21 to 85 to come by [the new table](app-luck/ten-early/README.md) and 9 to 20 as the app already does. *Cured* if within two errors of 1 where it wasn't at once. The boards are picked by the numbers at once, which favours the searched one a little.
 5. **At +10:** is the mended pair's number still right on the plain boards of those hunts? This is about the 3 points, but can't prove their cause.
 - [`tools/tenunder.sh`](tools/tenunder.sh), [`tools/tenunder.py`](tools/tenunder.py).
+
+**Read 29 December, 10:12 UTC, once.** 1: the mended pair is *nearer*, by 23.0 ± 3.3. 2: it *underrates* boards the old one likes, 1.354 ± 0.022, and the old one underrates the others, 3.03 ± 0.14. 3: smooth stacks pass the mark, 1.368 ± 0.030, but rough ones are as underrated, so it's no kind worth having. 4: *not cured*: 1.204 ± 0.016 searched. 5: right on plain boards at +10, 0.990 ± 0.009. About 5.4 core-hours, over the 5 allowed. [The result](RESULTS.md#the-mended-pair-underrates-some-late-boards-by-about-a-quarter-but-the-pair-before-it-is-much-further-off-the-other-way-round).

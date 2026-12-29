@@ -9908,6 +9908,8 @@ Turbo1, asked by the coordinator. [The mended pair](RESULTS.md#with-late-boards-
 - **Cost:** boards asked about in a searched move, on average and at most.
 - **Not fresh:** the test games were read once for the old pair, where 3 and 4 were both better, so I expect the same here, perhaps less. The hunts from 110,000,000 are the same deals.
 
+**Read 29 December, 08:43 UTC, once: all five *passed*.** Tests 3 to 5 were read first, at 08:07, with the play-outs of 1 and 2 still to come. No closed columns either way, 6 hopeless boards against 25, no more sudden drops, truer by 0.081 ± 0.005 and 0.113 ± 0.013, tens 0.998% against 0.775%, and the last 20 pieces no worse. From 85 with 2 landings is what's suggested. Two slips in the tools stopped the run on the way; the finished parts were kept and no mark changed. [The result](RESULTS.md#search-from-85-to-come-makes-the-mended-pairs-chances-truer-and-its-hints-better).
+
 ## Proving that a board can't make ten (fixed 28 December, 23:01 UTC, after trials to build it and before any count below)
 
 Turbo3, asked by the coordinator. The app is to end a hunt at a hole only if the hole provably can't be opened in time, and the app's pairs of networks sometimes call hopeless boards likely. [`src/counted.h`](src/counted.h) has a proof for up to three Tetrises to make, and Turbo2's [`tenholes.c`](src/tenholes.c) carries it on to any number. This makes it stronger and checks that it's never wrong.

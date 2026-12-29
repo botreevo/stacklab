@@ -17,6 +17,6 @@ case ${STEP:-1} in
   for i in $(seq 0 500 7500); do for k in ${KEEPS:-0 3 2 5}; do echo hunts $k $i 500; done; done; [ "$KEEPS" ] || for i in $(seq 0 125 1875); do echo hunts 99 $i 125; done; } | go;;
 2) { for x in strong=200:test64- lucky=18:ltest-0; do v=${x#*=}; for f in $Z/${v#*:}*.claims; do b=$(basename $f .claims); echo put $O/wild/${x%%=*}-$b $O/tenearly wild $A $B ${v%%:*} $JUDGE .002 $Z/$b; done; done
   for i in $(seq 0 750 8250); do echo put $O/jumps/$i env ROWS=1 $O/tenrival jumps $A $B $((1010000+i)) 750; done; } | go
-  python3 tools/tenearly.py moves $O; for i in 0 1 2 3; do echo ahead $O/jumps/part$i $O/jumps/part$i 1; done | go;;
+  env -u KEEPS python3 tools/tenearly.py moves $O; for i in 0 1 2 3; do echo ahead $O/jumps/part$i $O/jumps/part$i 1; done | go;;
 3) for w in land wild drops; do [ $w = land ] && s=97000000000 e=25; [ $w = wild ] && s=95000000000 e=40; [ $w = drops ] && s=96000000000 e=40; [ -s $O/$w.spots ] || $O/tenspots $A 0 $O/$w.spots < $O/$w.txt; for x in E C; do for i in $(seq 0 20 $(($(wc -l < $O/$w.txt)-1))); do echo play $w $x $i $s $e; done; done; done | go;;
 esac; echo "STEP ${STEP:-1} $(date -u +%T)"

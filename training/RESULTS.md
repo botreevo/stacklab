@@ -10780,6 +10780,30 @@ Same deals for both, 75,000,000 on, each led by its own favourite landings witho
 
 [For the app](app-luck/ten-mended/README.md), [strengths and first piece](app-luck/ten-mended/strengths.csv), [how they were fitted](results/luck/strengths/ten-mended/hunts.csv), [every level](results/luck/strengths/ten-mended/levels.csv), [the tens compared](results/luck/strengths/ten-mended/tens.csv).
 
+#### Search from 85 to come makes the mended pair's chances truer, and its hints better
+
+**With one piece of search from 85 to come down, not only from 20, the mended pair's shown chance is truer, and following its hints makes 1.00% tens instead of 0.77%.** All five marks passed. Read 29 December by Turbo1, by [marks fixed beforehand](PLAN.md#search-early-in-a-hunt-with-the-mended-pair-fixed-29-december-0658-utc-before-any-of-its-hunts-or-test-boards). It isn't in the app: Andrew chooses.
+
+| Hints look at | Tens, luck out | Against no search | Boards a searched move, average | Most | Searched moves a hunt |
+|---|---:|---:|---:|---:|---:|
+| No search before 20 to come | 0.775% | | | | 0 |
+| 2 landings from 99 to come | 0.985% | +0.210 ± 0.045 | 294 | 490 | 61.6 |
+| **2 landings from 85** | **0.998%** | **+0.224 ± 0.048** | **286** | **486** | **47.1** |
+| 3 landings from 99 | 0.964% | +0.189 ± 0.042 | 441 | 731 | 61.7 |
+
+8,000 hunts each on the same deals, hints followed to the end, all searched from 20 down as the app does. ± is one standard error.
+
+- **Only from 85 loses nothing that can be measured,** for 26% fewer boards a hunt than from 99. A third landing adds nothing. So 2 landings from 85 is what I'd suggest.
+- **Truer:** the score is better by 0.081 ± 0.005 on strong games and 0.113 ± 0.013 on lucky ones. Above 85 to come there's no gain, -0.006 ± 0.006. Fitting the curve again without search gives none of it.
+- **Closed columns:** none either way, in 315,000 places of strong games. This pair is already cured of that.
+- **Hopeless boards called likely:** 6 with search, 25 without, 19 ± 6 fewer, among 2.6 million landings. None was shown at 2% or more.
+- **Sudden drops:** no more than now: 0.0176% of moves against 0.0198% in plain hunts, and 0.139% against 0.143% in ones that change sides.
+- **The last 20 pieces:** with 20 to come in hint-led hunts, what happened over what was shown is 0.84 ± 0.04 with search from 85 and 0.79 ± 0.02 without, so it's no worse. Both are under 1, perhaps because the shown chance is the best player's, who searches further than the hints do. That wasn't tested. On the best player's own boards with 9 to 20 to come it's 0.992 ± 0.004, on lucky ones 1.008 ± 0.008.
+
+**The pair underrates some good boards, and search mends part of it.** An outside network calls 487 landings a tenth or less of what the searched number shows, against 276 at once. That looked like a fault until they were played on: the 258 that only the searched number has make 1.46%, shown as 0.87% at once and 1.15% searched. They were picked for being shown higher with search, so this is a hint, not a measure.
+
+[For the app](app-luck/ten-early/README.md), and all the counts: [tens](results/tens/early-search/mended/tens.csv), [how true](results/tens/early-search/mended/how-true.csv), [closed columns](results/tens/early-search/mended/closed-column.csv), [hopeless boards](results/tens/early-search/mended/hopeless.csv), [drops](results/tens/early-search/mended/drops.csv) and [those played on](results/tens/early-search/mended/drops-played.csv), [the last 20](results/tens/early-search/mended/last-20.csv). [`src/tenearly.c`](src/tenearly.c), [`tools/tenearly.sh`](tools/tenearly.sh).
+
 #### Luck in hunts by the app's next pair: within 1.7% of the set push
 
 **With its own strengths the next pair, `ten-ending-4` and `ten-careless-1` ([`app-luck/ten-deep90`](app-luck/ten-deep90/README.md)), deals within 1.7% of the set push at every level from +1 to +20, and 0.7 to 2.5% under it from -1 to -10.** 27 December, Turbo7. The mark was 3% or two errors. The rule for luck is the approved one, unchanged.

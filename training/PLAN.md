@@ -9660,6 +9660,25 @@ Turbo2, asked by the coordinator. Turbo4 [found today](#can-the-same-lessons-be-
 
 **Trial read 29 December, 12:36 UTC, once: [it stops](RESULTS.md#played-out-lessons-with-ten-times-the-weight-on-the-gaps-teach-the-apps-pair-more-but-give-only-3-more-tens-so-the-mended-pair-stays).** The best setting, *a*, makes 3.3 ± 1.8% more tens than the mended pair (95%), under the 5%. No seed 2, no fresh games. About 4 core-hours.
 
+### Four times through at the full setting, a first look (fixed 29 December, 14:55 UTC, before any game of it there)
+
+Turbo4, asked by the coordinator. The quick setting turned out a poor guide: twice through, seed 1, leads by 0.030 ± 0.011 points there and by 0.009 ± 0.007 at the full one (± one standard error). So this is an exception to the plan above, where only the better length at the quick setting goes on.
+
+- **The count that allows it:** with the full search, on the 1,402 played-out boards, four times through picks another landing than `ten-candidate-1` on 32 and 34 (two seeds), twice on 26 and 24, once on 23. Those choices are level, at -0.006 and -0.008 ± 0.05% of the chance a move (95%), by a judge that leans towards `ten-candidate-1`.
+- **The games:** four times through, seed 1, on the 40,000 deals from 100,000,000, `deep80-12-85-t80-last` and the rest as the others there, luck out. Read once when all are played.
+- **What it settles is only whether longer fits are worth making.** Over two errors ahead of `ten-candidate-1`: seed 2 plays the same deals, and eight times through is made. Between one and two: seed 2 plays, and both together decide by the same rule. Under one: no eight times through, and lessons of this kind are closed for the full search.
+- **Not a confirmation:** `ten-candidate-1`'s games there have been read before. Drift is Turbo1's check on the quick deals, which is made first.
+- **I expect** +0.005 to +0.015 points, so most likely between nothing and the middle.
+- **Cost:** 7 core-hours.
+
+### What lessons would teach what a deep search doesn't already see? (a proposal, 29 December; nothing started)
+
+- **What may be wrong with these:** a lesson's playouts go 6 pieces on and end in the network's own value. The full search looks 4 pieces past the next one on close calls. So most of what a lesson knows beyond the network's glance, the search finds by itself. At the quick setting, which looks less far, the same lessons brought more. That fits, but it isn't shown.
+- **So lessons would have to reach further than the search:** 15 to 20 pieces, on positions where the full search's own values of the best landings are close, as only those can change its choice.
+- **Why it wasn't done at first:** in the pilot the noise of a playout went from 62 at 6 pieces to thousands at 12, *from a few wild ones*, where the luck correction ran away. Those can be told by their own two halves, as today's 56 boards were, or stopped by a bound on the correction. That's what to solve first.
+- **A cheap first check, about 1 core-hour, on what we have:** the 1,402 boards have landings played 1,600 times to the very end. Take the full search's value of each landing with `ten-candidate-1` and with four times through, and measure the error of the gaps against those playouts, their noise taken out by groups. That says how much error is left after the full search at all, and whether today's lessons took any of it off. If little is left, no lessons help and it's closed there. Then the pilot again, at 6, 12, 18 and 24 pieces with a bound on the correction: how much of *that* error does each length take off, for its noise?
+- **If both look good:** a quarter of the positions was enough at equal steps. About 170,000 positions, 24 playouts of 16 pieces, comes to about 10 core-hours, and the fits to 6 more.
+
 ## Do the mended networks make the best perfect-ten player better? (fixed 29 December, 05:48 UTC, before any choice or game of theirs with search but 40 games each for the time)
 
 **Read 29 December, 07:08 UTC, once: [closed](RESULTS.md#the-mended-networks-dont-make-the-best-perfect-ten-player-better-each-half-is-level-with-it-and-the-pair-is-4-behind).** The halves are level with `ten-candidate-1`, +0.001 ± 0.027 and +0.001 ± 0.028 points, and the pair is behind, -0.049 ± 0.028 (95%).

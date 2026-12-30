@@ -13579,3 +13579,22 @@ Two simulated players who never make a Tetris both sit at 0, so neither leads an
 | Below 0, 30 s for 20 s | 1.5 | 0% | 2.2 | 0% | 3.2 | 87.5% | 87.2% |
 
 [All 20 pairs in every version](results/tetrisrace/tables.txt), [`tools/tetrisrace.py`](tools/tetrisrace.py), [`src/tetrisrace.c`](src/tetrisrace.c).
+
+## The best perfect-ten player doesn't see that a covered well can be opened (30 December)
+
+A well is covered by full rows that lack only column 10. A trick on the right clears those rows and opens the well again. Andrew noticed that a perfect-ten network called such a board hopeless and thought it had never learnt the pattern. That's right for our best player, `ten-candidate-1`, too.
+
+**The boards** (`before.txt`): rows 1 to 4 full except one column, rows 5 to 8 full except column 10, 82 pieces to come and no trick made. Columns 1 to 8 as the covered one, 350 games each, played on by the best player with its search. Chance of the ten, with the ending, luck of the pieces taken out:
+
+| | % of games |
+|---|---|
+| The network's word before a move, no search | 0.00002 to 0.00004 |
+| Played on as the player is | 0.35 |
+| Played on, made to search these boards | 0.86 |
+| The same boards just after the trick, 81 to come | about 1.6 |
+
+- As it is, the player doesn't search a board its network puts under one in a million, and these are. That alone costs over half the chance.
+- With column 9 covered the network sees more (0.011%) and makes 1.1% either way.
+- **On the board in Andrew's screenshot, 84 to come, it makes no ten in 350 games either way,** and by chance said 0.004 ± 0.002% (one error) at most once an I has landed. The network choosing the moves has the blind spot, so this doesn't show that the board is lost.
+
+How much this is worth from an empty board isn't known. A player that thinks these boards are lost stays away from them. [Games and boards](results/tens/covered), [what a network says of given boards](src/tensay.c), [the sums](tools/coveredsum.py).

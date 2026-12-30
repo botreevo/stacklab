@@ -9808,7 +9808,7 @@ Whole fresh games would share every move until a search first sees 11 to come, s
 
 **Read 30 December, 06:20 UTC: it passes.** The mean is +0.44 ± 0.27% and `ten-counted-1` +0.49 ± 0.28%. [The new best player](RESULTS.md#the-new-best-perfect-ten-player-asks-a-second-network-with-11-or-fewer-to-come-05-more-tens-in-the-same-time-about-1384).
 
-##### 12 to 18 to come, taught from the pieces nearer the end (fixed 30 December, 07:00 UTC, after 21,377 lessons to time it and before any fit or game)
+##### 12 to 18 to come, taught from the pieces nearer the end (fixed 30 December, 06:27 UTC, after 21,377 lessons to time it and before any fit or game)
 
 The coordinator. Counting is too dear from 12 to come, so a lesson is a search down to the pieces whose networks were taught already ([`src/tenback.c`](src/tenback.c)). In that search one network chooses every landing and the other says what the board it ends on is worth, so no value is high just because it was chosen.
 

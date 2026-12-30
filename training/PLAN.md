@@ -9819,11 +9819,11 @@ The coordinator. Counting is too dear from 12 to come, so a lesson is a search d
 - **First games:** on from the 2,955 boards of deals 104,000,000 on, the same five sets of pieces, 40,000 games for each network, against the best player's stored ones there. Read once, the mean of the two seeds, 95%, luck out.
   - **Range all above zero:** fresh deals, from 104,008,000, the same size. New best player if the range is above zero there too and the first seed by itself is ahead; the first seed is the one used.
   - **Range includes zero:** closed, unless its top is over 1%. Then the same boards once more with five new sets for all three players, and the two read together.
-- **Step 1, read 07:15 UTC, goes on:** the error between good landings is 0.50 and 0.43 of the starting networks' with 12 to come, about the same with 13 (0.42, 0.38) and 14 (0.46, 0.42), and no worse with 8 to 11. On the counted positions with 12 to come it's under `ten-candidate-1`'s, by the networks themselves and after the search.
-- **Step 2 changed before it began:** 15 to 17 to come as said, 18 with fewer lessons (about 2,000 a lot), as each takes half a second. Its check lots have 15 to 17 only. The fits take 360,000 steps, as step 1's were still falling at 240,000. The games are started without a look at the check, and aren't read if it fails.
+- **Step 1, read 07:07 UTC, goes on:** the error between good landings is 0.50 and 0.43 of the starting networks' with 12 to come, about the same with 13 (0.42, 0.38) and 14 (0.46, 0.42), and no worse with 8 to 11. On the counted positions with 12 to come it's under `ten-candidate-1`'s, by the networks themselves and after the search.
+- **Step 2 changed before it began:** 15 to 17 to come as said, 18 with fewer lessons (about 2,000 a lot), as each takes half a second. Its check lots have 15 to 17 only. (09:07 UTC: a lesson with 18 to come takes twice as long as I'd timed, so there are 12 lots of them, not 18.) The fits take 360,000 steps, as step 1's were still falling at 240,000. The games are started without a look at the check, and aren't read if it fails.
 - **I expect** 0.3 to 1%, and ± 0.4%. Nothing says how many tens today's player loses at 12 to 18 to come. Nineteen times the search over the last 25 pieces gives 1%, but it rests on the values these lessons replace.
 
-#### An endless network that knows left wells (fixed 30 December, 07:50 UTC, before any of its training but 200 updates to try the program)
+#### An endless network that knows left wells (fixed 30 December, 07:41 UTC, before any of its training but 200 updates to try the program)
 
 Andrew, 30 December: "the game is actually not mirror symmetric. it's important to score left wells accurately, but we shouldn't enforce mirror symmetry because the game isn't actually symmetric." And, asked about one try with the endless network: "y, at least one try". The coordinator does it.
 
@@ -10710,3 +10710,23 @@ Asked by Andrew, by way of the coordinator: how much better can an endless model
 - **Cut at 20:57 UTC, with four of `steady-value`'s lives under B1's dealer seen:** 16 lives, not 32, for `steady-value`, A1 and A2 under B1's dealer (seeds 5,160,000 to 5,160,015). Lives there run to a million pieces, and those cells only have to say whether that dealer is softer. The frozen dealer's cells keep their 32.
 - **Trimmed by the coordinator at 21:28 UTC:** B2 under B1's dealer isn't played, and no game of it was. B2 under its own dealer and A2 under B1's were to go too, but Turbo1 and Turbo2 had finished them or nearly so by then, so they're reported.
 - **Expected:** A and B 1.5 to 3 times today's player and 1.2 to 2 times repriced; A a little ahead of B under the frozen dealer, behind it under B's.
+
+## When to burn, and every principle again on strong play only (fixed 30 December, 09:26 UTC, before any test board was made)
+
+Andrew's notes on the sample: the guide leans too far against burning. Players' commonest mistake is to keep building high and miss a burn that would clean up the stack. And claims should rest on strong play only. The first test used boards where a share of moves were careless, and half its playouts did too.
+
+**Boards:** strong play only ([`tools/guide/strong.sh`](tools/guide/strong.sh)), one in 100 from each of the six networks' own games. Found on 17,784 (seed 31021). Tested on about 48,000 (seed 35021).
+
+**What the finding boards said.** The old rule for burning over a gap agrees less on strong play than it did on careless play: 80, 79, 81, 69, 64 and 81%. It fails where the burn only thins the cover, and where it raises the column beside the open one. So it's replaced. On a tidy stack the networks still wait when waiting is a little rougher; they burn when it's a lot rougher and the stack is high.
+
+**The rules** ([`tools/guide/burn.py`](tools/guide/burn.py)). The old 1, 2a (tidy: wait) and 3 are unchanged. Three new ones about burning, where no trick is on offer. A burn clears one to three lines, covers nothing new and leaves no new slot three deep.
+
+1. **It opens a gap.** Something is covered, and a burn that stays off column 9 uncovers a gap. The smoothest such burn over the smoothest landing that waits and covers nothing new, if waiting is no smoother.
+2. **No clean place to wait.** Every landing that waits covers a gap, leaves a slot three deep or builds on column 9. The smoothest burn over the least bad wait (a gap counts 8, a slot 6, column 9 counts 3, and then roughness).
+3. **High and bumpy.** Nothing covered, a column at least 11 high. The smoothest burn that stays off column 9, over the smoothest clean wait, where waiting is at least 4 rougher.
+
+On the finding boards the least agreeing network is at 85, 92 and 76%, and five of six agree on 85, 93 and 73%. The third has only 161 pairs and is close to the mark, so it may fail.
+
+**Marks,** as before: every network on at least 75% of test pairs, and five of six on at least 70%. Worth telling: playing on from both landings puts the rule's ahead by over two errors, in tricks or in topping out, and not behind by over two in the other. The playouts are strong play only: 400 pairs a rule, 128 times 100 pieces, by A, E and F ([`tools/guide/strongplay.py`](tools/guide/strongplay.py)). A rule that fails isn't in the guide as a principle.
+
+**The tradeoff** (tidy, high, four rows ready) is asked again on strong-play boards only (seed 37001), the same rule and marks for the networks' votes. Its danger half was measured with careless moves, so the guide drops that figure.

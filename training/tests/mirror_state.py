@@ -1,8 +1,9 @@
-"""tools/mirror_state.py on states with and without a running average. usage: mirror_state.py TRAIN TRAIN_AVERAGE MIRRORED [WIDTH ROWF COLF HID]"""
+"""tools/mirror_state.py on states with and without a running average. usage: mirror_state.py TRAIN TRAIN_AVERAGE MIRRORED [WIDTH ROWF COLF HID [ATTENTION KNOWS HEADS WORK]]"""
 import subprocess,sys,tempfile
 from pathlib import Path
-tool=Path(__file__).parent.parent/'tools/mirror_state.py';SHAPE=sys.argv[4:8] or ['16','24','16','64'];H,R,C,D=map(int,SHAPE)
+tool=Path(__file__).parent.parent/'tools/mirror_state.py';SHAPE=sys.argv[4:12] or ['16','24','16','64'];H,R,C,D=map(int,SHAPE[:4])
 N=4*(13*H+(10*H+1)*R+(18*H+1)*C+(18*R+10*C+16)*D+(D+1)*D+2*(D+1))
+if len(SHAPE)>4:L,E,W,M=map(int,SHAPE[4:]);N=4*(13*H+(10*H+1)*R+(18*H+1)*C+(3*R+C+16+16)*E+L*(4*E*E+W*256+(E+1)*M+M*E)+(16*E+16)*D+2*(D+1))
 def turn(a,b,*more):return subprocess.run([sys.executable,tool,a,b,*SHAPE,*more],stdout=subprocess.DEVNULL).returncode
 for k,train in enumerate(sys.argv[1:3]):
     train=Path(train).resolve();d=Path(tempfile.mkdtemp());subprocess.run([train,'1','12'],cwd=d,check=True,stdout=subprocess.DEVNULL)

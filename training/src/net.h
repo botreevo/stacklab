@@ -114,7 +114,12 @@ enum {CLOCKS=CAP};
 #ifndef COLUMNS // COLUMNS=n reads hand-made numbers about the board instead of filters: see columns.h
 #define COLUMNS 0
 #endif
-#if SPATIAL
+#ifndef ATTENTION // ATTENTION=n with SPATIAL=1 lets the parts of the board look at each other, n times: see attention.h
+#define ATTENTION 0
+#endif
+#if SPATIAL && ATTENTION
+#include "attention.h"
+#elif SPATIAL
 #include "spatial.h"
 #elif COLUMNS
 #include "columns.h"
@@ -358,7 +363,9 @@ static const float baseRate=RATE;
 static float learningRate=RATE;
 // Apply PARAM to every weight.
 #define MATRIX(field,n,m) for(int i=0;i<(n);i++)for(int j=0;j<(m);j++)PARAM(field[i][j])
-#if SPATIAL
+#if SPATIAL && ATTENTION
+#define EACH_PARAM do{for(int i=0;i<Weights;i++)PARAM(all[i]);}while(0)
+#elif SPATIAL
 #if SEES
 static float seenRate=1; // the new weights' learning rate, times the others'
 #define EACH_SEEN {float r_=learningRate;learningRate*=seenRate;MATRIX(seen,Seen+1,UNITS);MATRIX(shown,UNITS,D);learningRate=r_;}

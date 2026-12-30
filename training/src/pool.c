@@ -40,6 +40,10 @@ int main(int argc,char**argv){
    printf(",\"spread\":%d,\"spreadweight\":%g,\"headrate\":%g",Atoms,(double)(SPREADWEIGHT),(double)(HEADRATE));
 #endif
 #if SPATIAL
+   if(ATTENTION)printf(",\"attention\":%d",ATTENTION);
+#if ATTENTION
+   printf(",\"knows\":%d,\"heads\":%d,\"work\":%d,\"hid\":%d",KNOWS,HEADS,WORK,HID);
+#endif
    if(HEADINIT!=.1f)printf(",\"headinit\":%g",(double)(HEADINIT));
    if(!RESIDUAL||LEAK!=.05f)printf(",\"residual\":%d,\"leak\":%g",RESIDUAL,(double)(LEAK));
 #endif
@@ -160,7 +164,7 @@ int main(int argc,char**argv){
 #endif
   if(r==end || r%1000==0 || r==10 || r==25 || r==50 || r==100 || r==200 || r==400 || r==800){
    assert(!fflush(logfile));
-#if SPATIAL && !RESIDUAL
+#if !ATTENTION && SPATIAL && !RESIDUAL
    memset(MODEL.residual,0,sizeof MODEL.residual); // never trained, so programs built with the layer must get nothing from it
 #endif
    char name[80];sprintf(name,"model-%d.bin",r);

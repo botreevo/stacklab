@@ -51,6 +51,9 @@ test: all
 	$(BUILD)/test-rows
 	$(CC) $(filter-out -DWIDTH=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -UDEEP -UCOLF -DWIDTH=16 -DSLIDING=0 -DSPATIAL=1 -DCOLF=0 tests/cached.c -lm -o $(BUILD)/test-rows-cached
 	$(BUILD)/test-rows-cached
+	$(CC) $(filter-out -DWIDTH=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -UDEEP -DWIDTH=16 -DSLIDING=0 -DSPATIAL=1 -DATTENTION=2 tests/gradient.c -lm -o $(BUILD)/test-attention-gradient
+	$(BUILD)/test-attention-gradient
+	if grep -q avx512f /proc/cpuinfo; then $(CC) $(filter-out -DWIDTH=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -UDEEP -DWIDTH=16 -DSLIDING=0 -DSPATIAL=1 -DATTENTION=2 -DFAST=1 -march=native tests/attention.c -lm -o $(BUILD)/test-attention && $(BUILD)/test-attention && $(CC) $(filter-out -DWIDTH=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -UDEEP -DWIDTH=16 -DSLIDING=0 -DSPATIAL=1 -DATTENTION=2 -DFAST=1 -march=native tests/cached.c -lm -o $(BUILD)/test-attention-cached && $(BUILD)/test-attention-cached; fi
 	$(CC) $(filter-out -DWIDTH=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -UDEEP -DWIDTH=16 -DSLIDING=0 -DSPATIAL=1 -DDEEP=1 tests/gradient.c -lm -o $(BUILD)/test-deep
 	$(BUILD)/test-deep
 	$(CC) $(filter-out -DWIDTH=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -UDEEP -DWIDTH=16 -DSLIDING=0 -DSPATIAL=1 -DDEEP=2 tests/cached.c -lm -o $(BUILD)/test-deep-cached
@@ -118,6 +121,10 @@ test-mirror: | $(BUILD)
 	$(CC) $(TURN) -UCOLF -DCOLF=0 -DAVERAGE=1000 src/pool.c -lm -o $(BUILD)/turn2
 	$(CC) $(TURN) -UCOLF -DCOLF=0 tests/mirrored.c -lm -o $(BUILD)/test-mirrored
 	python3 tests/mirror_state.py $(BUILD)/turn1 $(BUILD)/turn2 $(BUILD)/test-mirrored 16 24 0 64
+	$(CC) $(TURN) -DATTENTION=2 src/pool.c -lm -o $(BUILD)/turn1
+	$(CC) $(TURN) -DATTENTION=2 -DAVERAGE=1000 src/pool.c -lm -o $(BUILD)/turn2
+	$(CC) $(TURN) -DATTENTION=2 tests/mirrored.c -lm -o $(BUILD)/test-mirrored
+	python3 tests/mirror_state.py $(BUILD)/turn1 $(BUILD)/turn2 $(BUILD)/test-mirrored 16 24 16 64 2 32 4 64
 # CFLAGS="-DEXPECT=1 -DTHREADS=4 -fopenmp" splits a row-and-column update between threads.
 .PHONY: test-threads
 SPLIT = $(filter-out -DWIDTH=% -DCAP=% -DSPATIAL=% -DDELTA=% -DDECAY=%,$(FLAGS)) -DWIDTH=16 -DCAP=340 -DSPATIAL=1 -DDELTA=2 -DDECAY=0 -DEXPECT=1

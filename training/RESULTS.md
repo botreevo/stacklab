@@ -9859,7 +9859,23 @@ The lessons are positions with 8 to 11 to come whose landings are all counted ou
 
 Networks and lessons are in the store: `turbo3/ten-counted-1.bin`, `-2.bin`, `ten-counted-lessons.tgz`, `ten-counted-judge.tgz`. [The reading](results/tens/counted/gate-1.txt), [every fit](results/tens/counted/fits.txt). Code: [`src/tencounts.c`](src/tencounts.c), [`fitted/tencountfit.c`](fitted/tencountfit.c), [`tools/tencounted.sh`](tools/tencounted.sh), [`tools/tencountread.py`](tools/tencountread.py). How to go on is in [my handover](handover/turbo3.md).
 
-#### Asked only with 11 or fewer to come, the networks taught by the exact count make 0.5 ± 0.3% more perfect tens; not yet confirmed
+#### The new best perfect-ten player asks a second network with 11 or fewer to come: 0.5% more tens in the same time, about 1.384%
+
+30 December, 06:20 UTC, coordinator. **On fresh deals `ten-candidate-1` with [`ten-counted-1`](models/hundred/ten-counted-1.bin) for the last 11 pieces makes 0.49 ± 0.28% more perfect tens than without it (95%, a share of the tens). [Both marks](PLAN.md#the-confirmation-on-fresh-deals-fixed-30-december-0320-utc-before-any-of-its-games) are met, so it's the best player.** The search is unchanged: `deep80-12-85-t80-last`, `LASTDEEP=1`, `TABLE=10`.
+
+| Second network | More perfect tens, fresh deals | Luck left in | First boards, below | Time for the last 25 pieces |
+|---|---:|---:|---:|---:|
+| **`ten-counted-1`** | **+0.49 ± 0.28%** | +0.33 ± 0.41% | +0.52 ± 0.33% | 1.03 |
+| `ten-counted-2` | +0.40 ± 0.30% | +0.35 ± 0.42% | +0.46 ± 0.34% | 1.03 |
+| **mean of the two** | **+0.44 ± 0.27%** | +0.34 ± 0.39% | +0.51 ± 0.31% | 1.03 |
+
+- **The games:** 8,000 of the best player's from deal 104,000,000, 2,955 of them still alive with 25 to come. 40,000 games each from those boards, with five sets of pieces, read once. The mean was ahead in every set: +0.51, +0.53, +0.27, +0.64 and +0.29, each about ± 0.6.
+- **1.384% is worked out,** 1.377% times 1.0049, not measured on whole games. With luck left in, neither set of boards shows the gain by itself.
+- **The first lead held:** 0.51 on the boards that picked it, 0.44 on fresh ones.
+- **It doesn't carry over to a program that counts its last 8 pieces exactly.** There only 9 to 11 to come are left for the second network, and how much of the gain that keeps hasn't been measured.
+- **Run it** with `LATE=11 tools/tenlast.sh play NAME FIRST,SECOND PATH`. Every game: [first boards](results/tens/last/counted-first-boards.csv.gz), [fresh deals](results/tens/last/counted-fresh-deals.csv.gz).
+
+#### Asked only with 11 or fewer to come, the networks taught by the exact count make 0.5 ± 0.3% more perfect tens
 
 30 December, 03:09 UTC, coordinator. [The marks](PLAN.md#games-with-the-counted-networks-at-11-or-fewer-to-come-fixed-30-december-0050-utc-before-any-game).
 
@@ -9875,7 +9891,7 @@ Today's best player, `ten-candidate-1` with its usual search, against the same p
 - **It's small:** 1.377% perfect tens would become about 1.384%.
 - **By set of pieces** the mean was +0.12, +0.30, +0.69 and +1.04, each ± 0.6 to 0.7.
 - **Two slips from the plan:** the first set alone was too noisy, so three more were added while its scores were hidden. And the first three sets were printed one by one six parts before the last was finished. Neither changed what was played or how it was read.
-- **Next:** [fresh deals](PLAN.md#the-confirmation-on-fresh-deals-fixed-30-december-0320-utc-before-any-of-its-games) decide whether it's the new best player.
+- **Then** [fresh deals](PLAN.md#the-confirmation-on-fresh-deals-fixed-30-december-0320-utc-before-any-of-its-games) confirmed it, above.
 
 #### Nineteen times the search over the last 25 pieces gives about 1% more perfect tens, just over the mark
 

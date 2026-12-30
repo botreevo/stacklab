@@ -2,7 +2,9 @@
 
 Notes to pick the work up from, 25 December, 07:00 UTC. A perfect ten is ten Tetrises in 100 pieces, the last one a perfect clear. Everything here is with even odds and the game's own ending: the last piece is an I, the second-last keeps the ten possible, and the third-last is an even draw from four types, the ones that keep it possible and others to make four, so it can still end it ([more](RESULTS.md#playing-for-a-perfect-ten)). With plain random pieces to the end, tens are 85.75 times rarer: 1.338% is about 0.0156%, 1 in 6,400.
 
-**The strongest player, 28 December, 22:47 UTC: 1.377 ± 0.010% (95%), `deep80-12-85-t80-last` with `LASTDEEP=1`, [0.39 ± 0.15% more tens](RESULTS.md#the-new-best-perfect-ten-player-searches-to-the-end-04-more-tens-in-about-the-same-time) than the one below on the same 60,000 deals, at 1.016 times its time a move.** Its own deep search now plays the last 12 pieces too, with more replies kept.
+**The strongest player, 30 December, 06:20 UTC: about 1.384%, the one below with `ten-counted-1` asked instead with 11 or fewer to come, [0.49 ± 0.28% more tens](RESULTS.md#the-new-best-perfect-ten-player-asks-a-second-network-with-11-or-fewer-to-come-05-more-tens-in-the-same-time-about-1384) on fresh deals in the same time.** The rate is worked out from the gain, not measured on whole games.
+
+**The strongest before it, 28 December, 22:47 UTC: 1.377 ± 0.010% (95%), `deep80-12-85-t80-last` with `LASTDEEP=1`, [0.39 ± 0.15% more tens](RESULTS.md#the-new-best-perfect-ten-player-searches-to-the-end-04-more-tens-in-about-the-same-time) than the one below on the same 60,000 deals, at 1.016 times its time a move.** Its own deep search now plays the last 12 pieces too, with more replies kept.
 
 **The one it replaces, 28 December, 14:53 UTC: 1.370 ± 0.010% (95%), `ten-candidate-1` with `TABLE=10`, [0.7 ± 0.2% more tens](RESULTS.md#the-new-best-perfect-ten-player-looks-up-its-last-tetris-07-more-tens-for-nothing) than without it on the same 60,000 deals, in no more time.** Boards with one Tetris to make are looked up from 10 pieces to come, not 8. Otherwise it's the one below.
 

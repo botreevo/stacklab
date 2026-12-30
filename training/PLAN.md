@@ -10842,8 +10842,57 @@ On the finding boards the least agreeing network is at 85, 92 and 76%, and five 
 - **Seeking is judged apart from the pairs,** so we can tell which one did what. In i, the pairs from unfamiliar boards are reported on their own.
 - **In ii, new pairs are made as the network grows.** Pairs from a finished network's games may not be the ones a young network needs.
 - **In iii, noise comes first.** It's nearer to what Andrew asks for: making it relearn things. Every so often all weights shrink a little and get some random noise, then training goes on. It's judged only after it has recovered. Dropout is used only while learning. Every game that judges a network is played by the whole network.
-- **Predicting the spread of outcomes:** 1,000 real results a landing are just what it needs, so it's cheap to add in ii as an arm of its own. A network with attention comes after all this.
+- **Three more ideas** go with these: [below](#three-more-ideas-that-go-with-it-added-30-december-2112-utc-nothing-for-them-is-built-or-run).
 
 **Marks, to be fixed with numbers after step 0:** *calls more right* if both seeds beat their controls on unseen pairs and the mean is over two errors ahead. *Better player* if a life is at least 1.2 times the controls', with the whole 95% range above 1. The results are written down and sent on either way.
 
 **What I expect:** the calls improve, by a modest amount. For longer lives I'd say one in three from the strong network, and somewhat better from random weights. The one warning we have is that on dangerous boards, [384 short playouts found almost nothing to correct](RESULTS.md#learning-from-its-own-play-on-dangerous-boards-too-little-there-to-learn). Mistakes that take longer than 10 pieces to show weren't visible there, and those are what this is for.
+
+### Three more ideas that go with it (added 30 December, 21:12 UTC; nothing for them is built or run)
+
+Andrew likes all three:
+
+1. **A different kind of network.** Ours are all small and built on rows and columns. Attention could relate distant parts of the board directly, such as a covered well and the Tetris that would open it.
+2. **Predicting the spread of outcomes,** not just the average, which may hide what matters for something as rare as a perfect ten.
+3. **Hunting for blind spots automatically.** The covered wells were found by eye. Instead: generate odd boards, find where the network and real play disagree most, and train on those.
+
+Close calls still come first.
+
+**Blind spots (3), with the unfamiliar boards.**
+
+1. *Make odd boards:* those the seeking spells reach, and ordinary boards with something changed, such as a well covered or moved.
+2. *Play each on* about 64 times for 100 moves and compare what came with the network's forecast. Keep the worst.
+3. *Play those again on fresh pieces,* 1,000 times. Some of the worst will only have been lucky or unlucky the first time.
+4. *Group them into kinds,* on one half of the boards, and count how far off each kind is on the other half.
+5. *Train on the kinds that are really off,* and measure on new boards of the same kind.
+
+**Real play by the same network shows only part of a blind spot.** On the tidy covered wells the perfect-ten network gave next to no chance (under 0.0001%), its own play made the ten 0.35% of the time, and made to open the well it did so 0.86% of the time. A player that dislikes the right move doesn't find out what it's worth. So each odd board is also played on from every sensible first landing, and by a second strong network. If any of those does much better than the forecast, the board counts.
+
+An earlier try is related: [boards made backwards from perfect tens](RESULTS.md#boards-made-backwards-no-route-to-a-perfect-ten-that-our-networks-miss) looked for good boards our networks dislike. It was for perfect tens only, and no training followed.
+
+**The spread of outcomes (2), as an extra output.** The network also learns the chance of each number of Tetrises in the next 100 pieces, and of dying in them. That output only shapes what it learns; it never picks a move. It goes into part ii, from random weights, with its own control, so its effect can be told apart.
+- **What we know:** Andrew remembers earlier experiments where this improved self-play, though the extra output never chose a move. Our own test that day, at 340 pieces, showed [no gain, +0.05 ± 0.29](RECIPE.md#predicting-the-spread-of-points-still-to-come-for-training-only). They may be different experiments. Endless wasn't tried in ours.
+- **For perfect tens** the network already gives the chance of a ten, and for a yes-or-no result that chance is the whole spread. What would be new there is learning how many Tetrises a failed game made, which tells it about near misses. That comes after Endless.
+
+**Attention (1), from random weights.** Each column and each group of rows becomes a part, and every part can look at every other. No network with attention is in our records.
+- **Speed is the hard part.** Our networks take about 1.5 µs a board inside a search, because a landing changes few cells and only those are worked out again. With attention every part depends on every other, so most of that saving goes. I'd guess 10 to 50 times slower a board. That's why it's judged both ways: at equal training time and at equal time a move.
+- **First a fit, to choose its size.** A few sizes and our present shape learn from the same boards and results, from random weights. Which calls more unseen pairs right? That's about 20 core-hours, and it needs the pairs of part i.
+- **Then self-play from random weights, whatever the fit says,** two seeds, against our present shape with the same training time.
+- **A warning:** [other ways of reading the board](RESULTS.md#other-ways-of-reading-the-board-learn-no-more-from-the-playouts) taught a trained network nothing more. They were added to a finished network, and one built that way from the start could differ.
+
+### What can run side by side
+
+Hours are guesses until the timing. A machine here has 4 cores, and training and timed games shouldn't share one.
+
+| Part | Needs first | Core-hours | On one machine | Could another worker take it? |
+|---|---|---:|---:|---|
+| 0, i: close calls from the strong network | the covered wells done | 85 | 1 day | No: everything else uses its program |
+| ii: from random weights, with pairs, unfamiliar boards and the spread, each its own arm | the program of i, not its result | 130 | 1.5 days | Yes, once the program is there |
+| iii: noise, or dropout while learning | the pairs of i | 50 | 12 hours | Yes, but small. Best kept with i |
+| Unfamiliar boards and blind spots | the program of i | 60 | 15 hours | Yes. It could begin with the board maker at once |
+| Attention: writing it, making it fast, the fit | nothing for the writing, the pairs of i for the fit | 20 | 5 hours of running, after the writing | **Yes, the most separate** |
+| Attention: self-play | its own code | 150 | 1.5 days | the same worker |
+
+- **On one machine,** all of it is about 5 to 6 days of running, one after another: i, iii, blind spots, ii, attention.
+- **With a second worker on attention** from the start, it's about 3.5. A third, on ii, would bring it to between 2 and 3.
+- **My advice:** one more worker, for attention, and only once part i's timing has gone well. The token budget is what's short, not cores, and runs this long need little watching.

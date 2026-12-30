@@ -10770,7 +10770,17 @@ On the finding boards the least agreeing network is at 85, 92 and 76%, and five 
 
 - **They're only starting positions.** The network plays on with fresh pieces and learns from its own strong play. It never sees what the person did next.
 - **First, before any training:** how well today's two endless networks forecast from them, by [`startfrom.c`](src/startfrom.c), after the covered wells.
-- **Then:** they join the unfamiliar boards of the close-call pairs, the training from unfamiliar boards and the hunt for blind spots. Endless first.
+
+**They stay out of the main plan** (Andrew, by way of the coordinator, 21:47 UTC). What matters most is stacking learned from scratch, without anything from people. So there are two separate lines:
+
+1. **Research, the main one, uses nothing from people.** That covers the record players, every idea of round one, the close-call pairs, the unfamiliar boards and the hunt for blind spots, in training and in choosing settings. People's boards may only be a test there, given beside the rest, and they never pick a winner.
+2. **A network for the app, partly trained from people's boards,** to forecast and grade well on the boards its players really have. Andrew sees the result before anything goes into the app.
+
+- **Every network is labelled** by whether people's boards were anywhere in its training. Its parents count, and so does a partner it learned beside or a network it was joined to. So far the answer is no for all of them.
+- **They can also show where strength is to be had.** The comparison is ordinary training, training with people's boards, and training with boards found by seeking rare ones, two networks each, to the shared cutoff. The first and last are in round one already, so it adds one arm, about 40 core-hours.
+- **If people's boards make a network stronger,** the next step is to find which kinds of board did it, and to reach the same strength without them. Then people's boards only check whether the other methods find those kinds by themselves.
+- **When:** a small side run after the first reading, never delaying the close calls. It isn't one of the round-one ideas, and can't go on to round two.
+
 
 ### How the new ideas are judged: a wide first round, then the best go on (30 December, reworked 21:35 UTC)
 

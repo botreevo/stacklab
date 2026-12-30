@@ -10931,7 +10931,7 @@ It hasn't been done. In [Learning from a cohort](RESULTS.md#learning-from-a-coho
 **How two networks play and learn together:**
 - They take turns, a piece each, on one board. Whose turn it is picks the landing by its own values alone.
 - Both learn from every board. What a board is worth to a network is what follows when the one whose turn it is makes its own choice, valued by the learner. So a network learns from its partner's moves, but is never shown its partner's opinions.
-- Who goes first is drawn at random. A network is told whether the next piece is its own or its partner's, as the same board is worth more with the better player to move.
+- Who goes first is drawn at random. A network is told whether the next piece is its own or its partner's, as the same board is worth more with the better player to move. Playing alone, it's always told its own.
 - The boards belong to the pair. When partners change, each new pair takes over boards from both old ones, so styles meet in the middle of games too.
 
 **(a) A cohort from random weights.**

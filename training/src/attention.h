@@ -110,7 +110,7 @@ static inline void activate(int n,const float *a,float *z){ // z may be a
  for(int i=0;i<n;i++)z[i]=a[i]>0?a[i]:LEAK*a[i];
 }
 // Every part times a matrix, z += x w, and that matrix's gradient, g += x' d.
-#define PARTS(n,m,x,w,z) for(int p_=0;p_<Parts;p_++)mul(n,m,1,(x)[p_],(const float*)(w),(z)[p_])
+#define THROUGH(n,m,x,w,z) for(int p_=0;p_<Parts;p_++)mul(n,m,1,(x)[p_],(const float*)(w),(z)[p_])
 #define GRADIENT(n,m,x,d,g) for(int i_=0;i_<(n);i_++)mul(Parts,m,sizeof((x)[0])/sizeof(float),(const float*)(x)+i_,(const float*)(d),(g)[i_])
 #define TINY 1e-5f
 static inline void level(const Every in,Every z,float *scale){
@@ -153,7 +153,7 @@ static void prepare(const Board *b,const Net *net,const Table *table,Base *z,Cac
   const Layer *a=net->layer+l;typeof(c->layer[0]) *k=c->layer+l;
   level(e,k->read,k->scale);
   memset(k->ask,0,sizeof k->ask);memset(k->offer,0,sizeof k->offer);memset(k->give,0,sizeof k->give);memset(k->got,0,sizeof k->got);
-  PARTS(E,E,k->read,a->ask,k->ask);PARTS(E,E,k->read,a->offer,k->offer);PARTS(E,E,k->read,a->give,k->give);
+  THROUGH(E,E,k->read,a->ask,k->ask);THROUGH(E,E,k->read,a->offer,k->offer);THROUGH(E,E,k->read,a->give,k->give);
   const float down=1/sqrtf(Way);
   for(int w=0;w<HEADS;w++)for(int p=0;p<Parts;p++){
    float u[Parts],most=-INFINITY,all=0;
@@ -170,11 +170,11 @@ static void prepare(const Board *b,const Net *net,const Table *table,Base *z,Cac
     for(int i=w*Way;i<(w+1)*Way;i++)k->got[p][i]+=t*k->give[q][i];
    }
   }
-  PARTS(E,E,k->got,a->take,e);
+  THROUGH(E,E,k->got,a->take,e);
   if(!l)for(int p=0;p<Parts;p++)for(int i=0;i<E;i++)e[p][i]+=clock[i];
   level(e,k->again,k->scale2);
   for(int p=0;p<Parts;p++){memcpy(k->work[p],a->work[E],sizeof a->work[E]);mul(E,M,1,k->again[p],(const float*)a->work,k->work[p]);activate(M,k->work[p],k->work[p]);}
-  PARTS(M,E,k->work,a->done,e);
+  THROUGH(M,E,k->work,a->done,e);
  }
  memcpy(c->x,e,sizeof e);memcpy(c->x+Spatial,told,INPUTS*sizeof(float));
  z->b=*b;memset(z->h,0,sizeof z->h);mul(F,D,1,c->x,(const float*)net->dense,z->h);
@@ -208,14 +208,14 @@ static void backSum(Cache *c,float *dh,Net *g,Table *dt,const Board *b){
  mul(D,F,1,dh,(const float*)transposed.dense,dx);memcpy(de,dx,sizeof de);
  for(int l=Layers-1;l>=0;l--){
   Layer *a=g->layer+l;typeof(c->layer[0]) *k=c->layer+l;typeof(transposed.layer[0]) *t=transposed.layer+l;
-  float dw[Parts][M]={0};GRADIENT(M,E,k->work,de,a->done);PARTS(E,M,de,t->done,dw);
+  float dw[Parts][M]={0};GRADIENT(M,E,k->work,de,a->done);THROUGH(E,M,de,t->done,dw);
   for(int p=0;p<Parts;p++){
 #pragma omp simd
    for(int i=0;i<M;i++){dw[p][i]*=k->work[p][i]>0?1:LEAK;a->work[E][i]+=dw[p][i];}
   }
-  GRADIENT(E,M,k->again,dw,a->work);Every d={0};PARTS(M,E,dw,t->work,d);unlevel(k->again,k->scale2,d,de);
+  GRADIENT(E,M,k->again,dw,a->work);Every d={0};THROUGH(M,E,dw,t->work,d);unlevel(k->again,k->scale2,d,de);
   if(!l)for(int p=0;p<Parts;p++)for(int i=0;i<E;i++)clock[i]+=de[p][i];
-  Every dg={0},da={0},ds={0},dv={0};GRADIENT(E,E,k->got,de,a->take);PARTS(E,E,de,t->take,dg);
+  Every dg={0},da={0},ds={0},dv={0};GRADIENT(E,E,k->got,de,a->take);THROUGH(E,E,de,t->take,dg);
   const float down=1/sqrtf(Way);
   for(int w=0;w<HEADS;w++)for(int p=0;p<Parts;p++){
    float u[Parts],mean=0;const float *o=k->look[w][p];
@@ -232,7 +232,7 @@ static void backSum(Cache *c,float *dh,Net *g,Table *dt,const Board *b){
    }
   }
   GRADIENT(E,E,k->read,da,a->ask);GRADIENT(E,E,k->read,ds,a->offer);GRADIENT(E,E,k->read,dv,a->give);
-  memset(d,0,sizeof d);PARTS(E,E,da,t->ask,d);PARTS(E,E,ds,t->offer,d);PARTS(E,E,dv,t->give,d);unlevel(k->read,k->scale,d,de);
+  memset(d,0,sizeof d);THROUGH(E,E,da,t->ask,d);THROUGH(E,E,ds,t->offer,d);THROUGH(E,E,dv,t->give,d);unlevel(k->read,k->scale,d,de);
  }
  for(int i=0;i<INPUTS;i++)mul(1,E,1,basis[b->horizon]+i,clock,g->clock[i]);
  for(int p=0;p<Parts;p++)for(int i=0;i<E;i++)g->place[p][i]+=de[p][i];

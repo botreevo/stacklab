@@ -39,4 +39,4 @@ tools/minuslives.sh build OUT; tools/minussearch.sh OUT NAME NET POINTS
 ## In the store
 - `quick-120k-all-lots.txz`: the last match, all three players, Turbo2's lots included. `twice-through-seeds-1-2.tgz`: its networks.
 - `fresh-100m-*.tgz`: the 40,000-deal matches, quick and full search.
-- `working-files-29-december.txz`: this week's scripts, networks, early-search and underrating boards. `working-files-older.txz`: everything before, only for looking something up.
+- `working-files-29-december.txz`: this week's scripts, networks, early-search and underrating boards. `working-files-older.txz`: everything before, only for looking something up. Left out: the exact tables (`make` builds them) and the raw lessons of one closed fit, `choice/` (3.9 GB, made again by its `prep.sh` and `fit.sh`).

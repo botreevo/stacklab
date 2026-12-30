@@ -10764,26 +10764,52 @@ On the finding boards the least agreeing network is at 85, 92 and 76%, and five 
 
 ## Close calls played out for real, and boards the network rarely meets (written 30 December, 21:10 UTC; nothing for it is built or run)
 
-### How the new ideas are judged: by where they level off (added 30 December, 21:26 UTC)
+### How the new ideas are judged: a wide first round, then the best go on (30 December, reworked 21:35 UTC)
 
-**What Andrew asks for:** these ideas will probably learn more slowly, so none is to be thrown out for being behind after a fixed amount of training. What matters is when training levels off, and how high. A network that learns slowly but keeps getting better could end much higher. Early experiments may overshoot, just to find the higher level. Reaching it sooner, by cutting and simplifying, comes afterwards.
+**What Andrew asks for:** these ideas will probably learn more slowly, so none is thrown out just for being behind. But a plateau may never come if the recipe is too slow, since progress goes by doublings. So: try many ideas up to one reasonable cutoff. Shelve what has levelled off by then without being better. For the rest, weigh how far each got against how fast it was still gaining, and choose which to take further. Beside that, keep looking for faster recipes for the same ideas.
 
-**This is the shared rule for every idea from here to the end of PLAN.md, attention included.** Each part refers to it. Results at the same training time are given beside it for information, and never close an idea.
+**This is the shared rule for every idea from here to the end of PLAN.md, attention included.** Results at equal updates, or at equal time a move, are given beside it for information.
 
-1. **Readings at every doubling:** 25,000 updates, 50,000, 100,000, 200,000, 400,000 and on. A slow gain shows better between doublings than between equal steps. Every reading is Tetrises a life at 40.4% with the app's search, on the same seeds for an idea and its control, and the curve is always shown.
-2. **A free curve in between.** Training already logs what a life would be worth without search, every 100 updates. It's rough, and it decides nothing. It says when something happens between readings.
-3. **Before calling a plateau, the learning rate is lowered once,** to a third, for a fifth of the updates so far. The same for an idea and its control. The run at the old rate is kept too, to go on from.
-4. **Three answers,** each from the gain over the last doubling, with 95% ranges:
-   - *Still rising:* the whole range is above no gain. It goes on.
-   - *Levelled off:* the whole range is below a gain of 10%, with the rate lowered.
-   - *Can't tell:* anything else. Then more games are played, and if that doesn't settle it, another doubling is trained. If neither can be paid for, it's written as "can't tell", and paused.
-5. **Controls go on until they level off too,** by the same rule.
-6. **An idea is better** if its plateau is above its control's by over two errors, with both seeds ahead. It's closed only if both have levelled off and it isn't. A run cut short is paused, never closed. Everything needed to go on is kept.
-7. **Speed comes later.** Once a higher plateau is known, we look for quicker ways there, such as the ordinary recipe first and the new method when that levels off.
+**Round one.**
 
-**How small a gain can a reading see?** The usual reading, 8 replay seeds, gives one network's life to about 7%. For two networks of a kind, a gain between two readings is known to about 7% as well, so only gains of about 15% are sure to show. To say "levelled off" takes about four times the games, 32 replay seeds a network, about 15 core-hours each. So plain readings use 8 seeds, and 32 are played only when a plateau is about to be called.
+1. **The cutoff is 12 core-hours of training a network,** fixed now, for every idea and for the ordinary recipe. It's counted as what 100,000 ordinary updates cost on the same machine (11.5 by the last run), so a slow machine changes nothing. An idea whose updates cost twice as much gets half as many. A first stage counts. *Why this long:* it's the longest the ordinary recipe has been run for this size from random weights, and it's still gaining there, so an idea that needs time has some.
+2. **Two seeds an idea,** from the same starting weights as the ordinary ones. The learning rate stays constant, and what's read is a running average over about 1,000 updates, so that a falling rate can't look like progress.
+3. **Readings** at a quarter, half and all of the cutoff. Each is Tetrises a life at 40.4% with the app's search: 4 replay seeds, 4, and then 8, the same ones for everybody.
+4. **Two numbers come out,** for the ordinary recipe too:
+   - *Level:* the life at the cutoff, against the ordinary networks' on the same replay seeds.
+   - *Rate:* the gain a doubling, from a straight line through all three readings on a log scale, not only the last step. If the last step is clearly below the line, that's said, as the idea may be levelling off.
+5. **How sure they'll be:** the level to about 5% for two networks, the rate to about 4 points a doubling. The spread between seeds comes on top, and two seeds show it badly. Good enough to choose by is a rate known to 5 points. If a choice hangs on less, more games are played for those networks only.
 
-**Where is ordinary training's plateau? Not known.** The app's network made 1.44 times the life between 19,500 and 99,500 updates. The left-well one, 80,000 further on, makes 1.18 times (1.01 to 1.37) again. So 100,000 updates, which I had planned for the from-scratch runs, is well short of it. I plan on 400,000 and may be wrong either way.
+**What happens then.**
+
+| At the cutoff | |
+|---|---|
+| Levelled off, no better than the ordinary recipe | Shelved, with everything kept, so it can be taken up again |
+| Levelled off, but better | A win. It's kept, and confirmed on fresh games |
+| Still rising | Compared with all the others, on level and rate together |
+
+- **Levelled off** means the last doubling gained under 5%, and under 15% at the top of its 95% range. Where that can't be told, I write "can't tell", and it's treated as still rising.
+- **How many doublings until it passes the ordinary recipe?** That one is still rising too, so an idea has to pass its curve, not today's level. It's the gap in level over the difference in rate. One or two doublings is promising. Ten isn't worth running until it's faster.
+- **The best two or three go on to round two,** at four times the cutoff: 48 core-hours a network. So do two ordinary networks.
+- **Each of those also gets a small try at learning faster:** starting from an ordinary network, a cheaper version, or fewer partners. A faster recipe goes back through the first cutoff.
+- **The choices are made by the coordinator and me,** with a line or two on why for each.
+
+**The two ordinary networks** every idea from random weights is compared with, trained on the other session's machine and read here:
+
+```
+cd training
+export H=16 R=24 C=16 D=64 SWIFT=1 AVERAGES=1000,3000 ALL=1000000
+tools/endless40.sh starts ../runs/ordinary 131 132 133 134    # 4,000 updates each, a core each
+tools/endless40.sh on ../runs/ordinary FIRST 100000            # then the same for SECOND, not both at once
+```
+
+- **FIRST and SECOND** are the lowest two seeds whose start clears at least 20% of its lines as Tetrises, with at least half of those in columns 1 and 10 together. If fewer than two pass, seeds 135 to 138 get the same start.
+- **`ALL=1000000`** only keeps the learning rate from falling at the end. The run stops at 100,000 with its state saved, and the same command with a higher number carries it on.
+- **Read:** the averages over 1,000 updates, `avg-SEED-25000-1000-*.bin`, and the same at 50,000 and 100,000.
+- **Kept:** those three, the full networks beside them, the log and the state at 100,000, in the shared store under `experiments/ordinary/`.
+- An idea uses the same two seeds, so it starts from the same random weights.
+
+**What we know of the ordinary recipe:** the app's network made 1.44 times the life between 19,500 and 99,500 updates, which is about 17% a doubling. So an idea level with it at the cutoff has to gain more than that a doubling to be ahead later.
 
 ### Close calls and unfamiliar boards: the plan
 
@@ -10860,7 +10886,7 @@ On the finding boards the least agreeing network is at 85, 92 and 76%, and five 
 
 ### Order, and what each part is compared with
 
-| | Training | Compared with, each until it levels off | Time on this machine |
+| | Training | Compared with, by the shared rule | Time on this machine, for the pairs and the first look |
 |---|---|---|---:|
 | 0 | Time it: 50 pairs. Playout noise, how often boards meet, cost | | 1 hour |
 | i | From `left-wells-71`: 5,000 pairs mixed in, two seeds | The same start and ordinary training alone, two seeds | About 13 hours for pairs and test pairs, 5 for training, 3 for games |
@@ -10872,7 +10898,7 @@ On the finding boards the least agreeing network is at 85, 92 and 76%, and five 
 - **In iii, noise comes first.** It's nearer to what Andrew asks for: making it relearn things. Every so often all weights shrink a little and get some random noise, then training goes on. It's judged only after it has recovered. Dropout is used only while learning. Every game that judges a network is played by the whole network.
 - **Three more ideas** go with these: [below](#three-more-ideas-that-go-with-it-added-30-december-2112-utc-nothing-for-them-is-built-or-run).
 
-**Marks:** *calls more right* if both seeds beat their controls on unseen pairs and the mean is over two errors ahead, read at every doubling. *Better player* by the shared rule, when both [level off](#how-the-new-ideas-are-judged-by-where-they-level-off-added-30-december-2126-utc). For part i the doublings are counted from the start of the lessons: 20,000 updates more, 40,000, 80,000, 160,000. Numbers that depend on the timing are fixed after step 0. The results are written down and sent on either way.
+**Marks:** *calls more right* if both seeds beat their controls on unseen pairs and the mean is over two errors ahead. *Better player* by the [shared rule](#how-the-new-ideas-are-judged-a-wide-first-round-then-the-best-go-on-30-december-reworked-2135-utc). From a strong network the cutoff is 12 core-hours beyond the start. Numbers that depend on the timing are fixed after step 0. The results are written down and sent on either way.
 
 **What I expect:** the calls improve, by a modest amount. For longer lives I'd say one in three from the strong network, and somewhat better from random weights. The one warning we have is that on dangerous boards, [384 short playouts found almost nothing to correct](RESULTS.md#learning-from-its-own-play-on-dangerous-boards-too-little-there-to-learn). Mistakes that take longer than 10 pieces to show weren't visible there, and those are what this is for.
 
@@ -10904,9 +10930,9 @@ An earlier try is related: [boards made backwards from perfect tens](RESULTS.md#
 - **For perfect tens** the network already gives the chance of a ten, and for a yes-or-no result that chance is the whole spread. What would be new there is learning how many Tetrises a failed game made, which tells it about near misses. That comes after Endless.
 
 **Attention (1), from random weights.** Each column and each group of rows becomes a part, and every part can look at every other. No network with attention is in our records.
-- **Speed is the hard part.** Our networks take about 1.5 µs a board inside a search, because a landing changes few cells and only those are worked out again. With attention every part depends on every other, so most of that saving goes. I'd guess 10 to 50 times slower a board. That's why it's judged on where it levels off, and at equal time a move beside it.
+- **Speed is the hard part.** Our networks take about 1.5 µs a board inside a search, because a landing changes few cells and only those are worked out again. With attention every part depends on every other, so most of that saving goes. I'd guess 10 to 50 times slower a board. That's why it's judged by the [shared rule](#how-the-new-ideas-are-judged-a-wide-first-round-then-the-best-go-on-30-december-reworked-2135-utc), and at equal time a move beside it.
 - **First a fit, to choose its size.** A few sizes and our present shape learn from the same boards and results, from random weights. Which calls more unseen pairs right? That's about 20 core-hours, and it needs the pairs of part i.
-- **Then self-play from random weights, whatever the fit says,** two seeds, against our present shape, each until they [level off](#how-the-new-ideas-are-judged-by-where-they-level-off-added-30-december-2126-utc).
+- **Then self-play from random weights, whatever the fit says,** two seeds, against our present shape, by the [shared rule](#how-the-new-ideas-are-judged-a-wide-first-round-then-the-best-go-on-30-december-reworked-2135-utc).
 - **A warning:** [other ways of reading the board](RESULTS.md#other-ways-of-reading-the-board-learn-no-more-from-the-playouts) taught a trained network nothing more. They were added to a finished network, and one built that way from the start could differ.
 
 ### Learning to steer before learning to play (added 30 December, 21:13 UTC; nothing for it is built or run)
@@ -10923,8 +10949,8 @@ I find nothing like it in our records.
 
 **Second stage: play for Tetrises.** The target is taken away and ordinary Endless training goes on. Every weight stays free to change.
 - **Two versions:** all the weights carried over, and only the early layers that read the board, with the rest random. The first stage takes about a fifth of the training.
-- **The control** starts from random weights and plays for Tetrises throughout, until both [level off](#how-the-new-ideas-are-judged-by-where-they-level-off-added-30-december-2126-utc). The first stage counts as training. Two seeds of each.
-- **Judged by strong play only:** Tetrises a life at 40.4%, calls on unseen pairs, and forecasts on unfamiliar boards. Read at every doubling, as a head start may fade.
+- **The control** starts from random weights and plays for Tetrises throughout: the two ordinary networks of the [shared rule](#how-the-new-ideas-are-judged-a-wide-first-round-then-the-best-go-on-30-december-reworked-2135-utc). The first stage counts as training. Two seeds.
+- **Judged by strong play only:** Tetrises a life at 40.4%, calls on unseen pairs, and forecasts on unfamiliar boards. Read at each of the three readings, as a head start may fade.
 - **Does it let go of the first stage?** A [middle well, learned and then released](RESULTS.md#a-middle-well-learned-and-then-released), stayed for good and cost 1.3 Tetrises a race. Varied targets favour no well, which should avoid that. I'll check where each network keeps its well and whether its play settles as the control's does.
 - **A warning:** first layers trained for two of our goals and then frozen [served a third goal poorly](RESULTS.md#one-shared-reading-of-the-board-one-goals-first-layers-serve-another-only-in-part). That's why nothing is frozen here.
 
@@ -10940,7 +10966,7 @@ I find nothing like it in our records.
 - **The start:** the new layer begins as the strong player's own output, so the joined network begins no weaker. It could then ignore the other half. So both halves stay fixed until the new layer has settled, and only then train too.
 - **Is each half used?** One half's part is replaced with its average, and I count how much the forecasts and the calls on unseen pairs suffer. Both halves, before and after training.
 - **The control:** the same strong player joined to a second ordinary strong one, the same size, trained the same way. Otherwise a gain could come only from being bigger. Two seeds of each.
-- **Judged** by strong play, by where each [levels off](#how-the-new-ideas-are-judged-by-where-they-level-off-added-30-december-2126-utc), and at equal time a move beside it, since it reads each board twice.
+- **Judged** by strong play, by the [shared rule](#how-the-new-ideas-are-judged-a-wide-first-round-then-the-best-go-on-30-december-reworked-2135-utc), and at equal time a move beside it, since it reads each board twice.
 - **If it works,** a network of the usual size can be taught from it afterwards.
 
 **Every experimental network's final weights are kept, the weak ones too.** They go in the shared store under `experiments/`, and are listed here as they come, with what each was: *none yet.*
@@ -10959,65 +10985,63 @@ It hasn't been done. In [Learning from a cohort](RESULTS.md#learning-from-a-coho
 
 **(a) A cohort from random weights.**
 - **Never alone:** no network ever plays by itself in training. At the start of each epoch all are paired afresh at random. An epoch is about 500 updates, so a run has about 200 of them. Pairs first, groups of 4 only if pairs work.
-- **The control:** as many networks with the same recipe and the same starting weights, each training alone, until both cohorts [level off](#how-the-new-ideas-are-judged-by-where-they-level-off-added-30-december-2126-utc).
-- **Read by playing alone,** at every doubling: the mean of each cohort and its best. Andrew expects slower learning and a higher peak, so being behind never stops it.
+- **The control:** as many networks with the same recipe and the same starting weights, each training alone. In round one that's the two ordinary networks every idea shares. If the pairs go on, as many as there are in the cohort.
+- **Read by playing alone,** at each reading: the mean of each cohort and its best. Andrew expects slower learning and a higher peak, so being behind never stops it.
 - **Is it too careful alone?** Each network learns what boards are worth with a partner making half the moves. So first come the results with no solo training at all, as Andrew asks. Afterwards, as an extra, two finished networks of each cohort train alone for a tenth as long. Does that help the paired ones more than the control?
 - **Weak alone needn't mean careful.** Playing alone, a network is told every time that the next piece is its own, which it never saw twice running in training. So before calling it carefulness, each is also played alone with the turns told as in training, own and partner's by turns. The short solo spell should show it too.
 - **Which side is the well?** A pair has to agree on one. Every network's side is written down at each reading. The cohort could settle on the left together. If it starts there and moves to the right by itself, that's a real sign of getting unstuck.
 - **Also read:** calls on unseen close pairs, forecasts on unfamiliar boards, and how well members play together, which is what the app's co-op would need.
 
 **(b) Passing knowledge between two trained networks.** An experimental network and a strong one play and learn as a pair.
-- **Controls:** the strong one paired with a second ordinary strong one, and the strong one training alone, each until it [levels off](#how-the-new-ideas-are-judged-by-where-they-level-off-added-30-december-2126-utc).
+- **Controls:** the strong one paired with a second ordinary strong one, and the strong one training alone, by the [shared rule](#how-the-new-ideas-are-judged-a-wide-first-round-then-the-best-go-on-30-december-reworked-2135-utc).
 - **Did it learn what the other knew?** Before starting, I find the kinds of board where the experimental one's forecasts are nearer to what really comes. Afterwards the strong one's forecasts are measured on new boards of those kinds. Its own Endless games are played too, to see what it cost or gained.
 - **The first updates are watched,** as the two may wreck each other's boards at first. The strong one begins with a slow learning rate.
 
-**Cost.** 100,000 updates of a network of the app's size take about 11.5 core-hours, by the last run of that size. To 400,000 that's 46 a network, and about 10 more for readings. I count a paired network the same. It may be cheaper: the search over landings is the dear part, and one search serves both learners.
+**Size and cost.** A network costs 12 core-hours to train to the first cutoff and about 7 to read.
 
-| | Networks, with control | Core-hours | One machine |
+| | Networks | Core-hours | One machine |
 |---|---:|---:|---:|
-| Andrew's example | 16 + 16 | 1,800 | 19 days |
-| **First look, to a plateau** | **8 + 8** | **900** | **9 days** |
-| (b), two seeds | 3 kinds | 170 | 2 days |
+| **Round one** | **4 in pairs, against the two ordinary ones** | **80** | **20 hours** |
+| Round two, if it goes on | 8 in pairs + 8 alone, to four times the cutoff | 900 | 9 days |
+| Andrew's example, to the same length | 16 + 16 | 1,800 | 19 days |
 
-- **8 in pairs first,** each with 7 possible partners. It isn't shortened: a short run would only show the slower start that Andrew expects.
-- **Two of the 8 controls are shared** with the other from-scratch runs, which takes off about 110 core-hours.
-- **If the first look levels off higher, or can't be told,** 16 is next.
+- **Why 4 is still a fair try:** it's the fewest where partners really change. Each network has 3 possible partners and meets each about 65 times. With 2 it would be one fixed pair, and with 3 somebody would sit out.
+- **What 4 can't show:** a big cohort's variety. If 4 are level or slower but still rising, that isn't held against the idea, and 8 is the next step.
 
-**Order:** (a) with the other from-scratch runs. (b) once there's a differently trained network worth learning from, beside [joining two networks](#joining-two-networks-added-30-december-2118-utc-nothing-for-it-is-built-or-run), with the same two networks so the ideas can be compared.
+**Order:** (a) straight after the close calls. (b) once there's a differently trained network worth learning from, beside [joining two networks](#joining-two-networks-added-30-december-2118-utc-nothing-for-it-is-built-or-run), with the same two networks so the ideas can be compared.
 
-**Agreed, 30 December, 21:23 UTC:** 8 in pairs at full length, after the first close-call results, and 16 next. Andrew is being told it's 8 first and may say otherwise.
+**Agreed, 30 December, 21:23 UTC,** then with 8. Now 4 in round one, and early in the order.
 
 ### What can run side by side
 
-Reworked at 21:26 UTC for running everything to its plateau. A machine has 4 cores, and training and timed games shouldn't share one. **These rest on a plateau near 400,000 updates from random weights, and 160,000 from a trained network. If ordinary training goes on rising for longer, they grow with it.**
+Round one, reworked at 21:35 UTC. A machine has 4 cores, and training and timed games shouldn't share one. Each network is 12 core-hours of training and about 7 of readings, two networks an idea unless said.
 
-| Part, in the order I'd run them | Needs first | Core-hours | On one machine | Could another worker take it? |
-|---|---|---:|---:|---|
-| 1. Close calls from the strong network, two seeds and two controls | the covered wells done | 190 | 2 days | No: everything else uses its program |
-| 2. Two ordinary networks from random weights to their plateau: the control for everything below | nothing | 110 | 1.2 days | Yes, at once |
-| 3. From random weights with unfamiliar boards | the board maker | 110 | 1.2 days | Yes |
-| 4. From random weights with close pairs | the program of 1 | 130 | 1.4 days | Yes |
-| 5. Steering first, then playing, all weights carried over | its own code | 120 | 1.3 days | Yes |
-| 6. The cohort in pairs, 8 and 6 more controls | its own code | 790 | 8 days | Yes |
-| 7. Predicting the spread of outcomes | a small change | 110 | 1.2 days | Yes |
-| 8. Noise in the weights, with and without pairs | the pairs of 1 | 120 | 1.3 days | Yes |
-| 9. Hunting blind spots, and training on them | the program of 1 | 120 | 1.3 days | Yes |
-| 10. Joining two networks, or passing knowledge by pairs | an experimental network worth it | 170 each | 2 days each | Yes |
-| Attention | its own code | not known until its speed is | | Has gone to another session |
+| Round one, in order | Why there | Core-hours | On one machine |
+|---|---|---:|---:|
+| *On the other session's machine:* two ordinary networks from random weights | Everything from random weights is compared with them | 24, and 15 of readings here | |
+| 1. Close calls from the strong network: the pairs, two networks taught by them and two controls | First by agreement. Everything else uses its pairs and tests | 145 | 1.5 days |
+| 2. The cohort in pairs, 4 networks | Needs nothing from 1 but its tests, and is the boldest of the recipes | 80 | 20 hours |
+| 3. Unfamiliar boards | Its boards are wanted by 5 and 7 | 40 | 10 hours |
+| 4. Steering first, then playing | Needs only its own code | 40 | 10 hours |
+| 5. Close pairs from random weights | Better once 1 has shown how to weigh pairs | 60 | 15 hours |
+| 6. Noise in the weights, with the pairs | Its control is 1 | 40 | 10 hours |
+| 7. Hunting blind spots, and training on them | Uses the boards of 3 | 80 | 20 hours |
+| 8. Predicting the spread of outcomes | Tried once before without a gain | 40 | 10 hours |
+| **All of round one here, with the ordinary networks' readings** | | **540** | **about 5.6 days** |
 
-- **On one machine, 1 to 9 take about 19 days,** one idea at a time. It was about 8 with equal training time. The cohort is almost half of it.
-- **Left for later to keep it to that:** dropout beside noise, and steering that carries over only its early layers. Each is about 1.3 days. They run if noise or steering shows something.
-- **A second machine, with the work split evenly,** would bring it to about 10 days.
-- **Tokens:** these are long runs with a wake at each doubling, so time costs far less than writing the programs does.
+- **Attention** joins round one from the other session, with the same cutoff.
+- **Larger networks at 340 pieces need no round one:** they've had 23 core-hours a network, nearly twice the cutoff, and were still rising. They gained about 1.0 point of the maximum a doubling. The ordinary size gained about 0.9 when it was doubled from 27,000 updates. So the lead of 1 to 2 points at equal updates holds but doesn't grow, and at equal core-hours the larger one starts over two doublings behind. They go straight into the comparison for round two, after the close calls.
+- **Round two** is about 230 core-hours an idea with two networks, about 2.4 days on one machine. So two or three ideas and the ordinary pair are 7 to 10 days on one, half that on two.
+- **Left for later:** dropout, steering that carries over only its early layers, joining two networks, and passing knowledge between trained ones.
 
 ### Ideas already closed that deserve another look (on paper, 30 December, 21:26 UTC)
 
-Read again by Andrew's rule: were they still getting better when they stopped, or closed only for being behind at equal time?
+Were they still getting better when they stopped, or closed only for being behind at equal time? The larger networks are in the queue. The other two stay on this list for later.
 
 **Worth reopening:**
 
 1. **Larger networks at 340 pieces** ([five times the arithmetic](RESULTS.md#five-times-the-arithmetic-from-random-weights)). Stopped at 26,800 updates while gaining 0.82 and 0.92 points over the last 11,800, and still 1 to 2 points ahead of the ordinary size after as many updates. What held them back was equal time a move. Half as large again was also [still rising](RESULTS.md#the-new-pruner-agrees-22-more-tens-at-about-equal-training-time) for perfect tens at 134,000 updates, and won there. The clearest case.
-2. **Learning from the search early on, for perfect tens** ([stopped](RESULTS.md#the-searchs-lessons-from-early-on-4-fewer-perfect-tens-for-the-same-core-hours-so-stopped)). Closed for being 4% behind at equal core-hours, halfway through its run. The note says itself that it might have caught up. Exactly what Andrew warns of.
+2. **Learning from the search early on, for perfect tens** ([stopped](RESULTS.md#the-searchs-lessons-from-early-on-4-fewer-perfect-tens-for-the-same-core-hours-so-stopped)). Closed for being 4% behind at equal core-hours, halfway through its run. The note says itself that it might have caught up. Exactly what the new rule is meant to avoid.
 3. **Seeing further ahead in time** ([a longer horizon](RESULTS.md#horizon-500-at-width-32)). It gained 225 ± 33 over its second half where the ordinary one gained 37 ± 30, and it was 74 ± 36 behind when it stopped. A survivor with a [five times longer view](RESULTS.md#playing-only-to-survive) was also improving fast when it stopped. Both are old recipes.
 
 **Can't be told from what we have:**

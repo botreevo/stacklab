@@ -9859,6 +9859,22 @@ The lessons are positions with 8 to 11 to come whose landings are all counted ou
 
 Networks and lessons are in the store: `turbo3/ten-counted-1.bin`, `-2.bin`, `ten-counted-lessons.tgz`, `ten-counted-judge.tgz`. [The reading](results/tens/counted/gate-1.txt), [every fit](results/tens/counted/fits.txt). Code: [`src/tencounts.c`](src/tencounts.c), [`fitted/tencountfit.c`](fitted/tencountfit.c), [`tools/tencounted.sh`](tools/tencounted.sh), [`tools/tencountread.py`](tools/tencountread.py). How to go on is in [my handover](handover/turbo3.md).
 
+#### Teaching 12 to 18 pieces to come from the end backwards: better forecasts, no more perfect tens
+
+30 December, 12:48 UTC, coordinator. **Two networks were taught what boards with 12 to 18 pieces to come are worth, each step from the one nearer the end. They judge those boards much better than `ten-candidate-1` does, and the player that asks them makes no more perfect tens: +0.04 ± 0.50% (95%, a share of the tens). By [the marks](PLAN.md#12-to-18-to-come-taught-from-the-pieces-nearer-the-end-fixed-30-december-0627-utc-after-21377-lessons-to-time-it-and-before-any-fit-or-game) it's closed, and today's best player stays.**
+
+| Asked with 18 or fewer to come | More perfect tens than the best player | Luck left in |
+|---|---:|---:|
+| first network | -0.31 ± 0.63% | -0.04 ± 0.56% |
+| second network | +0.33 ± 0.51% | +0.27 ± 0.56% |
+| **mean of the two** | **+0.04 ± 0.50%** | +0.11 ± 0.52% |
+
+- **The games:** 40,000 for each network, on from the 2,955 boards with 25 to come of deals 104,000,000 on, with the same five sets of pieces as the best player's stored games. Read once.
+- **The forecasts did get better.** On two lots kept from learning, the error between good landings with 15, 16 and 17 to come fell to 0.62 to 0.73 of what step 2 began with. On counted positions with 12 to come it's 0.080 and 0.073 by the networks alone (`ten-candidate-1`: 0.138), and 0.009 and 0.010 after the search (0.030).
+- **My guess was wrong:** I expected 0.3 to 1%. A gain under about half a percent could still be there and not show. The likeliest reason there's little: the search already goes several pieces deep, so the best player rarely picks a much worse landing here.
+- **What it says about the next step:** 19 to 25 to come was to follow if this paid. It didn't, so it isn't started.
+- [Every game](results/tens/last/taught-back-first-boards.csv.gz). Read with `python3 tools/tenlast.py candidate,s2-1,s2-2,mean`. [How the lessons and fits ran](tools/tenback/taughtback.sh). In the store: `turbo3/ten-taught-back-18-1.bin` and `-2`, step 1's as `ten-taught-back-14-1.bin` and `-2`, and `ten-taught-back-lessons.tgz`.
+
 #### The new best perfect-ten player asks a second network with 11 or fewer to come: 0.5% more tens in the same time, about 1.384%
 
 30 December, 06:20 UTC, coordinator. **On fresh deals `ten-candidate-1` with [`ten-counted-1`](models/hundred/ten-counted-1.bin) for the last 11 pieces makes 0.49 ± 0.28% more perfect tens than without it (95%, a share of the tens). [Both marks](PLAN.md#the-confirmation-on-fresh-deals-fixed-30-december-0320-utc-before-any-of-its-games) are met, so it's the best player.** The search is unchanged: `deep80-12-85-t80-last`, `LASTDEEP=1`, `TABLE=10`.

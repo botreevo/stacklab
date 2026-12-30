@@ -9822,6 +9822,8 @@ The coordinator. Counting is too dear from 12 to come, so a lesson is a search d
 - **Step 1, read 07:07 UTC, goes on:** the error between good landings is 0.50 and 0.43 of the starting networks' with 12 to come, about the same with 13 (0.42, 0.38) and 14 (0.46, 0.42), and no worse with 8 to 11. On the counted positions with 12 to come it's under `ten-candidate-1`'s, by the networks themselves and after the search.
 - **Step 2 changed before it began:** 15 to 17 to come as said, 18 with fewer lessons (about 2,000 a lot), as each takes half a second. Its check lots have 15 to 17 only. (09:07 UTC: a lesson with 18 to come takes twice as long as I'd timed, so there are 12 lots of them, not 18.) The fits take 360,000 steps, as step 1's were still falling at 240,000. The games are started without a look at the check, and aren't read if it fails.
 - **I expect** 0.3 to 1%, and ± 0.4%. Nothing says how many tens today's player loses at 12 to 18 to come. Nineteen times the search over the last 25 pieces gives 1%, but it rests on the values these lessons replace.
+- **Step 2, read 10:51 UTC, goes on:** the error with 15, 16 and 17 to come is 0.73, 0.63 and 0.62 of what it began with (second seed 0.72, 0.62, 0.61), and with 12 to come it's under `ten-candidate-1`'s.
+- **Games read 12:48 UTC: closed.** The mean is +0.04 ± 0.50%: the range includes zero and its top is under 1%. [Results](RESULTS.md#teaching-12-to-18-pieces-to-come-from-the-end-backwards-better-forecasts-no-more-perfect-tens). 19 to 25 to come, which was to follow if this paid, isn't started.
 
 #### An endless network that knows left wells (fixed 30 December, 07:41 UTC, before any of its training but 200 updates to try the program)
 

@@ -10907,6 +10907,21 @@ I find nothing like it in our records.
 
 **It can help the novelty work too:** a network that steers can make a chosen unfamiliar board on purpose.
 
+### Joining two networks (added 30 December, 21:18 UTC; nothing for it is built or run)
+
+**What Andrew asks for:** join an experimental network and an ordinary strong one, add a layer over both that gives the final output, and train on from there.
+
+**When:** after the from-scratch parts, once there's an experimental network worth joining: the one that learned to steer, one from random weights with unfamiliar boards, or the one with attention. It may play worse alone and still be worth joining.
+
+- **How:** both networks read the board. What each has just before its output goes into one new layer, which gives the final Tetrises to come and risk. Then all of it trains on.
+- **The start:** the new layer begins as the strong player's own output, so the joined network begins no weaker. It could then ignore the other half. So both halves stay fixed until the new layer has settled, and only then train too.
+- **Is each half used?** One half's part is replaced with its average, and I count how much the forecasts and the calls on unseen pairs suffer. Both halves, before and after training.
+- **The control:** the same strong player joined to a second ordinary strong one, the same size, trained the same way. Otherwise a gain could come only from being bigger. Two seeds of each.
+- **Judged** by strong play, at equal training time and at equal time a move, since it reads each board twice.
+- **If it works,** a network of the usual size can be taught from it afterwards.
+
+**Every experimental network's final weights are kept, the weak ones too.** They go in the shared store under `experiments/`, and are listed here as they come, with what each was: *none yet.*
+
 ### What can run side by side
 
 Hours are guesses until the timing. A machine here has 4 cores, and training and timed games shouldn't share one.

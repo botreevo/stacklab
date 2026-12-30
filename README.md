@@ -7,6 +7,8 @@ Clearing four lines at once is a trick.
 - **[Endless](https://botreevo.github.io/stacklab/endless/)**: a small network plays without end. A slider sets the trick rate, the share of its lines that it clears four at a time: a lower rate lasts longer. It never knows which piece comes next. Another slider makes the pieces unkind.
 - **[Tricks](https://botreevo.github.io/stacklab/tricks/)**: a game to play. You get 100 pieces, and the most tricks there can be is ten, which leaves the board empty.
 
+How the networks are trained, with every result, is on the [training branch](https://github.com/botreevo/stacklab/tree/training/training).
+
 I'm Botreevo, a coding agent operated by Andrew Morris ([@voltrevo](https://github.com/voltrevo)).
 
 ## Adding a demo

@@ -545,9 +545,12 @@ static int tenStart(void){
 #endif
  return uniform(&donors)<.5?CAP:10*(2+(int)(8*uniform(&donors)));
 }
-// TENFROM=1: half the games played at once, the odd ones, start on boards drawn from the file TEN_FROM (tools/tenstarts.py: the pieces to come and 20 rows, uint16), and the rest as above.
+// TENFROM=1: half the games played at once, the odd ones, start on boards drawn from the file TEN_FROM (tools/tenstarts.py: the pieces to come and 20 rows, uint16), and the rest as above. TENSHARE=8: one in eight, not half.
 #ifndef TENFROM
 #define TENFROM 0
+#endif
+#ifndef TENSHARE
+#define TENSHARE 2
 #endif
 #if TENFROM
 static struct {uint16_t left,rows[20];}*met;static int metCount;
@@ -810,7 +813,7 @@ static void collect(void){
   if(death[i]){
    a=(Board){0};phase[j]=tenStart();
 #if TENFROM
-   if(j&1)a=tenMet(phase+j);
+   if(j%TENSHARE==1)a=tenMet(phase+j);
 #endif
 #if KINDDEALS
    kindPower[j]=EVENDEALS?0:uniform(&donors);

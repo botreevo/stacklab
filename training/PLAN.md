@@ -9825,6 +9825,22 @@ The coordinator. Counting is too dear from 12 to come, so a lesson is a search d
 - **Step 2, read 10:51 UTC, goes on:** the error with 15, 16 and 17 to come is 0.73, 0.63 and 0.62 of what it began with (second seed 0.72, 0.62, 0.61), and with 12 to come it's under `ten-candidate-1`'s.
 - **Games read 12:48 UTC: closed.** The mean is +0.04 ± 0.50%: the range includes zero and its top is under 1%. [Results](RESULTS.md#teaching-12-to-18-pieces-to-come-from-the-end-backwards-better-forecasts-no-more-perfect-tens). 19 to 25 to come, which was to follow if this paid, isn't started.
 
+#### Teaching the perfect-ten network that a covered well can be opened (fixed 30 December, 13:15 UTC, after 400 updates to try the program and before any training that counts)
+
+Andrew noticed it, and asked for boards like these to be made up and trained from. The coordinator does it. [Our best player gives up boards it could win](RESULTS.md#the-best-perfect-ten-player-doesnt-see-that-a-covered-well-can-be-opened-30-december): with a well covered by four rows ready for a trick, its network says 0.00002 to 0.00004%, and the player makes the ten in 0.35% of games, or 0.86% if made to search.
+
+- **The boards** ([`tools/tencovers.py`](tools/tencovers.py)): 120,000, made from 8,000 games of `ten-candidate-1` (deals 98,100,000 on). Four rows full but for one column, 1 to 9 as often each, go under a real board, which leaves 9 pieces fewer to come and as many tricks to make. 35% have four ready rows between and open with one trick, 30% have any real board on top, 25% lack column 10 as well (as on Andrew's board, which isn't among them), 10% are open already. Only boards are given. What they're worth, the network learns from playing on.
+- **Training:** `ten-candidate-1` trained on for five hours by the search's lessons ([`tenseek.sh`](tools/tenseek.sh)), as it was made. Two networks with one game in eight started from these boards (seeds 918, 928), two with half (912, 922), side by side after the left-well run ([`coveredwells.sh`](tools/coveredwells.sh)). There are no controls: ordinary training for longer has been tried twice and [added nothing](RESULTS.md#twice-as-long-adds-nothing-we-can-see).
+- **It has learnt the pattern** if, on the same boards with columns 1 to 8 covered and the same pieces, the player as it is makes at least the 0.86% that today's makes when made to search, by the pair's mean, and the network's own word is within a factor of two of what the games then give.
+- **Andrew's board** is asked again, by the network's word and by 350 games. No mark; it's reported.
+- **Tens from an empty board:** 20,000 deals from 50,000,000 at the setting `ten-candidate-1` played there (stored; 500 of them played again here came out the same), luck out, paired by deal. Read once, when all four have played.
+  - The share whose pair makes more is the one that goes on.
+  - **Ahead by over two errors:** it goes to fresh deals for the best player, the higher seed of that pair, with `ten-counted-1` for the last 11 pieces on both sides.
+  - **Within two errors:** it costs nothing we can see. If it has learnt the pattern, both numbers go to Andrew, who decides if the app gets it.
+  - **Behind by over two errors:** the same, as a trade-off, with the loss in tens beside the gain on covered wells.
+- **I expect** the pattern to be learnt by both shares, as the board one trick later is already valued about right, and tens from an empty board level, within 1%. Half the games from given boards [cost 2.9%](TENS.md) in training from random weights, which is why one in eight is tried beside it.
+- **Limits:** the pruner that picks which landings are searched was taught on ordinary boards, and stays. The app's own networks would need the same lesson after this.
+
 #### An endless network that knows left wells (fixed 30 December, 07:41 UTC, before any of its training but 200 updates to try the program)
 
 Andrew, 30 December: "the game is actually not mirror symmetric. it's important to score left wells accurately, but we shouldn't enforce mirror symmetry because the game isn't actually symmetric." And, asked about one try with the endless network: "y, at least one try". The coordinator does it.

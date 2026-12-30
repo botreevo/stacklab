@@ -177,6 +177,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 96,000,000 | Turbo3: the best player against itself with better endings from 11 to come, 60,000 whole games each, to 96,059,999. Played, read once at 22:47 UTC on 28 December |
 | 97,000,000 | Turbo3: boards for judging deeper lessons, 8,000 games with the training's search, to 97,007,999 |
 | 98,000,000 | Turbo4: 4,000 games each of `ten-candidate-1` and `ten-ending-4` with search, to 98,003,999, only for the boards they pass through (are the ending and the pruner stale?). No result of theirs is read |
+| 98,100,000 | Coordinator: 8,000 games of `ten-candidate-1`, to 98,107,999, only for the boards they pass through (covered wells). No result of theirs is read |
 | 99,000,000 | Turbo2: hunts with no search for the app's pairs with the careless lessons networks. 24,000 each from 99,000,000, 99,100,000, 99,300,000 and 99,400,000, 12,000 each from 99,200,000 and 99,500,000. Read 28 December, 23:44 UTC. Used |
 | 83,500,000 | Turbo4: untidy and lucky starts for the second test of the taught app's pair, 18,000 untidy from here and 6,000 lucky from 83,600,000, played on from by `deep90`. Wrecked ones are `tenrival`'s boards from 7,100,000 and 7,200,000. Its strong games are `deep90`'s stored ones from 79,000,000 to 79,029,999, read before only for how many tens they make |
 | 84,100,000 | Turbo4: no-search games of the taught app's pair and today's, to 84,139,999. Read 29 December, 05:37 UTC. Used |

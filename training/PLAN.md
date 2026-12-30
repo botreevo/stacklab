@@ -10764,7 +10764,7 @@ On the finding boards the least agreeing network is at 85, 92 and 76%, and five 
 
 ## Close calls played out for real, and boards the network rarely meets (written 30 December, 21:10 UTC; nothing for it is built or run)
 
-**A plan to be checked before anything starts.** Asked for by Andrew. It comes after the [covered wells](#teaching-the-perfect-ten-network-that-a-covered-well-can-be-opened-fixed-30-december-1308-utc-after-400-updates-to-try-the-program-and-before-any-training-that-counts) and before small changes to the present recipe. Marks and sizes left open below are fixed here after the timing and before any pair that counts.
+**Agreed, 30 December, 21:14 UTC,** with two checks added in step 5. Asked for by Andrew. It comes after the [covered wells](#teaching-the-perfect-ten-network-that-a-covered-well-can-be-opened-fixed-30-december-1308-utc-after-400-updates-to-try-the-program-and-before-any-training-that-counts) and before small changes to the present recipe. Marks and sizes left open below are fixed here after the timing and before any pair that counts.
 
 **What Andrew asks for:**
 
@@ -10818,6 +10818,8 @@ On the finding boards the least agreeing network is at 85, 92 and 76%, and five 
 **5. The tests.**
 - **Unseen pairs:** 1,000, from games of their own, up to 4,000 playouts a side. How often does each network pick the side that did better, among clear pairs? Beside it: how much is lost on the wrong ones, and what it says on ties. Both by its own value and with its search. On calm boards "called right" means **more Tetrises in 100 moves, with the risk not measured**, and every report says so. High stacks, where deaths are counted, are reported apart.
 - **Unseen unfamiliar boards:** 1,000 boards training never met, from games of their own, grouped by style, each played on 200 times. How far is each network's forecast from the Tetrises and deaths that came? The same for its control, on the same boards. This is Andrew's other reason for novelty: a true idea of what any board is worth, also of those the network itself avoids. **We have no boards from people's games to use,** only the single covered-well board Andrew sent, which is from a perfect-ten hunt. So until we have some, this says nothing certain about people's boards.
+- **A second judge** (added when the plan was agreed; not Andrew's words). The network that plays the pairs out is the one being taught, so a blind spot of its own could decide a pair wrongly. A few hundred of the test pairs are also played out by a second strong network, trained separately. How often do the two agree on the winner? If they often don't, nothing is trained on these pairs until that has been talked over.
+- **The stacks after 100 moves** (added with it). Beside the calm-board results: how high each side's stack is then, and how many cells are covered, so a move that wins Tetrises by leaving a worse board shows up. A check, not something to teach.
 - **The comparison is with the control, not the start.** These pairs were picked because the start couldn't separate them, so almost any other network would look better than it.
 - **Full games:** Tetrises a life at a 40.4% rate, each with its price set again, the same program and seeds as for `left-wells-71`.
 

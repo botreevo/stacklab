@@ -9808,6 +9808,19 @@ Whole fresh games would share every move until a search first sees 11 to come, s
 
 **Read 30 December, 06:20 UTC: it passes.** The mean is +0.44 ± 0.27% and `ten-counted-1` +0.49 ± 0.28%. [The new best player](RESULTS.md#the-new-best-perfect-ten-player-asks-a-second-network-with-11-or-fewer-to-come-05-more-tens-in-the-same-time-about-1384).
 
+##### 12 to 18 to come, taught from the pieces nearer the end (fixed 30 December, 07:00 UTC, after 21,377 lessons to time it and before any fit or game)
+
+The coordinator. Counting is too dear from 12 to come, so a lesson is a search down to the pieces whose networks were taught already ([`src/tenback.c`](src/tenback.c)). In that search one network chooses every landing and the other says what the board it ends on is worth, so no value is high just because it was chosen.
+
+- **Step 1, 12 to 14 to come:** the search goes down to 11 to come, by `ten-counted-1` and `-2`. About 380,000 lessons from the same 18,000 games (deals 101,000,000 on) as the counted ones, played on with random pieces. Two networks learn from these and the counted lessons together, from `ten-counted-1` and `-2`.
+- **Step 2, 15 to 18 to come:** the same down to 14, by step 1's two networks.
+- **In play** one of step 2's networks is asked with 18 or fewer to come (`LATE=18`), `ten-candidate-1` before that, with today's search.
+- **It stops before the games** if, on the two lots kept from learning, a step's networks don't have less error between good landings than they started with, or if on the 50 or so counted positions with 12 to come they're worse than `ten-candidate-1`.
+- **First games:** on from the 2,955 boards of deals 104,000,000 on, the same five sets of pieces, 40,000 games for each network, against the best player's stored ones there. Read once, the mean of the two seeds, 95%, luck out.
+  - **Range all above zero:** fresh deals, from 104,008,000, the same size. New best player if the range is above zero there too and the first seed by itself is ahead; the first seed is the one used.
+  - **Range includes zero:** closed, unless its top is over 1%. Then the same boards once more with five new sets for all three players, and the two read together.
+- **I expect** 0.3 to 1%, and ± 0.4%. Nothing says how many tens today's player loses at 12 to 18 to come. Nineteen times the search over the last 25 pieces gives 1%, but it rests on the values these lessons replace.
+
 #### Four times the search over the last 25 pieces (fixed 29 December, 17:22 UTC, before any score is read)
 
 "About 1 core-hour" was wrong. The boards that matter are the good ones, where today's search takes about 0.5 s a game, not 0.1. So the coordinator set the order: four times the time first, within 6 core-hours, and 16 times only if that leaves it open.

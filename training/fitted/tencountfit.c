@@ -12,15 +12,16 @@ static float asLog(float v){return low(logf(fmaxf(v,1e-14f))+10);}
 static Board boardOf(const Counted*l,int n){Board b={0};for(int y=0;y<20;y++)for(int x=0;x<10;x++)if(l->rows[y]>>(9-x)&1)flip(&b,y,x);b.horizon=n;return b;}
 typedef struct{Lesson*at;long n;}Set;
 static double best(const Lesson*l){double t=0;for(int i=0;i<l->many;i++)t=fmax(t,l->at[i].exact);return t;}
-static void load(Set*s,Set*held,const char*name){FILE*f=fopen(name,"rb");assert(f);Lesson l;while(fread(&l,sizeof l,1,f)==1){if(l.root>=0&&best(&l)<=0)continue;Set*t=l.root<0?held:s;if(!(t->n&(t->n-1)))t->at=realloc(t->at,(t->n?2*t->n:1)*sizeof l);t->at[t->n++]=l;}fclose(f);}
+static int last; // LAST (11): the most pieces to come that there are lessons for. Boards held with so many or fewer aren't used
+static void load(Set*s,Set*held,const char*name){FILE*f=fopen(name,"rb");assert(f);Lesson l;while(fread(&l,sizeof l,1,f)==1){if(l.root<0?l.left<=last:best(&l)<=0)continue;Set*t=l.root<0?held:s;if(!(t->n&(t->n-1)))t->at=realloc(t->at,(t->n?2*t->n:1)*sizeof l);t->at[t->n++]=l;}fclose(f);}
 static void readings(const char*what,const Set*c,const Set*h,double fit){ // the share of the squared error that's left: the gaps between good landings, level out as the judge does
- double is[12]={0},was[12]={0},all[12]={0},then[12]={0};for(long v=0;v<c->n;v++){Lesson*l=c->at+v;int n=l->left;double top=best(l),x[10],mx=0,mo=0,me=0;int k=0;
+ double is[32]={0},was[32]={0},all[32]={0},then[32]={0};for(long v=0;v<c->n;v++){Lesson*l=c->at+v;int n=l->left;double top=best(l),x[10],mx=0,mo=0,me=0;int k=0;
   for(int i=0;i<l->many;i++){Cache q;Board b=boardOf(l->at+i,n);x[i]=exp(low(forward(&b,&s.net,&online,&q))-10);all[n]+=l->weight*pow((x[i]-l->at[i].exact)/top,2);then[n]+=l->weight*pow((l->at[i].old-l->at[i].exact)/top,2);if(l->at[i].exact>=.7*top)mx+=x[i],mo+=l->at[i].old,me+=l->at[i].exact,k++;}
   if(k>1)for(int i=0;i<l->many;i++)if(l->at[i].exact>=.7*top){double e=l->at[i].exact/me*k;is[n]+=l->weight*pow(x[i]/mx*k-e,2);was[n]+=l->weight*pow(l->at[i].old/mo*k-e,2);}}
- printf("%s gaps left:",what);double a=0,b=0;for(int n=8;n<12;n++)a+=is[n],b+=was[n],printf(" %d %.3f",n,is[n]/was[n]);printf(" all %.3f; whole error:",a/b);for(int n=8;n<12;n++)printf(" %.3f",all[n]/then[n]);
+ printf("%s gaps left:",what);double a=0,b=0;for(int n=8;n<=last;n++)if(was[n])a+=is[n],b+=was[n],printf(" %d %.3f",n,is[n]/was[n]);printf(" all %.3f; whole error:",a/b);for(int n=8;n<=last;n++)if(then[n])printf(" %.3f",all[n]/then[n]);
  double d=0,m=0;long z=0;for(long v=0;v<h->n&&v<2000;v++){Lesson*l=h->at+v;for(int i=0;i<l->many;i++)if(l->at[i].old>1e-7){Cache q;Board y=boardOf(l->at+i,l->left);double e=low(forward(&y,&s.net,&online,&q))-asLog(l->at[i].old);d+=e*e;m+=e;z++;}}printf("; held moved %.3f, mean %+.3f; fit %.4f\n",sqrt(d/z),m/z,fit);fflush(stdout);}
 int main(int argc,char**argv){
- assert(argc>6);long steps=atol(argv[2]);int checks=atoi(argv[5]);initTables();initBasis();float peak=setting("RATE",4e-4f),gapWeight=setting("GAP",3),logWeight=setting("LOG",.03f),hold=setting("HOLD",.3f);int per=setting("PER",16),holds=setting("HOLDS",4),every=setting("EVERY",5000);
+ assert(argc>6);last=setting("LAST",11);long steps=atol(argv[2]);int checks=atoi(argv[5]);initTables();initBasis();float peak=setting("RATE",4e-4f),gapWeight=setting("GAP",3),logWeight=setting("LOG",.03f),hold=setting("HOLD",.3f);int per=setting("PER",16),holds=setting("HOLDS",4),every=setting("EVERY",5000);
  FILE*f=fopen(argv[3],"rb");assert(f&&fread(&s.net,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);build(&s.net,&online);
  Set learn={0},check={0},held={0},heldCheck={0};for(int i=6;i<argc;i++)load(i-6<checks?&check:&learn,i-6<checks?&heldCheck:&held,argv[i]);double sum=0,off=0;for(long i=0;i<learn.n;i++)sum+=learn.at[i].weight/learn.n;
  for(long v=0;v<check.n&&v<300;v++){Lesson*l=check.at+v;for(int i=0;i<l->many;i++)if(l->at[i].old>1e-7){Cache q;Board b=boardOf(l->at+i,l->left);off=fmax(off,fabs(low(forward(&b,&s.net,&online,&q))-asLog(l->at[i].old)));}}

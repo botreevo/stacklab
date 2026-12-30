@@ -10922,6 +10922,48 @@ I find nothing like it in our records.
 
 **Every experimental network's final weights are kept, the weak ones too.** They go in the shared store under `experiments/`, and are listed here as they come, with what each was: *none yet.*
 
+### Networks that learn by playing together (added 30 December, 21:23 UTC; nothing for it is built or run)
+
+**What Andrew asks for:** let networks that were trained differently play together, taking turns on one board as in co-op, and learn from that self-play. They'd have to find a way of playing that suits both, and knowledge might pass between them without joining them. It could also be a general way to train: a cohort of, say, 16 networks by our best from-scratch recipe, paired afresh at random each epoch, or in groups of 4, and never playing alone. It could backfire, but the guess is slower learning and a higher peak.
+
+It hasn't been done. In [Learning from a cohort](RESULTS.md#learning-from-a-cohort) the networks' values were averaged into a teacher, and they never shared a board.
+
+**How two networks play and learn together:**
+- They take turns, a piece each, on one board. Whose turn it is picks the landing by its own values alone.
+- Both learn from every board. What a board is worth to a network is what follows when the one whose turn it is makes its own choice, valued by the learner. So a network learns from its partner's moves, but is never shown its partner's opinions.
+- Who goes first is drawn at random. A network is told whether the next piece is its own or its partner's, as the same board is worth more with the better player to move.
+- The boards belong to the pair. When partners change, each new pair takes over boards from both old ones, so styles meet in the middle of games too.
+
+**(a) A cohort from random weights.**
+- **Never alone:** no network ever plays by itself in training. At the start of each epoch all are paired afresh at random. An epoch is about 500 updates, so a run has about 200 of them. Pairs first, groups of 4 only if pairs work.
+- **The control:** as many networks with the same recipe and the same starting weights, each training alone, with the same total core time.
+- **Read by playing alone,** at an eighth, a quarter, half and all of the training: the mean of each cohort and its best. Andrew expects slower learning and a higher peak, so being behind doesn't stop it. If it's still gaining on the control at the end, both go on.
+- **Is it too careful alone?** Each network learns what boards are worth with a partner making half the moves. So first come the results with no solo training at all, as Andrew asks. Afterwards, as an extra, two finished networks of each cohort train alone for a tenth as long. Does that help the paired ones more than the control?
+- **Which side is the well?** A pair has to agree on one. Every network's side is written down at each reading. The cohort could settle on the left together. If it starts there and moves to the right by itself, that's a real sign of getting unstuck.
+- **Also read:** calls on unseen close pairs, forecasts on unfamiliar boards, and how well members play together, which is what the app's co-op would need.
+
+**(b) Passing knowledge between two trained networks.** An experimental network and a strong one play and learn as a pair.
+- **Controls:** the strong one paired with a second ordinary strong one, and the strong one training alone, each with the same training time.
+- **Did it learn what the other knew?** Before starting, I find the kinds of board where the experimental one's forecasts are nearer to what really comes. Afterwards the strong one's forecasts are measured on new boards of those kinds. Its own Endless games are played too, to see what it cost or gained.
+- **The first updates are watched,** as the two may wreck each other's boards at first. The strong one begins with a slow learning rate.
+
+**Cost.** Training one network of the app's size from random weights to 100,000 updates takes about 11.5 core-hours, by the last run of that size. I count a paired network the same. It may be cheaper: the search over landings is the dear part, and one search serves both learners.
+
+| | Networks, with control | Core-hours | One machine |
+|---|---:|---:|---:|
+| Andrew's example | 16 + 16 | 370 | 4 days |
+| **First look, full length** | **8 + 8** | **185** | **2 days** |
+| The same at a third of the length | 8 + 8 | 60 | 15 hours |
+| (b), two seeds | 3 kinds | 60 | 15 hours |
+
+- **I'd cut the first look to 8 in pairs, but not its length.** 8 still gives each network 7 possible partners. A short run would only show the slower start that Andrew expects, and say nothing about the peak.
+- **The controls are shared** with the other from-scratch runs: their ordinary networks are two of the 8. That takes about 23 core-hours off.
+- **If the first look is ahead or still closing in at the end,** 16 is next.
+
+**Order:** (a) with the other from-scratch runs. (b) once there's a differently trained network worth learning from, beside [joining two networks](#joining-two-networks-added-30-december-2118-utc-nothing-for-it-is-built-or-run), with the same two networks so the ideas can be compared.
+
+**To be seen by the coordinator before it runs.**
+
 ### What can run side by side
 
 Hours are guesses until the timing. A machine here has 4 cores, and training and timed games shouldn't share one.
@@ -10931,11 +10973,12 @@ Hours are guesses until the timing. A machine here has 4 cores, and training and
 | 0, i: close calls from the strong network | the covered wells done | 85 | 1 day | No: everything else uses its program |
 | ii: from random weights, with pairs, unfamiliar boards and the spread, each its own arm | the program of i, not its result | 130 | 1.5 days | Yes, once the program is there |
 | Steering first, then playing | nothing for the first stage; the tests of i to judge it | 60, sharing ii's controls | 15 hours | Yes, with ii |
+| A cohort that learns in pairs, first look | its own code; the tests of i to judge it | 160 beyond ii's controls | 1.7 days | Yes |
 | iii: noise, or dropout while learning | the pairs of i | 50 | 12 hours | Yes, but small. Best kept with i |
 | Unfamiliar boards and blind spots | the program of i | 60 | 15 hours | Yes. It could begin with the board maker at once |
 | Attention: writing it, making it fast, the fit | nothing for the writing, the pairs of i for the fit | 20 | 5 hours of running, after the writing | **Yes, the most separate** |
 | Attention: self-play | its own code | 150 | 1.5 days | the same worker |
 
-- **On one machine,** all of it is about 6 days of running, one after another: i, iii, blind spots, ii with steering, attention.
-- **With a second worker on attention** from the start, it's about 4. A third, on ii and steering, would bring it to between 2 and 3.
-- **My advice:** one more worker, for attention, and only once part i's timing has gone well. The token budget is what's short, not cores, and runs this long need little watching.
+- **On one machine,** all of it is about 8 days of running, one after another: i, iii, blind spots, ii with steering, the cohort, attention.
+- **With a second worker on attention,** which another session now has, it's about 6. A third, on ii, steering and the cohort, would bring it to about 4.
+- **My advice, before the cohort was added:** one more worker, for attention. The token budget is what's short, not cores, and runs this long need little watching.

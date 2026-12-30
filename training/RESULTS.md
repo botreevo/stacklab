@@ -5264,6 +5264,37 @@ These are the [playout labels](#teaching-the-network-what-happens-3-to-30-pieces
 
 The full sets are made: 10,000,000 decisions valued by the average, 5,000,000 by search, and 150,000 held out, 1.8 GB together. Every decision was read back through the GPU fit's own loader. [What is in them](results/frozen/sets/README.md).
 
+## More boards at once learn less, and where an update's time goes
+
+**Playing more boards at once costs a lot of learning for each decision.** Today's shape (16/24/16/64) from random weights, 4.8 million decisions each, with boards, decisions an update and minibatch all scaled together. The learning rate drops to zero over the last sixth. No search, 340 pieces, the same 2,048 races on blocks 0–7. One seed each, 22 December.
+
+| boards | updates | learning rate | % of max | against 64 boards |
+|---:|---:|---:|---:|---:|
+| 64 | 4,800 | 0.0005 | 64.05 ± 0.25 | |
+| 256 | 1,200 | 0.001 | 58.73 ± 0.26 | −5.32 ± 0.33 |
+| 1,024 | 300 | 0.001 | 50.10 ± 0.30 | −13.94 ± 0.36 |
+| 1,024 | 300 | 0.002 | 45.72 ± 0.33 | −18.33 ± 0.38 |
+
+- **Going by points while training, before the rate drops,** 256 boards need about 2.5 times the decisions to reach the same level, and 1,024 boards about 3.5 times.
+- **What this doesn't settle:** it's one seed and a short run from random weights, the hardest stage for big batches, with one learning rate at 256 boards and two at 1,024. Late training may lose less. More boards with the small minibatch kept weren't tried.
+- It says nothing against fitting a frozen set, where the positions don't depend on the network being trained.
+
+[Races and training logs](results/boards/): `m1`, `m4`, `m16l` and `m16`, in the order of the table.
+
+**Three quarters of an update goes on valuing landings for the targets.** One update plays 1,000 decisions, values every landing of all seven next pieces for each, and takes 30 optimiser steps of 100 boards. Timed with [`profile.c`](tests/profile.c) (`EXPECT=1 DELTA=2 FAST=1`) on one core with the other three busy, 40 updates from a trained state:
+
+| part | ms | share |
+|---|---:|---:|
+| target network, 186,000 evaluations | 330 | 75% |
+| learner, forward and backward | 70 | 16% |
+| move generation | 16 | 4% |
+| optimiser and rebuilding tables | 6 | 1.5% |
+| everything else | 16 | 4% |
+| **whole update** | **446** | |
+
+- An evaluation is 193,000 multiply-adds if nothing is cached. Caching parts of the sums between similar boards makes the whole update five times faster: it takes 2,208 ms without.
+- **Wider networks,** with the caching but not the hand-written AVX-512 (`FAST=0`): 2,456 ms an update at 287,170 weights, and 9,352 at 1,141,378.
+
 ## Looking for a stronger teacher
 
 **The best teachers so far make 22.6 Tetrises without search, 0.22 ± 0.05 more than the pair taught by the 5x networks. The gain comes from the normal-sized networks trained for Tetrises only, not from more training at the 5x size.** Averages of networks, 340 pieces, no search, 8,192 races each on blocks 0–31, which have been used heavily for development:

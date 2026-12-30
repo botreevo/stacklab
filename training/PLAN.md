@@ -10939,6 +10939,7 @@ It hasn't been done. In [Learning from a cohort](RESULTS.md#learning-from-a-coho
 - **The control:** as many networks with the same recipe and the same starting weights, each training alone, with the same total core time.
 - **Read by playing alone,** at an eighth, a quarter, half and all of the training: the mean of each cohort and its best. Andrew expects slower learning and a higher peak, so being behind doesn't stop it. If it's still gaining on the control at the end, both go on.
 - **Is it too careful alone?** Each network learns what boards are worth with a partner making half the moves. So first come the results with no solo training at all, as Andrew asks. Afterwards, as an extra, two finished networks of each cohort train alone for a tenth as long. Does that help the paired ones more than the control?
+- **Weak alone needn't mean careful.** Playing alone, a network is told every time that the next piece is its own, which it never saw twice running in training. So before calling it carefulness, each is also played alone with the turns told as in training, own and partner's by turns. The short solo spell should show it too.
 - **Which side is the well?** A pair has to agree on one. Every network's side is written down at each reading. The cohort could settle on the left together. If it starts there and moves to the right by itself, that's a real sign of getting unstuck.
 - **Also read:** calls on unseen close pairs, forecasts on unfamiliar boards, and how well members play together, which is what the app's co-op would need.
 
@@ -10962,7 +10963,7 @@ It hasn't been done. In [Learning from a cohort](RESULTS.md#learning-from-a-coho
 
 **Order:** (a) with the other from-scratch runs. (b) once there's a differently trained network worth learning from, beside [joining two networks](#joining-two-networks-added-30-december-2118-utc-nothing-for-it-is-built-or-run), with the same two networks so the ideas can be compared.
 
-**To be seen by the coordinator before it runs.**
+**Agreed, 30 December, 21:23 UTC:** 8 in pairs at full length, after the first close-call results, and 16 next. Andrew is being told it's 8 first and may say otherwise.
 
 ### What can run side by side
 

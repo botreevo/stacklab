@@ -10809,18 +10809,21 @@ On the finding boards the least agreeing network is at 85, 92 and 76%, and five 
 
 **2. Playing on.** At least 1,000 times from each landing, 100 moves, the same pieces for both, by the same network with the app's light search. No shortening. Two savings that change no answer:
 - If both sides reach the same board, the rest of that play is the same for both, so it stops. Its result is then complete, with nothing left at the end to value.
-- A pair stops at 1,000 when it's clear or clearly a tie. Otherwise it goes on, to 4,000.
+- Pairs get as many playouts as they need, from 1,000 to 4,000. The first 250 from each side are only used to decide how many, and are then left out of the result. Stopping when a pair happens to look clear would make its gap look a little too large. This way it can't.
 
 **3. What is written down.** For both sides of each playout: when each Tetris came, whether and when it died, how high the stack got, and whether the two boards met. For the pair: the difference, its error, and clear, tie or unsettled. A tie is a pair whose difference is known to be small, not one we failed to measure. No network's opinion of the last board is used anywhere. The luck of the pieces is taken out by a correction that averages zero whatever the network believes.
 
 **4. Training on the differences.** Every small batch of ordinary self-play also takes some pairs. The network is asked for the gap that was measured, and a surer pair counts for more. Ties are taught as a gap of nothing. The gap is taught [through the search](RESULTS.md#teaching-the-network-what-happens-3-to-30-pieces-later), since teaching the landings directly made searched play worse before. How heavily pairs count is chosen on pairs kept apart from both training and test.
 
 **5. The tests.**
-- **Unseen pairs:** 1,000, from games of their own, up to 4,000 playouts a side. How often does each network pick the side that did better, among clear pairs? Beside it: how much is lost on the wrong ones, and what it says on ties. Both by its own value and with its search.
+- **Unseen pairs:** 1,000, from games of their own, up to 4,000 playouts a side. How often does each network pick the side that did better, among clear pairs? Beside it: how much is lost on the wrong ones, and what it says on ties. Both by its own value and with its search. On calm boards "called right" means **more Tetrises in 100 moves, with the risk not measured**, and every report says so. High stacks, where deaths are counted, are reported apart.
+- **Unseen unfamiliar boards:** 1,000 boards training never met, from games of their own, grouped by style, each played on 200 times. How far is each network's forecast from the Tetrises and deaths that came? The same for its control, on the same boards. This is Andrew's other reason for novelty: a true idea of what any board is worth, also of those the network itself avoids. **We have no boards from people's games to use,** only the single covered-well board Andrew sent, which is from a perfect-ten hunt. So until we have some, this says nothing certain about people's boards.
 - **The comparison is with the control, not the start.** These pairs were picked because the start couldn't separate them, so almost any other network would look better than it.
 - **Full games:** Tetrises a life at a 40.4% rate, each with its price set again, the same program and seeds as for `left-wells-71`.
 
 **6. Unfamiliar boards.** A count is kept of how often training has met each kind of board, by the outline of its stack and its covered cells. In some of the training games a seeking spell picks the rarest board it can reach. Nine times in ten it chooses among landings close to the best, and one time in ten from further down the list. Then ordinary strong play takes over from there and is what the network learns from. The seeking moves themselves are never taught as good. The boards go into training games and into step 1.
+
+**Beside 6, hunting for blind spots.** Odd boards are made, the ones where forecast and real play disagree most are found, and those are trained on: [how](#three-more-ideas-that-go-with-it-added-30-december-2112-utc-nothing-for-them-is-built-or-run).
 
 **7. Practice before judging.** Unfamiliar boards are grouped into styles, by where the well is and whether something is covered. A style is practised until the network's forecast there matches what then comes and has stopped improving. Only then are its pairs played out and counted. Pairs measured before that are thrown away, not taught. The [left wells](RESULTS.md#an-endless-network-that-scores-left-wells-truly-and-lives-as-long-or-longer-31-december-sydney) are an example: before practice the network said up to 0.25 too few Tetrises there, after it 0.03 or less.
 
@@ -10864,7 +10867,8 @@ Close calls still come first.
 2. *Play each on* about 64 times for 100 moves and compare what came with the network's forecast. Keep the worst.
 3. *Play those again on fresh pieces,* 1,000 times. Some of the worst will only have been lucky or unlucky the first time.
 4. *Group them into kinds,* on one half of the boards, and count how far off each kind is on the other half.
-5. *Train on the kinds that are really off,* and measure on new boards of the same kind.
+5. *Practise a kind before judging it,* as in step 7. A kind that comes out poor may only be one nobody has learned to play yet, so it's played on again after practice, and that second result is the one that counts.
+6. *Train on the kinds that are really off,* and measure on new boards of the same kind.
 
 **Real play by the same network shows only part of a blind spot.** On the tidy covered wells the perfect-ten network gave next to no chance (under 0.0001%), its own play made the ten 0.35% of the time, and made to open the well it did so 0.86% of the time. A player that dislikes the right move doesn't find out what it's worth. So each odd board is also played on from every sensible first landing, and by a second strong network. If any of those does much better than the forecast, the board counts.
 

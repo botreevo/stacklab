@@ -9819,6 +9819,8 @@ The coordinator. Counting is too dear from 12 to come, so a lesson is a search d
 - **First games:** on from the 2,955 boards of deals 104,000,000 on, the same five sets of pieces, 40,000 games for each network, against the best player's stored ones there. Read once, the mean of the two seeds, 95%, luck out.
   - **Range all above zero:** fresh deals, from 104,008,000, the same size. New best player if the range is above zero there too and the first seed by itself is ahead; the first seed is the one used.
   - **Range includes zero:** closed, unless its top is over 1%. Then the same boards once more with five new sets for all three players, and the two read together.
+- **Step 1, read 07:15 UTC, goes on:** the error between good landings is 0.50 and 0.43 of the starting networks' with 12 to come, about the same with 13 (0.42, 0.38) and 14 (0.46, 0.42), and no worse with 8 to 11. On the counted positions with 12 to come it's under `ten-candidate-1`'s, by the networks themselves and after the search.
+- **Step 2 changed before it began:** 15 to 17 to come as said, 18 with fewer lessons (about 2,000 a lot), as each takes half a second. Its check lots have 15 to 17 only. The fits take 360,000 steps, as step 1's were still falling at 240,000. The games are started without a look at the check, and aren't read if it fails.
 - **I expect** 0.3 to 1%, and ± 0.4%. Nothing says how many tens today's player loses at 12 to 18 to come. Nineteen times the search over the last 25 pieces gives 1%, but it rests on the values these lessons replace.
 
 #### Four times the search over the last 25 pieces (fixed 29 December, 17:22 UTC, before any score is read)

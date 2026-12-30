@@ -9859,6 +9859,24 @@ The lessons are positions with 8 to 11 to come whose landings are all counted ou
 
 Networks and lessons are in the store: `turbo3/ten-counted-1.bin`, `-2.bin`, `ten-counted-lessons.tgz`, `ten-counted-judge.tgz`. [The reading](results/tens/counted/gate-1.txt), [every fit](results/tens/counted/fits.txt). Code: [`src/tencounts.c`](src/tencounts.c), [`fitted/tencountfit.c`](fitted/tencountfit.c), [`tools/tencounted.sh`](tools/tencounted.sh), [`tools/tencountread.py`](tools/tencountread.py). How to go on is in [my handover](handover/turbo3.md).
 
+#### Asked only with 11 or fewer to come, the networks taught by the exact count make 0.5 ± 0.3% more perfect tens; not yet confirmed
+
+30 December, 03:09 UTC, coordinator. [The marks](PLAN.md#games-with-the-counted-networks-at-11-or-fewer-to-come-fixed-30-december-0050-utc-before-any-game).
+
+Today's best player, `ten-candidate-1` with its usual search, against the same player with a second network asked about every board with 11 or fewer pieces to come. The boards are Turbo4's, 1,570 of the best player's own with 25 to come. Each player played 32,000 games from them, with the same pieces.
+
+| Second network | More perfect tens, 95% | Luck left in | Time |
+|---|---:|---:|---:|
+| `ten-counted-1` | +0.52 ± 0.33% | +0.36 ± 0.49% | 0.96 |
+| `ten-counted-2` | +0.46 ± 0.34% | +0.20 ± 0.47% | 0.97 |
+| **mean of the two** | **+0.51 ± 0.31%** | +0.28 ± 0.46% | 0.97 |
+
+- **It agrees with the gain on paper,** 0.59 ± 0.37% (one standard error), and it's about a third of what the last pieces could give at most.
+- **It's small:** 1.377% perfect tens would become about 1.384%.
+- **By set of pieces** the mean was +0.12, +0.30, +0.69 and +1.04, each ± 0.6 to 0.7.
+- **Two slips from the plan:** the first set alone was too noisy, so three more were added while its scores were hidden. And the first three sets were printed one by one six parts before the last was finished. Neither changed what was played or how it was read.
+- **Next:** [fresh deals](PLAN.md#the-confirmation-on-fresh-deals-fixed-30-december-0320-utc-before-any-of-its-games) decide whether it's the new best player.
+
 #### Nineteen times the search over the last 25 pieces gives about 1% more perfect tens, just over the mark
 
 29 December, Turbo4. **With 19 times the time over the last 25 pieces the best player makes 0.98 ± 0.94% more perfect tens (95%, a share of its tens).** [The mark](PLAN.md#sixteen-times-fixed-29-december-1842-utc-before-any-score-of-it-is-read) was +0.5% with the interval over zero, so it passes, by a hair: the interval starts at +0.04%.

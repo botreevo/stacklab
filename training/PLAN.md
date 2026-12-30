@@ -9794,6 +9794,18 @@ The figure is the mean of the two seeds' extra tens, luck taken out, with its 95
 
 **Changed 30 December, 01:15 UTC, with the scores still hidden.** 8,000 games give ± 0.62% and not ± 0.4%, too wide for the gain on paper. They're also quicker than I thought, 12 minutes a network. So nothing is read yet: the same boards are played with three more sets of pieces (`SEED` 1 to 3) by all three players, and all 32,000 games are read once. I expect about ± 0.35%. The marks stay, except that there's no second round: a range that includes zero and reaches past 0.5% is closed as too small to find this way.
 
+**Read 30 December, 03:09 UTC: +0.51 ± 0.31% more perfect tens (95%), so it passes.** By seed +0.52 ± 0.33 and +0.46 ± 0.34. [In RESULTS.md](RESULTS.md#asked-only-with-11-or-fewer-to-come-the-networks-taught-by-the-exact-count-make-05--03-more-perfect-tens-not-yet-confirmed).
+
+##### The confirmation, on fresh deals (fixed 30 December, 03:20 UTC, before any of its games)
+
+Whole fresh games would share every move until a search first sees 11 to come, so playing on from fresh games' own boards is the same test for a fraction of the time. The first 1,570 boards helped to pick this player, so none of them is used.
+
+- **Boards:** 8,000 games of `ten-candidate-1` from deal 104,000,000, saved at 25 to come. About 3,100 should still be alive.
+- **Games:** 8,000 from them with each of five sets of pieces, 40,000 by each of the three players. About 3.5 hours, read once, about ± 0.3%.
+- **It's the new best player** if the mean of the two seeds is above zero with its whole 95% range, luck taken out, and `ten-counted-1` by itself is ahead. `ten-counted-1` is the one that would be used, named now and not picked by score.
+- **Otherwise today's player stays,** and both readings are written down together. No more games for these two networks.
+- If the true gain is 0.5%, this passes about nine times in ten; at 0.3%, about half.
+
 #### Four times the search over the last 25 pieces (fixed 29 December, 17:22 UTC, before any score is read)
 
 "About 1 core-hour" was wrong. The boards that matter are the good ones, where today's search takes about 0.5 s a game, not 0.1. So the coordinator set the order: four times the time first, within 6 core-hours, and 16 times only if that leaves it open.

@@ -9144,6 +9144,7 @@ For a session with none of my context. Paths are from `training/`. Nothing of mi
 
 ### The rest
 
+- **Superseded: the Endless page went public on 27 December UTC on Andrew's yes, and its one-network version on 28 December. The guide is still private.** What follows is the older note.
 - **The Endless page and the guide to playing** aren't public yet, so their handovers are in the project's private notes, in `endless-two/README.md` and `guide/README.md`. They cover where the finished page is kept, how to publish it exactly as checked, the checks to pass first, the follow-up that narrows the lifetime, and the guide's sources, tools and next principles. The coordinator says how to reach them. **Both wait for Andrew: publish nothing until he says yes.**
 - **The guide's tools that can be public:** [`tools/guide/leftside.sh`](tools/guide/leftside.sh) builds the player that keeps its well on the left, and [`tools/guide/shot.js`](tools/guide/shot.js) takes pictures of the pages.
 
@@ -9790,6 +9791,8 @@ The figure is the mean of the two seeds' extra tens, luck taken out, with its 95
 - **Closed** if the range's top is under 0.5%.
 - **Between those:** the same boards once more with new pieces, for today's player and both networks, and the two sets read together. If that is still between, it's closed as too small to find.
 - **I expect** 0.3 to 0.6%, and a range of about ± 0.4%.
+
+**Changed 30 December, 01:15 UTC, with the scores still hidden.** 8,000 games give ± 0.62% and not ± 0.4%, too wide for the gain on paper. They're also quicker than I thought, 12 minutes a network. So nothing is read yet: the same boards are played with three more sets of pieces (`SEED` 1 to 3) by all three players, and all 32,000 games are read once. I expect about ± 0.35%. The marks stay, except that there's no second round: a range that includes zero and reaches past 0.5% is closed as too small to find this way.
 
 #### Four times the search over the last 25 pieces (fixed 29 December, 17:22 UTC, before any score is read)
 

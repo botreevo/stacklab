@@ -13615,6 +13615,42 @@ A well is covered by full rows that lack only column 10. A trick on the right cl
 
 How much this is worth from an empty board isn't known. A player that thinks these boards are lost stays away from them. [Games and boards](results/tens/covered), [what a network says of given boards](src/tensay.c), [the sums](tools/coveredsum.py).
 
+## An Endless network that scores left wells truly, and lives as long or longer (31 December, Sydney)
+
+**One network now values left and right wells as they stand, with no mirror image asked, and it's no weaker for it: 14.7M Tetrises a life against 12.5M for the app's present one, 1.18 times (1.01 to 1.37, 95%), at a 40.5 and a 40.4% rate.** It passes both [marks](PLAN.md#an-endless-network-that-knows-left-wells-fixed-30-december-0741-utc-before-any-of-its-training-but-200-updates-to-try-the-program). Andrew asked for it. Whether the app takes it is Andrew's to decide.
+
+It's the app's network, `steady40-61-further`, trained for 80,000 more updates. In a quarter of the ordinary games the moves were those of a player that keeps its well on the left. What boards are worth came from the real game as it stands, never from a mirror image.
+
+**The forecast against what came,** Tetrises in the next 100 pieces, each network's word on the board as it stands. "Off" is what it says less what strong play then made, ± one error:
+
+| Stack height | Left wells: came | new network off by | today's off by | Right wells: came | new network off by | today's off by |
+|---|---:|---:|---:|---:|---:|---:|
+| 4 to 6 | 3.32 | -0.03 ± 0.03 | -0.15 ± 0.03 | 3.29 | -0.03 ± 0.02 | -0.02 ± 0.02 |
+| 7 to 9 | 2.82 | -0.03 ± 0.02 | **-0.25 ± 0.02** | 2.71 | +0.00 ± 0.01 | +0.01 ± 0.01 |
+| 10 and 11 | 2.01 | -0.02 ± 0.02 | -0.17 ± 0.02 | 1.92 | +0.02 ± 0.02 | +0.00 ± 0.01 |
+| 12 | 1.41 | +0.01 ± 0.02 | -0.11 ± 0.02 | 1.23 | +0.04 ± 0.02 | +0.02 ± 0.02 |
+| 13 | 0.96 | -0.01 ± 0.02 | -0.07 ± 0.02 | 0.97 | +0.00 ± 0.02 | +0.05 ± 0.02 |
+| 14 and 15 | 0.53 | +0.03 ± 0.01 | -0.04 ± 0.01 | 0.53 | +0.02 ± 0.01 | +0.03 ± 0.01 |
+| all | 1.86 | -0.00 ± 0.01 | -0.14 ± 0.01 | 1.85 | +0.01 ± 0.01 | +0.01 ± 0.01 |
+
+"Came" is the new network's. Each network had its own boards, so don't compare what came between them.
+
+**What strong moves are charged,** in Tetrises for each 100 moves. The moves are today's network's, with its well on each side:
+
+| | Left: charged | Left: really cost | Right: charged | Right: really cost |
+|---|---:|---:|---:|---:|
+| New network | 0.49 | 0.33 ± 0.16 | 0.33 | 0.04 ± 0.13 |
+| Today's, as it stands | **1.46** | 0.12 ± 0.28 | 0.00 | 0 |
+| Today's, every board valued both ways round, as the app does | 0.18 | | 0.08 | |
+
+- **Left play isn't charged extra any more:** 0.16 ± 0.16 over what it costs, and right play 0.29 ± 0.13.
+- **Today's network charges nothing on the right because those are its own moves.** The new network disagrees with some of them, on both sides, so its charges are a little over those the app gives a player like this now.
+- **From the same boards,** a check added after these were read, because each network's boards were its own: 5,475 boards from both, a side each, 4 plays with the same pieces. The new network makes 1.678 Tetrises in 100 pieces and today's 1.625, +0.053 ± 0.006, and they die as often (8.9 and 8.8%, +0.07 ± 0.14 points). It's ahead on both sides and on both networks' boards, by most at 9 rows or lower.
+- **Limits:** one run from one start. It had 80,000 more updates than today's, so the longer life may come from those and not from the left wells; there was no control. The life's range only just clears 1.
+- **For the app:** same size, same search. Boards need valuing only one way round, which is half the work wherever the app values both.
+
+Network: `models/tetris-s16-24-16-64-left-wells-71.bin`, price 2,768,232,886 points for 40.4%, with [its third output](results/app-players/left-wells/third-output.bin). [Everything read](results/app-players/left-wells/), by [`leftwells.sh`](tools/leftwells.sh), [`leftread.py`](tools/leftread.py) and [`leftsame.py`](tools/leftsame.py).
+
 ## When to burn, for a person, on strong play only (30 December)
 
 Burning is clearing one to three lines when you could wait for a trick. Six strong networks, 48,060 boards from their own games, and playing on from 400 pairs of landings a rule. Tricks gained are in the next 100 pieces.

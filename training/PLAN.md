@@ -9825,7 +9825,7 @@ The coordinator. Counting is too dear from 12 to come, so a lesson is a search d
 - **Step 2, read 10:51 UTC, goes on:** the error with 15, 16 and 17 to come is 0.73, 0.63 and 0.62 of what it began with (second seed 0.72, 0.62, 0.61), and with 12 to come it's under `ten-candidate-1`'s.
 - **Games read 12:48 UTC: closed.** The mean is +0.04 ± 0.50%: the range includes zero and its top is under 1%. [Results](RESULTS.md#teaching-12-to-18-pieces-to-come-from-the-end-backwards-better-forecasts-no-more-perfect-tens). 19 to 25 to come, which was to follow if this paid, isn't started.
 
-#### Teaching the perfect-ten network that a covered well can be opened (fixed 30 December, 13:15 UTC, after 400 updates to try the program and before any training that counts)
+#### Teaching the perfect-ten network that a covered well can be opened (fixed 30 December, 13:08 UTC, after 400 updates to try the program and before any training that counts)
 
 Andrew noticed it, and asked for boards like these to be made up and trained from. The coordinator does it. [Our best player gives up boards it could win](RESULTS.md#the-best-perfect-ten-player-doesnt-see-that-a-covered-well-can-be-opened-30-december): with a well covered by four rows ready for a trick, its network says 0.00002 to 0.00004%, and the player makes the ten in 0.35% of games, or 0.86% if made to search.
 
@@ -9856,6 +9856,8 @@ The app's endless network keeps its well on the right, and scores a left well to
 - **Strength** has no pass mark. If its life is shorter than today's, both numbers go to Andrew with the readings, and nothing goes in the app before that.
 - **What I expect:** forecasts nearly right on both sides, and 0.8 to 1 times the life. It has a small body and more to learn, but gets 80,000 more updates than today's had, so a life level with today's isn't quite free.
 - **If it falls short,** a second try has another share of left games.
+
+**Read 30 December, 19:18 UTC, once: [it works](RESULTS.md#an-endless-network-that-scores-left-wells-truly-and-lives-as-long-or-longer-31-december-sydney).** Left wells are forecast within 0.03 of a Tetris at every height, and left moves are charged 0.16 ± 0.16 over their cost against 0.29 ± 0.13 for right ones. It lives 1.18 times as long as today's (1.01 to 1.37), where I expected 0.8 to 1. No second try is needed. Whether the app takes it is Andrew's to decide.
 - **Cost:** about 9 core-hours to train and 11 to read both networks.
 
 #### Four times the search over the last 25 pieces (fixed 29 December, 17:22 UTC, before any score is read)

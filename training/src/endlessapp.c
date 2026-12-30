@@ -26,7 +26,8 @@
         A line each: LEFT, height, 1 if its lowest edge is the left one, log risk, F (HEAD), Tetrises and share died by the first, and by the second
    endlessapp led MODEL SEED MOVES       that player's own moves: rows,piece,rows after it
    endlessapp dear MODEL SEED < MOVES    moves of another strong player, as `led` writes them: height, what this network's review says each cost in F, boards as they are and both ways round; and for every
-        move it charges DEAREST (.02) or more, what it cost: Tetrises in 100 pieces after its best landing less after the one played, PLAYS plays with the same pieces, the better of the two ways to play on for each. Else 0 and 0. Last, 1 if it was played on */
+        move it charges DEAREST (.02) or more, what it cost: Tetrises in 100 pieces after its best landing less after the one played, PLAYS plays with the same pieces, the better of the two ways to play on for each. Else 0 and 0. Last, 1 if it was played on
+   endlessapp from MODEL SEED < BOARDS   boards, rows first a line (SPOTS=file in `sides` writes them): height, then Tetrises in the next 100 pieces and the share of PLAYS (4) that died, with the model as it is and with it kept on the left. The same SEED deals the same pieces to any model */
 #define TESTING
 #include "both.c"
 static double dead(void){return 1000.*reborn[1]-price;}
@@ -179,18 +180,24 @@ static double onFrom(Board b,uint64_t seed,int left,double *died){ // Tetrises i
  return made;}
 static int depth(const Board *b,int x){int y=0;while(y<20&&!(b->rows[y]>>(9-x)&1))y++;return y;}
 static void sides(char **a){
- static const int mark[6]={0,2,7,20,40,60};int seed=atoi(a[3]),spoil=getenv("SPOIL")?atoi(getenv("SPOIL")):16,plays=getenv("PLAYS")?atoi(getenv("PLAYS")):1,left=getenv("LEFT")!=0&&atoi(getenv("LEFT"));long episodes=atol(a[4]);FILE *f=fopen(a[5],"wb");assert(f);
+ static const int mark[6]={0,2,7,20,40,60};int seed=atoi(a[3]),spoil=getenv("SPOIL")?atoi(getenv("SPOIL")):16,plays=getenv("PLAYS")?atoi(getenv("PLAYS")):1,left=getenv("LEFT")!=0&&atoi(getenv("LEFT"));long episodes=atol(a[4]);FILE *f=fopen(a[5],"wb"),*spots=getenv("SPOTS")?fopen(getenv("SPOTS"),"w"):0;assert(f);
  ENDLESS(rng,seed);Pieces luck={(uint32_t)seed*2654435761u};Board b=clean((Board){0});for(int i=0;i<200;i++){Board o;moveAs(&b,endlessPiece(&rng),&o,left);b=o.finished?clean((Board){0}):o;}
  for(long e=0;e<episodes;e++){
   for(int i=(int)(uniform(&luck)*(spoil+1));i>0;i--){Board c[MAXC];int n=choices(&b,endlessPiece(&rng),c);if(!n)break;Board o=c[(int)(uniform(&luck)*n)];if(o.finished)break;b=clean(o);}
   for(int t=0,m=0;t<=60;t++){
    if(mark[m]==t){float x[9+D];Cache c;float q,l;valueOf(&b,&q,&l,&c);x[0]=e;x[1]=t;x[2]=maxHeight(&b);x[3]=cellsOf(&b);x[4]=buried(&b);x[5]=q;x[6]=l;memcpy(x+9,c.sum,D*sizeof(float));
     double made[2]={0},died[2]={0};for(int g=0;g<plays;g++)for(int k=0;k<2;k++)made[k]+=onFrom(b,((uint64_t)seed<<40)+e*1009+m*101+g,k,died+k)/plays;
+    if(spots){for(int r=0;r<20;r++)fprintf(spots,"%03x",b.rows[r]);fprintf(spots,",%d\n",left);}
     x[7]=made[0];x[8]=died[0]/plays;fwrite(x,sizeof(float),9+D,f);printf("%ld,%d,%d,%d,%.5g,%.4f,%.3f,%.3f,%.3f,%.3f\n",e,left,maxHeight(&b),depth(&b,0)>depth(&b,9),l,ofF(&c),made[0],died[0]/plays,made[1],died[1]/plays);m++;}
    Board o;moveAs(&b,endlessPiece(&rng),&o,left);if(o.finished){b=clean((Board){0});break;}b=o;
   }
  }
- fclose(f);}
+ fclose(f);if(spots)fclose(spots);}
+static void from(char **a){
+ char rows[80];int plays=getenv("PLAYS")?atoi(getenv("PLAYS")):4;
+ for(long i=0;scanf(" %60[0-9a-f]%*[^\n]",rows)==1;i++){
+  Board b=fromRows(rows);double made[2]={0},died[2]={0};for(int g=0;g<plays;g++)for(int k=0;k<2;k++)made[k]+=onFrom(b,((uint64_t)atoi(a[3])<<40)+i*101+g,k,died+k)/plays;
+  printf("%d,%.3f,%.3f,%.3f,%.3f\n",maxHeight(&b),made[0],died[0]/plays,made[1],died[1]/plays);}}
 static void led(char **a){
  ENDLESS(rng,atoi(a[3]));Board b=clean((Board){0});int left=getenv("LEFT")!=0&&atoi(getenv("LEFT"));
  for(long i=0;i<atol(a[4]);i++){int p=endlessPiece(&rng);Board o;moveAs(&b,p,&o,left);if(o.finished){b=clean((Board){0});continue;}put(&b);printf(",%d,",p);put(&o);putchar('\n');b=o;}}
@@ -205,5 +212,5 @@ int main(int argc,char **argv){
  assert(argc>=3&&getenv("PRICE"));initTables();initBasis();FILE *f=fopen(argv[2],"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);build(&s.target,&slow);
  setPrice(atof(getenv("PRICE")));refresh();deeper();if(getenv("HEAD")){FILE *g=fopen(getenv("HEAD"),"rb");assert(g&&fread(head,4,D+1,g)==D+1);fclose(g);heads=1;}
  if(getenv("SEARCH"))keepBest=atoi(getenv("SEARCH"));
- if(!strcmp(argv[1],"show"))show();else if(!strcmp(argv[1],"review"))review();else if(!strcmp(argv[1],"forecast"))follow100(argv);else if(!strcmp(argv[1],"mirror"))mirror(argv);else if(!strcmp(argv[1],"careless"))careless(argv);else if(!strcmp(argv[1],"turned"))bothWays(argv);else if(!strcmp(argv[1],"wells"))wells(argv);else if(!strcmp(argv[1],"sides"))sides(argv);else if(!strcmp(argv[1],"led"))led(argv);else if(!strcmp(argv[1],"dear"))dear(argv);else return 2;
+ if(!strcmp(argv[1],"show"))show();else if(!strcmp(argv[1],"review"))review();else if(!strcmp(argv[1],"forecast"))follow100(argv);else if(!strcmp(argv[1],"mirror"))mirror(argv);else if(!strcmp(argv[1],"careless"))careless(argv);else if(!strcmp(argv[1],"turned"))bothWays(argv);else if(!strcmp(argv[1],"wells"))wells(argv);else if(!strcmp(argv[1],"sides"))sides(argv);else if(!strcmp(argv[1],"led"))led(argv);else if(!strcmp(argv[1],"from"))from(argv);else if(!strcmp(argv[1],"dear"))dear(argv);else return 2;
 }

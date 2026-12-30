@@ -10761,3 +10761,89 @@ On the finding boards the least agreeing network is at 85, 92 and 76%, and five 
 **A change to the playouts, before any was read:** 64 from each landing and not 128, to save machine time. The errors are mostly between pairs, so they grow little.
 
 **Read 10:59 UTC.** The playouts were 128 from each landing after all: the runs had already been given that number. *Burn above the ready rows* passes both marks. *No deep slot* needs its exception. The rest pass both. [Results](RESULTS.md#when-to-burn-for-a-person-on-strong-play-only-30-december).
+
+## Close calls played out for real, and boards the network rarely meets (written 30 December, 21:10 UTC; nothing for it is built or run)
+
+**A plan to be checked before anything starts.** Asked for by Andrew. It comes after the [covered wells](#teaching-the-perfect-ten-network-that-a-covered-well-can-be-opened-fixed-30-december-1308-utc-after-400-updates-to-try-the-program-and-before-any-training-that-counts) and before small changes to the present recipe. Marks and sizes left open below are fixed here after the timing and before any pair that counts.
+
+**What Andrew asks for:**
+
+- **More daring.** Training has tried too little that's new, and progress has slowed.
+- **Get out of local optima.** A network that settles on a left well stays there, though the right one looks better. Seeking unfamiliar boards should help it find new ways to play.
+- **Know every board's worth,** also boards the network would never play into, since people will. When seeking them, moves near the top of its list should be favoured, with clearly bad ones only now and then.
+- **Call close moves right.** That matters even more than valuing a board exactly. So make a set of close pairs from search, and compare the two moves by playing both on very many times with the same pieces, up to 100 moves. Quality counts over speed, and making the set may take long. Then fit the network to which was better and by how much, mixed with other training so it doesn't drift. This has been asked for before and misread, so it has to be done as asked.
+- **From a strong network first, and from random weights too,** where it may work better, since a strong network may believe its own dogma. Dropout, or noise in the weights now and then, could also give new ideas room.
+
+**The steps, as agreed with Andrew:**
+
+1. Find boards where search says the best two moves are nearly equal.
+2. Play on from both, hundreds or thousands of times, for up to 100 moves, with the same pieces for both and a good player with light search choosing.
+3. Record which did better, by how much, and how sure we are. Real ties stay ties.
+4. Repeat for many pairs, then train on the differences, mixed with ordinary training.
+5. Test on pairs it has never seen, then play full games. Endless comes first.
+6. Seek boards the network rarely sees, mostly by moves near the top of its list, now and then by bad ones. Start training games from them, and use them for close calls too.
+7. A new kind of board can look bad only because the network can't play it yet. So each new style gets practice before it's judged.
+
+### Was it done before? No, not as asked
+
+| What was done | Playouts a landing | Pieces | What scored it | Taught? |
+|---|---:|---:|---|---|
+| [340 pieces, 781,118 positions](RESULTS.md#can-a-network-learn-what-the-playouts-know-a-sixth-of-it-and-slowly), and [twice that](RESULTS.md#twice-the-playout-labels-less-error-the-same-choices) | 6 | 10 | points, then the network's own value | Yes. Part of today's 340 record |
+| [Winning, 313,591 close calls](RESULTS.md#can-the-win-network-learn-from-its-close-calls-not-at-this-size) | 12 | 10 | the same | Yes, no gain |
+| [Perfect tens, 410,725 positions](RESULTS.md#the-same-boards-taught-by-playouts-clearly-better-values-but-no-more-perfect-tens-that-we-can-see), and [later ones](RESULTS.md#lessons-from-played-out-landings-learned-faster-no-better-player-on-200000-fresh-deals) | 8 | 6 | the network's own chance | Yes, no gain that held |
+| [Perfect tens, 60,000 boards](RESULTS.md#perfect-tens-teaching-it-from-playouts-gained-nothing) | 16 or more | to the last few | an exact table of chances, not a network | Yes, 5% behind |
+| [Endless, 1,506 dangerous boards](RESULTS.md#learning-from-its-own-play-on-dangerous-boards-too-little-there-to-learn) | 384 | 10 | the network's own risk | No, a measurement |
+| [The guide's rules](#when-to-burn-and-every-principle-again-on-strong-play-only-fixed-30-december-0926-utc-before-any-test-board-was-made), 400 pairs a rule | 128 | 100 | tricks really made | No, a test of rules |
+
+- **So Andrew is right.** Many playouts, long ones and a score from what happened have each been used, but never all together, and never to teach.
+- **The fourth row is the nearest,** and an exception to "always ended in the network's own value". It had few playouts a landing, wasn't about close calls, and was mixed with no ordinary training.
+- **Novelty: not done either.** [Wandering games](RESULTS.md#training-games-that-wander-no-more-tens-and-no-other-way-of-playing) took other good landings by chance, and [spoiled boards](RESULTS.md#starting-self-play-from-weakened-play) took bad ones. Neither went looking for unfamiliar boards. Endless training already puts short spells of random pieces into its games, so it does practise on some odd boards.
+- **Dropout or noise in training: no test found.** Dropout was only used while playing.
+- **Predicting the spread of outcomes was tested,** on 22 December, for Andrew. It's in [RECIPE.md](RECIPE.md#predicting-the-spread-of-points-still-to-come-for-training-only) and under "Dropped" in the queue, not in RESULTS.md: +0.05 ± 0.29 points of max over four seeds at 340 pieces, from random weights. A gain of half a point could hide in that, and it wasn't tried in Endless.
+
+### Each step
+
+**The network** is `left-wells-71`: 51,898 weights, 14.7M Tetrises a life, and the only one that has practised both wells. The longest-lived one has twice the weights and costs about twice as much to train and to play on with. It can follow if this works.
+
+**1. Finding close calls.** The network plays its own Endless games with its usual search. A board counts when search puts its best two landings within a small gap, about 0.05 Tetrises in the next 100 pieces to begin with. One board at most is taken from any 200 moves, so pairs don't repeat each other. Half come from ordinary play as it falls, a quarter from high stacks where dying is a real chance, and a quarter from step 6's unfamiliar boards. Pairs that become the same board either way are left out.
+
+**2. Playing on.** At least 1,000 times from each landing, 100 moves, the same pieces for both, by the same network with the app's light search. No shortening. Two savings that change no answer:
+- If both sides reach the same board, the rest of that play is the same for both, so it stops. Its result is then complete, with nothing left at the end to value.
+- A pair stops at 1,000 when it's clear or clearly a tie. Otherwise it goes on, to 4,000.
+
+**3. What is written down.** For both sides of each playout: when each Tetris came, whether and when it died, how high the stack got, and whether the two boards met. For the pair: the difference, its error, and clear, tie or unsettled. A tie is a pair whose difference is known to be small, not one we failed to measure. No network's opinion of the last board is used anywhere. The luck of the pieces is taken out by a correction that averages zero whatever the network believes.
+
+**4. Training on the differences.** Every small batch of ordinary self-play also takes some pairs. The network is asked for the gap that was measured, and a surer pair counts for more. Ties are taught as a gap of nothing. The gap is taught [through the search](RESULTS.md#teaching-the-network-what-happens-3-to-30-pieces-later), since teaching the landings directly made searched play worse before. How heavily pairs count is chosen on pairs kept apart from both training and test.
+
+**5. The tests.**
+- **Unseen pairs:** 1,000, from games of their own, up to 4,000 playouts a side. How often does each network pick the side that did better, among clear pairs? Beside it: how much is lost on the wrong ones, and what it says on ties. Both by its own value and with its search.
+- **The comparison is with the control, not the start.** These pairs were picked because the start couldn't separate them, so almost any other network would look better than it.
+- **Full games:** Tetrises a life at a 40.4% rate, each with its price set again, the same program and seeds as for `left-wells-71`.
+
+**6. Unfamiliar boards.** A count is kept of how often training has met each kind of board, by the outline of its stack and its covered cells. In some of the training games a seeking spell picks the rarest board it can reach. Nine times in ten it chooses among landings close to the best, and one time in ten from further down the list. Then ordinary strong play takes over from there and is what the network learns from. The seeking moves themselves are never taught as good. The boards go into training games and into step 1.
+
+**7. Practice before judging.** Unfamiliar boards are grouped into styles, by where the well is and whether something is covered. A style is practised until the network's forecast there matches what then comes and has stopped improving. Only then are its pairs played out and counted. Pairs measured before that are thrown away, not taught. The [left wells](RESULTS.md#an-endless-network-that-scores-left-wells-truly-and-lives-as-long-or-longer-31-december-sydney) are an example: before practice the network said up to 0.25 too few Tetrises there, after it 0.03 or less.
+
+### Where I'd do it differently, and why
+
+- **Tetrises and deaths are taught separately.** A life is about 350 million pieces, so on a calm board even 4,000 playouts will see no death at all. But dying is so costly that a risk too small to see can outweigh the Tetrises we do see. If the winner on Tetrises were simply taught as better, the network would learn to be reckless. It has two outputs, Tetrises to come and risk. On calm boards the pairs teach only the first, and ordinary training goes on teaching risk. On high stacks, where deaths can be counted, the pairs teach both.
+- **1,000 playouts may be too few, not too many.** From this week's left-well games, one playout's difference varies by about 1.4 Tetrises, so 1,000 give a pair to within about 0.05. That's as large as the gaps we're after. Taking the luck out should help, and I'll measure by how much. If a pair still isn't known to about 0.02, I'd go up to 4,000 and make fewer pairs a night.
+- **5,000 pairs is a first look, not a verdict.** Earlier lessons kept improving up to 781,118 positions. These are far better measured, but there are far fewer. So I'd train on a quarter, half and all of them. If the calls on unseen pairs are still improving, the answer is more pairs, whatever the full games say. If they are flat, more pairs aren't the way.
+
+### Order, and what each part is compared with
+
+| | Training | Compared with, for the same training time | Time on this machine |
+|---|---|---|---:|
+| 0 | Time it: 50 pairs. Playout noise, how often boards meet, cost | | 1 hour |
+| i | From `left-wells-71`: 5,000 pairs mixed in, two seeds | The same start and ordinary training alone, two seeds | About 13 hours for pairs and test pairs, 5 for training, 3 for games |
+| ii | From random weights: pairs mixed in from early on, and unfamiliar boards from the start, two seeds each | Ordinary training from the same random weights | About a day |
+| iii | From `left-wells-71`, with noise put into the weights now and then, or dropout while learning, each with the pairs | i, and the same noise or dropout without the pairs | About 12 hours |
+
+- **Seeking is judged apart from the pairs,** so we can tell which one did what. In i, the pairs from unfamiliar boards are reported on their own.
+- **In ii, new pairs are made as the network grows.** Pairs from a finished network's games may not be the ones a young network needs.
+- **In iii, noise comes first.** It's nearer to what Andrew asks for: making it relearn things. Every so often all weights shrink a little and get some random noise, then training goes on. It's judged only after it has recovered. Dropout is used only while learning. Every game that judges a network is played by the whole network.
+- **Predicting the spread of outcomes:** 1,000 real results a landing are just what it needs, so it's cheap to add in ii as an arm of its own. A network with attention comes after all this.
+
+**Marks, to be fixed with numbers after step 0:** *calls more right* if both seeds beat their controls on unseen pairs and the mean is over two errors ahead. *Better player* if a life is at least 1.2 times the controls', with the whole 95% range above 1. The results are written down and sent on either way.
+
+**What I expect:** the calls improve, by a modest amount. For longer lives I'd say one in three from the strong network, and somewhat better from random weights. The one warning we have is that on dangerous boards, [384 short playouts found almost nothing to correct](RESULTS.md#learning-from-its-own-play-on-dangerous-boards-too-little-there-to-learn). Mistakes that take longer than 10 pieces to show weren't visible there, and those are what this is for.

@@ -10764,6 +10764,14 @@ On the finding boards the least agreeing network is at 85, 92 and 76%, and five 
 
 ## Close calls played out for real, and boards the network rarely meets (written 30 December, 21:10 UTC; nothing for it is built or run)
 
+### Boards from people's games (added 30 December, 21:55 UTC)
+
+**There is now a private test set of boards from people's games,** which the plan was missing.
+
+- **They're only starting positions.** The network plays on with fresh pieces and learns from its own strong play. It never sees what the person did next.
+- **First, before any training:** how well today's two endless networks forecast from them, by [`startfrom.c`](src/startfrom.c), after the covered wells.
+- **Then:** they join the unfamiliar boards of the close-call pairs, the training from unfamiliar boards and the hunt for blind spots. Endless first.
+
 ### How the new ideas are judged: a wide first round, then the best go on (30 December, reworked 21:35 UTC)
 
 **What Andrew asks for:** these ideas will probably learn more slowly, so none is thrown out just for being behind. But a plateau may never come if the recipe is too slow, since progress goes by doublings. So: try many ideas up to one reasonable cutoff. Shelve what has levelled off by then without being better. For the rest, weigh how far each got against how fast it was still gaining, and choose which to take further. Beside that, keep looking for faster recipes for the same ideas.

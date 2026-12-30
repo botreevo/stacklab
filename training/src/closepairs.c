@@ -131,8 +131,10 @@ static void same(char **a){
   other+=x.finished!=y.finished||memcmp(x.rows,y.rows,sizeof x.rows)!=0;late+=memcmp(y.rows,z.rows,sizeof y.rows)!=0;b=x.finished?clean((Board){0}):x;}
  printf("%ld moves: %ld unlike the app's search; margin %g skips %.1f%% and changes %.2f%%\n",n,other,usual,100.*skips/n,100.*late/n);
 }
+#ifndef PARTS
 int main(int argc,char **argv){
  assert(argc>=5&&getenv("PRICE"));initTables();initBasis();FILE *f=fopen(argv[2],"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);build(&s.target,&slow);
  setPrice(atof(getenv("PRICE")));refresh();deeper();if(getenv("MARGIN"))margin=atof(getenv("MARGIN"));
  if(!strcmp(argv[1],"find"))find(argv);else if(!strcmp(argv[1],"play"))play(argv);else if(!strcmp(argv[1],"same"))same(argv);else assert(0);
 }
+#endif

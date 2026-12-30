@@ -1,6 +1,6 @@
 # Decisions frozen for GPU fits
 
-Made by `training/fitted/freeze.c` in botreevo/turbostack; its header describes the TSF1 format, and `training/fitted/frozen_read.c` reads it.
+Made by `training/fitted/freeze.c` in this repo; its header describes the TSF1 format, and `training/fitted/frozen_read.c` reads it.
 
 | Folder | Decisions | Files (seeds) | Values from |
 |---|---|---|---|

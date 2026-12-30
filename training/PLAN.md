@@ -9775,6 +9775,22 @@ The coordinator gave the go. Turbo3.
 - **What it could be worth at most:** by those positions today's player still loses 0.12, 0.26, 0.29 and 0.73 ± 0.39% of its tens with 9, 10, 11 and 12 to come (one standard error), about 1.4 ± 0.4% together. So that's the ceiling for better values at those pieces, and the rest of route 2 would have to come from earlier ones.
 - **I expect** the error at half and a gain of 0.2 to 0.4% of the tens on paper.
 
+##### Games with the counted networks at 11 or fewer to come (fixed 30 December, 00:50 UTC, before any game)
+
+The coordinator plays these, as Turbo1 to Turbo4 are paused. Two changes from the table above:
+
+- **The counted networks are asked only about boards with 11 or fewer to come,** which is what they were taught. Before that, and in the same search, `ten-candidate-1` is asked as today. So their drift from 12 to 25 to come can't hurt or help, and both players share every move until the search first sees 11 to come. (`LATE=11` in [`tools/tenlast.sh`](tools/tenlast.sh).)
+- **Gate 2 and the two-network check are skipped.** Only the last pieces change, so today's stored games are the right ones to compare with, and the error can be read before the scores.
+
+The games: Turbo4's 8,000 from the boards at 25 to come, same pieces, today's search, `ten-counted-1` and `-2`, about 2 to 3 core-hours. First, `ten-candidate-1` as its own second network has to give back 200 of today's stored games exactly.
+
+The figure is the mean of the two seeds' extra tens, luck taken out, with its 95% range by board.
+
+- **Whole fresh games next** if the range is above zero.
+- **Closed** if the range's top is under 0.5%.
+- **Between those:** the same boards once more with new pieces, for today's player and both networks, and the two sets read together. If that is still between, it's closed as too small to find.
+- **I expect** 0.3 to 0.6%, and a range of about ± 0.4%.
+
 #### Four times the search over the last 25 pieces (fixed 29 December, 17:22 UTC, before any score is read)
 
 "About 1 core-hour" was wrong. The boards that matter are the good ones, where today's search takes about 0.5 s a game, not 0.1. So the coordinator set the order: four times the time first, within 6 core-hours, and 16 times only if that leaves it open.

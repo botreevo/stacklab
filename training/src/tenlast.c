@@ -7,6 +7,7 @@
    Built as src/tentime.c, with its variables BELIEVE, FLOOR, PRUNE, PRUNER_NET, TEN_TABLE, MARGIN. TABLE=10 and LASTDEEP=1 are fixed.
    STOP=n: games end with n to come, to time a stretch; the chance is then 1 for a game that got there.
    TENTIME=seed deals as src/tentime.c does with FROM, EACH=1 and SEED, to check one against the other.
+   LATE=n: MODEL is two networks, FIRST,SECOND, and SECOND is asked about boards with n to come or fewer, in the search too.
    SETTINGS lines: name top within SHAPE1 [TWO SHAPE2 [THREE SHAPE3 [FOUR SHAPE4]]], a fourth round looking a piece further, and keep=n after them: landings kept a piece at most (8). count=n: boards counted out where 20,000 don't do. */
 #define main tentimeMain
 #include "tentime.c"
@@ -41,7 +42,7 @@ static void stretch(const Start*s,long i,long d,const Way**one,const Way**two,co
  for(int q=0;q<many;q++)for(int k=0;k<2;k++){if(k&&!differ){memcpy(r[1],r[0],sizeof*r);continue;}double u[2]={0};if(lives[k])r[k][0]+=game(to[k],end,(Pieces){mix64(deal+q+1)},on,0,u,0)/many;r[k][1]+=u[0]/many;r[k][2]+=u[1]/many;}
  spent[2]=clocked()-t;printf("%ld,%ld,%d,%.6g,%d",d,i,s[i].n,s[i].v,differ);for(int k=0;k<2;k++)printf(",%.7g,%.6g,%.6g,%.6g",many?r[k][0]:-1,l[k][0]+l[k][1],r[k][1],r[k][2]);printf(",%.4f,%.4f,%.4f\n",spent[0],spent[1],spent[2]);fflush(stdout);}
 int main(int argc,char**argv){
- int save=!strcmp(argv[1],"save");assert(argc>=7);char*mine[3]={0,0,argv[save?6:5]};setup(3,mine);tenSetup();searchSetup();tenDepth=10;countUpTo(16,20000);lastDeep=1;if(getenv("BELIEVE"))believeSetup(atof(getenv("BELIEVE")));held=calloc(1<<HeldBits,sizeof*held);least10=getenv("FLOOR")?atof(getenv("FLOOR"))*TENPAY:-1;waysOf(argv[4]);
+ int save=!strcmp(argv[1],"save");assert(argc>=7);char*mine[4]={0,0,argv[save?6:5]};if(getenv("LATE")){lateFrom=atoi(getenv("LATE"));mine[3]=strchr(mine[2],',');assert(mine[3]);*mine[3]++=0;}setup(3+(lateFrom>0),mine);tenSetup();searchSetup();tenDepth=10;countUpTo(16,20000);lastDeep=1;if(getenv("BELIEVE"))believeSetup(atof(getenv("BELIEVE")));held=calloc(1<<HeldBits,sizeof*held);least10=getenv("FLOOR")?atof(getenv("FLOOR"))*TENPAY:-1;waysOf(argv[4]);
  long most_=0;for(int i=0;i<ways;i++)if(path[i].count>most_)most_=path[i].count;if(most_){int bits=16;while(most_>=(long)(((1ull<<bits)-1)*3/4))bits++;bigMask=(1ull<<bits)-1;big=calloc(bigMask+1,sizeof*big);assert(big);}
  if(save){const Way*by[RACE_H+1]={0};playerOf(argv[4],argv[5],by);int at=getenv("AT")?atoi(getenv("AT")):25,first=atoi(argv[2]);for(int g=first;g<first+atoi(argv[3]);g++){Start s={g,at,0,{0}};Board zero={0};if(game(zero,RACE_H,(Pieces){mix64((uint64_t)g+0x7e4ull)},by,at,0,&s.b)&&(s.v=value(s.b,at)/TENPAY)>0)fwrite(&s,sizeof s,1,stdout);}return ferror(stdout)||fflush(stdout);}
  const Way*by[16][RACE_H+1]={{0}};int apart=!strcmp(argv[1],"stretch"),players=apart?2:argc-6;assert(players<=16&&(!apart||argc==10));for(int i=0;i<players;i++)playerOf(argv[4],argv[6+i],by[i]);

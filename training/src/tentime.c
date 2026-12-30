@@ -29,7 +29,12 @@ static float believed[RACE_H+1];
 static void believeSetup(float x){static const float at[]={12,16,20,25,30,40,50,60,70,80,88,100},most[]={.0096,.0061,.0050,.0040,.0038,.0028,.0022,.0017,.0013,.00103,.00082,.00063};
  for(int h=0;h<=RACE_H;h++){believed[h]=INFINITY;if(h<12)continue;int i=0;while(i<10&&h>at[i+1])i++;believed[h]=x*TENPAY*exp(log(most[i])+(log(most[i+1])-log(most[i]))*fmin(1,(h-at[i])/(at[i+1]-at[i])));}}
 static long looked,lookMost;static int cut;static uint64_t era; // WORK=n: a move looks at n boards at most, and plays the best of the last round it finished (0: no limit). Then nothing is remembered from one move to the next, so the landing doesn't depend on that
-static float sane(Board b,int h){looked++;float v=value(b,h);return believed[0]&&v>believed[h]?0:v;}
+static int lateFrom; // with ONE_OF and two networks: boards with this many pieces to come or fewer are asked of the second
+static float sane(Board b,int h){looked++;
+#ifdef ONE_OF
+ oneOf=lateFrom&&h<=lateFrom;
+#endif
+ float v=value(b,h);return believed[0]&&v>believed[h]?0:v;}
 #define value sane
 enum{Deep=5,HeldBits=18};typedef struct{float mass[Deep],within[Deep];int replies[Deep];uint64_t id;}Shape;
 static Shape shape[3];static struct{uint64_t key;float v;}*held;

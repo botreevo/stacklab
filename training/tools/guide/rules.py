@@ -11,7 +11,7 @@ clean=~fin&(ng<=0);calm=~fin&(ng==0)&(ln==0)&(X['column 10']==0);clear=clean&(ln
 out={};extra={}
 def each(i): return np.arange(off[i],off[i+1])
 def add(name,P,win,x=None): out[name]=(np.array(P,int),win);extra[name]=x
-def beats(P): P=np.array(P,int);return v[:,P[:,1]]>v[:,P[:,2]]
+def beats(P): P=np.array(P,int).reshape(-1,3);return v[:,P[:,1]]>v[:,P[:,2]]
 # 1. Leave the column beside the open one alone
 P=[]
 for i in np.where(b0.h[:,8]>=b0.h[:,9])[0]:
@@ -29,7 +29,7 @@ def kinds(G,B,W,least): # least: how much smoother the clear's board has to be f
         if len(x)and len(y):
             x=x[even[x].argmin()];y=y[even[y].argmin()]
             if least(even[y]-even[x]):P.append((i,x,y))
-    return np.array(P)
+    return np.array(P,int).reshape(-1,3)
 good=calm&~((f.h[:,8]>b0.h[idx,8])&(b0.h[idx,8]>=b0.h[idx,9])) # a good place to wait isn't on the column beside the open one
 P=kinds(np.where((b0.gaps==0)&(b0.top<=10))[0],clear,good,lambda d:d<=1)[:,[0,2,1]];add('tidy: wait',P,beats(P)) # d: waiting leaves it so much rougher
 over=own['cells over gaps'][idx]

@@ -1,0 +1,28 @@
+low-beside 3000
+   place   pieces of 7: better 6.72 other 6.71  no piece-trouble (7 of 7) 79% v 78%  by piece IOJLSZT [100  97  99  99  89  88  99] [100  94  98  98  90  90  99]
+   smooth  pieces of 7: better 3.99 other 4.25  no piece-trouble (7 of 7) 2% v 3%  by piece IOJLSZT [59 63 58 70 49 48 52] [60 58 66 69 55 55 62]
+   wait9   pieces of 7: better 6.61 other 6.65  no piece-trouble (7 of 7) 72% v 75%  by piece IOJLSZT [100  95  98  99  86  85  98] [100  94  98  98  88  89  99]
+   clear   pieces of 7: better 3.21 other 1.55  no piece-trouble (7 of 7) 0% v 0%  by piece IOJLSZT [85 18 48 58 35 26 51] [87  4 13 17 10  9 15]
+   either  pieces of 7: better 6.82 other 6.76  no piece-trouble (7 of 7) 85% v 81%  by piece IOJLSZT [100  98 100 100  92  93 100] [100  95  99  99  92  92 100]
+   trick   pieces of 7: better 0.30 other 0.34  no piece-trouble (7 of 7) 0% v 0%  by piece IOJLSZT [30  0  0  0  0  0  0] [34  0  0  0  0  0  0]
+no-deep-slot 3000
+   place   pieces of 7: better 6.72 other 6.46  no piece-trouble (7 of 7) 78% v 63%  by piece IOJLSZT [100  96  99  99  89  90  99] [100  90  95  97  84  81  98]
+   smooth  pieces of 7: better 3.90 other 4.11  no piece-trouble (7 of 7) 2% v 2%  by piece IOJLSZT [62 56 55 66 46 49 55] [94 54 50 68 47 46 51]
+   wait9   pieces of 7: better 6.61 other 6.30  no piece-trouble (7 of 7) 73% v 57%  by piece IOJLSZT [100  94  98  98  86  87  99] [100  87  92  96  81  77  97]
+   clear   pieces of 7: better 3.15 other 3.25  no piece-trouble (7 of 7) 0% v 0%  by piece IOJLSZT [84 26 48 53 30 24 49] [79 35 48 60 34 19 51]
+   either  pieces of 7: better 6.81 other 6.66  no piece-trouble (7 of 7) 84% v 73%  by piece IOJLSZT [100  97 100 100  92  94 100] [100  94  98  99  90  86  99]
+   trick   pieces of 7: better 0.33 other 0.26  no piece-trouble (7 of 7) 0% v 0%  by piece IOJLSZT [33  0  0  0  0  0  0] [26  0  0  0  0  0  0]
+burn-opens-a-gap 1652
+   place   pieces of 7: better 6.79 other 6.54  no piece-trouble (7 of 7) 84% v 66%  by piece IOJLSZT [100  97  99  99  93  92 100] [100  93  98  98  83  83  99]
+   smooth  pieces of 7: better 3.83 other 3.12  no piece-trouble (7 of 7) 3% v 1%  by piece IOJLSZT [50 54 59 68 45 49 58] [55 47 45 55 36 34 39]
+   wait9   pieces of 7: better 6.70 other 6.38  no piece-trouble (7 of 7) 77% v 58%  by piece IOJLSZT [100  95  98  99  89  89 100] [100  90  96  97  78  79  98]
+   clear   pieces of 7: better 2.56 other 4.28  no piece-trouble (7 of 7) 0% v 1%  by piece IOJLSZT [87  8 33 47 26 21 35] [76 29 79 74 42 55 73]
+   either  pieces of 7: better 6.85 other 6.77  no piece-trouble (7 of 7) 88% v 81%  by piece IOJLSZT [100  97  99 100  95  94 100] [100  95 100 100  90  92 100]
+   trick   pieces of 7: better 0.12 other 0.01  no piece-trouble (7 of 7) 0% v 0%  by piece IOJLSZT [12  0  0  0  0  0  0] [1 0 0 0 0 0 0]
+burn-no-clean-place 678
+   place   pieces of 7: better 6.18 other 6.48  no piece-trouble (7 of 7) 46% v 60%  by piece IOJLSZT [100  79  89  93  77  81  99] [100  91  97  98  85  78  99]
+   smooth  pieces of 7: better 3.87 other 3.45  no piece-trouble (7 of 7) 2% v 1%  by piece IOJLSZT [61 49 54 67 39 54 63] [66 37 55 63 36 36 52]
+   wait9   pieces of 7: better 5.87 other 6.29  no piece-trouble (7 of 7) 27% v 53%  by piece IOJLSZT [100  72  86  89  68  74  98] [100  89  95  96  77  74  98]
+   clear   pieces of 7: better 2.61 other 4.25  no piece-trouble (7 of 7) 0% v 0%  by piece IOJLSZT [81 10 36 46 28 20 39] [80 39 60 73 58 46 69]
+   either  pieces of 7: better 6.49 other 6.77  no piece-trouble (7 of 7) 61% v 81%  by piece IOJLSZT [100  85  95  97  84  88  99] [100  95  99  99  94  92 100]
+   trick   pieces of 7: better 0.21 other 0.24  no piece-trouble (7 of 7) 0% v 0%  by piece IOJLSZT [21  0  0  0  0  0  0] [24  0  0  0  0  0  0]

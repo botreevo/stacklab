@@ -1,0 +1,25 @@
+low beside 7235 15.1% of boards [92.6 92.5 91.8 84.6 93.5 88.3] six 81.4 five 86.5
+    A,C-F: all five 84 four+ 89; without E too: all four 85
+tidy: wait 3274 6.8% of boards [93.6 93.6 93.6 94.  81.3 93.2] six 75.3 five 91.6
+    A,C-F: all five 75 four+ 91; without E too: all four 89
+no deep slot 6399 13.3% of boards [96.4 96.4 96.7 97.2 95.3 97. ] six 93.2 five 95.5
+    A,C-F: all five 79 four+ 82; without E too: all four 81
+burn: opens a gap 1583 3.3% of boards [87.2 87.7 86.9 90.8 86.9 90.2] six 78.8 five 84.6
+    A,C-F: all five 78 four+ 84; without E too: all four 82
+burn: no clean place 632 1.3% of boards [93.8 93.5 93.  92.1 92.6 93.8] six 86.7 five 91.0
+    A,C-F: all five 85 four+ 89; without E too: all four 87
+burn: high and bumpy 407 0.8% of boards [74.4 78.1 76.7 76.4 86.2 82.3] six 63.1 five 70.8
+    A,C-F: all five 60 four+ 68; without E too: all four 62
+gap opens: raises 9 excluded. slot v ninth
+ slot rule lands on ninth, ready 0 1392 four+ for the rule 81
+ slot rule lands on ninth, ready 1 307 four+ for the rule 45
+ slot rule lands on ninth, ready 2 452 four+ for the rule 20
+ slot rule lands on ninth, ready 3 191 four+ for the rule 29
+ slot rule lands on ninth, ready 4 220 four+ for the rule 16
+ off ninth: all six 95.33563397528665 first column slots 0.636871961102107
+ gap: burn raises ninth, ready 0 705 four+ for the burn 57
+ gap: burn raises ninth, ready 1 196 four+ for the burn 31
+ gap: burn raises ninth, ready 2 253 four+ for the burn 32
+ gap: burn raises ninth, ready 3 116 four+ for the burn 13
+ gap: burn raises ninth, ready 4 505 four+ for the burn 7
+mean heights tidy [7.23 6.81 6.22 5.86 5.49 5.19 4.77 4.38 2.24 0.7 ] 27537

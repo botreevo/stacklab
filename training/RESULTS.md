@@ -13598,3 +13598,22 @@ A well is covered by full rows that lack only column 10. A trick on the right cl
 - **On the board in Andrew's screenshot, 84 to come, it makes no ten in 350 games either way,** and by chance said 0.004 ± 0.002% (one error) at most once an I has landed. The network choosing the moves has the blind spot, so this doesn't show that the board is lost.
 
 How much this is worth from an empty board isn't known. A player that thinks these boards are lost stays away from them. [Games and boards](results/tens/covered), [what a network says of given boards](src/tensay.c), [the sums](tools/coveredsum.py).
+
+## When to burn, for a person, on strong play only (30 December)
+
+Burning is clearing one to three lines when you could wait for a trick. Six strong networks, 48,060 boards from their own games, and playing on from 400 pairs of landings a rule. Tricks gained are in the next 100 pieces.
+
+| Rule | Least agreeing network | Five of six | Tricks gained |
+|---|---|---|---|
+| Keep column 9 low | 87% | 88% | +0.23 ± 0.01 |
+| No clean place to wait: burn | 91% | 89% | +0.40 ± 0.02 |
+| A burn opens a gap: burn | 86% | 84% | +0.25 ± 0.01 |
+| 11 or higher, and four rows stay ready after it: burn | 84% | 85% | +0.06 ± 0.01 |
+| Tidy, and waiting fits: wait | 81% | 91% | +0.24 ± 0.01 |
+| No slot three deep | 83% | 82% | +0.48 ± 0.02 |
+
+- **Burning on any high, bumpy stack fails** (72% and 67%, −0.02 ± 0.01 tricks). What makes the difference is whether the burn leaves four rows ready.
+- **The slot rule needs its exception.** It tops out 21 times in 153,600 against 6, and 17 of the 21 are where the slot-free landing builds on column 9 with two or more rows ready. Without those pairs it's 4 against 6, and +0.46 ± 0.02 tricks.
+- **How high is too high** depends on the trick rate, as before: on tidy stacks with four rows ready, burning wins from about 10 rows high at 30%, 11 at 40% and 13 at 50%.
+
+[Figures](results/guide/strong), [rules](tools/guide/burn.py), [the narrower burn rule](tools/guide/kept.py). Marks and changes are in [PLAN.md](PLAN.md).

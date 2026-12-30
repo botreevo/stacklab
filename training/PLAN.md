@@ -10739,3 +10739,5 @@ On the finding boards the least agreeing network is at 85, 92 and 76%, and five 
 - **Test:** boards from the tradeoff's games (seed 37001), which nobody has looked at. Same marks, 400 playout pairs. If it fails too, the guide says only what the tradeoff shows about height.
 
 **A change to the playouts, before any was read:** 64 from each landing and not 128, to save machine time. The errors are mostly between pairs, so they grow little.
+
+**Read 10:59 UTC.** The playouts were 128 from each landing after all: the runs had already been given that number. *Burn above the ready rows* passes both marks. *No deep slot* needs its exception. The rest pass both. [Results](RESULTS.md#when-to-burn-for-a-person-on-strong-play-only-30-december).

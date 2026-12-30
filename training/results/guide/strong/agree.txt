@@ -1,0 +1,7 @@
+sb 48060 boards
+low beside             pairs 11058 = 23.0%  by network [93.  93.  92.6 87.4 93.5 90.1] (± up to 0.3) all six 84.0 five+ 88.4 none 2.7 worth 1.09  its pick is best of all 46%, the other 5%   HOLDS
+tidy: wait             pairs  3605 =  7.5%  by network [92.6 92.6 92.5 93.4 81.  92.4] (± up to 0.7) all six 74.6 five+ 90.5 none 2.6 worth 0.21  its pick is best of all 73%, the other 7%   HOLDS
+no deep slot           pairs 12340 = 25.7%  by network [83.  82.7 83.1 85.1 83.8 84. ] (± up to 0.3) all six 79.3 five+ 81.5 none 12.3 worth 0.58  its pick is best of all 37%, the other 1%   HOLDS
+burn: opens a gap      pairs  1652 =  3.4%  by network [86.2 86.6 86.  89.6 86.1 89. ] (± up to 0.9) all six 77.6 five+ 83.5 none 4.7 worth 0.33  its pick is best of all 79%, the other 9%   HOLDS
+burn: no clean place   pairs   678 =  1.4%  by network [91.7 91.9 91.  91.6 92.  92.6] (± up to 1.1) all six 84.5 five+ 88.6 none 3.4 worth 0.52  its pick is best of all 78%, the other 5%   HOLDS
+burn: high and bumpy   pairs   443 =  0.9%  by network [72.2 75.6 74.3 73.6 82.6 79.2] (± up to 2.1) all six 60.0 five+ 67.0 none 8.6 worth 0.09  its pick is best of all 64%, the other 14%   FAILS

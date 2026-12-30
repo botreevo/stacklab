@@ -17,7 +17,7 @@ def after(rows): # rows (k,20): for each of 7 pieces what it can do. returns dic
     return dict(place=any_(calm),smooth=any_(calm&(d<=0)),wait9=any_(calm&(f.h[:,8]==b.h[idx,8])),clear=any_(ok&(ln>0)&~slot),either=any_((calm|(ok&(ln>0)&~slot))),trick=any_(ln==4))
 if __name__=='__main__':
   rng=np.random.default_rng(1)
-  for r in ('low-beside','tidy-wait','gap-clear-above-it','no-deep-slot'):
+  for r in ('low-beside','no-deep-slot','burn-opens-a-gap','burn-no-clean-place'):
     P=np.load(f'{tag}/pairs-{r}.npy');P=P[rng.permutation(len(P))[:3000]]
     x,y=after(land['rows'][P[:,1]]),after(land['rows'][P[:,2]])
     print(r,len(P))

@@ -1,0 +1,18 @@
+30 A burn 65.9 ± 1.2%  median margin +0.124 tricks. its own pick is the burn 58%, the wait 28%
+30 B burn 67.0 ± 1.2%  median margin +0.123 tricks. its own pick is the burn 59%, the wait 27%
+30 C burn 66.7 ± 1.2%  median margin +0.137 tricks. its own pick is the burn 60%, the wait 28%
+30 D burn 61.1 ± 1.3%  median margin +0.046 tricks. its own pick is the burn 55%, the wait 31%
+30 E burn 92.9 ± 0.7%  median margin +0.129 tricks. its own pick is the burn 91%, the wait 6%
+30 F burn 68.0 ± 1.2%  median margin +0.105 tricks. its own pick is the burn 61%, the wait 25%
+40 A burn 49.5 ± 1.3%  median margin -0.002 tricks. its own pick is the burn 42%, the wait 40%
+40 B burn 51.7 ± 1.3%  median margin +0.009 tricks. its own pick is the burn 44%, the wait 38%
+40 C burn 53.5 ± 1.3%  median margin +0.021 tricks. its own pick is the burn 46%, the wait 37%
+40 D burn 45.5 ± 1.3%  median margin -0.017 tricks. its own pick is the burn 40%, the wait 41%
+40 E burn 72.9 ± 1.1%  median margin +0.049 tricks. its own pick is the burn 68%, the wait 23%
+40 F burn 54.9 ± 1.3%  median margin +0.019 tricks. its own pick is the burn 48%, the wait 33%
+50 A burn 29.7 ± 1.2%  median margin -0.066 tricks. its own pick is the burn 25%, the wait 52%
+50 B burn 31.0 ± 1.2%  median margin -0.058 tricks. its own pick is the burn 26%, the wait 52%
+50 C burn 32.9 ± 1.2%  median margin -0.054 tricks. its own pick is the burn 28%, the wait 50%
+50 D burn 26.1 ± 1.1%  median margin -0.060 tricks. its own pick is the burn 22%, the wait 52%
+50 E burn 53.0 ± 1.3%  median margin +0.004 tricks. its own pick is the burn 45%, the wait 37%
+1500 pairs. of ['A', 'B', 'C', 'D', 'E'] : at least 4 go from burning at 30 to waiting at 50 on 24.1%, back on 0.0%; any one network that changes goes that way 100%

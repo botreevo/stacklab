@@ -10884,6 +10884,27 @@ An earlier try is related: [boards made backwards from perfect tens](RESULTS.md#
 - **Then self-play from random weights, whatever the fit says,** two seeds, against our present shape with the same training time.
 - **A warning:** [other ways of reading the board](RESULTS.md#other-ways-of-reading-the-board-learn-no-more-from-the-playouts) taught a trained network nothing more. They were added to a finished network, and one built that way from the start could differ.
 
+### Learning to steer before learning to play (added 30 December, 21:13 UTC; nothing for it is built or run)
+
+**What Andrew asks for:** first train a network on something other than Tetrises, so it learns to do things on the board in general, and only then on the game. The simplest version: give it an arbitrary board, and train it to make that board by playing, or get as close as it can by some measure. It may learn skills that playing directly wouldn't teach.
+
+I find nothing like it in our records.
+
+**First stage: reach a target board.** From random weights, the network sees the board, a target board and how many pieces are left to get there. It learns how close good steering will end up, and picks the landing that promises the closest.
+- **Targets** are boards that some game really went on to reach from the starting board, so each can be reached with the right pieces. The games are varied: wells on either side or none, tidy and untidy. They start 2 or 3 pieces away and move out to about 20 as the network gets better.
+- **A miss teaches too.** The board it did reach is used afterwards as if it had been the target.
+- **Closeness** is the share of the starting difference that's gone at the end, in cells, with an exact match counted as well. Differing cells alone would reward doing nothing, since a target a few pieces away already shares most of its cells. Before any long run I look at what it does on 100 targets, for tricks like clearing the board or piling up to match an outline.
+- **Did it learn?** On targets it never saw, how often does it match exactly and how much of the difference goes, against taking the landing nearest to the target each time?
+
+**Second stage: play for Tetrises.** The target is taken away and ordinary Endless training goes on. Every weight stays free to change.
+- **Two versions:** all the weights carried over, and only the early layers that read the board, with the rest random. The first stage takes about a fifth of the training.
+- **The control** starts from random weights and plays for Tetrises throughout, with the same total training time, first stage included. Two seeds of each.
+- **Judged by strong play only:** Tetrises a life at 40.4%, calls on unseen pairs, and forecasts on unfamiliar boards. Read at a quarter, half and all of the training, as a head start may fade.
+- **Does it let go of the first stage?** A [middle well, learned and then released](RESULTS.md#a-middle-well-learned-and-then-released), stayed for good and cost 1.3 Tetrises a race. Varied targets favour no well, which should avoid that. I'll check where each network keeps its well and whether its play settles as the control's does.
+- **A warning:** first layers trained for two of our goals and then frozen [served a third goal poorly](RESULTS.md#one-shared-reading-of-the-board-one-goals-first-layers-serve-another-only-in-part). That's why nothing is frozen here.
+
+**It can help the novelty work too:** a network that steers can make a chosen unfamiliar board on purpose.
+
 ### What can run side by side
 
 Hours are guesses until the timing. A machine here has 4 cores, and training and timed games shouldn't share one.
@@ -10892,11 +10913,12 @@ Hours are guesses until the timing. A machine here has 4 cores, and training and
 |---|---|---:|---:|---|
 | 0, i: close calls from the strong network | the covered wells done | 85 | 1 day | No: everything else uses its program |
 | ii: from random weights, with pairs, unfamiliar boards and the spread, each its own arm | the program of i, not its result | 130 | 1.5 days | Yes, once the program is there |
+| Steering first, then playing | nothing for the first stage; the tests of i to judge it | 60, sharing ii's controls | 15 hours | Yes, with ii |
 | iii: noise, or dropout while learning | the pairs of i | 50 | 12 hours | Yes, but small. Best kept with i |
 | Unfamiliar boards and blind spots | the program of i | 60 | 15 hours | Yes. It could begin with the board maker at once |
 | Attention: writing it, making it fast, the fit | nothing for the writing, the pairs of i for the fit | 20 | 5 hours of running, after the writing | **Yes, the most separate** |
 | Attention: self-play | its own code | 150 | 1.5 days | the same worker |
 
-- **On one machine,** all of it is about 5 to 6 days of running, one after another: i, iii, blind spots, ii, attention.
-- **With a second worker on attention** from the start, it's about 3.5. A third, on ii, would bring it to between 2 and 3.
+- **On one machine,** all of it is about 6 days of running, one after another: i, iii, blind spots, ii with steering, attention.
+- **With a second worker on attention** from the start, it's about 4. A third, on ii and steering, would bring it to between 2 and 3.
 - **My advice:** one more worker, for attention, and only once part i's timing has gone well. The token budget is what's short, not cores, and runs this long need little watching.

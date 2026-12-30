@@ -11,6 +11,8 @@
    In the environment: LOSS=mean fits the mean risk and not the log's (see riskSlope). ADAPT=0 keeps the price
    fixed, but still measures.
 
+   LEFT=.25 plays a quarter of the training games as a player that keeps its well on the left: see both.c.
+
    SOUGHT=k in the environment learns from, and trains in, the play of the player that searches: see both.c.
 
    AIM=.4 in the environment holds the player at that Tetris rate (the share of lines cleared as Tetrises) instead: every
@@ -267,6 +269,7 @@ int main(int argc,char **argv){
  if(getenv("AIM"))aim=atof(getenv("AIM"));assert(!aim||(adapt&&aim>0&&aim<1&&!DIAL));
  if(getenv("LEAST"))Least=1200*atof(getenv("LEAST"));if(getenv("GAIN"))gain=atof(getenv("GAIN"));assert(Least>0&&gain>0);
  if(getenv("AVERAGES")){averages=sscanf(getenv("AVERAGES"),"%lf,%lf",lengths,lengths+1);assert(averages>0&&lengths[0]>=1&&(averages<2||lengths[1]>=1));if(getenv("AVERAGES_FROM"))averagesFrom=atol(getenv("AVERAGES_FROM"));}
+ if(getenv("LEFT")){lefts=atof(getenv("LEFT"));assert(lefts>0&&lefts<=1&&!trace&&!sought&&!DIAL&&!REBORN);}
  if(getenv("RISKY"))risky=atof(getenv("RISKY"));
  if(getenv("PLAYED_AT")){playedAt=atof(getenv("PLAYED_AT"));assert(playedAt>0&&!DIAL&&!trace);}
  // RAMP=n: the rate rises from nothing over the first n updates. Adam starts without its averages, so a finished network's first steps are too long.

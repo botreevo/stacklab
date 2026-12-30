@@ -9823,6 +9823,23 @@ The coordinator. Counting is too dear from 12 to come, so a lesson is a search d
 - **Step 2 changed before it began:** 15 to 17 to come as said, 18 with fewer lessons (about 2,000 a lot), as each takes half a second. Its check lots have 15 to 17 only. The fits take 360,000 steps, as step 1's were still falling at 240,000. The games are started without a look at the check, and aren't read if it fails.
 - **I expect** 0.3 to 1%, and ± 0.4%. Nothing says how many tens today's player loses at 12 to 18 to come. Nineteen times the search over the last 25 pieces gives 1%, but it rests on the values these lessons replace.
 
+#### An endless network that knows left wells (fixed 30 December, 07:50 UTC, before any of its training but 200 updates to try the program)
+
+Andrew, 30 December: "the game is actually not mirror symmetric. it's important to score left wells accurately, but we shouldn't enforce mirror symmetry because the game isn't actually symmetric." And, asked about one try with the endless network: "y, at least one try". The coordinator does it.
+
+The app's endless network keeps its well on the right, and scores a left well too low as it stands. The app makes up for that by valuing every board both ways round. The aim is a network that needn't be: each board valued only as it stands.
+
+- **Training:** `steady40-61-further` trained on for 80,000 updates as it was before ([its settings](#training-the-apps-small-endless-network-on)), seed 71, with one change. In a quarter of the games that aren't from the bank, the moves are those of a player that keeps its well on the left: the network asked about the board and the piece turned round, its landing turned back (`LEFT=.25`, [`src/both.c`](src/both.c)). Only the moves come from there. A board's lesson is as ever its own best landings as it stands, in the real game, so **no value is copied from a board to its mirror image.** Without a leader these games would soon go back to a right well, and left play would never be seen at its best.
+- **Read** ([`leftwells.sh`](tools/leftwells.sh), [`leftread.py`](tools/leftread.py)), for the new network and for today's, each asked only as it stands, with the app's search:
+  1. **The forecast,** Tetrises in 100 pieces, by stack height, for left and right wells side by side. Boards come from strong play kept on each side, with up to 16 random pieces first to make them. The truth is strong play on from there, by the network as it is or by it kept on the left, whichever makes more on average. The third output is fitted again, on boards of both sides.
+  2. **What strong moves are charged:** the moves of today's player, on the right and kept on the left, reviewed by each network. Moves charged 0.02 or more are played on from both landings.
+  3. **Lives** at a rate within 0.3 of a point of 40.4%, replay seeds 171 to 178, against today's 12.4M stored for them.
+- **It works** if the forecast for left wells is within 0.1 of a Tetris, or two errors, at every height with 300 boards or more; and a left player's moves are charged no more over what they cost than a right player's are, give or take two errors.
+- **Strength** has no pass mark. If its life is shorter than today's, both numbers go to Andrew with the readings, and nothing goes in the app before that.
+- **What I expect:** forecasts nearly right on both sides, and 0.8 to 1 times the life. It has a small body and more to learn, but gets 80,000 more updates than today's had, so a life level with today's isn't quite free.
+- **If it falls short,** a second try has another share of left games.
+- **Cost:** about 9 core-hours to train and 11 to read both networks.
+
 #### Four times the search over the last 25 pieces (fixed 29 December, 17:22 UTC, before any score is read)
 
 "About 1 core-hour" was wrong. The boards that matter are the good ones, where today's search takes about 0.5 s a game, not 0.1. So the coordinator set the order: four times the time first, within 6 core-hours, and 16 times only if that leaves it open.

@@ -320,6 +320,19 @@ static void learnModifier(void){
 // PLAYED_AT=p in the environment (selfprice.c, points a life): training games are played at that price on dying, while the
 // values learned are still those of the player at `price`. It parts what a player learns from the boards it meets.
 static double playedAt;
+// LEFT=x in the environment: in the share x of the training games not from the bank, the moves are those of a player that keeps its well on the left: the network
+// asked about the board and the piece turned round, its landing turned back. What a board is worth is still learnt from its own seven best landings as it stands,
+// and from what follows here, so nothing is copied from a board to its mirror image: the two aren't worth the same, as some landings exist one way round only.
+static double lefts;
+static Board turnedBack(const Board *b){Board o={0};for(int i=0;i<20;i++)for(int j=0;j<10;j++)if(b->rows[i]>>(9-j)&1)flip(&o,i,9-j);o.horizon=b->horizon;return o;}
+static int leftLed(int j){return lefts>0&&j>=bankStreams&&(int)((j-bankStreams+1)*lefts)>(int)((j-bankStreams)*lefts);}
+static int turnedFor(const Board *b,int piece,const Board *o,Board *out){ // the landing of b that's o turned round, if it can be reached
+ Board t=turnedBack(o),c[MAXC];int n=choices(b,piece,c);for(int i=0;i<n;i++)if(!c[i].finished&&!memcmp(c[i].rows,t.rows,sizeof t.rows)){*out=c[i];return 1;}
+ return 0;}
+static const int otherWay[7]={0,1,3,2,5,4,6};
+static Board leadLeft(const Board *b,int piece,Board own){
+ Board m=turnedBack(b),o,a;Base base;Cache c;ready(&m,&s.target,&slow,&base,&c);pick(&m,otherWay[piece],&s.target,&slow,&base,&o);
+ return !o.finished&&turnedFor(b,piece,&o,&a)?a:own;}
 static void collectBoth(void){
  refresh();
  for(int i=0;i<N;i++){
@@ -385,6 +398,7 @@ static void collectBoth(void){
   if(modLearns){lesson[i].skip=0;teach(i,&b,next);}
 #endif
   if(playedAt>0){double was=price;Base from;Cache again;price=playedAt;ready(&b,&s.target,&slow,&from,&again);seek(&b,piece,&from,next+piece);price=was;}
+  if(leftLed(j))next[piece]=leadLeft(&b,piece,next[piece]);
   live[j]=follow(b,next[piece],piece,j,buf[i].alive);
 #if LUCKY
   if(j>=bankStreams)watch(j,&b,next[piece].score>b.score,next[piece].finished,spoiled>before);

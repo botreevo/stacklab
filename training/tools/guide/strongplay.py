@@ -1,7 +1,7 @@
 """Playouts from both boards of 400 pairs a rule. python3 play.py TAG make | read"""
 import sys,subprocess,numpy as np
 from lib import *
-tag,what=sys.argv[1:3];RULES=('low-beside','tidy-wait','no-deep-slot','burn-opens-a-gap','burn-no-clean-place','burn-high-and-bumpy');M=400;G=128
+tag,what=sys.argv[1:3];RULES=('low-beside','tidy-wait','no-deep-slot','burn-opens-a-gap','burn-no-clean-place','burn-high-and-bumpy');M=400;G=64
 nets=[l.strip().split(',') for l in open('nets.csv')]
 if what=='make':
     a,off,land,V=load(tag);rng=np.random.default_rng(7);q=[];keep=[]

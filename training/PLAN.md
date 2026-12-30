@@ -10730,3 +10730,12 @@ On the finding boards the least agreeing network is at 85, 92 and 76%, and five 
 **Marks,** as before: every network on at least 75% of test pairs, and five of six on at least 70%. Worth telling: playing on from both landings puts the rule's ahead by over two errors, in tricks or in topping out, and not behind by over two in the other. The playouts are strong play only: 400 pairs a rule, 128 times 100 pieces, by A, E and F ([`tools/guide/strongplay.py`](tools/guide/strongplay.py)). A rule that fails isn't in the guide as a principle.
 
 **The tradeoff** (tidy, high, four rows ready) is asked again on strong-play boards only (seed 37001), the same rule and marks for the networks' votes. Its danger half was measured with careless moves, so the guide drops that figure.
+
+**Read 09:46 UTC, on 48,060 test boards** (seed 35021). Five rules hold: the least agreeing network and the share where five of six agree are 87 and 88% (low beside), 81 and 91% (tidy: wait), 83 and 82% (no deep slot), 86 and 84% (opens a gap), 91 and 89% (no clean place). **High and bumpy fails:** 72, 76, 74, 74, 83 and 79% on 443 pairs, and five of six on 67%.
+
+**A narrower rule in its place, fixed now, before its boards were made.** On both sets so far, what separates the good burns from the bad ones on a high stack is whether the trick survives. Where four rows are ready and the burn takes lines above them, so four are still ready after it, all six like it more: on the 48,060 boards, 82, 86, 84, 93, 100 and 94% of 218 pairs.
+
+- **Burn above the ready rows.** Nothing covered, no trick on offer, a column at least 11 high, at least four rows ready. The smoothest burn that stays off column 9 and leaves four ready, over the smoothest clean wait, where waiting is at least 3 rougher ([`tools/guide/kept.py`](tools/guide/kept.py)).
+- **Test:** boards from the tradeoff's games (seed 37001), which nobody has looked at. Same marks, 400 playout pairs. If it fails too, the guide says only what the tradeoff shows about height.
+
+**A change to the playouts, before any was read:** 64 from each landing and not 128, to save machine time. The errors are mostly between pairs, so they grow little.

@@ -13747,3 +13747,22 @@ Burning is clearing one to three lines when you could wait for a trick. Six stro
 - **Below nothing means the switch was a mistake.** One half of the plays chooses the landing and the other half counts it. When the player's own landing is much better but its plays had bad luck, the choice goes to a worse one.
 - **Why the third row is coarse:** a live board makes a ten once or twice in a thousand plays, and 200 plays choose. Asking for a lead of two or three errors before going over, tried after the fact, still gives −37 ± 18 and −33 ± 16. So small mistakes spread over ordinary play can't be ruled out here.
 - **What's settled:** given-up hunts aren't where tens are hiding, and neither are the odd boards on our list. Why the covered-well lesson cost tens is still open (part B, running).
+
+## Learning to steer first: still rising, and probably a bit behind at the cutoff
+
+31 December. Andrew's idea: teach a network to reach any given board before it learns the game. [The plan, its marks and how the steering went](PLAN.md#learning-to-steer-before-learning-to-play-added-30-december-2113-utc-round-one-designed-and-started-31-december). Two networks learned to steer for a fifth of the time and then to play, 12 core-hours in all, beside two ordinary ones from the same random weights that only learned to play.
+
+Millions of Tetrises a life at a 40.4% Tetris rate with the app's search, on the same replay seeds (4, 4 and 8 of them), with 95% ranges for the luck of the games:
+
+| Training in all, as ordinary updates | Steering, seed 132 | Ordinary, 132 | Steering, seed 133 | Ordinary, 133 | Steering against ordinary, both seeds |
+|---|---|---|---|---|---|
+| 25,000 | 0.048 (0.043-0.055) | 10.2 (9.1-11.4) | 0.70 (0.53-0.93) | 7.6 (6.9-8.4) | 0.02 |
+| 50,000 | 7.3 (6.1-8.8) | 12.3 (11.0-13.7) | 9.1 (8.4-10.0) | 9.6 (7.9-11.6) | 0.75 (0.65-0.88) |
+| 100,000 | 9.8 (9.1-10.6) | 13.0 (11.8-14.4) | 10.4 (9.6-11.2) | 9.8 (9.1-10.6) | 0.89 (0.82-0.97) |
+
+- **Level: probably a bit behind, not settled.** 0.75 times ordinary on one seed and 1.06 on the other. The two ordinary networks differ by 1.33 times themselves, so two seeds can't settle a gap of 11%.
+- **Rate: it was catching up, though not beyond doubt.** Over the last doubling the two steering networks gained 23% together (10 to 39%) and the ordinary ones 4% (-8 to 19%). So the gap closed by 1.18 times (0.99 to 1.41). At that pace it would be level within another doubling, but a network that starts late can be expected to gain faster for a while, and that needn't last.
+- **By the shared rule both are "can't tell" on levelling off,** which counts as still rising. Ordinary gained 13% and 14% a doubling over all three readings.
+- **What it did learn:** to steer, clearly. How much of that is left in the finished player wasn't measured.
+- **Not quite even:** the ordinary two were picked because their first 4,000 updates went well, and the steering two weren't. Steering's first reading is left out of its rate, decided after seeing it.
+- **Kept:** all weights, logs and readings, in the store under `experiments/steering/` and `experiments/ordinary/`. [Every life](results/roundone).

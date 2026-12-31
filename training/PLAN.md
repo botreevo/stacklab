@@ -11057,7 +11057,9 @@ I find nothing like it in our records.
 - **Two ways to take the target away,** 4,000 updates of play each: leaving it empty, or making it always the board itself, which adds its weights to the board's. Empty learned faster (64,000 Tetrises against 47,000) and is the one used. The other also kept a middle well.
 - **A first sign against a head start:** the same seed from random weights had made 73,000 by then. One seed of each, and early, so it says little.
 
-#### Round one, read so far (31 December, 12:45 UTC; the ordinary networks' readings are still to come)
+#### Round one, read (31 December, 17:40 UTC)
+
+**Still rising, and probably a bit behind ordinary training at the cutoff:** 0.89 times its life (0.82 to 0.97 by the luck of the games; the two seeds differ by more than that). [The comparison](RESULTS.md#learning-to-steer-first-still-rising-and-probably-a-bit-behind-at-the-cutoff)
 
 **It learned to steer (mark 1 passes for both).** The share of the difference gone, on 2,000 unseen targets, with a standard error of about 0.01. At 20 pieces the nearest landing makes things 72% worse.
 
@@ -11080,10 +11082,10 @@ I find nothing like it in our records.
 | 80,000 (100,000) | 9.8M (9.1-10.6M) | 10.4M (9.6-11.2M) |
 
 - **Spells a replay seed at 5,000:** 441 to 471 for seed 132 and 159 to 196 for seed 133.
-- **The last doubling gained 34% and 14%.** Neither has levelled off by the rule. The straight line through all three readings says far more a doubling (14 times and 3.8 times). That's only because the first reading comes so soon after play begins, so the line says nothing about what's ahead, and the last step is far below it.
+- **The last doubling gained 34% and 14%.** Neither has levelled off by the rule. The straight line through all three readings, which the shared rule asks for, says far more a doubling (14 times and 3.8 times). That's only because the first reading comes so soon after play begins, and there it rests mostly on the seed. So I leave it out and use the last step, a departure from the rule made after seeing it.
 - **The two seeds are far apart at first and close at the end:** 15 times at 5,000, 1.06 times at 80,000.
 - **It lets go (mark 4).** No middle well. After 4,000 updates of play seed 132 had 89% of its Tetrises in column 1 and seed 133 had 72% in column 10. At 30,000 it was 93% and 97%. At 80,000 it's 94%, and 71% with another 27% in column 9.
-- **Still to come:** level and rate against the ordinary two (mark 3). Those two were picked because their first 4,000 updates went well, and these weren't.
+- **Against the ordinary two (mark 3):** those were picked because their first 4,000 updates went well, and these weren't.
 - **Kept in the store** under `experiments/steering/`: averages at all three readings, last weights and states, the steering networks (`steer-SEED-13000.bin`), logs and readings. [Every life](results/roundone).
 
 ### Joining two networks (added 30 December, 21:18 UTC; nothing for it is built or run)

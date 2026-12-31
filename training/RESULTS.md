@@ -13646,6 +13646,36 @@ A well is covered by full rows that lack only column 10. A trick on the right cl
 
 How much this is worth from an empty board isn't known. A player that thinks these boards are lost stays away from them. [Games and boards](results/tens/covered), [what a network says of given boards](src/tensay.c), [the sums](tools/coveredsum.py).
 
+## Taught that covered wells can be opened, the perfect-ten player makes three times as many tens there, but no more from an empty board (31 December)
+
+**The best perfect-ten player stays as it is.** `ten-candidate-1` was trained for five more hours with some of its games started from [boards with a covered well](PLAN.md#teaching-the-perfect-ten-network-that-a-covered-well-can-be-opened-fixed-30-december-1308-utc-after-400-updates-to-try-the-program-and-before-any-training-that-counts). It learnt to open them and no longer calls them lost, but it doesn't make more perfect tens in whole games.
+
+**On covered wells** (columns 1 to 8, 82 to come, 350 games a board, chance with the ending, luck of the pieces taken out, mean of two networks):
+
+| | Games make the ten | The network's word before a move |
+|---|---|---|
+| Today's player | 0.35% | 0.00002 to 0.00004% |
+| Today's, made to search these boards | 0.86% | the same |
+| One training game in eight from covered boards | **1.00%** | **0.48%** |
+| Half of them | **0.97%** | **0.47%** |
+
+- **More tens there than the mark:** 1.00% and 0.97%, where it asked for 0.86%.
+- **The network's word just misses its mark.** It was to be within a factor of two of the games, and is 2.1 times too low for both. That's a miss, though before it was about ten thousand times too low.
+- **On the board in Andrew's screenshot** no network made a ten in 350 games each. By chance said along the way it's about 0.008% (0.004% before), so roughly 1 in 13,000, and the networks say 0.0009 to 0.0017% before a move. These networks know covered wells can be opened, so that board looks nearly lost for real.
+
+**From an empty board** (20,000 deals, the same for all, about 1.31% for today's player with the ending; errors are 95%):
+
+| | Perfect tens against today's | Seeds |
+|---|---|---|
+| One game in eight | **1.1% fewer (± 1.3)** | 0.4 and 1.7% fewer |
+| Half | **2.5% fewer (± 1.5)** | 2.5 and 2.4% fewer |
+
+- One in eight costs nothing we can see on these deals, but may cost up to about 2.4%. Half costs tens for sure.
+- I expected level within 1%. That may hold for one in eight, and doesn't for half.
+- **So a blind spot this wide can be closed cheaply,** but it wasn't holding whole games back: the player seldom needs such a board from an empty start.
+
+[Every number](results/tens/covered/taught), [the sums for pairs](tools/coveredpairs.py). The word on wells covered at column 9 went from 0.011% to 0.25%, and games there make 1.1%.
+
 ## An Endless network that scores left wells truly, and lives as long or longer (31 December, Sydney)
 
 **One network now values left and right wells as they stand, with no mirror image asked, and it's no weaker for it: 14.7M Tetrises a life against 12.5M for the app's present one, 1.18 times (1.01 to 1.37, 95%), at a 40.5 and a 40.4% rate.** It passes both [marks](PLAN.md#an-endless-network-that-knows-left-wells-fixed-30-december-0741-utc-before-any-of-its-training-but-200-updates-to-try-the-program). Andrew asked for it. Whether the app takes it is Andrew's to decide.

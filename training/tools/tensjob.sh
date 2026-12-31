@@ -11,7 +11,7 @@ have(){ $STORE ls w5/$name | grep -q "$name"; }
 if have; then echo "the store has w5/$name already"; echo JOBDONE; exit; fi
 grep -q avx512f /proc/cpuinfo || { echo "no AVX-512 here"; exit 1; }
 sum(){ [ "$(sha1sum 2>/dev/null $1 | cut -d" " -f1)" = $2 ]; }
-mkdir -p build; sum build/table10.bin ce766811a4ee83bb980a877ef0c08e3822cdd13a || { $STORE get turbo13/table10.bin.gz $O/table10.gz > /dev/null; gunzip -c $O/table10.gz > build/table10.bin.t; mv build/table10.bin.t build/table10.bin; rm $O/table10.gz; sum build/table10.bin ce766811a4ee83bb980a877ef0c08e3822cdd13a; }
+mkdir -p build; sum build/table10.bin ce766811a4ee83bb980a877ef0c08e3822cdd13a || { $STORE get turbo13/table10.bin.gz $O/table10.gz.tmp > /dev/null; gunzip -c < $O/table10.gz.tmp > build/table10.bin.t; mv build/table10.bin.t build/table10.bin; rm $O/table10.gz.tmp; sum build/table10.bin ce766811a4ee83bb980a877ef0c08e3822cdd13a; }
 if [ $kind = match ]; then T=$O/twice-2.bin; sum $T 6344cf0171ed7dd6c3cdd89a7ac458de8cd09578 || { rm -f $T; $STORE get turbo4/ten-candidate-1-lessons-gap200-twice-seed2.bin $T > /dev/null; sum $T 6344cf0171ed7dd6c3cdd89a7ac458de8cd09578; }
  tools/tensmall.sh $O $T $first $games 4; players="today taught"
 else
@@ -23,6 +23,6 @@ else
  one(){ o=$O/$who-$1; [ -f $o.csv ] && return; TRACE=$o.trace.t $O/turned $1 250 $M > $o.t && [ $(wc -l < $o.t) = 251 ] && mv $o.trace.t $o.trace && mv $o.t $o.csv || { echo "FAILED $who $1" >&2; exit 255; }; }; export -f one
  for((d=first;d<first+games;d+=250)); do echo $d; done | xargs -P4 -L1 bash -c 'one $0'; players=$who
 fi
-for((d=first;d<first+games;d+=250)); do for p in $players; do echo $p-$d.csv; echo $p-$d.trace; done; done > $O/list-$first; tar czf $O/$name -C $O -T $O/list-$first
-if [ $games = 10000 ]; then have || $STORE put $O/$name w5/$name > $O/put.log 2>&1 || { echo "not kept: w5/$name"; exit 1; }; have; fi
+for((d=first;d<first+games;d+=250)); do for p in $players; do echo $p-$d.csv; echo $p-$d.trace; done; done > $O/list-$first; t=$O/$name.tmp; tar czf $t -C $O -T $O/list-$first
+if [ $games = 10000 ]; then have || $STORE put $t w5/$name > $O/put.log 2>&1 || { echo "not kept: w5/$name"; exit 1; }; have; rm $t; fi
 echo JOBDONE

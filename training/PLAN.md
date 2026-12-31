@@ -11011,7 +11011,7 @@ I find nothing like it in our records.
 
 **It can help the novelty work too:** a network that steers can make a chosen unfamiliar board on purpose.
 
-#### Round one: the exact design and the marks (31 December, 03:45 UTC, before any run that counts)
+#### Round one: the exact design and the marks (31 December, 03:40 UTC, before any run that counts)
 
 [`src/steer.c`](src/steer.c) is the first stage, and [`tools/steerfirst.sh`](tools/steerfirst.sh)` OUT SEED` runs both. **Two networks, seeds 132 and 133,** from the same random weights as the two ordinary ones.
 

@@ -11425,6 +11425,41 @@ Round one, reworked at 21:35 UTC. A machine has 4 cores, and training and timed 
 
 **What decides round two,** when all of these are read: an idea goes on if it's ahead of ordinary, or if at its present rate it would be within two doublings. At most three go on. None goes on for being bold.
 
+### One list for many machines (31 December, 21:55 UTC)
+
+Training can now have more machines: 4 cores each, that only train. So machine time no longer decides the order, and **an idea gets four seeds from the start** instead of two.
+
+**How it works.** The runs are in one list. A machine takes the first that can start, runs it, stores what it made and takes the next. Taking one is a push to git, which refuses the second of two, so two machines never do the same. What changed is stored every 20 minutes, so a run can stop and go on elsewhere. [`tools/job.sh`](tools/job.sh) does one network with its readings.
+
+**The cutoff is counted in updates, not hours.** Machines may differ in speed, and one can slow down for reasons of its own. So each idea's number of updates is fixed once, from a timing beside ordinary training on the same machine with nothing else running. Then the speed of the machine it runs on changes nothing. The games of the readings are counted in pieces and the search in boards, so they don't depend on speed either.
+
+| 12 core-hours are | Updates |
+|---|---:|
+| Ordinary | 100,000 |
+| Close pairs beside it | 93,000 |
+| Steering first | 13,000 of steering + 80,000 of play |
+| Playing in pairs | 100,000 (to be timed alone, and its level read at the number that comes out) |
+
+**What can start now, each on its own machine**
+
+| Order | Runs | Machines at once | Hours each, readings included |
+|---|---|---:|---:|
+| 1 | The six parts of the close pairs that nobody has begun | 6 | 1.5 |
+| 2 | Four networks that play in pairs | 1 | 12, then 4 readings of 2 |
+| 3 | What the taught networks are compared with, seeds 72 to 75 | 4 | 4 |
+| 4 | Ordinary and steering, seeds 131 and 134 to the cutoff | 4 | 5 |
+| 5 | Ordinary and steering, all four seeds to twice the cutoff | 8 | 4 |
+| 6 | How much a close pair counts: five weights | 5 | 1, once all the pairs are there |
+| 7 | The taught networks, seeds 72 to 75 | 4 | 4, once the weight is picked |
+
+- **With 4 more:** the first four parts of the close pairs, then the pairs' other two parts, the networks in pairs and the controls. The whole list is about 450 core-hours, so about 28 hours.
+- **With 10 more:** all of 1, 2 and most of 3 at once, and the list takes about 14 hours. The networks in pairs decide that, as they need 12 hours on one machine however many there are.
+- **More than 10 would wait for each other** until the programs for the next ideas are ready: noise in the weights, the spread of outcomes, boards rarely met, and steering's faster recipe. Each will be four seeds, about 76 core-hours.
+
+**Changed in the rules before any of these runs:**
+- **Close pairs:** four seeds a side (72 to 75), not two. All five weights go on to 30,000 updates at once, as that saves waiting. The choice is made as written: the two nearest at 10,000 updates are the only ones looked at again at 30,000, beside the one without pairs.
+- **Steering and ordinary** go to twice the cutoff with all four seeds, as agreed for round two.
+
 ### Ideas already closed that deserve another look (on paper, 30 December, 21:26 UTC)
 
 Were they still getting better when they stopped, or closed only for being behind at equal time? The larger networks are in the queue. The other two stay on this list for later.

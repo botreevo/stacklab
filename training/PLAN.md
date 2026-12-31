@@ -9841,7 +9841,7 @@ Andrew noticed it, and asked for boards like these to be made up and trained fro
 - **I expect** the pattern to be learnt by both shares, as the board one trick later is already valued about right, and tens from an empty board level, within 1%. Half the games from given boards [cost 2.9%](TENS.md) in training from random weights, which is why one in eight is tried beside it.
 - **Limits:** the pruner that picks which landings are searched was taught on ordinary boards, and stays. The app's own networks would need the same lesson after this.
 
-**Read 31 December, 02:50 UTC, once: [it opens them, and isn't better from an empty board](RESULTS.md#taught-that-covered-wells-can-be-opened-the-perfect-ten-player-makes-three-times-as-many-tens-there-but-no-more-from-an-empty-board-31-december).** Tens on covered wells pass the mark (1.00 and 0.97%, over 0.86%); the network's word misses it by a hair (2.1 times too low, where 2 was allowed). From an empty board one game in eight makes 1.1 ± 1.3% fewer tens and half makes 2.5 ± 1.5% fewer. So one in eight is the share, no confirmation on fresh deals follows, and the best player stays.
+**Read 31 December, 02:44 UTC, once: [it opens them, and isn't better from an empty board](RESULTS.md#taught-that-covered-wells-can-be-opened-the-perfect-ten-player-makes-three-times-as-many-tens-there-but-no-more-from-an-empty-board-31-december).** Tens on covered wells pass the mark (1.00 and 0.97%, over 0.86%); the network's word misses it by a hair (2.1 times too low, where 2 was allowed). From an empty board one game in eight makes 1.1 ± 1.3% fewer tens and half makes 2.5 ± 1.5% fewer. So one in eight is the share, no confirmation on fresh deals follows, and the best player stays.
 
 #### An endless network that knows left wells (fixed 30 December, 07:41 UTC, before any of its training but 200 updates to try the program)
 
@@ -10924,7 +10924,7 @@ tools/endless40.sh on ../runs/ordinary FIRST 100000            # then the same f
 
 **What I expect:** the calls improve, by a modest amount. For longer lives I'd say one in three from the strong network, and somewhat better from random weights. The one warning we have is that on dangerous boards, [384 short playouts found almost nothing to correct](RESULTS.md#learning-from-its-own-play-on-dangerous-boards-too-little-there-to-learn). Mistakes that take longer than 10 pieces to show weren't visible there, and those are what this is for.
 
-### Step 0 is done, and the marks are fixed (31 December, 03:20 UTC, before any pair that counts is played)
+### Step 0 is done, and the marks are fixed (31 December, 02:59 UTC, before any pair that counts is played)
 
 **Fifty pairs, 1,000 plays a side** (26 from ordinary play, 12 from high stacks, 12 from unfamiliar boards; [each pair](results/close/timing.csv)):
 

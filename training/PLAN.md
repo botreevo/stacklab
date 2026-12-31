@@ -11157,6 +11157,18 @@ It hasn't been done. In [Learning from a cohort](RESULTS.md#learning-from-a-coho
 3. **Too careful alone?** Each is also played alone with the turns told as in training. If that's much better, the weakness is only in being told "my turn" every time.
 4. **How well members play together,** against each alone.
 
+**How we'd know that playing in pairs helped, for the same computing in all** (asked for by the coordinator). Four networks in pairs take 48 core-hours together, so they're compared with the two other ways to spend 48:
+
+| The 48 core-hours go to | Compared | It helped if |
+|---|---|---|
+| **Four ordinary networks alone,** seeds 131 to 134 | the mean of four with the mean of four, seed by seed | the pairs are ahead by over two errors between seeds. With four seeds that takes about 27%. Less is "can't tell" |
+| the same four | the best of each, picked on replay seeds 181 to 188 and played again on 189 to 196, which alone count | the pairs' best is ahead there by over two errors of the games |
+| **One ordinary network trained four times as long** | the pairs' best, on the same fresh replay seeds | the same. This is the hard one: if one long run does as well, a cohort is only worth it for something else it brings |
+
+- **At the first cutoff only the first two can be read,** and they need ordinary 131 and 134, 24 core-hours and their readings. The third waits for the ordinary networks' long runs in round two.
+- **If the mean is ahead and the best isn't,** pairs make training steadier, not stronger. That's worth knowing, and it's said that way.
+- **Same computing for each network** is given beside it, 132 and 133 against themselves alone.
+
 **(b) Passing knowledge between two trained networks.** An experimental network and a strong one play and learn as a pair.
 - **Controls:** the strong one paired with a second ordinary strong one, and the strong one training alone, by the [shared rule](#how-the-new-ideas-are-judged-a-wide-first-round-then-the-best-go-on-30-december-reworked-2135-utc).
 - **Did it learn what the other knew?** Before starting, I find the kinds of board where the experimental one's forecasts are nearer to what really comes. Afterwards the strong one's forecasts are measured on new boards of those kinds. Its own Endless games are played too, to see what it cost or gained.
@@ -11312,7 +11324,7 @@ Round one, reworked at 21:35 UTC. A machine has 4 cores, and training and timed 
 - **Round two** is about 230 core-hours an idea with two networks, about 2.4 days on one machine. So two or three ideas and the ordinary pair are 7 to 10 days on one, half that on two.
 - **Left for later:** dropout, steering that carries over only its early layers, joining two networks, and passing knowledge between trained ones.
 
-### The rest of round one, and round two (a draft for the coordinator, 31 December, 21:00 UTC; nothing of it is started)
+### The rest of round one, and round two (31 December, 21:00 UTC; agreed with the coordinator 21:01 UTC)
 
 **Where each of Andrew's December ideas stands**
 
@@ -11352,6 +11364,8 @@ Round one, reworked at 21:35 UTC. A machine has 4 cores, and training and timed 
 
 - **Steering:** it spent a fifth of its time before playing at all, and was closing the gap by 1.18 times (0.99 to 1.41) over the last doubling. Try a first stage of 4,000 updates in place of 13,000, or steering and play mixed from the start. One is picked by the first 25,000 updates of a spare seed, then two seeds to the cutoff: 45 core-hours.
 - **Attention:** only if it's level with ordinary after as many updates and behind at equal time. Then its speed is what's in the way.
+
+**Nothing is shelved for its level alone,** as two seeds say so little. Only what has plainly levelled off is (agreed 21:01 UTC).
 
 **What decides round two,** when all of these are read: an idea goes on if it's ahead of ordinary, or if at its present rate it would be within two doublings. At most three go on. None goes on for being bold.
 

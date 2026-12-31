@@ -11302,6 +11302,52 @@ The last line was put together after seeing the others, so it's a reason to play
 - **Cost:** about 0.58 s a game on one core of four busy ones, so 78 core-hours, under 20 hours.
 - **Checked first:** 240 stored games of the two came out the same here, and the reader gives the stored match's published figures again.
 
+### If small mistakes aren't it: three lessons to try next (written 31 December, 21:05 UTC, while that match plays; nothing is trained)
+
+w5, asked by the boss: what could one network learn that today's doesn't know, from its own play, with a cheap test before any training? No score of the match under way was looked at.
+
+**What the stored games and earlier work say**
+
+- **It can't see a good stack with its well on the left.** 2,930 deals have [a way to a makeable ten, found with every piece known](RESULTS.md#what-share-of-deals-allow-ten-with-the-kinder-ending). 591 of those ways were found by a search that never asks a network, and it goes left about as often as right. With 21 to 75 to come and nothing covered, `ten-candidate-1` typically says 0.28% for its left-well boards and 1.85% for its right-well ones. **296 of the 591 pass through a board that it puts under 0.01%,** nearly all tidy stacks with a left well and several rows ready, and of the 270 that do so with over 20 to come, 259 are back over 0.3% later. [`tenforesight.c`](src/tenforesight.c).
+  - Known pieces make any board look luckier than it is, so this doesn't say what those boards are worth. That the two sides are close comes from elsewhere: [mirrored games of strong networks](RESULTS.md#left-and-right-wells) differ by under a point or two of the maximum.
+  - **Other shapes: no sign.** Hardly any board without a left well is called lost. That search likes tidy boards, though, so an untidy trick wouldn't be in it.
+- **Little tells one seed from another.** Networks of one recipe come out [as strong as each other](RESULTS.md#perfect-tens-from-random-weights-10-to-20-core-hours-more-training-still-pays-a-little-look-ahead-doesnt) and play alike. The one large step in style, roofing a gap beside the well, came with a new start.
+- **New: the best player gets more from rough boards than its network says.** 40,000 stored games of the best player, 491,353 boards, the luck of the pieces after each taken out. With 60 to 75 to come, the roughest sixth of the chance makes 4.6 ± 0.8% more than the network's usual miss, and the smooth half 2.0 ± 0.5% less.
+  - **Most of that is something else:** rough boards are also those it rates low, and it spreads its ratings a little too wide. Between boards rated alike, the rougher half still makes 1.3 ± 0.3% more from 25 to 75 to come.
+  - **All shapes together** explain errors of about 1.1, 1.8, 2.4, 1.5 and 2.2% of a board's chance, from the first stretch of the game to the last, on games they weren't fitted on (1.7 to 6 standard errors).
+  - **The network of the present match has mended part of it:** 1.7% where today's has 2.4 with 40 to 55 to come. With 15 to 20 it's 2.8% against 2.2.
+  - [`tenkinds.c`](src/tenkinds.c), [`tenkinds.py`](tools/tenkinds.py), [every kind](results/tens/next/kinds.txt), [rated alike](results/tens/next/said-alike.txt), [explained](results/tens/next/explained.txt). This was a look with no marks set beforehand.
+
+**1. Know both sides, so that the deal can choose the well. My pick.**
+- **What it teaches:** what a left well is worth. Today's player goes right whatever it's dealt. One that knew both could wait a few pieces and take the side that suits them.
+- **What's new:** asking a network both ways round is how the app shows chances for people's boards, and an [Endless network](RESULTS.md#an-endless-network-that-scores-left-wells-truly-and-lives-as-long-or-longer-31-december-sydney) has learned left wells. I find no perfect-ten player tried this way from an empty board with search.
+- **Cheap test, no training:** `ten-candidate-1` asked about every board and its mirror image, the larger answer counting (`b:` before the model's name), against itself as it is. It's a stand-in for a network that knows both, not a player to keep.
+  - **First without search** (fixed 21:07 UTC, after 500 practice games each from 46,990,000 to time it): 40,000 games each on deals 46,950,000 to 46,989,999, luck out by [`tensturdy.py`](tools/tensturdy.py), read once. **Over two errors ahead:** the same with search. **Over two errors behind:** closed. **Between:** with search all the same, if the lead is over zero, as I expect an error near 1% of the tens.
+  - **Then with search,** 20,000 deals. The pruner knows only right wells and [loses a left-well player most of its tens](PLAN.md#what-predicts-a-networks-perfect-tens-with-search-fixed-25-december-2034-utc-before-any-of-the-scores-below-was-worked-out), so it has to be asked the right way round too. That's a small change to the program.
+- **If it holds:** one network is taught left wells by games of its own played there, as the Endless one was. Then there's no mirror asked and no switching.
+- **Against it:** the side is mostly settled in the first few pieces, when neither is far ahead. And [teaching both sides cost the app's network 7%](RESULTS.md#training-with-careless-games-in-it-cures-most-of-the-hopeless-boards-called-likely-at-no-cost-in-perfect-tens) of its tens, so the network may need to be larger or trained longer.
+- **I expect** 0 to 3% more tens. **Cost:** under 1 core-hour, then about 8 with search. Training about 20, games to be sure 80.
+
+**2. Learn from what the best player made of its boards.**
+- **What it teaches:** what a board is worth to the player that searches. The network learned from play that looks one or two pieces ahead, or none. My guess is that this makes it too shy of rough boards, which a deeper look can still mend.
+- **What's new:** played-out lessons went 6 pieces, by the network alone, and ended in its own opinion. This is the whole game, by the full player, ending in the exact count.
+- **The lesson:** each board of a stored game learns that game's chance at the end, less the luck of the pieces after it. The match under way leaves 240,000 such games by today's network, so the games are free.
+- **Cheap test, before any game:** fit on nine tenths of the games and read on the last tenth. It goes on only if it explains more there than the shapes above do, by over two errors, and is no worse from 13 to 25 to come.
+- **Then** 20,000 deals of games, and fresh ones only if that's ahead.
+- **Against it:** nearer to the truth [hasn't meant more tens](RESULTS.md#the-error-left-after-the-search-doesnt-tell-which-perfect-ten-network-plays-better-so-it-cant-be-used-to-choose-one) before. It only sees boards the player chose, never the landing it turned down. If the present match shows nothing, that counts against this too, though less, as the lesson is another one.
+- **I expect** 0.3 to 1% more tens. **Cost:** 6 core-hours to the cheap test, 7 for the first games, 80 to be sure.
+
+**3. Learn how close the failed hunts came. The bold one.**
+- **What it teaches:** a hunt that dies on its ninth Tetris and one that dies on its second are the same nought to today's network. A second output, used only in training, learns how many of the ten a hunt will make before it's lost. It never picks a landing.
+- **Why it might play differently:** early in training nearly every game is a nought, so the network settles on the first way that ever works. Here every game teaches. It has to start from random weights, where styles are formed.
+- **Earlier evidence:** none for perfect tens. At 340 pieces an extra output for the spread gave [+0.05 ± 0.29](RECIPE.md#predicting-the-spread-of-points-still-to-come-for-training-only) points of the maximum.
+- **Cheap test:** two small fits from random weights on the same stored boards, with and without the second output. It goes on if the one with it forecasts tens better on games kept out, by over two errors, when both have few games to learn from.
+- **Cost:** 3 core-hours for that. Then two networks of 12 core-hours, read against the ordinary ones on level and rate by the [shared rule](#how-the-new-ideas-are-judged-a-wide-first-round-then-the-best-go-on-30-december-reworked-2135-utc), about 45 in all.
+
+**Looked at and left out: moving the well in the middle of a hunt.** 15% of the 591 ways take Tetrises from two columns, and none of the 2,339 that a network guided. But [steering to a well elsewhere](RESULTS.md#hunting-blind-spots-for-perfect-tens-none-of-the-kinds-we-named-is-worth-training-on) gained nothing. It's worth another look only once a network knows both sides.
+
+**Order:** the test of 1 without search now, as it's short. The cheap tests of 2 and 3 when the match ends, whichever way it goes.
+
 ### What can run side by side
 
 Round one, reworked at 21:35 UTC. A machine has 4 cores, and training and timed games shouldn't share one. Each network is 12 core-hours of training and about 7 of readings, two networks an idea unless said.

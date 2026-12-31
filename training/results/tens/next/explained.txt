@@ -1,0 +1,12 @@
+ten-candidate-1
+80-95: variance shape explains, in %^2 of the chance: 1.11 ± 0.66  -> errors of about 1.1%; fitted size 2.7%
+60-75: variance shape explains, in %^2 of the chance: 3.19 ± 0.80  -> errors of about 1.8%; fitted size 3.1%
+40-55: variance shape explains, in %^2 of the chance: 5.95 ± 0.94  -> errors of about 2.4%; fitted size 3.6%
+25-35: variance shape explains, in %^2 of the chance: 2.15 ± 1.09  -> errors of about 1.5%; fitted size 3.4%
+15-20: variance shape explains, in %^2 of the chance: 4.72 ± 1.24  -> errors of about 2.2%; fitted size 4.2%
+twice through, seed 2
+80-95: variance shape explains, in %^2 of the chance: -0.36 ± 0.65  -> errors of about 0.0%; fitted size 2.6%
+60-75: variance shape explains, in %^2 of the chance: 2.96 ± 0.86  -> errors of about 1.7%; fitted size 3.1%
+40-55: variance shape explains, in %^2 of the chance: 2.93 ± 0.91  -> errors of about 1.7%; fitted size 2.9%
+25-35: variance shape explains, in %^2 of the chance: 1.88 ± 1.14  -> errors of about 1.4%; fitted size 3.2%
+15-20: variance shape explains, in %^2 of the chance: 7.60 ± 1.38  -> errors of about 2.8%; fitted size 4.4%

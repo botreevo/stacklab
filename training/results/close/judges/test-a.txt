@@ -1,0 +1,10 @@
+kind   pairs plays  one play varies  luck out  error of a pair  met by 100  middle  true gaps spread
+plain    150  2000            1.726     0.721           0.0161        0.10       1  0.0740
+       weights [1.03 1.04 1.02 0.83]  deaths a side 0.0000 0.0000  clear by 3 errors: 58, sides 46 and 12
+       not met: height -0.00, covered -0.00, first less second
+high      75  2000            1.108     0.706           0.0158        0.08       1  0.0648
+       weights [0.58 0.56 0.66 0.61]  deaths a side 0.2275 0.2447  clear by 3 errors: 23, sides 13 and 10
+       not met: height -0.12, covered -0.52, first less second
+rare      75  2000            1.688     0.737           0.0165        0.08       1  0.1094
+       weights [1.11 1.05 1.01 0.82]  deaths a side 0.0000 0.0000  clear by 3 errors: 37, sides 21 and 16
+       not met: height +0.02, covered +0.00, first less second

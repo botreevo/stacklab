@@ -10955,6 +10955,19 @@ tools/endless40.sh on ../runs/ordinary FIRST 100000            # then the same f
 - **Better player:** lives, read by the shared rule with [`roundone.sh`](tools/roundone.sh), 8 seeds, against the controls.
 - **More pairs needed?** Networks taught on a quarter and half of the pairs, one seed each, show if the calls are still improving.
 
+**The second judge agrees: teaching goes ahead (read 31 December, 05:59 UTC).** It prefers the same side in 92% of the pairs that are clear for the first judge. The mark was 80%.
+
+| First 300 test pairs | Clear by three errors for the first judge | The second prefers the same side (95%) | Clear for both, same side | Second's gap for each 1.00 of the first's |
+|---|---:|---:|---:|---:|
+| **All** | 118 | **109, 92% (86 to 96)** | 71 of 73 | 0.88 |
+| Ordinary | 58 | 51, 88% (77 to 94) | 37 of 39 | 0.75 |
+| High | 23 | 22, 96% (79 to 99) | 10 of 10 | 0.94 |
+| Unfamiliar | 37 | 36, 97% (86 to 100) | 24 of 24 | 0.98 |
+
+- **Some of the difference is real.** If both judges had the same true gaps, the second's own luck would hardly ever turn one that clear. On two ordinary boards both are sure and name opposite sides (+0.055 against -0.091, +0.100 against -0.099). Which landing is better depends a little on who plays on.
+- **So a pair teaches what's better for this player.** That's what the lesson is for, but part of an ordinary pair's gap wouldn't carry over to another network. The pairs shouldn't be used as they are to grade networks of a very different kind on ordinary boards: at best about 9 in 10 of the clear ones hold for them.
+- [Every pair by both](results/close/judges/), read with [`closepairs.py`](tools/closepairs.py) and [`closeagree.py`](tools/closeagree.py).
+
 **The programs are written, and tried on the 50 timing pairs:** [`pairlesson.h`](src/pairlesson.h) teaches pairs beside self-play, [`closelessons.py`](tools/closelessons.py) makes the lessons, [`closesay.c`](src/closesay.c) and [`closecalls.py`](tools/closecalls.py) read the marks. Without pairs, training is the same as before to the last bit. The gradient agrees with what the loss does when a weight moves. 200 updates on those 50 pairs alone fit them nearly to their noise, which shows only that the lesson gets through.
 
 ### Three more ideas that go with it (added 30 December, 21:12 UTC; nothing for them is built or run)

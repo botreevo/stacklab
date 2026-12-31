@@ -1,0 +1,14 @@
+300 pairs with both judges
+all kinds, THE MARK: clear by three errors for the first: 109 of 118, 92% (86 to 96); were they to agree wholly, luck would leave 100%
+   clear for both: 71 of 73, 97% (91 to 99); were they to agree wholly, luck would leave 100%
+   gaps: correlation 0.81, with the luck out 0.86; second on first 0.88
+plain: clear by three errors for the first: 51 of 58, 88% (77 to 94); were they to agree wholly, luck would leave 100%
+   clear for both: 37 of 39, 95% (83 to 99); were they to agree wholly, luck would leave 100%
+   gaps: correlation 0.69, with the luck out 0.73; second on first 0.75
+high: clear by three errors for the first: 22 of 23, 96% (79 to 99); were they to agree wholly, luck would leave 100%
+   clear for both: 10 of 10, 100% (72 to 100); were they to agree wholly, luck would leave 100%
+   gaps: correlation 0.86, with the luck out 0.93; second on first 0.94
+rare: clear by three errors for the first: 36 of 37, 97% (86 to 100); were they to agree wholly, luck would leave 100%
+   clear for both: 24 of 24, 100% (86 to 100); were they to agree wholly, luck would leave 100%
+   gaps: correlation 0.92, with the luck out 0.95; second on first 0.98
+clear for both, the other side:  77000.89 +0.055 (0.017) against -0.091 (0.024); 77000.141 +0.100 (0.017) against -0.099 (0.023);

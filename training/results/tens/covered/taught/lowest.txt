@@ -1,0 +1,60 @@
+lesson-903 1.3300 [1.0000000e+02 7.5971108e-04 1.6774979e-05 1.5550914e-02] {'game': '50019750', 'left': '9', 'made': '7', 'chance': '0.003109735', 'luck': '0.0008771709', 'moves': '91', 'seconds': '0.55479'}
+   lowest 0-1e-09:   0.00% of hunts,  0.000% of the tens, 0.0000% each
+   lowest 1e-09-1e-07:  58.04% of hunts,  0.031% of the tens, 0.0007% each
+   lowest 1e-07-1e-06:   1.21% of hunts,  0.066% of the tens, 0.0724% each
+   lowest 1e-06-1e-05:   1.43% of hunts,  0.146% of the tens, 0.1361% each
+   lowest 1e-05-3e-05:   1.71% of hunts,  0.500% of the tens, 0.3875% each
+   lowest 3e-05-0.0001:   4.41% of hunts,  3.767% of the tens, 1.1361% each
+   lowest 0.0001-0.0003:  12.78% of hunts, 20.887% of the tens, 2.1737% each
+   lowest 0.0003-0.0005:   8.13% of hunts, 25.650% of the tens, 4.1962% each
+   lowest 0.0005-0.001:  12.29% of hunts, 48.954% of the tens, 5.3000% each
+   lowest 0.001-1:   0.00% of hunts,  0.000% of the tens, 0.0000% each
+net-918 1.3279 [1.0000000e+02 7.6906150e-04 1.6464004e-05 1.3662189e-02] {'game': '50019750', 'left': '7', 'made': '6', 'chance': '0', 'luck': '-0.0004891976', 'moves': '93', 'seconds': '0.25694'}
+   lowest 0-1e-09:   0.00% of hunts,  0.000% of the tens, 0.0000% each
+   lowest 1e-09-1e-07:  57.43% of hunts,  0.000% of the tens, 0.0000% each
+   lowest 1e-07-1e-06:   1.91% of hunts,  0.024% of the tens, 0.0164% each
+   lowest 1e-06-1e-05:   1.53% of hunts,  0.080% of the tens, 0.0690% each
+   lowest 1e-05-3e-05:   1.56% of hunts,  0.417% of the tens, 0.3550% each
+   lowest 3e-05-0.0001:   4.37% of hunts,  3.750% of the tens, 1.1396% each
+   lowest 0.0001-0.0003:  12.65% of hunts, 20.860% of the tens, 2.1906% each
+   lowest 0.0003-0.0005:   8.14% of hunts, 24.398% of the tens, 3.9801% each
+   lowest 0.0005-0.001:  12.42% of hunts, 50.471% of the tens, 5.3962% each
+   lowest 0.001-1:   0.00% of hunts,  0.000% of the tens, 0.0000% each
+net-928 1.3057 [1.0000000e+02 8.3208526e-04 2.4306641e-05 1.1368259e-02] {'game': '50019750', 'left': '7', 'made': '6', 'chance': '0', 'luck': '-0.0006154399', 'moves': '93', 'seconds': '0.20661'}
+   lowest 0-1e-09:   0.00% of hunts,  0.000% of the tens, 0.0000% each
+   lowest 1e-09-1e-07:  56.82% of hunts,  0.011% of the tens, 0.0002% each
+   lowest 1e-07-1e-06:   2.25% of hunts,  0.002% of the tens, 0.0012% each
+   lowest 1e-06-1e-05:   1.65% of hunts,  0.163% of the tens, 0.1291% each
+   lowest 1e-05-3e-05:   1.60% of hunts,  0.495% of the tens, 0.4036% each
+   lowest 3e-05-0.0001:   4.18% of hunts,  3.878% of the tens, 1.2115% each
+   lowest 0.0001-0.0003:  12.85% of hunts, 18.916% of the tens, 1.9221% each
+   lowest 0.0003-0.0005:   8.17% of hunts, 26.148% of the tens, 4.1789% each
+   lowest 0.0005-0.001:  12.48% of hunts, 50.387% of the tens, 5.2695% each
+   lowest 0.001-1:   0.00% of hunts,  0.000% of the tens, 0.0000% each
+net-912 1.2982 [1.0000000e+02 7.9032267e-04 1.4066849e-05 2.2855388e-02] {'game': '50019750', 'left': '7', 'made': '6', 'chance': '0', 'luck': '-0.0007384936', 'moves': '93', 'seconds': '0.27788'}
+   lowest 0-1e-09:   0.00% of hunts,  0.000% of the tens, 0.0000% each
+   lowest 1e-09-1e-07:  57.94% of hunts,  0.002% of the tens, 0.0000% each
+   lowest 1e-07-1e-06:   1.68% of hunts,  0.018% of the tens, 0.0138% each
+   lowest 1e-06-1e-05:   1.47% of hunts,  0.126% of the tens, 0.1112% each
+   lowest 1e-05-3e-05:   1.56% of hunts,  0.564% of the tens, 0.4694% each
+   lowest 3e-05-0.0001:   4.20% of hunts,  3.524% of the tens, 1.0891% each
+   lowest 0.0001-0.0003:  12.67% of hunts, 20.016% of the tens, 2.0517% each
+   lowest 0.0003-0.0005:   7.95% of hunts, 25.158% of the tens, 4.1055% each
+   lowest 0.0005-0.001:  12.53% of hunts, 50.592% of the tens, 5.2395% each
+   lowest 0.001-1:   0.00% of hunts,  0.000% of the tens, 0.0000% each
+net-922 1.3117 [1.0000000e+02 7.3008460e-04 1.5168457e-05 1.0647997e-02] {'game': '50019750', 'left': '7', 'made': '6', 'chance': '0', 'luck': '-0.0004447882', 'moves': '93', 'seconds': '0.19882'}
+   lowest 0-1e-09:   0.00% of hunts,  0.000% of the tens, 0.0000% each
+   lowest 1e-09-1e-07:  56.87% of hunts,  0.015% of the tens, 0.0003% each
+   lowest 1e-07-1e-06:   2.05% of hunts,  0.017% of the tens, 0.0109% each
+   lowest 1e-06-1e-05:   1.60% of hunts,  0.205% of the tens, 0.1674% each
+   lowest 1e-05-3e-05:   1.51% of hunts,  0.573% of the tens, 0.4974% each
+   lowest 3e-05-0.0001:   4.70% of hunts,  3.729% of the tens, 1.0418% each
+   lowest 0.0001-0.0003:  13.48% of hunts, 22.727% of the tens, 2.2116% each
+   lowest 0.0003-0.0005:   8.14% of hunts, 26.994% of the tens, 4.3474% each
+   lowest 0.0005-0.001:  11.65% of hunts, 45.741% of the tens, 5.1502% each
+   lowest 0.001-1:   0.00% of hunts,  0.000% of the tens, 0.0000% each
+lesson-903 same score as today on 1.0 both nought 0.7651
+net-918 same score as today on 0.7185 both nought 0.67735
+net-928 same score as today on 0.7302 both nought 0.6864
+net-912 same score as today on 0.67785 both nought 0.65675
+net-922 same score as today on 0.69005 both nought 0.6638

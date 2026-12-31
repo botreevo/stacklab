@@ -11096,6 +11096,62 @@ It hasn't been done. In [Learning from a cohort](RESULTS.md#learning-from-a-coho
 
 **Agreed, 30 December, 21:23 UTC,** then with 8. Now 4 in round one, and early in the order.
 
+### Hunting blind spots for perfect tens (written 31 December, 03:55 UTC; marks fixed, nothing built or run)
+
+**What Andrew asks for:** take the covered wells as a clue that better is possible, and go hunting for other things the network could learn and clearly doesn't know. The aim is measurably more perfect tens from an empty board, from **one network**. It never switches to another network in situations it recognises, not even for a while.
+
+**What we know already, and what it leaves open**
+
+- **Every line has to go in a Tetris.** Ten Tetrises in 100 pieces use every cell, so one single line cleared ends the hunt. Any blind spot that counts is about a board that still can make all its Tetrises and is thought not to.
+- **On the player's own boards, single landings hold little.** The last three looks found small mistakes spread over the whole game, 2 to 30% of the tens by the model used, and [2 ± 4% (one error) that could be shown outright](RESULTS.md#where-the-new-best-perfect-ten-player-still-loses-its-tens-no-one-part-of-the-game-and-a-wider-search-wouldnt-find-them). But the judge was always the same network, or a relative with the same blind spots, and mostly only landings it liked were judged.
+- **[Boards made backwards](RESULTS.md#boards-made-backwards-no-route-to-a-perfect-ten-that-our-networks-miss) found nothing,** with the same weakness, which that section says itself.
+- **New, from the stored games of the covered wells** ([`tenlow.py`](tools/tenlow.py), [all of it](results/tens/covered/taught/lowest.txt)): today's player ends 58% of its hunts believing the chance is under one in ten million, half of those by 49 pieces to come. They make 0.03% of its tens. The four networks that know covered wells give up 57 to 58% too, and make no more there. So covered wells aren't where real hunts die. If those given-up boards were worth 0.023% each on average, that would be 1% more tens.
+
+**Part A: rank before training.** Three places to look. "Lost" is always what the best way on makes less what today's player makes, counted as a share of all its tens.
+
+| | Where | Boards | What's played |
+|---|---|---|---|
+| A1 | **Given-up hunts.** The board before the move at which the network's word fell under one in ten million, the one after it, and the one five moves earlier | 1,500 hunts, as they fall, so a count is a share of hunts | Every landing |
+| A2 | **Landings the player turns down.** Boards of live hunts | 1,500, drawn by their chance, so a count is a share of tens; 15 to 95 to come | Every landing rated under 80% of the best |
+| A3 | **Boards it steers away from.** From the boards of A2, spells of 2 to 6 dealt pieces that lead on purpose to a kind of board: a well covered by one to four rows, a hole under rows that a Tetris clears, a well in another column, two open columns, a step of four or more beside the well | 300 a kind | From where the spell ends, against ordinary play with the same pieces from where it began |
+
+- **How a landing is judged:** played to the exact count by four players: today's network, `net-918` (knows covered wells), `ten-columns-1` (knows filled outer columns) and `ten-ending-4` (another family). None gives a game up, and none skips its search because the network says hopeless. A landing is worth what the best of the four makes of it.
+- **Two passes,** so that luck isn't taken for a find. 16 plays by each on every landing. Those that look at least level with the player's own are played 400 times more on fresh pieces, and only the second pass counts. Which of the four players is best is chosen in the first pass too.
+- **Kinds** are named on half of the hunts and counted on the other half.
+- **The table that comes out:** for each kind, how often a hunt meets it or could, what's lost there, and the product as a share of all tens, with its error.
+
+**Marks for A.** A kind goes on to training if it's worth **1% of the tens or more, with the bottom of its 95% range over 0.3%.** The largest goes first. If none does, blind spots of this sort aren't what holds the player back. That's a finding, reported as such, and nothing is trained for them.
+
+**What A can't see:** a pattern that all four players are blind to, and that takes several unlikely moves to pay. A3 is there for that, but only for kinds someone thought of.
+
+**Part B: why did the covered-well lesson cost tens?** One game in eight cost 1.1 ± 1.3% and half cost 2.5 ± 1.5%.
+
+1. **Already played, so nearly free:** 848 boards of ordinary hunts have every good landing [played on 1,600 times](results/tens/lost/landings.csv.gz). How far off are the gaps each of the four networks sees there, against today's? This tells whether ordinary judgement got worse. It doesn't decide anything alone, as such errors [haven't said which network plays better](RESULTS.md#the-error-left-after-the-search-doesnt-tell-which-perfect-ten-network-plays-better-so-it-cant-be-used-to-choose-one).
+2. **The two half-and-half networks go on for five hours with ordinary games only.** Then the covered boards again, and 20,000 whole games each on the same deals as before.
+
+| Tens from an empty board | Covered wells | Then the cause was | And later lessons |
+|---|---|---|---|
+| back within one error of today's | still 0.86% or more | too little ordinary training at the end | finish with ordinary games |
+| back | forgotten | no room for both, or it needs reminding | one game in 16 throughout, or a larger network |
+| still behind by two errors | either | the lesson moved it somewhere worse | begin from random weights, or teach less |
+
+Anything between is reported as "can't tell", and one game in 16 is used.
+
+**Part C: train on what ranks highest.** From `ten-candidate-1`, search's lessons for five hours, as for covered wells, with the share B points to. Two seeds, and two controls with the same training and none of the new boards.
+- **Learnt?** On new boards of the kind, at least half of what was lost there is won back.
+- **More tens from an empty board?** 100,000 fresh deals for each pair of networks, half a seed, against the controls and against today's player, luck out, read once. **It counts if the pair is ahead of both by over two errors.** That sees about 0.7% (95% range), so 1% would show nearly always. A win is then confirmed on another 100,000 deals before anything is called a new best player.
+
+**Comparing only where play differs:** used where two players share a network and differ in search, as there most games are the same and only the parted ones need playing. The dice, the search and the build must be the same, which is checked by playing 500 deals twice, and every deal counts in the total, parted or not. **It saves little between two networks:** in the covered-well games over two thirds of the hunts score nought with either, and of the rest about nine in ten came out different. They part within the first pieces.
+
+**If nothing ranks high enough,** what's left is the many small mistakes. The way at those is Andrew's own close calls, played out for real, done for perfect tens as they're now being done for Endless. That waits for what the Endless pairs show.
+
+| | Core-hours | Can run on another machine |
+|---|---:|---|
+| The program for A | mine to write | no |
+| A | 10 to 14, not timed | yes, all of it |
+| B | 14 | yes, all of it |
+| C, for one kind | 20 to train, 22 for games, and 22 more to confirm a win | yes |
+
 ### What can run side by side
 
 Round one, reworked at 21:35 UTC. A machine has 4 cores, and training and timed games shouldn't share one. Each network is 12 core-hours of training and about 7 of readings, two networks an idea unless said.

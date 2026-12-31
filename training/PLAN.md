@@ -10970,7 +10970,7 @@ tools/endless40.sh on ../runs/ordinary FIRST 100000            # then the same f
 
 **The programs are written, and tried on the 50 timing pairs:** [`pairlesson.h`](src/pairlesson.h) teaches pairs beside self-play, [`closelessons.py`](tools/closelessons.py) makes the lessons, [`closesay.c`](src/closesay.c) and [`closecalls.py`](tools/closecalls.py) read the marks. Without pairs, training is the same as before to the last bit. The gradient agrees with what the loss does when a weight moves. 200 updates on those 50 pairs alone fit them nearly to their noise, which shows only that the lesson gets through.
 
-### How the close pairs are taught (fixed 31 December, 19:00 UTC, before any tuning or teaching pair is played)
+### How the close pairs are taught (fixed 31 December, 18:49 UTC, before any tuning or teaching pair is played)
 
 **One script does it:** [`closetrain.sh`](tools/closetrain.sh). It starts from `left-wells-71` and trains just as that network was trained, a quarter left wells included, but with a constant learning rate and an average over 1,000 updates, as in round one.
 

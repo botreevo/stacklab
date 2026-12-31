@@ -11132,6 +11132,16 @@ It hasn't been done. In [Learning from a cohort](RESULTS.md#learning-from-a-coho
 **Part B: why did the covered-well lesson cost tens?** One game in eight cost 1.1 ± 1.3% and half cost 2.5 ± 1.5%.
 
 1. **Already played, so nearly free:** 848 boards of ordinary hunts have every good landing [played on 1,600 times](results/tens/lost/landings.csv.gz). How far off are the gaps each of the four networks sees there, against today's? This tells whether ordinary judgement got worse. It doesn't decide anything alone, as such errors [haven't said which network plays better](RESULTS.md#the-error-left-after-the-search-doesnt-tell-which-perfect-ten-network-plays-better-so-it-cant-be-used-to-choose-one).
+   - **Read 31 December, 04:30 UTC: no sign that ordinary judgement got worse.** Error of the gaps on 844 boards, as [`tenleft.py`](tools/tenleft.py) counts it, lower is better, 95% ranges by boards. [All rounds of the search](results/tens/covered/taught/gap-errors.csv).
+
+     | | By the network alone | After the search | After the search, less today's |
+     |---|---:|---:|---:|
+     | Today's best | 16.4 | 4.40 | |
+     | Its sister, another seed | 16.7 | 4.50 | +0.10 (-0.02 to +0.24) |
+     | One game in eight | 14.7, 15.7 | 4.28, 4.41 | -0.11 (-0.28 to +0.04), +0.01 (-0.13 to +0.15) |
+     | Half the games | 15.8, 15.7 | 4.50, 4.54 | +0.10 (-0.05 to +0.25), +0.15 (-0.02 to +0.32) |
+
+     All four are a little better than today's by their own word. After the search they're level within the error, the half-and-half ones worse by no more than the sister is. So this can't say where their tens went. That's left to 2.
 2. **The two half-and-half networks go on for five hours with ordinary games only.** Then the covered boards again, and 20,000 whole games each on the same deals as before.
 
 | Tens from an empty board | Covered wells | Then the cause was | And later lessons |

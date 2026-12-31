@@ -10826,6 +10826,8 @@ tools/endless40.sh on ../runs/ordinary FIRST 100000            # then the same f
 - **Read:** the averages over 1,000 updates, `avg-SEED-25000-1000-*.bin`, and the same at 50,000 and 100,000.
 - **Kept:** those three, the full networks beside them, the log and the state at 100,000, in the shared store under `experiments/ordinary/`.
 - An idea uses the same two seeds, so it starts from the same random weights.
+- **How a reading is made** (fixed 31 December, before any network of round one is read): [`tools/roundone.sh`](tools/roundone.sh)` OUT NAME MODEL 4` at a quarter and half, and `8` at the cutoff. It finds the price for a 40.4% Tetris rate on replay seed 180, then the lives on seeds 181 to 184, or to 188. Every idea uses these seeds. Whoever trains a network can read it.
+- **A network whose moves cost much more** needs that much more time to be read too. If two versions of one idea are only being compared with each other, two seeds first will do, and the other seeds where those can't tell them apart.
 
 **What we know of the ordinary recipe:** the app's network made 1.44 times the life between 19,500 and 99,500 updates, which is about 17% a doubling. So an idea level with it at the cutoff has to gain more than that a doubling to be ahead later.
 

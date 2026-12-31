@@ -11057,6 +11057,35 @@ I find nothing like it in our records.
 - **Two ways to take the target away,** 4,000 updates of play each: leaving it empty, or making it always the board itself, which adds its weights to the board's. Empty learned faster (64,000 Tetrises against 47,000) and is the one used. The other also kept a middle well.
 - **A first sign against a head start:** the same seed from random weights had made 73,000 by then. One seed of each, and early, so it says little.
 
+#### Round one, read so far (31 December, 12:45 UTC; the ordinary networks' readings are still to come)
+
+**It learned to steer (mark 1 passes for both).** The share of the difference gone, on 2,000 unseen targets, with a standard error of about 0.01. At 20 pieces the nearest landing makes things 72% worse.
+
+| Pieces | Seed 132 | Seed 133 | Nearest landing |
+|---|---|---|---|
+| 2 | 0.44 | 0.44 | 0.40 |
+| 5 | 0.45 | 0.46 | 0.16 |
+| 12 | 0.50 | 0.50 | -0.30 |
+| 20 | 0.55 | 0.54 | -0.72 |
+
+- Exact matches: 3.6% and 3.5% at 2 pieces against 3.1%, and 1.6% for both at 3 against 0.8%.
+- **No tricks found (mark 2).** It ends with about 2 to 3 more cells than the target, dies in 1 to 3% (the nearest landing in up to 58%), and empties the board in 0.6% at most. I looked at about 35 of the 100 boards drawn, all from seed 132: the shapes really are matched.
+
+**Then it learned to play.** Tetrises a life at a 40.4% Tetris rate with the app's search, with 95% ranges:
+
+| Play updates (in all, as ordinary ones) | Seed 132 | Seed 133 |
+|---|---|---|
+| 5,000 (25,000) | 0.048M (0.043-0.055M) | 0.70M (0.53-0.93M) |
+| 30,000 (50,000) | 7.3M (6.1-8.8M) | 9.1M (8.4-10.0M) |
+| 80,000 (100,000) | 9.8M (9.1-10.6M) | 10.4M (9.6-11.2M) |
+
+- **Spells a replay seed at 5,000:** 441 to 471 for seed 132 and 159 to 196 for seed 133.
+- **The last doubling gained 34% and 14%.** Neither has levelled off by the rule. The straight line through all three readings says far more a doubling (14 times and 3.8 times). That's only because the first reading comes so soon after play begins, so the line says nothing about what's ahead, and the last step is far below it.
+- **The two seeds are far apart at first and close at the end:** 15 times at 5,000, 1.06 times at 80,000.
+- **It lets go (mark 4).** No middle well. After 4,000 updates of play seed 132 had 89% of its Tetrises in column 1 and seed 133 had 72% in column 10. At 30,000 it was 93% and 97%. At 80,000 it's 94%, and 71% with another 27% in column 9.
+- **Still to come:** level and rate against the ordinary two (mark 3). Those two were picked because their first 4,000 updates went well, and these weren't.
+- **Kept in the store** under `experiments/steering/`: averages at all three readings, last weights and states, the steering networks (`steer-SEED-13000.bin`), logs and readings. [Every life](results/roundone).
+
 ### Joining two networks (added 30 December, 21:18 UTC; nothing for it is built or run)
 
 **What Andrew asks for:** join an experimental network and an ordinary strong one, add a layer over both that gives the final output, and train on from there.
@@ -11070,7 +11099,8 @@ I find nothing like it in our records.
 - **Judged** by strong play, by the [shared rule](#how-the-new-ideas-are-judged-a-wide-first-round-then-the-best-go-on-30-december-reworked-2135-utc), and at equal time a move beside it, since it reads each board twice.
 - **If it works,** a network of the usual size can be taught from it afterwards.
 
-**Every experimental network's final weights are kept, the weak ones too.** They go in the shared store under `experiments/`, and are listed here as they come, with what each was: *none yet.*
+**Every experimental network's final weights are kept, the weak ones too.** They go in the shared store under `experiments/`, and are listed here as they come, with what each was:
+- `experiments/steering/model-132-80000-1775087508.bin` and `model-133-80000-1167471961.bin`: steering first, then 80,000 updates of play (`avg-…` are the averages that were read).
 
 ### Networks that learn by playing together (added 30 December, 21:23 UTC; nothing for it is built or run)
 

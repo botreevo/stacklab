@@ -10970,6 +10970,19 @@ tools/endless40.sh on ../runs/ordinary FIRST 100000            # then the same f
 
 **The programs are written, and tried on the 50 timing pairs:** [`pairlesson.h`](src/pairlesson.h) teaches pairs beside self-play, [`closelessons.py`](tools/closelessons.py) makes the lessons, [`closesay.c`](src/closesay.c) and [`closecalls.py`](tools/closecalls.py) read the marks. Without pairs, training is the same as before to the last bit. The gradient agrees with what the loss does when a weight moves. 200 updates on those 50 pairs alone fit them nearly to their noise, which shows only that the lesson gets through.
 
+### How the close pairs are taught (fixed 31 December, 19:00 UTC, before any tuning or teaching pair is played)
+
+**One script does it:** [`closetrain.sh`](tools/closetrain.sh). It starts from `left-wells-71` and trains just as that network was trained, a quarter left wells included, but with a constant learning rate and an average over 1,000 updates, as in round one.
+
+- **Four pairs beside every 100 boards of self-play.** Timed on this machine, 200 updates: 20.4 s without pairs, 21.8 s with four, and 24.5 s with one, as one pair keeps a single core busy while three wait. So four pairs cost 7%.
+- **Same training time for both sides.** 12 core-hours are 100,000 updates for the controls and 93,000 for the taught networks.
+- **How much a pair counts,** picked on the 500 tuning pairs only, seed 70:
+  1. Weights 0 (no pairs), .1, .3, 1 and 3, for 10,000 updates each. The two that come nearest to the measured gaps on calm tuning pairs, noise removed, go on to 30,000, as does the one without pairs, since a weight that's good early may later learn the pairs by heart. The nearer one at 30,000 is used. If neither is nearer than no pairs, that's the result, and it's looked into before more is spent.
+  2. Then the same weight for what high stacks say about risk, also to 30,000. It's kept if the network calls who lives longer on high tuning pairs better than without it and calm gaps are no further off by over two errors.
+- **The runs that count:** seeds 72 and 73, each taught and as a control. Read once on the 1,000 test pairs, then lives with 8 replay seeds.
+- **Are more pairs needed?** A quarter and half of the pairs, seed 72, to 30,000 updates, against the full set's average at 30,000.
+- **Cost:** about 13 core-hours of tuning, 48 for the four runs and 7 for the quarter and half, so about 17 hours on four cores, and then the games.
+
 ### Three more ideas that go with it (added 30 December, 21:12 UTC; nothing for them is built or run)
 
 Andrew likes all three:

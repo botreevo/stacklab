@@ -11336,10 +11336,16 @@ w5, asked by the boss: what could one network learn that today's doesn't know, f
 - **What it teaches:** what a board is worth to the player that searches. The network learned from play that looks one or two pieces ahead, or none. My guess is that this makes it too shy of rough boards, which a deeper look can still mend.
 - **What's new:** played-out lessons went 6 pieces, by the network alone, and ended in its own opinion. This is the whole game, by the full player, ending in the exact count.
 - **The lesson:** each board of a stored game learns that game's chance at the end, less the luck of the pieces after it. The match under way leaves 240,000 such games by today's network, so the games are free.
-- **Cheap test, before any game:** fit on nine tenths of the games and read on the last tenth. It goes on only if it explains more there than the shapes above do, by over two errors, and is no worse from 13 to 25 to come.
+- **Cheap test, before any game** (first written as "fit on nine tenths, read on the last tenth"; fixed in full 21:16 UTC, after trying the programs on 500 games):
+  - **Games:** 100,000 that were played and read long ago, not the match's: the best player's 40,000 from 100,000,000, and 60,000 from 91,000,000 by the same network with a slightly smaller search. The shape reading above used the first 40,000.
+  - **Label:** how much more a board's game made than boards with as many to come and that claim usually make, the luck after it out. A board counts by how little noise its label has. 13 to 99 to come.
+  - **Learn, tune, last:** games by the last digit of their number, 0 to 7, 8 and 9. Fits start from `ten-candidate-1`, one seed, at rates .0001 and .0003 with HOLD 0 and 3, 10,000 steps of 512 boards, saved every 2,000. The one that takes most error away on *tune* goes on, over all pieces to come.
+  - **Its rival is shape alone,** the ten columns and their products, fitted on the same games.
+  - **Read once on *last*.** It passes if it takes more error away than shape by over two errors, and with 13 to 25 to come isn't behind it by over two. Otherwise it's closed at this many games. The match's 240,000 can be added once its scores are read, only if this is ahead of shape by over one error.
+  - [`tenwhole.c`](src/tenwhole.c), [`tenwholefit.c`](fitted/tenwholefit.c), [`tenwhole.py`](tools/tenwhole.py). Run at the lowest priority beside the match.
 - **Then** 20,000 deals of games, and fresh ones only if that's ahead.
 - **Against it:** nearer to the truth [hasn't meant more tens](RESULTS.md#the-error-left-after-the-search-doesnt-tell-which-perfect-ten-network-plays-better-so-it-cant-be-used-to-choose-one) before. It only sees boards the player chose, never the landing it turned down. If the present match shows nothing, that counts against this too, though less, as the lesson is another one.
-- **I expect** 0.3 to 1% more tens. **Cost:** 6 core-hours to the cheap test, 7 for the first games, 80 to be sure.
+- **I expect** 0.3 to 1% more tens. **Cost:** about 2 core-hours to the cheap test (6 was a guess before I'd timed it), 7 for the first games, 80 to be sure.
 
 **3. Learn how close the failed hunts came. The bold one.**
 - **What it teaches:** a hunt that dies on its ninth Tetris and one that dies on its second are the same nought to today's network. A second output, used only in training, learns how many of the ten a hunt will make before it's lost. It never picks a landing.

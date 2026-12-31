@@ -21,6 +21,10 @@
    from the file, rows first on each line (20 x 3 hex digits, from the top), with fresh pieces. Games in a random spell or on the bank's
    boards stay where they are. The draws hang on the seed and the update alone, so nothing more is saved.
 
+   NOISE=x damages the learning network now and then, so it has to learn things again and new ones get room: after every NOISE_EVERY
+   (5,000) updates each weight gets noise of x times the usual size of its layer's weights. Biases of the two outputs are spared.
+   The slow copy that plays follows within some hundred updates. The draws hang on the seed and the update alone.
+
    SOUGHT=k in the environment learns from, and trains in, the play of the player that searches: see both.c.
 
    AIM=.4 in the environment holds the player at that Tetris rate (the share of lines cleared as Tetrises) instead: every
@@ -75,6 +79,22 @@ static void openStarts(const char *path){
 static void sendOff(unsigned seed,long update){
  Pieces dice={mix64(mix64(seed+0x57a7ull)+update)};
  for(int j=bankStreams;j<Streams;j++){int go=uniform(&dice)*(Streams-bankStreams)<startEach;double u=uniform(&dice);if(go&&!spoil[j])live[j]=starts[(int)(u*startCount)];}
+}
+static double noise;static long noiseEvery=5000;
+static void blur(float *w,int n,Pieces *dice){ // normal noise of `noise` times the root mean square
+ double sum=0;for(int i=0;i<n;i++)sum+=(double)w[i]*w[i];
+ for(int i=0;i<n;i++){double u=uniform(dice),v=uniform(dice);w[i]+=noise*sqrt(sum/n)*sqrt(-2*log(1-u))*cos(2*3.14159265358979*v);}
+}
+static void damage(unsigned seed,long update){
+ Pieces dice={mix64(mix64(seed+0xb1a5ull)+update)};
+#define LAYER(x,spared) blur((float*)&s.net.x,sizeof s.net.x/sizeof(float)-(spared),&dice);
+#if SPATIAL && !SEES
+ LAYER(kernel,0)LAYER(conv,0)LAYER(rows,0)LAYER(cols,0)LAYER(dense,0)LAYER(residual,0)LAYER(out,1)LAYER(win,1)
+#else
+ assert(!"NOISE is for the ordinary rows-and-columns network");
+#endif
+#undef LAYER
+ build(&s.net,&online);
 }
 static struct {Net sum[2];} averaged;static double lengths[2];static int averages;static long averagesFrom=1000;
 static void slowAverage(long update){
@@ -287,6 +307,7 @@ int main(int argc,char **argv){
  if(getenv("AIM"))aim=atof(getenv("AIM"));assert(!aim||(adapt&&aim>0&&aim<1&&!DIAL));
  if(getenv("LEAST"))Least=1200*atof(getenv("LEAST"));if(getenv("GAIN"))gain=atof(getenv("GAIN"));assert(Least>0&&gain>0);
  if(getenv("AVERAGES")){averages=sscanf(getenv("AVERAGES"),"%lf,%lf",lengths,lengths+1);assert(averages>0&&lengths[0]>=1&&(averages<2||lengths[1]>=1));if(getenv("AVERAGES_FROM"))averagesFrom=atol(getenv("AVERAGES_FROM"));}
+ if(getenv("NOISE")){noise=atof(getenv("NOISE"));if(getenv("NOISE_EVERY"))noiseEvery=atol(getenv("NOISE_EVERY"));assert(noise>=0&&noise<1&&noiseEvery>0);}
  if(getenv("LEFT")){lefts=atof(getenv("LEFT"));assert(lefts>0&&lefts<=1&&!trace&&!sought&&!DIAL&&!REBORN);}
  if(getenv("PAIRS"))openPairs(getenv("PAIRS"));
  if(getenv("STARTS")){assert(!DIAL&&!(getenv("TRACE")&&atof(getenv("TRACE"))));openStarts(getenv("STARTS"));}
@@ -349,6 +370,7 @@ int main(int argc,char **argv){
   long r=++p.update,left=updates-r;learningRate=rate*(left>=fall?1:.03+.97*left/fall);if(r<ramp)learningRate*=(double)r/ramp;
   if(risky)jump();
   if(starts)sendOff(seed,r);
+  if(noise&&r>1&&(r-1)%noiseEvery==0)damage(seed,r);
 #if TANDEM
   tandemStep=(r-1)*N;tandemMeet(r-1);
 #endif

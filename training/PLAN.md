@@ -11466,6 +11466,17 @@ Training can now have more machines: 4 cores each, that only train. So machine t
 - **Close pairs:** four seeds a side (72 to 75), not two. All five weights go on to 30,000 updates at once, as that saves waiting. The choice is made as written: the two nearest at 10,000 updates are the only ones looked at again at 30,000, beside the one without pairs.
 - **Steering and ordinary** go to twice the cutoff with all four seeds, as agreed for round two.
 
+### Noise in the weights now and then: the exact design (31 December, 22:30 UTC, before any run that counts)
+
+**Andrew's idea:** damage the network a little now and then, so it has to learn things again and new ones get room. `NOISE=x` in [`src/selfprice.c`](src/selfprice.c) does it. After every 5,000 updates each weight gets normal noise of x times the usual size of its layer's weights. Everything else is ordinary training from random weights, seeds 131 to 134.
+
+- **Readings** come at 25,000, 50,000 and 100,000, just before the next damage, so each network has had 5,000 updates to recover.
+- **It costs no time,** so the cutoff is 100,000 updates.
+
+**How much noise, by a rule fixed now.** Ordinary network 132 at 100,000 updates is damaged once by .03, .1 or .3 and trained 5,000 updates more. **The largest that has fully recovered is used:** over the last 1,000 of those updates its clean play makes at least 97% as many Tetrises a piece as the same network trained on without damage, and its price on dying is at least 80% of that one's. If none has, .03 is used with damage every 10,000. A first look over 400 updates (one core, only to see the program work): .1 made the forecasts' error 13 times as large at first and near normal after 400, .3 far worse.
+
+**The mark** is the shared one: Tetrises a life at a 40.4% rate, seed by seed against the ordinary networks. How fast each comes back after each damage is given beside it, early and late in training.
+
 ### Ideas already closed that deserve another look (on paper, 30 December, 21:26 UTC)
 
 Were they still getting better when they stopped, or closed only for being behind at equal time? The larger networks are in the queue. The other two stay on this list for later.

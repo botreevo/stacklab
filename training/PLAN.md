@@ -11049,6 +11049,10 @@ I find nothing like it in our records.
 4. **Does it let go?** Where the wells are after 4,000 updates of play and at each reading, and whether a middle well stays.
 - **Nothing is chosen or replaced.** The two ordinary networks were picked because their first 4,000 updates went well, and these weren't, so a network that locks up counts partly against luck. That will be said with the result.
 
+- **Changed 31 December, 08:55 UTC, before any lives are read at 5,000 updates: where the replays start there.** Such a young network never calls a board safer than about -8 (seed 132) or -9 (133), so nearly its whole game sits above the usual first level of -13. Seed 132 had 11 spells in 2M pieces, where the ordinary one had about 1,200 at 25,000. It's youth: at 25,000 updates of play these two have 1,292 and 1,129 in 600,000 pieces.
+  - **The rule, the same for both seeds:** start at the half step with the most spells on the price seed, 180, and go up in steps of 3, the last at or below -3. That's -6 and -3 for seed 132 (82 spells in 300,000 pieces, against 15 half a step below and 43 half a step above), and -7.5 and -4.5 for seed 133 (24, against 2 and 13).
+  - Seed 181's 11 spells were being replayed when I stopped it. No life came out, and those replays aren't used. The readings at 30,000 and 80,000 keep the usual levels.
+
 **What the trials showed** (a spare seed, 139, which isn't used again): after 3,000 updates of steering, on about 950 unseen targets at each distance, it took away 45% of the difference at 5 pieces and 47% at 12. The nearest landing took away 17% and made it 28% worse. Exact matches are rare for both, since the pieces are random: 4.0% against 3.3% at 2 pieces.
 - **Two ways to take the target away,** 4,000 updates of play each: leaving it empty, or making it always the board itself, which adds its weights to the board's. Empty learned faster (64,000 Tetrises against 47,000) and is the one used. The other also kept a middle well.
 - **A first sign against a head start:** the same seed from random weights had made 73,000 by then. One seed of each, and early, so it says little.

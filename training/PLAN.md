@@ -11122,7 +11122,7 @@ It hasn't been done. In [Learning from a cohort](RESULTS.md#learning-from-a-coho
 
 **Marks for A.** A kind goes on to training if it's worth **1% of the tens or more, with the bottom of its 95% range over 0.3%.** The largest goes first. If none does, blind spots of this sort aren't what holds the player back. That's a finding, reported as such, and nothing is trained for them.
 
-**Settled while building A, before any result (04:20 UTC).** By [`tenblind.sh`](tools/tenblind.sh), from 3,000 hunts by the best player on deals from 105,000,000.
+**Settled while building A, before any result (04:15 UTC).** By [`tenblind.sh`](tools/tenblind.sh), from 3,000 hunts by the best player on deals from 105,000,000.
 - **Choosing and counting are kept apart in the second pass too:** one half of its 400 plays chooses the landing, the other half counts it, then the other way round. Tried on a few boards with few plays, choosing by the first pass alone picked so many lucky landings that every kind came out far below nothing.
 - **Boards are drawn by their chance, so each counts for one over it.** Otherwise the hopeful boards would count twice.
 - **The spells of A3 start from 600 of A2's boards.** Kinds are the program's own seven, named beforehand, so all hunts can be used to count.
@@ -11132,7 +11132,7 @@ It hasn't been done. In [Learning from a cohort](RESULTS.md#learning-from-a-coho
 **Part B: why did the covered-well lesson cost tens?** One game in eight cost 1.1 ± 1.3% and half cost 2.5 ± 1.5%.
 
 1. **Already played, so nearly free:** 848 boards of ordinary hunts have every good landing [played on 1,600 times](results/tens/lost/landings.csv.gz). How far off are the gaps each of the four networks sees there, against today's? This tells whether ordinary judgement got worse. It doesn't decide anything alone, as such errors [haven't said which network plays better](RESULTS.md#the-error-left-after-the-search-doesnt-tell-which-perfect-ten-network-plays-better-so-it-cant-be-used-to-choose-one).
-   - **Read 31 December, 04:30 UTC: no sign that ordinary judgement got worse.** Error of the gaps on 844 boards, as [`tenleft.py`](tools/tenleft.py) counts it, lower is better, 95% ranges by boards. [All rounds of the search](results/tens/covered/taught/gap-errors.csv).
+   - **Read 31 December, 04:18 UTC: no sign that ordinary judgement got worse.** Error of the gaps on 844 boards, as [`tenleft.py`](tools/tenleft.py) counts it, lower is better, 95% ranges by boards. [All rounds of the search](results/tens/covered/taught/gap-errors.csv).
 
      | | By the network alone | After the search | After the search, less today's |
      |---|---:|---:|---:|

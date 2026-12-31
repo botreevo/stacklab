@@ -11096,7 +11096,7 @@ It hasn't been done. In [Learning from a cohort](RESULTS.md#learning-from-a-coho
 
 **Agreed, 30 December, 21:23 UTC,** then with 8. Now 4 in round one, and early in the order.
 
-### Hunting blind spots for perfect tens (written 31 December, 03:55 UTC; marks fixed, nothing built or run)
+### Hunting blind spots for perfect tens (written 31 December, 03:55 UTC; marks fixed. Programs for A and B built and tried 04:15 UTC, no result read)
 
 **What Andrew asks for:** take the covered wells as a clue that better is possible, and go hunting for other things the network could learn and clearly doesn't know. The aim is measurably more perfect tens from an empty board, from **one network**. It never switches to another network in situations it recognises, not even for a while.
 
@@ -11121,6 +11121,11 @@ It hasn't been done. In [Learning from a cohort](RESULTS.md#learning-from-a-coho
 - **The table that comes out:** for each kind, how often a hunt meets it or could, what's lost there, and the product as a share of all tens, with its error.
 
 **Marks for A.** A kind goes on to training if it's worth **1% of the tens or more, with the bottom of its 95% range over 0.3%.** The largest goes first. If none does, blind spots of this sort aren't what holds the player back. That's a finding, reported as such, and nothing is trained for them.
+
+**Settled while building A, before any result (04:20 UTC).** By [`tenblind.sh`](tools/tenblind.sh), from 3,000 hunts by the best player on deals from 105,000,000.
+- **Choosing and counting are kept apart in the second pass too:** one half of its 400 plays chooses the landing, the other half counts it, then the other way round. Tried on a few boards with few plays, choosing by the first pass alone picked so many lucky landings that every kind came out far below nothing.
+- **Boards are drawn by their chance, so each counts for one over it.** Otherwise the hopeful boards would count twice.
+- **The spells of A3 start from 600 of A2's boards.** Kinds are the program's own seven, named beforehand, so all hunts can be used to count.
 
 **What A can't see:** a pattern that all four players are blind to, and that takes several unlikely moves to pay. A3 is there for that, but only for kinds someone thought of.
 

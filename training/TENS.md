@@ -189,6 +189,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 102,000,000 | Turbo4: 4,000 games of the best player, to 102,003,999, saved at 25 to come and played on from there with other searches. Every player that uses them is compared on the same boards |
 | 103,000,000 | Turbo1: twice through Turbo4's faster lessons, both seeds, against `ten-candidate-1` at the quick setting, 120,000 whole games each, to 103,119,999, read once 29 December, 23:57 UTC. Used |
 | 104,000,000 | Coordinator: 8,000 games of the best player, to 104,007,999, saved at 25 to come, to confirm the networks taught from exact counts. Played on by them and by the best player with five sets of pieces, read once. Then by the networks taught 12 to 18 to come, the same sets |
+| 105,000,000 | w2: 3,000 games of the best player, to 105,002,999, every board on the way saved, for the hunt for blind spots (PLAN.md) |
 
 **The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.
 

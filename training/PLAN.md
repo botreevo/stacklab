@@ -11077,7 +11077,7 @@ Round one, reworked at 21:35 UTC. A machine has 4 cores, and training and timed 
 | 1. Close calls from the strong network: the pairs, two networks taught by them and two controls | First by agreement. Everything else uses its pairs and tests | 145 | 1.5 days |
 | 2. The cohort in pairs, 4 networks | Needs nothing from 1 but its tests, and is the boldest of the recipes | 80 | 20 hours |
 | 3. Unfamiliar boards | Its boards are wanted by 5 and 7 | 40 | 10 hours |
-| 4. Steering first, then playing | Needs only its own code | 40 | 10 hours |
+| 4. Steering first, then playing. Taken by another session, on its own machine (31 December) | Needs only its own code | 40, not on this machine | - |
 | 5. Close pairs from random weights | Better once 1 has shown how to weigh pairs | 60 | 15 hours |
 | 6. Noise in the weights, with the pairs | Its control is 1 | 40 | 10 hours |
 | 7. Hunting blind spots, and training on them | Uses the boards of 3 | 80 | 20 hours |

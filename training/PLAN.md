@@ -11294,6 +11294,49 @@ Round one, reworked at 21:35 UTC. A machine has 4 cores, and training and timed 
 - **Round two** is about 230 core-hours an idea with two networks, about 2.4 days on one machine. So two or three ideas and the ordinary pair are 7 to 10 days on one, half that on two.
 - **Left for later:** dropout, steering that carries over only its early layers, joining two networks, and passing knowledge between trained ones.
 
+### The rest of round one, and round two (a draft for the coordinator, 31 December, 21:00 UTC; nothing of it is started)
+
+**Where each of Andrew's December ideas stands**
+
+| Idea | State |
+|---|---|
+| Close calls played out, from a strong network | Pairs being made. Training to follow |
+| Steering first | Round one read: 0.89 of ordinary's life at the cutoff, 0.75 at half of it |
+| Attention | On its own machine, first readings to come |
+| Blind spots, for perfect tens | First part read, nothing to train on. The rest has its own machine |
+| **Networks that learn by playing together** | **Never tried** |
+| **Boards the network rarely meets, sought in training** | **Never tried** |
+| **Noise in the weights, or dropout** | **Never tried** |
+| **The spread of outcomes, in Endless** | **Never tried there.** Once at 340 pieces, far under the cutoff |
+| **Joining two networks, and passing knowledge between two trained ones** | **Never tried.** Both need an experimental network worth learning from |
+
+**What the first readings taught: two seeds can't settle a level.** Steering came out at 0.75 of ordinary on one seed and 1.06 on the other. If other ideas vary like that, two seeds only show a difference of about 40% for sure, and four about 27%. That's worked out from two pairs, so it's rough. The gain over a doubling is steadier, as each network is compared with itself. So:
+
+- **Round one stays as it is:** two seeds, 12 core-hours each, the same for every idea. It's for finding what's hopeless and what's rising.
+- **Round two begins with two more seeds, not with longer runs.** An idea that goes on gets seeds three and four to the first cutoff, and all four go on to twice the cutoff. Then the better ones go on to four times. To twice the cutoff, four networks cost as much as two to four times: 96 core-hours.
+
+**What comes first**
+
+| Order | Runs | Core-hours, readings included | Where |
+|---|---|---:|---|
+| 1 | Close calls from the strong network, two taught and two controls | about 100 from here | this machine |
+| 2 | **Four networks that only play in pairs** | 80, and the program to write | the lent machine, once the pairs are made |
+| 3 | The spread of outcomes as an extra output | 40 | the lent machine |
+| 4 | Boards the network rarely meets | 40, and the program to write | this machine |
+| 5 | Noise in the weights now and then, with the close pairs | 40 | this machine |
+| 6 | Two more ordinary networks, and all four to twice the cutoff | 24 + 48, and about 45 of readings | whichever is free |
+| 7 | Joining two networks, or passing knowledge between them | 80 | after attention's first reading |
+
+- **Playing in pairs goes first of the untried ones.** It's the boldest change to how we train, and it needs nothing from the others.
+- **The ordinary networks go on whatever wins,** since each idea has to pass their curve and not today's level.
+
+**A faster recipe, for two of them**
+
+- **Steering:** it spent a fifth of its time before playing at all, and was closing the gap by 1.18 times (0.99 to 1.41) over the last doubling. Try a first stage of 4,000 updates in place of 13,000, or steering and play mixed from the start. One is picked by the first 25,000 updates of a spare seed, then two seeds to the cutoff: 45 core-hours.
+- **Attention:** only if it's level with ordinary after as many updates and behind at equal time. Then its speed is what's in the way.
+
+**What decides round two,** when all of these are read: an idea goes on if it's ahead of ordinary, or if at its present rate it would be within two doublings. At most three go on. None goes on for being bold.
+
 ### Ideas already closed that deserve another look (on paper, 30 December, 21:26 UTC)
 
 Were they still getting better when they stopped, or closed only for being behind at equal time? The larger networks are in the queue. The other two stay on this list for later.

@@ -10990,7 +10990,7 @@ An earlier try is related: [boards made backwards from perfect tens](RESULTS.md#
 - **Then self-play from random weights, whatever the fit says,** two seeds, against our present shape, by the [shared rule](#how-the-new-ideas-are-judged-a-wide-first-round-then-the-best-go-on-30-december-reworked-2135-utc).
 - **A warning:** [other ways of reading the board](RESULTS.md#other-ways-of-reading-the-board-learn-no-more-from-the-playouts) taught a trained network nothing more. They were added to a finished network, and one built that way from the start could differ.
 
-### Learning to steer before learning to play (added 30 December, 21:13 UTC; nothing for it is built or run)
+### Learning to steer before learning to play (added 30 December, 21:13 UTC; round one designed and started 31 December)
 
 **What Andrew asks for:** first train a network on something other than Tetrises, so it learns to do things on the board in general, and only then on the game. The simplest version: give it an arbitrary board, and train it to make that board by playing, or get as close as it can by some measure. It may learn skills that playing directly wouldn't teach.
 
@@ -11010,6 +11010,35 @@ I find nothing like it in our records.
 - **A warning:** first layers trained for two of our goals and then frozen [served a third goal poorly](RESULTS.md#one-shared-reading-of-the-board-one-goals-first-layers-serve-another-only-in-part). That's why nothing is frozen here.
 
 **It can help the novelty work too:** a network that steers can make a chosen unfamiliar board on purpose.
+
+#### Round one: the exact design and the marks (31 December, 03:45 UTC, before any run that counts)
+
+[`src/steer.c`](src/steer.c) is the first stage, and [`tools/steerfirst.sh`](tools/steerfirst.sh)` OUT SEED` runs both. **Two networks, seeds 132 and 133,** from the same random weights as the two ordinary ones.
+
+**First stage, 13,000 updates of 1,000 lessons:**
+- **The network** is the ordinary one (16 filters, 24, 16, 64), but each filter sees the same 4x3 window of the target as of the board. That's 192 more weights, and they're dropped for play. The clock's inputs hold the pieces left, up to 20.
+- **What it learns:** the cells that will differ at the end, and the chance that none will. Each is the mean over the seven next pieces of the best landing's own value with one piece less to go, so luck is averaged out as in ordinary training. With no pieces left it's the count itself. It lands where cells minus 4 times the chance of a match is lowest. A death counts as 80 cells.
+- **Targets** come from simple players with random tastes for holes, bumps, height, clearing lines and a well: none, left, right (35%, 30%, 30%) or any column (5%). Half of them play untidily. One plays on from the starting board for 2 to 20 pieces, and where it ends is the target. So every target was really reached in that many pieces, without passing 15 rows. The longest distance grows from 3 to 20 over the first half. These players only make targets: nothing is compared with them.
+- **Where it starts from:** half the time the board it just reached, half the time one from the simple players' own games.
+- **Misses teach:** half of all lessons take a board the network really reached, some pieces on, as the target.
+- The optimiser, rate, batch and slow copy are the ordinary recipe's. No strong network and no boards from people.
+
+**The cost:** timed alone on this machine with four threads, an ordinary update takes 0.069 seconds and a steering one 0.107, so 13,000 take as long as 20,000 ordinary ones. That's a fifth of the cutoff.
+
+**Second stage, 80,000 updates of play** by the ordinary networks' exact settings, one thread for the first 4,000 and four after. Every filter, row, column and hidden weight is carried over and free to change. The target's weights are dropped. The clock is held at 20 pieces, which a test shows changes nothing. The two outputs begin as the seed's own first ones, the price at 1,000 Tetrises, and the learning rate rises over the first 1,000 updates.
+
+**Read** after 5,000, 30,000 and 80,000 updates of play, which are 25,000, 50,000 and 100,000 in all, by `tools/roundone.sh`: 4 replay seeds, 4 and 8.
+
+**The marks:**
+1. **Did it learn to steer?** 2,000 unseen targets at each of 2, 3, 5, 8, 12, 16 and 20 pieces. Yes, if the share of the difference gone is above the nearest landing's by over 4 standard errors at 5 pieces and beyond, and it matches exactly at 2 and 3 at least as often. A death, or an end twice as far off as the start, counts as 100% worse. If not, the idea hasn't been tried, whatever the play says.
+2. **Tricks:** how full the boards it ends on are beside the targets, how often it dies or empties the board, and a look at 100 of them.
+3. **Level and rate** by the shared rule, against the ordinary two.
+4. **Does it let go?** Where the wells are after 4,000 updates of play and at each reading, and whether a middle well stays.
+- **Nothing is chosen or replaced.** The two ordinary networks were picked because their first 4,000 updates went well, and these weren't, so a network that locks up counts partly against luck. That will be said with the result.
+
+**What the trials showed** (a spare seed, 139, which isn't used again): after 3,000 updates of steering, on about 950 unseen targets at each distance, it took away 45% of the difference at 5 pieces and 47% at 12. The nearest landing took away 17% and made it 28% worse. Exact matches are rare for both, since the pieces are random: 4.0% against 3.3% at 2 pieces.
+- **Two ways to take the target away,** 4,000 updates of play each: leaving it empty, or making it always the board itself, which adds its weights to the board's. Empty learned faster (64,000 Tetrises against 47,000) and is the one used. The other also kept a middle well.
+- **A first sign against a head start:** the same seed from random weights had made 73,000 by then. One seed of each, and early, so it says little.
 
 ### Joining two networks (added 30 December, 21:18 UTC; nothing for it is built or run)
 

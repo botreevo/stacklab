@@ -53,6 +53,7 @@ test: all
 	$(BUILD)/test-rows-cached
 	$(CC) $(filter-out -DWIDTH=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -UDEEP -DWIDTH=16 -DSLIDING=0 -DSPATIAL=1 -DATTENTION=2 tests/gradient.c -lm -o $(BUILD)/test-attention-gradient
 	$(BUILD)/test-attention-gradient
+	if grep -q avx512f /proc/cpuinfo; then $(CC) $(filter-out -DWIDTH=% -DCAP=% -DROLL=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -UDEEP -UEXPECT -DEXPECT=1 -DWIDTH=16 -DCAP=1 -DROLL=0 -DSLIDING=0 -DSPATIAL=1 -DDELTA=2 -DFAST=1 -DTHREADS=4 -fopenmp -march=native tests/steer.c -lm -o $(BUILD)/test-steer && $(BUILD)/test-steer; fi
 	if grep -q avx512f /proc/cpuinfo; then $(CC) $(filter-out -DWIDTH=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -UDEEP -DWIDTH=16 -DSLIDING=0 -DSPATIAL=1 -DATTENTION=2 -DFAST=1 -march=native tests/attention.c -lm -o $(BUILD)/test-attention && $(BUILD)/test-attention && $(CC) $(filter-out -DWIDTH=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -UDEEP -DWIDTH=16 -DSLIDING=0 -DSPATIAL=1 -DATTENTION=2 -DFAST=1 -march=native tests/cached.c -lm -o $(BUILD)/test-attention-cached && $(BUILD)/test-attention-cached; fi
 	$(CC) $(filter-out -DWIDTH=% -DSLIDING=% -DSPATIAL=% -DDELTA=%,$(FLAGS)) -USYM -UDEEP -DWIDTH=16 -DSLIDING=0 -DSPATIAL=1 -DDEEP=1 tests/gradient.c -lm -o $(BUILD)/test-deep
 	$(BUILD)/test-deep
@@ -215,6 +216,8 @@ $(BUILD)/closecalls: src/closecalls.c FORCE | $(BUILD)
 $(BUILD)/calibrate: src/calibrate.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
 
+$(BUILD)/steer: src/steer.c FORCE | $(BUILD)
+	$(CC) $(FLAGS) $< -lm -o $@
 $(BUILD)/selfprice: src/selfprice.c FORCE | $(BUILD)
 	$(CC) $(FLAGS) $< -lm -o $@
 

@@ -13766,3 +13766,16 @@ Millions of Tetrises a life at a 40.4% Tetris rate with the app's search, on the
 - **What it did learn:** to steer, clearly. How much of that is left in the finished player wasn't measured.
 - **Not quite even:** the ordinary two were picked because their first 4,000 updates went well, and the steering two weren't. Steering's first reading is left out of its rate, decided after seeing it.
 - **Kept:** all weights, logs and readings, in the store under `experiments/steering/` and `experiments/ordinary/`. [Every life](results/roundone).
+
+## Asking today's perfect-ten network both ways round makes no more tens, though left wells do as well as right
+
+31 December, 21:47 UTC, w5. [Marks fixed beforehand](PLAN.md#if-small-mistakes-arent-it-three-lessons-to-try-next-written-31-december-2105-utc-while-that-match-plays-nothing-is-trained), read once. `ten-candidate-1` knows only right wells. Here it was also asked about every board's mirror image, the larger answer counting, so that the pieces could choose the side. Without search, 40,000 games each on the same deals.
+
+**The two-sided player makes 0.723 ± 0.005% perfect tens, the one-sided 0.733 ± 0.005: 0.010 ± 0.005 points less, 1.4 ± 0.7% of the tens.** 1.9 errors with the luck out, 2.0 by the finer way. The plain average agrees: 0.709 against 0.724, 0.015 ± 0.012 less.
+
+- **A left well is as good a start as a right one.** It took the left first in 37% of its games and made 0.72 ± 0.02% there, against 0.70 ± 0.02 in the others (plain, exact at the end).
+- **It rarely dithers.** It changed sides in 5.7% of its games. The network's own word on which way round is better changed at least once in half of them.
+- **Games that changed sides made more, 1.5 ± 0.1%,** against 0.66 in the others. That doesn't show that changing helps: a game has to live long enough to change, and some pieces invite it.
+- **What this doesn't say:** that a network taught both sides would gain nothing. The mirrored answer is only roughly right, as the game isn't symmetric, and keeping the larger of two answers favours boards that are overrated. Both count against this stand-in. It was also played without search.
+
+[Everything read](results/tens/next/sides.txt) · [every game's sides](results/tens/next/sides.csv.gz) · [`tensides.c`](src/tensides.c), [`tensides.py`](tools/tensides.py).

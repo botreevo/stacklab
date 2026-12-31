@@ -1,0 +1,30 @@
+shape
+78-99: agrees 0.85 ± 0.37, fitted size squared 1.28, error it takes away 0.42 ± 0.74 %^2
+58-77: agrees 2.35 ± 1.17, fitted size squared 5.59, error it takes away -0.89 ± 2.34 %^2
+36-57: agrees 4.15 ± 0.84, fitted size squared 3.85, error it takes away 4.44 ± 1.68 %^2
+25-35: agrees 2.16 ± 0.78, fitted size squared 3.21, error it takes away 1.12 ± 1.55 %^2
+13-24: agrees 4.14 ± 0.93, fitted size squared 5.06, error it takes away 3.21 ± 1.86 %^2
+13-99: agrees 2.67 ± 0.42, fitted size squared 3.71, error it takes away 1.64 ± 0.84 %^2
+1e-4-0.10000.moved 13-99: agrees 2.72 ± 0.38, fitted size squared 2.84, error it takes away 2.60 ± 0.77 %^2
+1e-4-0.2000.moved 13-99: agrees 1.50 ± 0.33, fitted size squared 2.33, error it takes away 0.67 ± 0.67 %^2
+1e-4-0.4000.moved 13-99: agrees 2.66 ± 0.45, fitted size squared 3.36, error it takes away 1.95 ± 0.91 %^2
+1e-4-0.6000.moved 13-99: agrees 2.49 ± 0.38, fitted size squared 2.65, error it takes away 2.34 ± 0.76 %^2
+1e-4-0.8000.moved 13-99: agrees 2.66 ± 0.37, fitted size squared 2.96, error it takes away 2.35 ± 0.74 %^2
+1e-4-3.10000.moved 13-99: agrees 0.94 ± 0.13, fitted size squared 0.31, error it takes away 1.57 ± 0.25 %^2
+1e-4-3.2000.moved 13-99: agrees 0.59 ± 0.13, fitted size squared 0.37, error it takes away 0.81 ± 0.26 %^2
+1e-4-3.4000.moved 13-99: agrees 0.85 ± 0.14, fitted size squared 0.35, error it takes away 1.35 ± 0.28 %^2
+1e-4-3.6000.moved 13-99: agrees 0.88 ± 0.13, fitted size squared 0.33, error it takes away 1.43 ± 0.25 %^2
+1e-4-3.8000.moved 13-99: agrees 0.92 ± 0.12, fitted size squared 0.32, error it takes away 1.53 ± 0.23 %^2
+3e-4-0.10000.moved 13-99: agrees 4.11 ± 0.50, fitted size squared 5.03, error it takes away 3.19 ± 0.99 %^2
+3e-4-0.2000.moved 13-99: agrees 2.64 ± 0.52, fitted size squared 5.42, error it takes away -0.14 ± 1.04 %^2
+3e-4-0.4000.moved 13-99: agrees 3.53 ± 0.56, fitted size squared 6.17, error it takes away 0.89 ± 1.12 %^2
+3e-4-0.6000.moved 13-99: agrees 3.90 ± 0.47, fitted size squared 5.02, error it takes away 2.78 ± 0.95 %^2
+3e-4-0.8000.moved 13-99: agrees 4.10 ± 0.47, fitted size squared 5.26, error it takes away 2.94 ± 0.95 %^2
+3e-4-3.10000.moved 13-99: agrees 1.40 ± 0.16, fitted size squared 0.55, error it takes away 2.25 ± 0.32 %^2
+3e-4-3.2000.moved 13-99: agrees 0.91 ± 0.21, fitted size squared 0.95, error it takes away 0.87 ± 0.42 %^2
+3e-4-3.4000.moved 13-99: agrees 1.28 ± 0.21, fitted size squared 0.85, error it takes away 1.71 ± 0.43 %^2
+3e-4-3.6000.moved 13-99: agrees 1.37 ± 0.19, fitted size squared 0.78, error it takes away 1.97 ± 0.37 %^2
+3e-4-3.8000.moved 13-99: agrees 1.35 ± 0.15, fitted size squared 0.60, error it takes away 2.10 ± 0.30 %^2
+FITSDONE
+
+[exited with code 0]

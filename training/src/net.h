@@ -109,7 +109,10 @@ static int spot(const Board *b,int lines){
  int all=10*lines+84;return (lines-1)*Fills+all/4-(all-cells)/4+1; // all is over 90 and cells at most 200, so the last could go below 0 only with one line left
 }
 #else
-enum {CLOCKS=CAP};
+#ifndef TANDEM
+#define TANDEM 0
+#endif
+enum {CLOCKS=CAP+TANDEM}; // one more to say that the partner moves next: tandem.h
 #endif
 #ifndef COLUMNS // COLUMNS=n reads hand-made numbers about the board instead of filters: see columns.h
 #define COLUMNS 0

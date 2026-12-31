@@ -11139,6 +11139,24 @@ It hasn't been done. In [Learning from a cohort](RESULTS.md#learning-from-a-coho
 - **Which side is the well?** A pair has to agree on one. Every network's side is written down at each reading. The cohort could settle on the left together. If it starts there and moves to the right by itself, that's a real sign of getting unstuck.
 - **Also read:** calls on unseen close pairs, forecasts on unfamiliar boards, and how well members play together, which is what the app's co-op would need.
 
+#### Playing in pairs: the exact design (31 December, 21:08 UTC, before any run that counts; waiting for a machine)
+
+[`src/tandem.h`](src/tandem.h) is how they play and learn, and [`tools/tandem.sh`](tools/tandem.sh) runs it. **Four networks, seeds 131 to 134,** from the same random weights as the ordinary networks' four short starts. 132 and 133 are the two ordinary networks every idea is compared with.
+
+- **Everything but the pairing is the ordinary recipe,** 100,000 updates, a core a network.
+- **Turns:** a piece each. The one to move picks by its own values and its own price on dying. Each network learns what follows, by its own values.
+- **Told whose turn it is:** one input more is on when the partner moves next. Alone it's always "my turn", which is how every other program already asks, so the readings need nothing new.
+- **Boards of its own for each network:** it plays both sides on them with a copy of its partner, renewed every 10 updates. That's a small change from the plan above, where a pair shares its boards. Both still learn from play by both, and as much of it. It costs nothing over ordinary training, and each network keeps to one core.
+- **Partners** are drawn afresh every 500 updates, all four at once. The boards go on under the new partner, so styles meet in the middle of games.
+- **What it still does alone, and learns nothing from:** the long games that show its Tetris rate, so its price on dying can be set, and the last boards before its own deaths, which are put in the bank. The bank's boards are then played on in pairs.
+- **Checked:** ordinary training is the same as before to the last bit. The partner's moves are what its own program would choose. A run that's stopped and carried on gives the same networks.
+
+**The marks,** by the shared rule:
+1. **Level and rate:** `tools/roundone.sh` at 25,000, 50,000 and 100,000. 132 and 133 against the same seeds alone decide. The mean and the best of all four are given beside it, but with no control for 131 and 134 yet.
+2. **Which side the wells are on,** at each reading, and whether any of them changes side.
+3. **Too careful alone?** Each is also played alone with the turns told as in training. If that's much better, the weakness is only in being told "my turn" every time.
+4. **How well members play together,** against each alone.
+
 **(b) Passing knowledge between two trained networks.** An experimental network and a strong one play and learn as a pair.
 - **Controls:** the strong one paired with a second ordinary strong one, and the strong one training alone, by the [shared rule](#how-the-new-ideas-are-judged-a-wide-first-round-then-the-best-go-on-30-december-reworked-2135-utc).
 - **Did it learn what the other knew?** Before starting, I find the kinds of board where the experimental one's forecasts are nearer to what really comes. Afterwards the strong one's forecasts are measured on new boards of those kinds. Its own Endless games are played too, to see what it cost or gained.

@@ -11,6 +11,8 @@
    In the environment: LOSS=mean fits the mean risk and not the log's (see riskSlope). ADAPT=0 keeps the price
    fixed, but still measures.
 
+   TANDEM=1 in the build: networks learn by playing in pairs. See tandem.h.
+
    LEFT=.25 plays a quarter of the training games as a player that keeps its well on the left: see both.c.
 
    PAIRS=file teaches close calls that were played out for real beside self-play: see pairlesson.h.
@@ -299,6 +301,9 @@ int main(int argc,char **argv){
 #endif
  if(getenv("TILT")){fprintf(stderr,"selfprice does not deal by TILT: use both.c run\n");return 2;}
  init(seed);
+#if TANDEM
+ tandemOpen(seed);assert(!trace&&!sought&&!lefts&&!playedAt&&!corrects&&!starts);
+#endif
 #if LUCKY
  luckOpen(seed);assert(!trace&&!sought&&!risky);
 #endif
@@ -344,6 +349,9 @@ int main(int argc,char **argv){
   long r=++p.update,left=updates-r;learningRate=rate*(left>=fall?1:.03+.97*left/fall);if(r<ramp)learningRate*=(double)r/ramp;
   if(risky)jump();
   if(starts)sendOff(seed,r);
+#if TANDEM
+  tandemStep=(r-1)*N;tandemMeet(r-1);
+#endif
   if(trace)collectTraced();else collectBoth();
   if(corrects)correct();
   learnBoth();if(averages)slowAverage(r);

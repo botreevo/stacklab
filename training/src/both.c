@@ -333,6 +333,9 @@ static const int otherWay[7]={0,1,3,2,5,4,6};
 static Board leadLeft(const Board *b,int piece,Board own){
  Board m=turnedBack(b),o,a;Base base;Cache c;ready(&m,&s.target,&slow,&base,&c);pick(&m,otherWay[piece],&s.target,&slow,&base,&o);
  return !o.finished&&turnedFor(b,piece,&o,&a)?a:own;}
+#if TANDEM
+#include "tandem.h"
+#endif
 static void collectBoth(void){
  refresh();
  for(int i=0;i<N;i++){
@@ -348,6 +351,9 @@ static void collectBoth(void){
   }
 #endif
   int j=cursor;cursor=(cursor+1)%Streams;Board b=live[j];if(!DIAL)b.horizon=1;b.finished=0;
+#if TANDEM
+  assert(j==(tandemStep+i)%Streams);b.horizon=1+partnersTurn(tandemStep+i);
+#endif
 #if THREADS==1
   Base base;Cache scratch;ready(&b,&s.target,&slow,&base,&scratch);
 #endif
@@ -379,7 +385,11 @@ static void collectBoth(void){
 #if THREADS>1
    Pair x=round[j].x[p];next[p]=round[j].next[p];
 #else
+#if TANDEM
+   Pair x=b.horizon==2?partnerPicks(&b,p,next+p):partnerNext(&b,p,next+p);
+#else
    Pair x=seek(&b,p,&base,next+p);
+#endif
 #endif
    q+=odds[p]*x.points;r+=odds[p]*exp(x.risk);reward+=odds[p]*(next[p].score-b.score)/7.;}
   buf[i].b=b;buf[i].weight=1;buf[i].y=DISCOUNT*q/7;buf[i].alive=log(DISCOUNT*r/7);assert(isfinite(buf[i].y)&&isfinite(buf[i].alive));heightSum+=maxHeight(&b);

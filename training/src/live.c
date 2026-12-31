@@ -373,6 +373,9 @@ static void save(const char *name){FILE *f=fopen(name,"wb");assert(f&&fwrite(&MO
 #if BUDGETS
 #include "modifier.h"
 #endif
+#if OUTCOMES
+#include "outcomes.h"
+#endif
 static void parts(FILE *f,int write){
  struct {void *at;size_t size;} part[]={{&s,sizeof s},{live,sizeof live},{stream,sizeof stream},{spoil,sizeof spoil},
   {&shuffle,sizeof shuffle},{&donors,sizeof donors},{&chance,sizeof chance},{&cursor,sizeof cursor},{&spite,adversary?sizeof spite:0},
@@ -384,6 +387,9 @@ static void parts(FILE *f,int write){
 #endif
 #if BUDGETS
   {&budgetLuck,sizeof budgetLuck},{&mod,sizeof mod},
+#endif
+#if OUTCOMES
+  {&fate,sizeof fate},
 #endif
  };
  for(size_t i=0;i<sizeof part/sizeof *part;i++)if(part[i].size)assert((write?fwrite(part[i].at,part[i].size,1,f):fread(part[i].at,part[i].size,1,f))==1);

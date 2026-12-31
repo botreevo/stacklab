@@ -279,6 +279,9 @@ static void keep(const char *name,Progress p){
 #if LUCKY
  assert(fwrite(&lucky,sizeof lucky,1,f)==1);
 #endif
+#if RARE
+ assert(fwrite(&rare,sizeof rare,1,f)==1);
+#endif
  parts(f,1);assert(!fclose(f)&&!rename(tmp,name));
 }
 #if DIAL
@@ -307,6 +310,13 @@ int main(int argc,char **argv){
  if(getenv("AIM"))aim=atof(getenv("AIM"));assert(!aim||(adapt&&aim>0&&aim<1&&!DIAL));
  if(getenv("LEAST"))Least=1200*atof(getenv("LEAST"));if(getenv("GAIN"))gain=atof(getenv("GAIN"));assert(Least>0&&gain>0);
  if(getenv("AVERAGES")){averages=sscanf(getenv("AVERAGES"),"%lf,%lf",lengths,lengths+1);assert(averages>0&&lengths[0]>=1&&(averages<2||lengths[1]>=1));if(getenv("AVERAGES_FROM"))averagesFrom=atol(getenv("AVERAGES_FROM"));}
+#if OUTCOMES
+ fateWeight=getenv("OUTCOME_WEIGHT")?atof(getenv("OUTCOME_WEIGHT")):0;assert(!getenv("TRACE"));
+#endif
+
+#if RARE
+ if(getenv("RARE_SHARE"))rareShare=atof(getenv("RARE_SHARE"));assert(rareShare>=0&&rareShare<.5&&!getenv("TRACE"));rare.dice.state=seed^0x4a7e15b3u;
+#endif
  if(getenv("NOISE")){noise=atof(getenv("NOISE"));if(getenv("NOISE_EVERY"))noiseEvery=atol(getenv("NOISE_EVERY"));assert(noise>=0&&noise<1&&noiseEvery>0);}
  if(getenv("LEFT")){lefts=atof(getenv("LEFT"));assert(lefts>0&&lefts<=1&&!trace&&!sought&&!DIAL&&!REBORN);}
  if(getenv("PAIRS"))openPairs(getenv("PAIRS"));
@@ -340,6 +350,9 @@ int main(int argc,char **argv){
 #if LUCKY
   assert(fread(&lucky,sizeof lucky,1,f)==1);
 #endif
+#if RARE
+  assert(fread(&rare,sizeof rare,1,f)==1);
+#endif
   parts(f,0);assert(fgetc(f)==EOF);fclose(f);price=m.price;
   log=fopen(name,"r+");assert(log&&!ftruncate(fileno(log),p.logged)&&!fseek(log,0,SEEK_END));
  }else{
@@ -347,6 +360,12 @@ int main(int argc,char **argv){
   fprintf(log,"update,seconds,height,points_error,risk_error,price_tetrises,worth_tetrises,calibration,tetrises_per_piece,predicted_pieces_per_life,clean_pieces,clean_deaths,clean_tetrises%s"
 #if LUCKY
    ",push_spent,most_over,worth_sd,forecast,came,forecast_error"
+#endif
+#if OUTCOMES
+   ",outcome_loss,outcome_pull,outcome_mean,value_mean,outcome_dies"
+#endif
+#if RARE
+   ",seeking_moves,first_met,kinds"
 #endif
    "\n",callPairs?",pair_gap_error":"");
  }
@@ -396,6 +415,13 @@ int main(int argc,char **argv){
 #if LUCKY
   fprintf(log,",%.4f,%.2g,%.4f,%.4f,%.4f,%.4f",lucky.spent/lucky.pieces/luckAdd,lucky.over,lucky.spread/lucky.pieces,lucky.forecast/lucky.judged,lucky.came/lucky.judged,sqrt(lucky.square/lucky.judged));
   lucky.spent=lucky.pieces=lucky.over=lucky.spread=lucky.forecast=lucky.came=lucky.square=lucky.judged=0;
+#endif
+#if OUTCOMES
+  {double mean=0,of=0,die=0;for(int i=0;i<N;i++){for(int k=0;k<=Most15;k++)mean+=k*fated[i][k];die+=fated[i][Dies];of+=buf[i].y/1.2;}
+  fprintf(log,",%.4f,%.3f,%.3f,%.3f,%.2g",fateLoss/fateSeen,sqrt(fatePull/fateOwn),mean/N,of/N,die/N);fateLoss=fatePull=fateOwn=0;fateSeen=0;}
+#endif
+#if RARE
+  {int kinds=0;for(int i=0;i<RareKinds;i++)kinds+=rare.met[i]>=1;fprintf(log,",%.4f,%ld,%d",rareMoves/(100.*N),rareNew,kinds);rareMoves=rareNew=0;}if(r%1000==0)rareFade();
 #endif
   fputc('\n',log);fflush(log);
   deaths=0;heightSum=reward=pointsError=riskError=0;p.logged=ftell(log);p.seconds=now()-start;

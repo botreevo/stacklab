@@ -485,7 +485,12 @@ static void backSum(Cache *c,float *dh,Net *g,Table *dt,const Board *b){
 #ifndef SPREAD // see zen.c
 #define SPREAD 0
 #endif
-#if SPREAD
+#ifndef OUTCOMES // see outcomes.h
+#define OUTCOMES 0
+#endif
+#if OUTCOMES
+static __thread float pull[D];
+#elif SPREAD
 static float pull[D]; // the spread's gradient at the last hidden sums, added to the next backBoth's
 #endif
 // Gradients for errors e in the value and d in the second output.
@@ -495,7 +500,7 @@ static void backBoth(Cache *c,float e,float d,Net *g,Table *dt,const Board *b){
  for(int j=0;j<D;j++){
   g->out[j]+=e*c->sum[j];g->win[j]+=d*c->sum[j];
   dh[j]=e*s.net.out[j]+d*s.net.win[j];
-#if SPREAD
+#if SPREAD || OUTCOMES
   dh[j]+=pull[j];
 #endif
  }

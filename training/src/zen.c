@@ -370,6 +370,9 @@ typedef struct {Board b; float y,alive,weight; // weight: only both.c and HARD u
 #if HARD
  int slot,close;
 #endif
+#if OUTCOMES
+ int at; // outcomes.h
+#endif
 } Example;
 static Example buf[N];
 static Board live[Streams];

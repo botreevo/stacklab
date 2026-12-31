@@ -336,6 +336,9 @@ static Board leadLeft(const Board *b,int piece,Board own){
 #if TANDEM
 #include "tandem.h"
 #endif
+#if RARE
+#include "rare.h"
+#endif
 static void collectBoth(void){
  refresh();
  for(int i=0;i<N;i++){
@@ -347,6 +350,9 @@ static void collectBoth(void){
    EACH(k,size,"omp for schedule(dynamic,1)"){
     int j=(from+k)%Streams;Board b=live[j];if(!DIAL)b.horizon=1;b.finished=0;Base base;Cache scratch;ready(&b,&s.target,&slow,&base,&scratch);
     for(int p=0;p<7;p++)round[j].x[p]=seek(&b,p,&base,round[j].next+p);
+#if OUTCOMES
+    fateFrom(&b,round[j].next,fated[i+k]);
+#endif
    }DONE
   }
 #endif
@@ -392,6 +398,12 @@ static void collectBoth(void){
 #endif
 #endif
    q+=odds[p]*x.points;r+=odds[p]*exp(x.risk);reward+=odds[p]*(next[p].score-b.score)/7.;}
+#if OUTCOMES
+  buf[i].at=i;
+#if THREADS==1
+  fateFrom(&b,next,fated[i]);
+#endif
+#endif
   buf[i].b=b;buf[i].weight=1;buf[i].y=DISCOUNT*q/7;buf[i].alive=log(DISCOUNT*r/7);assert(isfinite(buf[i].y)&&isfinite(buf[i].alive));heightSum+=maxHeight(&b);
 #if NES==1
   int piece=nesDeal(b.last,&stream[j]);
@@ -409,6 +421,9 @@ static void collectBoth(void){
 #endif
   if(playedAt>0){double was=price;Base from;Cache again;price=playedAt;ready(&b,&s.target,&slow,&from,&again);seek(&b,piece,&from,next+piece);price=was;}
   if(leftLed(j))next[piece]=leadLeft(&b,piece,next[piece]);
+#if RARE
+  next[piece]=rareMove(&b,piece,j,next[piece]);
+#endif
   live[j]=follow(b,next[piece],piece,j,buf[i].alive);
 #if LUCKY
   if(j>=bankStreams)watch(j,&b,next[piece].score>b.score,next[piece].finished,spoiled>before);
@@ -425,24 +440,45 @@ static void learnBoth(void){
   for(int i=0;i<N;i++){int k=i+(int)(uniform(&shuffle)*(N-i));Example t=buf[i];buf[i]=buf[k];buf[k]=t;}
   for(int i=0;i<N;i+=100){
 #if THREADS>1
-   static Table dts[THREADS];static Net gs[THREADS];double off[THREADS][3]={{0}};
+   static Table dts[THREADS];static Net gs[THREADS];double off[THREADS][6]={{0}};
+#if OUTCOMES
+   static FateHead gf[THREADS];memset(gf,0,sizeof gf);
+#endif
    EACH(part,THREADS,"omp for schedule(static,1)"){
     memset(dts+part,0,sizeof(Table));memset(gs+part,0,sizeof(Net));
     for(int j=i+part*100/THREADS;j<i+(part+1)*100/THREADS;j++){
      Example *e=buf+j;Cache c;float a=forward(&e->b,&s.net,&online,&c)-e->y,d=logit(&s.net,&c)-e->alive;
-     off[part][0]+=a*a;off[part][1]+=d*d;backBoth(&c,e->weight*a,e->weight*riskSlope(d),gs+part,dts+part,&e->b);
+     off[part][0]+=a*a;off[part][1]+=d*d;
+#if OUTCOMES
+     off[part][3]+=fateTeach(&c,fated[e->at],gf+part);for(int j=0;j<D;j++){double o=a*s.net.out[j]+riskSlope(d)*s.net.win[j];off[part][4]+=pull[j]*pull[j];off[part][5]+=o*o;}
+#endif
+     backBoth(&c,e->weight*a,e->weight*riskSlope(d),gs+part,dts+part,&e->b);
     }
+#if OUTCOMES
+    memset(pull,0,sizeof pull);
+#endif
     if(callPairs)for(int k=part;k<callEach;k+=THREADS){double e=teachPair(nextPair(i*64+k),gs+part,dts+part);if(!epoch)off[part][2]+=e*e;}
    }
    POOL(gs,dts);DONE
    if(!epoch)for(int k=0;k<THREADS;k++){pointsError+=off[k][0];riskError+=off[k][1];callError+=off[k][2];}
    if(!epoch&&callPairs)callErrors+=callEach;
+#if OUTCOMES
+   for(int k=1;k<THREADS;k++)for(int i=0;i<(int)(sizeof *gf/sizeof(float));i++)((float*)gf)[i]+=((float*)(gf+k))[i];
+   if(!epoch)for(int k=0;k<THREADS;k++){fateLoss+=off[k][3];fatePull+=off[k][4];fateOwn+=off[k][5];fateSeen+=100/THREADS;}
+   fateStep(gf);
+#endif
    kernelGradient(gs,dts);update(gs);continue;
 #endif
    Table dt={0};Net g={0};
+#if OUTCOMES
+   FateHead go={0};
+#endif
    for(int j=i;j<i+100;j++){
     Example *e=buf+j;Cache c;float a=forward(&e->b,&s.net,&online,&c)-e->y,d=e->b.horizon>DIAL+1&&DIAL?0:logit(&s.net,&c)-e->alive;
     if(!epoch){pointsError+=a*a;riskError+=d*d;}
+#if OUTCOMES
+    double l=fateTeach(&c,fated[e->at],&go);if(!epoch){fateLoss+=l;fateSeen++;for(int j=0;j<D;j++){double o=a*s.net.out[j]+riskSlope(d)*s.net.win[j];fatePull+=pull[j]*pull[j];fateOwn+=o*o;}}
+#endif
     backBoth(&c,e->weight*a,e->weight*riskSlope(d),&g,&dt,&e->b);
    }
    if(callPairs)for(int k=0;k<callEach;k++){double e=teachPair(nextPair(i*64+k),&g,&dt);if(!epoch)callError+=e*e,callErrors++;}
@@ -450,10 +486,16 @@ static void learnBoth(void){
 #if BUDGETS
    if(budgetOnly){Net all=g;memset(&g,0,sizeof g);memcpy(g.dense[F-Lean],all.dense[F-Lean],Lean*sizeof g.dense[0]);}
 #endif
+#if OUTCOMES
+   memset(pull,0,sizeof pull);fateStep(&go);
+#endif
    update(&g);
   }
  }
  ema();
+#if OUTCOMES
+ fateFollow();
+#endif
 }
 #ifndef TESTING
 static void adopt(const char *from){

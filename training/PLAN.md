@@ -11477,6 +11477,31 @@ Training can now have more machines: 4 cores each, that only train. So machine t
 
 **The mark** is the shared one: Tetrises a life at a 40.4% rate, seed by seed against the ordinary networks. How fast each comes back after each damage is given beside it, early and late in training.
 
+### The spread of outcomes in Endless: the exact design (31 December, 22:50 UTC, before any run that counts)
+
+**Andrew's idea:** the network also learns how likely each outcome is, not only the average, though that never picks a move. [`src/outcomes.h`](src/outcomes.h) does it.
+
+- **What an outcome is:** the Tetrises still to come, 0 to 14 or "15 and more", or dying first. Each piece has a chance of 1 in 100 to be the last that counts. That matches what the network's value already means, so the outcomes' average has to equal it, which is a check on the program.
+- **How it learns:** from the outcomes of the seven boards a board leads to, just as the value does.
+- **How strongly it shapes the shared layers:** as much as the two ordinary outputs together. Measured on a trained network, that's a weight of 10 (0.89 times as strong). It isn't tuned.
+- **Checked:** without it, or with it but at weight 0, ordinary training is the same to the last bit. A run that's stopped and carried on gives the same network.
+
+### Boards the network rarely meets: the exact design (31 December, 22:50 UTC, before any run that counts)
+
+**Andrew's idea:** go looking for boards that training seldom meets, so the network knows what any board is worth and may find new ways to play. [`src/rare.h`](src/rare.h) does it.
+
+- **Kinds of board:** the outline of the stack in five pairs of columns, where the well is, how high it stands and how many cells are covered. A count is kept of how often training meets each kind, and old counts fade by half every 1,000 updates.
+- **Seeking:** about a tenth of the moves in ordinary training games are part of a seeking spell of 1 to 20 pieces. The move is the landing whose board is of the rarest kind: nine times in ten among the five best, if they're worth at most a Tetris less than the best one, and one time in ten among the better half of the list.
+- **Never taught as good:** what a board is worth is always learnt from the player's own best landings.
+- **First look,** 100 updates from a trained network: training met 10,747 kinds of board with seeking and 8,881 without. With the share at 0, training is the same as ordinary to the last bit.
+- **Beside the shared mark,** its forecasts are later read on boards training never met, against ordinary networks.
+
+**For both:** ordinary training from random weights otherwise, seeds 131 to 134. The number of updates that cost 12 core-hours is measured once with [`tools/updatetime.sh`](tools/updatetime.sh), on a machine doing nothing else, and rounded down to a whole 4,000.
+
+### Steering, the shorter first stage (31 December, 22:50 UTC, before any run of it)
+
+4,000 updates of steering in place of 13,000, which cost as much as 6,150 ordinary ones, then 92,000 of play, seeds 131 to 134. Before, one of two faster recipes was to be picked by a spare seed's first 25,000 updates. With more machines it's simpler to give this one four seeds. Steering and play mixed from the start stays open.
+
 ### Ideas already closed that deserve another look (on paper, 30 December, 21:26 UTC)
 
 Were they still getting better when they stopped, or closed only for being behind at equal time? The larger networks are in the queue. The other two stay on this list for later.

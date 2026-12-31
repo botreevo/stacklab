@@ -15,6 +15,10 @@
 
    PAIRS=file teaches close calls that were played out for real beside self-play: see pairlesson.h.
 
+   STARTS=file sends training games to given boards: at every update STARTS_EACH (6) of them, on average, go on from one drawn evenly
+   from the file, rows first on each line (20 x 3 hex digits, from the top), with fresh pieces. Games in a random spell or on the bank's
+   boards stay where they are. The draws hang on the seed and the update alone, so nothing more is saved.
+
    SOUGHT=k in the environment learns from, and trains in, the play of the player that searches: see both.c.
 
    AIM=.4 in the environment holds the player at that Tetris rate (the share of lines cleared as Tetrises) instead: every
@@ -59,6 +63,16 @@ static void jump(void){
   if(spoil[j]||!n)continue;
   live[j]=store.b[l][(int)(u*n)];store.jumps++;
  }
+}
+static Board *starts;static int startCount;static double startEach=6;
+static void openStarts(const char *path){
+ FILE *f=fopen(path,"r");assert(f);char x[80];int room=0;
+ while(fscanf(f," %60[0-9a-f]%*[^\n]",x)==1){if(startCount==room)starts=realloc(starts,(room=room*2+1024)*sizeof *starts);assert(strlen(x)==60);starts[startCount++]=callBoard(x);}
+ assert(feof(f)&&startCount);fclose(f);if(getenv("STARTS_EACH"))startEach=atof(getenv("STARTS_EACH"));fprintf(stderr,"%d boards to start from, %g an update\n",startCount,startEach);
+}
+static void sendOff(unsigned seed,long update){
+ Pieces dice={mix64(mix64(seed+0x57a7ull)+update)};
+ for(int j=bankStreams;j<Streams;j++){int go=uniform(&dice)*(Streams-bankStreams)<startEach;double u=uniform(&dice);if(go&&!spoil[j])live[j]=starts[(int)(u*startCount)];}
 }
 static struct {Net sum[2];} averaged;static double lengths[2];static int averages;static long averagesFrom=1000;
 static void slowAverage(long update){
@@ -273,6 +287,7 @@ int main(int argc,char **argv){
  if(getenv("AVERAGES")){averages=sscanf(getenv("AVERAGES"),"%lf,%lf",lengths,lengths+1);assert(averages>0&&lengths[0]>=1&&(averages<2||lengths[1]>=1));if(getenv("AVERAGES_FROM"))averagesFrom=atol(getenv("AVERAGES_FROM"));}
  if(getenv("LEFT")){lefts=atof(getenv("LEFT"));assert(lefts>0&&lefts<=1&&!trace&&!sought&&!DIAL&&!REBORN);}
  if(getenv("PAIRS"))openPairs(getenv("PAIRS"));
+ if(getenv("STARTS")){assert(!DIAL&&!(getenv("TRACE")&&atof(getenv("TRACE"))));openStarts(getenv("STARTS"));}
  if(getenv("RISKY"))risky=atof(getenv("RISKY"));
  if(getenv("PLAYED_AT")){playedAt=atof(getenv("PLAYED_AT"));assert(playedAt>0&&!DIAL&&!trace);}
  // RAMP=n: the rate rises from nothing over the first n updates. Adam starts without its averages, so a finished network's first steps are too long.
@@ -328,6 +343,7 @@ int main(int argc,char **argv){
  while(p.update<updates){
   long r=++p.update,left=updates-r;learningRate=rate*(left>=fall?1:.03+.97*left/fall);if(r<ramp)learningRate*=(double)r/ramp;
   if(risky)jump();
+  if(starts)sendOff(seed,r);
   if(trace)collectTraced();else collectBoth();
   if(corrects)correct();
   learnBoth();if(averages)slowAverage(r);

@@ -1,5 +1,7 @@
 # turbostack-gen
 
+**This is a copy of the main branch of [botreevo/turbostack-gen](https://github.com/botreevo/turbostack-gen), history included,** kept beside the rest of the [training research](https://github.com/botreevo/stacklab/tree/training/training). Its four closed pull requests and its other branches are still in the old repository.
+
 A native C player for [turbostack's wac port](https://github.com/voltrevo/turbostack/tree/wac) (`ts.c`), and a loop
 that uses it to label training positions with deeper search than the network was trained on (`run.sh`).
 

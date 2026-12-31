@@ -10980,6 +10980,7 @@ tools/endless40.sh on ../runs/ordinary FIRST 100000            # then the same f
   1. Weights 0 (no pairs), .1, .3, 1 and 3, for 10,000 updates each. The two that come nearest to the measured gaps on calm tuning pairs, noise removed, go on to 30,000, as does the one without pairs, since a weight that's good early may later learn the pairs by heart. The nearer one at 30,000 is used. If neither is nearer than no pairs, that's the result, and it's looked into before more is spent.
   2. Then the same weight for what high stacks say about risk, also to 30,000. It's kept if the network calls who lives longer on high tuning pairs better than without it and calm gaps are no further off by over two errors.
 - **The runs that count:** seeds 72 and 73, each taught and as a control. Read once on the 1,000 test pairs, then lives with 8 replay seeds.
+- **Two machines make the teaching pairs** (fixed 31 December, 20:00 UTC, before any is played): parts 0 to 3 and the tuning pairs here, parts 4 to 9 on another, with the same seeds and settings as before.
 - **Are more pairs needed?** A quarter and half of the pairs, seed 72, to 30,000 updates, against the full set's average at 30,000.
 - **Cost:** about 13 core-hours of tuning, 48 for the four runs and 7 for the quarter and half, so about 17 hours on four cores, and then the games.
 

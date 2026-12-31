@@ -2,6 +2,11 @@
 
 Start with **Zen 2 countdown, width 32, horizon 100**. The trainer learns directly from the game rules. The frozen models and probe boards are for evaluation only. See [results and conclusions](RESULTS.md) for the experiments, limits and outstanding questions.
 
+Two more branches here belong to this work:
+
+- [`weak-play`](https://github.com/botreevo/stacklab/tree/weak-play/training): an early branch of this one, on weaker players.
+- [`turbostack-gen`](https://github.com/botreevo/stacklab/tree/turbostack-gen): a fast C player for turbostack's wac port, and training on its games with deeper search.
+
 ## Build and run
 
 Use Linux x86-64, GCC, Make and Python 3. Run from this directory. The trainer uses C and explicit SIMD loops. The multi-worker launcher uses only the Python standard library. For plots and statistical analysis, install the packages in [tools/requirements.txt](tools/requirements.txt).

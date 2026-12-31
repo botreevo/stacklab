@@ -11232,6 +11232,46 @@ Anything between is reported as "can't tell", and one game in 16 is used.
 | B | 14 | yes, all of it |
 | C, for one kind | 20 to train, 22 for games, and 22 more to confirm a win | yes |
 
+### Are small mistakes worth tens? (fixed 31 December, 20:06 UTC, before any of its games)
+
+w5, asked by the boss. [Part A](#hunting-blind-spots-for-perfect-tens-written-31-december-0355-utc-marks-fixed-programs-for-a-and-b-built-and-tried-0415-utc-no-result-read) couldn't rule out small mistakes in ordinary play. What's the finest test of them that a day of one machine can pay for?
+
+**Not boards, but whole games.** Judging landings needs about 1,600 plays each to see a gap of 2 to 5%, and a day of that on the player's own boards would still leave an error of 1 to 2% of the tens. A day of whole games between two networks leaves about 0.2%. But games need a player that makes fewer of the mistakes.
+
+**There is one already.** [Played-out lessons, twice through](RESULTS.md#the-same-played-out-lessons-teach-twice-as-much-with-looser-pulls-and-more-steps-26-nearer-from-12), took about a fifth off `ten-candidate-1`'s errors between good landings. It led in every match on fresh deals and passed its mark in none:
+
+| Fresh deals, mean of both seeds | More tens than `ten-candidate-1` (± one standard error) |
+|---|---:|
+| 40,000, the best player's search | 0.9 ± 0.5% |
+| 40,000, the quick search | 1.0 ± 0.6% |
+| 120,000, the quick search | 0.4 ± 0.3% |
+| All three, weighed by their errors | 0.6 ± 0.2% |
+
+The last line was put together after seeing the others, so it's a reason to play and not a result. These lessons were closed as a way to a quick player. At the best player's search the match was too small to tell.
+
+- **Who:** `ten-candidate-1` against twice through, **seed 2 only.** It's the one ahead at the full search and in the largest quick match. Those deals aren't used here, so choosing by them flatters nothing. One seed says whether *this network* is better, not whether the lessons always work.
+- **How:** both by the best player's search, `deep80-12-85-t80-last` with `TABLE=10 LASTDEEP=1 BELIEVE=10 FLOOR=1e-6 PRUNE=8,.85`. Neither asks a second network near the end, so it's one network against one. [`tools/tensmall.sh`](tools/tensmall.sh).
+- **Deals:** 240,000, the same for both, from 106,000,000 to 106,239,999, never used.
+- **Read by** [`tensturdy.py`](tools/tensturdy.py) with `STRETCHES=1`, which decides. The older way and the plain average are given beside it, and I say if they disagree.
+- **Two looks:** at 120,000 deals and at 240,000. Nothing is read in between.
+
+| | Halfway | At the end |
+|---|---|---|
+| **Better** | over 2.8 errors ahead: it stops there | over 2 errors ahead |
+| **Not shown** | level or behind: it stops there | anything else |
+
+- **What it can see:** the error at the end should be about 0.21% of the tens. If the true gain is 0.6%, it passes four times in five; at 0.7%, nine in ten; at 0.4%, about half. With no gain it passes one time in 40.
+- **What it can't see:** mistakes that the lessons didn't mend, or that the judge behind them shares with the network.
+
+**What follows**
+
+- **Better:** small mistakes do cost tens, and this network is the best single one. It then plays with `ten-counted-1` for the last 11 pieces against the best player as it stands, before that title changes hands. Mending the other four fifths becomes the work.
+- **Not shown, and the 95% range ends under 0.5%:** a fifth of these mistakes is worth next to nothing, so more lessons of this kind won't bring 1%. Then I look for a different way of playing, not a truer copy of this one.
+- **Not shown, but the range reaches past 0.5%:** can't tell, and I say so. No more games for this network.
+- **What I expect:** a gain of 0.3 to 0.8%, and a pass about two times in three.
+- **Cost:** about 0.58 s a game on one core of four busy ones, so 78 core-hours, under 20 hours.
+- **Checked first:** 240 stored games of the two came out the same here, and the reader gives the stored match's published figures again.
+
 ### What can run side by side
 
 Round one, reworked at 21:35 UTC. A machine has 4 cores, and training and timed games shouldn't share one. Each network is 12 core-hours of training and about 7 of readings, two networks an idea unless said.

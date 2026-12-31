@@ -1,0 +1,28 @@
+what,percent_points,se,ci95,errors
+one,0.7327,0.0051,0.0101,142.84
+both,0.7227,0.0052,0.0102,138.62
+both less one,-0.0101,0.0053,0.0105,-1.89
+
+by stretches
+what,percent_points,se,ci95,errors
+one,0.7332,0.0051,0.0099,144.99
+both,0.7226,0.0051,0.0100,141.35
+both less one,-0.0106,0.0053,0.0103,-2.01
+
+plain: one 0.7239, both 0.7090, both less one -0.0148 +- 0.0118
+
+40000 games, 0 lost their way
+all                                           40000 games 100.0%  tens 0.709 ± 0.012%
+first left                                    14675 games  36.7%  tens 0.721 ± 0.020%
+  and ended left                              13857 games  34.6%  tens 0.680 ± 0.021%
+  and ended on the other                        818 games   2.0%  tens 1.418 ± 0.109%
+first right                                   25325 games  63.3%  tens 0.702 ± 0.015%
+  and ended right                             23980 games  60.0%  tens 0.656 ± 0.015%
+  and ended on the other                       1345 games   3.4%  tens 1.523 ± 0.096%
+changed 0 times                               37728 games  94.3%  tens 0.660 ± 0.012%
+changed 1 times                                2159 games   5.4%  tens 1.484 ± 0.073%
+changed twice or more                           113 games   0.3%  tens 2.270 ± 0.415%
+the network's word changed 0 to 0 times       20006 games  50.0%  tens 1.106 ± 0.021%
+the network's word changed 1 to 1 times       11798 games  29.5%  tens 0.349 ± 0.016%
+the network's word changed 2 to 3 times        6928 games  17.3%  tens 0.280 ± 0.019%
+the network's word changed 4 to 99 times       1268 games   3.2%  tens 0.138 ± 0.034%

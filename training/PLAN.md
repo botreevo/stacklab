@@ -11281,6 +11281,7 @@ The last line was put together after seeing the others, so it's a reason to play
 
 - **Who:** `ten-candidate-1` against twice through, **seed 2 only.** It's the one ahead at the full search and in the largest quick match. Those deals aren't used here, so choosing by them flatters nothing. One seed says whether *this network* is better, not whether the lessons always work.
 - **How:** both by the best player's search, `deep80-12-85-t80-last` with `TABLE=10 LASTDEEP=1 BELIEVE=10 FLOOR=1e-6 PRUNE=8,.85`. Neither asks a second network near the end, so it's one network against one. [`tools/tensmall.sh`](tools/tensmall.sh).
+- **In parts, on several machines (31 December, 21:40 UTC, no score read):** the same deals and rules, 10,000 deals a part, each part whole on one machine, by [`tools/tensjob.sh`](tools/tensjob.sh). Nobody reads a part by itself. The one early look is at the first 120,000 deals together, whichever parts are done first.
 - **Deals:** 240,000, the same for both, from 106,000,000 to 106,239,999, never used.
 - **Read by** [`tensturdy.py`](tools/tensturdy.py) with `STRETCHES=1`, which decides. The older way and the plain average are given beside it, and I say if they disagree.
 - **Two looks:** at 120,000 deals and at 240,000. Nothing is read in between.

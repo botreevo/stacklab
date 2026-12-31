@@ -1,0 +1,8 @@
+1500 boards, whose worth is 0.96 of the chance they were drawn by. Lost a move, times 81 moves: % of all tens
+  all                   172 boards  -208.58 +- 44.10
+  well elsewhere          2 boards    -0.65 +- 7.53
+  tower                  14 boards    -7.41 +- 10.67
+  nothing odd             7 boards    -6.94 +- 5.40
+  two open columns       11 boards   -13.90 +- 9.37
+  step of four           24 boards   -26.82 +- 13.84
+  covered hole          115 boards  -152.87 +- 38.45

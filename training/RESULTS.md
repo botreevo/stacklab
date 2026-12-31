@@ -13730,3 +13730,20 @@ Burning is clearing one to three lines when you could wait for a trick. Six stro
 - **How high is too high** depends on the trick rate, as before: on tidy stacks with four rows ready, burning wins from about 10 rows high at 30%, 11 at 40% and 13 at 50%.
 
 [Figures](results/guide/strong), [rules](tools/guide/burn.py), [the narrower burn rule](tools/guide/kept.py). Marks and changes are in [PLAN.md](PLAN.md).
+
+## Hunting blind spots for perfect tens: none of the kinds we named is worth training on
+
+31 December. [The plan and its marks](PLAN.md#hunting-blind-spots-for-perfect-tens-written-31-december-0355-utc-marks-fixed-programs-for-a-and-b-built-and-tried-0415-utc-no-result-read), part A, from Andrew's idea that the covered wells may be a clue to more the network doesn't know. Four networks that learned differently played every board on, 16 times a landing and then 400 times for the hopeful ones. A kind of board had to be worth 1% of all perfect tens, with the bottom of its 95% range over 0.3%. **No kind comes near, so nothing is trained for this.**
+
+| Where we looked | What the other landings or detours are worth, % of all tens (95%) | What it says |
+|---|---|---|
+| Hunts today's player gives up (60%), at that move and one later | 0.00 ± 0.00 | **Those hunts really are lost.** All four networks together make 0.005 to 0.008% of the tens from there |
+| The same hunts five moves earlier | −0.76 ± 0.17 | Going over to the landing that looked better loses tens |
+| Landings the player turns down on live boards | −209 ± 44; largest kind, covered holes, −153 ± 38 | No gain, but **this test is far too coarse to see one of 1%** |
+| Steering on purpose to odd boards for 2 to 6 pieces | −4.0 ± 1.9; best kind, a well filled low, −0.1 ± 0.1 | Going there costs |
+
+[All of it](results/tens/blind/), by [`tenblind.py`](tools/tenblind.py).
+
+- **Below nothing means the switch was a mistake.** One half of the plays chooses the landing and the other half counts it. When the player's own landing is much better but its plays had bad luck, the choice goes to a worse one.
+- **Why the third row is coarse:** a live board makes a ten once or twice in a thousand plays, and 200 plays choose. Asking for a lead of two or three errors before going over, tried after the fact, still gives −37 ± 18 and −33 ± 16. So small mistakes spread over ordinary play can't be ruled out here.
+- **What's settled:** given-up hunts aren't where tens are hiding, and neither are the odd boards on our list. Why the covered-well lesson cost tens is still open (part B, running).

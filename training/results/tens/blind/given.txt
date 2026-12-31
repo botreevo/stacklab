@@ -1,0 +1,18 @@
+five: 1500 boards of given-up hunts (60% of all). Worth with the landing played 0.38177%, 16.496% of all tens. Lost by it, % of all tens:
+  all                  369 boards   -0.758 +- 0.171
+  two open columns       2 boards   +0.001 +- 0.011
+  step of four           2 boards   -0.004 +- 0.010
+  tower                132 boards   -0.327 +- 0.123
+  covered hole         237 boards   -0.429 +- 0.122
+before: 1500 boards of given-up hunts (60% of all). Worth with the landing played 0.00012%, 0.005% of all tens. Lost by it, % of all tens:
+  all                    1 boards   +0.000 +- 0.000
+  two open columns       0 boards   +0.000 +- 0.000
+  step of four           0 boards   +0.000 +- 0.000
+  tower                  0 boards   +0.000 +- 0.000
+  covered hole           1 boards   +0.000 +- 0.000
+after: 1500 boards of given-up hunts (60% of all). Worth with the landing played 0.00017%, 0.008% of all tens. Lost by it, % of all tens:
+  all                    0 boards   +0.000 +- 0.000
+  two open columns       0 boards   +0.000 +- 0.000
+  step of four           0 boards   +0.000 +- 0.000
+  tower                  0 boards   +0.000 +- 0.000
+  covered hole           0 boards   +0.000 +- 0.000

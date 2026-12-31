@@ -1,0 +1,8 @@
+587 boards, whose worth is 1.06 of the chance they were drawn by. Lost a move, times 81 moves: % of all tens
+  all                     0 spells    -4.02 +- 1.93
+  well filled low         6 spells    -0.08 +- 0.12
+  well elsewhere         31 spells    -0.16 +- 0.20
+  tower                 177 spells    -0.96 +- 0.73
+  two open columns      180 spells    -1.24 +- 0.54
+  step of four          332 spells    -1.85 +- 1.46
+  covered hole          336 spells    -1.90 +- 1.39

@@ -11144,6 +11144,8 @@ It hasn't been done. In [Learning from a cohort](RESULTS.md#learning-from-a-coho
 - **Boards are drawn by their chance, so each counts for one over it.** Otherwise the hopeful boards would count twice.
 - **The spells of A3 start from 600 of A2's boards.** Kinds are the program's own seven, named beforehand, so all hunts can be used to count.
 
+**A read on 31 December, 12:15 UTC: [no kind passes the mark](RESULTS.md#hunting-blind-spots-for-perfect-tens-none-of-the-kinds-we-named-is-worth-training-on), so none goes on to training.** Given-up hunts really are lost, and steering to odd boards costs tens. The look at turned-down landings is too coarse to rule out small mistakes.
+
 **What A can't see:** a pattern that all four players are blind to, and that takes several unlikely moves to pay. A3 is there for that, but only for kinds someone thought of.
 
 **Part B: why did the covered-well lesson cost tens?** One game in eight cost 1.1 ± 1.3% and half cost 2.5 ± 1.5%.

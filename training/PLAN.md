@@ -10924,6 +10924,37 @@ tools/endless40.sh on ../runs/ordinary FIRST 100000            # then the same f
 
 **What I expect:** the calls improve, by a modest amount. For longer lives I'd say one in three from the strong network, and somewhat better from random weights. The one warning we have is that on dangerous boards, [384 short playouts found almost nothing to correct](RESULTS.md#learning-from-its-own-play-on-dangerous-boards-too-little-there-to-learn). Mistakes that take longer than 10 pieces to show weren't visible there, and those are what this is for.
 
+### Step 0 is done, and the marks are fixed (31 December, 03:20 UTC, before any pair that counts is played)
+
+**Fifty pairs, 1,000 plays a side** (26 from ordinary play, 12 from high stacks, 12 from unfamiliar boards; [each pair](results/close/timing.csv)):
+
+| | Ordinary | High | Unfamiliar |
+|---|---:|---:|---:|
+| One play's difference varies by, Tetrises, luck of the pieces taken out (left in) | 0.72 (1.71) | 0.64 (0.89) | 0.74 (1.70) |
+| Error of a pair | 0.023 | 0.020 | 0.023 |
+| True gaps vary by about | 0.11 | 0.03 | 0.03 |
+| Clear by three errors | 5 of 26 | 1 of 12 | 1 of 12 |
+| Deaths a side | none | 0.22, 0.24 | none |
+| Plays where both boards become the same | 11% | 7% | 8% |
+
+- **There is something to teach.** On two of the 26 ordinary boards the search called the two landings level, and one of them made 0.37 more Tetrises in the next 100 pieces. On ordinary boards the gap the network says, before any search, is typically off by 0.08 with the noise removed, where the measurement is good to 0.013 (both counted as its points count, soon Tetrises more than late ones).
+- **These boards were picked because the search saw no gap,** so it's bound to look wrong on some. That's why everything is compared with the control.
+- **Cost:** 35 core-seconds a pair at 1,000 plays a side.
+- **Unfamiliar boards here need no practice first:** the network's forecast for them is as near what comes as for ordinary ones, on average, over these 24 boards.
+
+**What changes because of it:**
+
+- **Every pair gets the same number of plays:** 1,000 to teach and tune, 2,000 to test. The rule that chose between 1,000 and 4,000 is dropped. The noise is already well under what the network gets wrong, so more pairs teach more than more plays.
+- **The pairs** ([`makepairs.sh`](tools/makepairs.sh)), half ordinary, a quarter high, a quarter unfamiliar: 1,000 to test, 500 to tune with, 5,000 to teach, all from games of their own. About 20, 5 and 49 core-hours, so about 18 hours in all.
+- **The second judge comes first.** It's `steady40-61-long`, twice the weights and trained apart. It plays the first 300 test pairs, 1,000 times a side. Among pairs clear by three errors for the first judge, it has to prefer the same side in at least 80%. Below that, no teaching until it has been talked over.
+
+**The marks, on the 1,000 test pairs, for each taught network and its control:**
+
+- **Calls** (this decides): Tetrises won by its choices. For each calm pair, half the measured gap if it says the better side, minus half if it says the other, averaged over all pairs, clear or not. Each network is asked through its search, by Tetrises alone. *Calls more right* if both seeds beat their controls and the mean is ahead by over two errors.
+- **Beside it:** how far the gap it says is from the gap that came, noise removed; the share right among clear pairs; the same by its whole judgement with risk; high stacks apart, by who lives longer; and the pairs from unfamiliar boards apart.
+- **Better player:** lives, read by the shared rule with [`roundone.sh`](tools/roundone.sh), 8 seeds, against the controls.
+- **More pairs needed?** Networks taught on a quarter and half of the pairs, one seed each, show if the calls are still improving.
+
 ### Three more ideas that go with it (added 30 December, 21:12 UTC; nothing for them is built or run)
 
 Andrew likes all three:

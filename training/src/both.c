@@ -405,6 +405,7 @@ static void collectBoth(void){
 #endif
  }
 }
+#include "pairlesson.h"
 static void learnBoth(void){
 #if BUDGETS
  if(modLearns)learnModifier();
@@ -414,16 +415,18 @@ static void learnBoth(void){
   for(int i=0;i<N;i++){int k=i+(int)(uniform(&shuffle)*(N-i));Example t=buf[i];buf[i]=buf[k];buf[k]=t;}
   for(int i=0;i<N;i+=100){
 #if THREADS>1
-   static Table dts[THREADS];static Net gs[THREADS];double off[THREADS][2]={{0}};
+   static Table dts[THREADS];static Net gs[THREADS];double off[THREADS][3]={{0}};
    EACH(part,THREADS,"omp for schedule(static,1)"){
     memset(dts+part,0,sizeof(Table));memset(gs+part,0,sizeof(Net));
     for(int j=i+part*100/THREADS;j<i+(part+1)*100/THREADS;j++){
      Example *e=buf+j;Cache c;float a=forward(&e->b,&s.net,&online,&c)-e->y,d=logit(&s.net,&c)-e->alive;
      off[part][0]+=a*a;off[part][1]+=d*d;backBoth(&c,e->weight*a,e->weight*riskSlope(d),gs+part,dts+part,&e->b);
     }
+    if(callPairs)for(int k=part;k<callEach;k+=THREADS){double e=teachPair(nextPair(i*64+k),gs+part,dts+part);if(!epoch)off[part][2]+=e*e;}
    }
    POOL(gs,dts);DONE
-   if(!epoch)for(int k=0;k<THREADS;k++){pointsError+=off[k][0];riskError+=off[k][1];}
+   if(!epoch)for(int k=0;k<THREADS;k++){pointsError+=off[k][0];riskError+=off[k][1];callError+=off[k][2];}
+   if(!epoch&&callPairs)callErrors+=callEach;
    kernelGradient(gs,dts);update(gs);continue;
 #endif
    Table dt={0};Net g={0};
@@ -432,6 +435,7 @@ static void learnBoth(void){
     if(!epoch){pointsError+=a*a;riskError+=d*d;}
     backBoth(&c,e->weight*a,e->weight*riskSlope(d),&g,&dt,&e->b);
    }
+   if(callPairs)for(int k=0;k<callEach;k++){double e=teachPair(nextPair(i*64+k),&g,&dt);if(!epoch)callError+=e*e,callErrors++;}
    kernelGradient(&g,&dt);
 #if BUDGETS
    if(budgetOnly){Net all=g;memset(&g,0,sizeof g);memcpy(g.dense[F-Lean],all.dense[F-Lean],Lean*sizeof g.dense[0]);}

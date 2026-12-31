@@ -13,6 +13,8 @@
 
    LEFT=.25 plays a quarter of the training games as a player that keeps its well on the left: see both.c.
 
+   PAIRS=file teaches close calls that were played out for real beside self-play: see pairlesson.h.
+
    SOUGHT=k in the environment learns from, and trains in, the play of the player that searches: see both.c.
 
    AIM=.4 in the environment holds the player at that Tetris rate (the share of lines cleared as Tetrises) instead: every
@@ -270,6 +272,7 @@ int main(int argc,char **argv){
  if(getenv("LEAST"))Least=1200*atof(getenv("LEAST"));if(getenv("GAIN"))gain=atof(getenv("GAIN"));assert(Least>0&&gain>0);
  if(getenv("AVERAGES")){averages=sscanf(getenv("AVERAGES"),"%lf,%lf",lengths,lengths+1);assert(averages>0&&lengths[0]>=1&&(averages<2||lengths[1]>=1));if(getenv("AVERAGES_FROM"))averagesFrom=atol(getenv("AVERAGES_FROM"));}
  if(getenv("LEFT")){lefts=atof(getenv("LEFT"));assert(lefts>0&&lefts<=1&&!trace&&!sought&&!DIAL&&!REBORN);}
+ if(getenv("PAIRS"))openPairs(getenv("PAIRS"));
  if(getenv("RISKY"))risky=atof(getenv("RISKY"));
  if(getenv("PLAYED_AT")){playedAt=atof(getenv("PLAYED_AT"));assert(playedAt>0&&!DIAL&&!trace);}
  // RAMP=n: the rate rises from nothing over the first n updates. Adam starts without its averages, so a finished network's first steps are too long.
@@ -300,11 +303,11 @@ int main(int argc,char **argv){
   log=fopen(name,"r+");assert(log&&!ftruncate(fileno(log),p.logged)&&!fseek(log,0,SEEK_END));
  }else{
   begin(argv[7]);log=fopen(name,"w");assert(log);
-  fprintf(log,"update,seconds,height,points_error,risk_error,price_tetrises,worth_tetrises,calibration,tetrises_per_piece,predicted_pieces_per_life,clean_pieces,clean_deaths,clean_tetrises"
+  fprintf(log,"update,seconds,height,points_error,risk_error,price_tetrises,worth_tetrises,calibration,tetrises_per_piece,predicted_pieces_per_life,clean_pieces,clean_deaths,clean_tetrises%s"
 #if LUCKY
    ",push_spent,most_over,worth_sd,forecast,came,forecast_error"
 #endif
-   "\n");
+   "\n",callPairs?",pair_gap_error":"");
  }
 #if CLOCKED
  if(held)build(held,&heldTable);
@@ -343,6 +346,7 @@ int main(int argc,char **argv){
 #endif
   fprintf(log,"%ld,%.1f,%.2f,%.3f,%.3f,%.0f,%.0f,%.3f,%.5f,%.0f,%ld,%ld,%ld",r,now()-start,heightSum/1e5,sqrt(pointsError/1e5),sqrt(riskError/1e5),
    price/1200,worth()/1200,calibration(),m.points/1200/m.pieces,m.pieces/m.risk,m.total,m.died,m.tetrises);
+  if(callPairs){fprintf(log,",%.4f",sqrt(callError/callErrors)/1.2);callError=callErrors=0;}
 #if LUCKY
   fprintf(log,",%.4f,%.2g,%.4f,%.4f,%.4f,%.4f",lucky.spent/lucky.pieces/luckAdd,lucky.over,lucky.spread/lucky.pieces,lucky.forecast/lucky.judged,lucky.came/lucky.judged,sqrt(lucky.square/lucky.judged));
   lucky.spent=lucky.pieces=lucky.over=lucky.spread=lucky.forecast=lucky.came=lucky.square=lucky.judged=0;

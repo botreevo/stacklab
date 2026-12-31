@@ -10955,6 +10955,8 @@ tools/endless40.sh on ../runs/ordinary FIRST 100000            # then the same f
 - **Better player:** lives, read by the shared rule with [`roundone.sh`](tools/roundone.sh), 8 seeds, against the controls.
 - **More pairs needed?** Networks taught on a quarter and half of the pairs, one seed each, show if the calls are still improving.
 
+**The programs are written, and tried on the 50 timing pairs:** [`pairlesson.h`](src/pairlesson.h) teaches pairs beside self-play, [`closelessons.py`](tools/closelessons.py) makes the lessons, [`closesay.c`](src/closesay.c) and [`closecalls.py`](tools/closecalls.py) read the marks. Without pairs, training is the same as before to the last bit. The gradient agrees with what the loss does when a weight moves. 200 updates on those 50 pairs alone fit them nearly to their noise, which shows only that the lesson gets through.
+
 ### Three more ideas that go with it (added 30 December, 21:12 UTC; nothing for them is built or run)
 
 Andrew likes all three:

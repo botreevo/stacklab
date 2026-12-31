@@ -11281,7 +11281,7 @@ The last line was put together after seeing the others, so it's a reason to play
 
 - **Who:** `ten-candidate-1` against twice through, **seed 2 only.** It's the one ahead at the full search and in the largest quick match. Those deals aren't used here, so choosing by them flatters nothing. One seed says whether *this network* is better, not whether the lessons always work.
 - **How:** both by the best player's search, `deep80-12-85-t80-last` with `TABLE=10 LASTDEEP=1 BELIEVE=10 FLOOR=1e-6 PRUNE=8,.85`. Neither asks a second network near the end, so it's one network against one. [`tools/tensmall.sh`](tools/tensmall.sh).
-- **In parts, on several machines (31 December, 21:40 UTC, no score read):** the same deals and rules, 10,000 deals a part, each part whole on one machine, by [`tools/tensjob.sh`](tools/tensjob.sh). Nobody reads a part by itself. The one early look is at the first 120,000 deals together, whichever parts are done first.
+- **In parts, on several machines (31 December, 21:40 UTC, no score read):** the same deals and rules, 10,000 deals a part, each part whole on one machine, by [`tools/tensjob.sh`](tools/tensjob.sh). Nobody reads a part by itself. The one early look is at the first 12 parts to be in the store, together.
 - **Deals:** 240,000, the same for both, from 106,000,000 to 106,239,999, never used.
 - **Read by** [`tensturdy.py`](tools/tensturdy.py) with `STRETCHES=1`, which decides. The older way and the plain average are given beside it, and I say if they disagree.
 - **Two looks:** at 120,000 deals and at 240,000. Nothing is read in between.
@@ -11344,7 +11344,11 @@ w5, asked by the boss: what could one network learn that today's doesn't know, f
   - **Its rival is shape alone,** the ten columns and their products, fitted on the same games.
   - **Read once on *last*.** It passes if it takes more error away than shape by over two errors, and with 13 to 25 to come isn't behind it by over two. Otherwise it's closed at this many games. The match's 240,000 can be added once its scores are read, only if this is ahead of shape by over one error.
   - [`tenwhole.c`](src/tenwhole.c), [`tenwholefit.c`](fitted/tenwholefit.c), [`tenwhole.py`](tools/tenwhole.py). Run at the lowest priority beside the match.
-- **Then** 20,000 deals of games, and fresh ones only if that's ahead.
+  - **Read 31 December, 21:38 UTC: it passes.** Rate .0003, HOLD 0, 10,000 steps did best on *tune*. On *last* it takes away 3.1 ± 0.9 %² more than shape, 3.5 errors, and with 13 to 25 to come 9.6 ± 3.3 more. By itself 3.5 ± 1.0, so about 1.9% of a board's chance is put right, and at 78 to 99 to come nothing is. [On *tune*](results/tens/next/whole-tune.txt), [on *last*](results/tens/next/whole-last.txt).
+- **Then games** (fixed 21:38 UTC, before any is played; 20,000 deals was the first plan, too few to see 0.3 to 1%). The taught network plays the first 60,000 deals of the match above, from 106,000,000, by the same search. `ten-candidate-1`'s games there are the match's own, so only one half is played, and these deals weren't learned from.
+  - **Read once, and not before the match's early look has been read,** as this shows today's half of its scores. Luck out by `tensturdy.py` with `STRETCHES=1`, the older way and the plain average beside it.
+  - **Ahead by over one error:** it plays the other 180,000 too, and all 240,000 are read once, at two errors. **Over two errors behind:** closed. **Between:** the boss hears, and nothing more is played by itself.
+  - Reading the 60,000 again within the 240,000 favours it a little, which the result will say.
 - **Against it:** nearer to the truth [hasn't meant more tens](RESULTS.md#the-error-left-after-the-search-doesnt-tell-which-perfect-ten-network-plays-better-so-it-cant-be-used-to-choose-one) before. It only sees boards the player chose, never the landing it turned down. If the present match shows nothing, that counts against this too, though less, as the lesson is another one.
 - **I expect** 0.3 to 1% more tens. **Cost:** about 2 core-hours to the cheap test (6 was a guess before I'd timed it), 7 for the first games, 80 to be sure.
 

@@ -1,0 +1,26 @@
+same network as the tuned one
+== fit
+78-99: agrees 0.55 ± 0.51, fitted size squared 1.97, error it takes away -0.87 ± 1.02 %^2
+58-77: agrees 4.76 ± 1.00, fitted size squared 5.10, error it takes away 4.43 ± 2.00 %^2
+36-57: agrees 4.12 ± 1.05, fitted size squared 5.11, error it takes away 3.14 ± 2.09 %^2
+25-35: agrees 3.80 ± 1.25, fitted size squared 4.69, error it takes away 2.92 ± 2.50 %^2
+13-24: agrees 10.29 ± 1.40, fitted size squared 9.82, error it takes away 10.76 ± 2.79 %^2
+13-99: agrees 4.24 ± 0.51, fitted size squared 4.96, error it takes away 3.52 ± 1.02 %^2
+== shape
+78-99: agrees 0.43 ± 0.33, fitted size squared 1.22, error it takes away -0.36 ± 0.67 %^2
+58-77: agrees 3.07 ± 1.11, fitted size squared 5.62, error it takes away 0.52 ± 2.22 %^2
+36-57: agrees 2.73 ± 0.93, fitted size squared 3.82, error it takes away 1.63 ± 1.87 %^2
+25-35: agrees 1.56 ± 0.96, fitted size squared 3.15, error it takes away -0.02 ± 1.91 %^2
+13-24: agrees 2.70 ± 1.16, fitted size squared 5.14, error it takes away 0.26 ± 2.31 %^2
+13-99: agrees 2.08 ± 0.43, fitted size squared 3.69, error it takes away 0.47 ± 0.87 %^2
+== fit less shape
+78-99: takes away -0.50 ± 1.07 %^2 more
+58-77: takes away 3.91 ± 1.83 %^2 more
+36-57: takes away 1.50 ± 1.46 %^2 more
+25-35: takes away 2.94 ± 2.23 %^2 more
+13-24: takes away 10.50 ± 3.51 %^2 more
+13-25: takes away 9.63 ± 3.34 %^2 more
+13-99: takes away 3.05 ± 0.87 %^2 more
+LASTDONE
+
+[exited with code 0]

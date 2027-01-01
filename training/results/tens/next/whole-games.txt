@@ -1,4 +1,4 @@
-Read once, 1 January 2027, 03:43 UTC. 60,000 deals from 106,000,000. STRETCHES=1, which decides:
+Read once, 1 January 2027, 03:41 UTC. 60,000 deals from 106,000,000. STRETCHES=1, which decides:
 what,percent_points,se,ci95,errors
 today,1.3752,0.0048,0.0094,286.11
 whole,1.3720,0.0047,0.0093,290.02

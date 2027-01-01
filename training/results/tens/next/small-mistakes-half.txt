@@ -1,4 +1,4 @@
-First look, read once, 1 January 2027, 03:42 UTC. 120,000 deals from 106,000,000. STRETCHES=1, which decides:
+First look, read once, 1 January 2027, 03:41 UTC. 120,000 deals from 106,000,000. STRETCHES=1, which decides:
 what,percent_points,se,ci95,errors
 today,1.3681,0.0034,0.0066,405.33
 taught,1.3785,0.0034,0.0068,400.07

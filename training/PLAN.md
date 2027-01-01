@@ -11301,7 +11301,7 @@ The last line was put together after seeing the others, so it's a reason to play
 - **Not shown, but the range reaches past 0.5%:** can't tell, and I say so. No more games for this network.
 - **What I expect:** a gain of 0.3 to 0.8%, and a pass about two times in three.
 - **Cost:** about 0.58 s a game on one core of four busy ones, so 78 core-hours, under 20 hours.
-- **First look, read once 1 January, 03:42 UTC, w12: between the marks, so the other 120,000 are played.** Twice through makes 0.0104 ± 0.0040 points more, 0.76 ± 0.29% of the tens: 2.59 errors, where 2.8 would have ended it. The older way gives 0.62 ± 0.30%, the plain average 0.47 ± 0.73%. All three lean the same way. [Everything read](results/tens/next/small-mistakes-half.txt).
+- **First look, read once 1 January, 03:41 UTC, w12: looks slightly better, not proven.** That's between the marks, so the other 120,000 are played. Twice through makes 0.0104 ± 0.0040 points more, 0.76 ± 0.29% of the tens: 2.59 errors, where 2.8 would have ended it. The older way gives 0.62 ± 0.30%, the plain average 0.47 ± 0.73%. All three lean the same way. [Everything read](results/tens/next/small-mistakes-half.txt).
 - **Checked first:** 240 stored games of the two came out the same here, and the reader gives the stored match's published figures again.
 
 ### If small mistakes aren't it: three lessons to try next (written 31 December, 21:05 UTC, while that match plays; nothing is trained)
@@ -11351,7 +11351,7 @@ w5, asked by the boss: what could one network learn that today's doesn't know, f
   - **Read once, and not before the match's early look has been read,** as this shows today's half of its scores. Luck out by `tensturdy.py` with `STRETCHES=1`, the older way and the plain average beside it.
   - **Ahead by over one error:** it plays the other 180,000 too, and all 240,000 are read once, at two errors. **Over two errors behind:** closed. **Between:** the boss hears, and nothing more is played by itself.
   - Reading the 60,000 again within the 240,000 favours it a little, which the result will say.
-  - **Read 1 January, 03:43 UTC, w12, after the match's first look: between, so it plays nothing more by itself.** 0.2 ± 0.4% fewer tens, 0.55 errors behind. [Written up](RESULTS.md#taught-by-whole-games-of-the-best-player-the-perfect-ten-network-makes-no-more-tens-that-show).
+  - **Read 1 January, 03:41 UTC, w12, after the match's first look: between. Shelved, agreed with the coordinator.** Truer forecasts of the boards it chooses didn't show as more tens, and being sure of a gain as small as could still be there would take about 80 core-hours. 0.2 ± 0.4% fewer tens, 0.55 errors behind. [Written up](RESULTS.md#taught-by-whole-games-of-the-best-player-the-perfect-ten-network-makes-no-more-tens-that-show).
 - **Against it:** nearer to the truth [hasn't meant more tens](RESULTS.md#the-error-left-after-the-search-doesnt-tell-which-perfect-ten-network-plays-better-so-it-cant-be-used-to-choose-one) before. It only sees boards the player chose, never the landing it turned down. If the present match shows nothing, that counts against this too, though less, as the lesson is another one.
 - **I expect** 0.3 to 1% more tens. **Cost:** about 2 core-hours to the cheap test (6 was a guess before I'd timed it), 7 for the first games, 80 to be sure.
 

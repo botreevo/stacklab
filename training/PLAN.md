@@ -11475,6 +11475,14 @@ Training can now have more machines: 4 cores each, that only train. So machine t
 
 **How much noise, by a rule fixed now.** Ordinary network 132 at 100,000 updates is damaged once by .03, .1 or .3 and trained 5,000 updates more. **The largest that has fully recovered is used:** over the last 1,000 of those updates its clean play makes at least 97% as many Tetrises a piece as the same network trained on without damage, and its price on dying is at least 80% of that one's. If none has, .03 is used with damage every 10,000. A first look over 400 updates (one core, only to see the program work): .1 made the forecasts' error 13 times as large at first and near normal after 400, .3 far worse.
 
+**Chosen, 1 January, 01:25 UTC: .1,** by that rule. After 5,000 updates, against the same network without damage:
+
+| Noise | Tetrises a piece, last 1,000 updates | Price on dying |
+|---:|---:|---:|
+| .03 | 97.1% | 96% |
+| **.1** | **100.5%** | **91%** |
+| .3 | 103.0% | 15% |
+
 **The mark** is the shared one: Tetrises a life at a 40.4% rate, seed by seed against the ordinary networks. How fast each comes back after each damage is given beside it, early and late in training.
 
 ### The spread of outcomes in Endless: the exact design (31 December, 22:50 UTC, before any run that counts)
@@ -11497,6 +11505,8 @@ Training can now have more machines: 4 cores each, that only train. So machine t
 - **Beside the shared mark,** its forecasts are later read on boards training never met, against ordinary networks.
 
 **For both:** ordinary training from random weights otherwise, seeds 131 to 134. The number of updates that cost 12 core-hours is measured once with [`tools/updatetime.sh`](tools/updatetime.sh), on a machine doing nothing else, and rounded down to a whole 4,000.
+
+**Measured, 1 January, 01:25 UTC:** 65.8 s per 1,000 ordinary updates, 68.9 s with the outcomes and 67.9 s with seeking, four turns each. So the cutoffs are **92,000 updates for the outcomes and 96,000 for seeking.**
 
 ### Steering, the shorter first stage (31 December, 22:50 UTC, before any run of it)
 

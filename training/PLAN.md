@@ -11553,3 +11553,43 @@ Were they still getting better when they stopped, or closed only for being behin
 - **Mirroring the training boards at random:** one seed, 8,200 updates, far behind. Andrew has since said the game isn't symmetric, so I'd leave it.
 
 **Stay closed:** starting boards spoiled by weak play, as its gap grew with training, and a middle well taught first, which was still there 19,600 updates later.
+
+## One network that knows the luck (written 1 January 2027, 09:30 UTC, before any run that counts)
+
+**Andrew's idea:** "Let's train luck aware models [...] the dealer can co-develop with the model, so your objective gets estimated given luck level and how many lucky coins you have. Then the dealer can just use that directly and not have a calibration step."
+
+**How we read it.** One network says what's to come from the board, the level of luck and the coins saved. The dealer takes the piece whose board is then worth the most to the player, with the coins that are left once it's paid for; below level 0 the least. A saved coin is worth whatever it changes on that very board, so the table of what saved coins are worth goes. Network and dealer learn together from their own games, from random weights.
+
+**What stays:** the rule of the coins. All seven pieces run a fair race. Each level brings a coin with every piece, unspent ones are kept, a coin makes a piece 1.006 times as fast, and the dealer pays only when that changes the piece and never more than there is. It looks at no earlier game.
+
+### The race to ten Tetrises first
+
+It's short, and near its end a coin's worth from a table must be most wrong. Endless follows if this works, then matches, co-op and hunts. [`src/luckaware.c`](src/luckaware.c) learns, [`src/luckawarerace.c`](src/luckawarerace.c) judges, [`tools/luckaware.sh`](tools/luckaware.sh) runs both.
+
+- **The network** has the ordinary shape, and is told the Tetrises to go, the level and the coins as smooth numbers. Nothing changes by ranges of levels.
+- **What it learns:** minus the pieces still to come, each counting a 500th less than the one before. Without that there'd be nothing to learn at -10 and below, where a race hardly ever ends. At level 0 that order is nearly the same as plain pieces. Training begins with 50 pieces ahead and gets to 500 by update 20,000.
+- **A top-out** starts the race over, coins kept, and costs 150 pieces besides, as for today's network.
+- **Levels:** -20 to +20 all at once. 15% of races at 0, the rest half above and half below, low levels more often.
+- **Coins:** what turns up in play, and in 4 of 10 practice races a pile to begin with, in 1 of 10 as much as 12,000, which is as far as today's table goes. That's far more than turns up: in a first look at six races a level by today's rule, piles stayed under 700 above level 0 and under 1,400 down to -20. In half the games boards are also messed up by a few random landings now and then, which are never taught as good.
+- **The next deal** is worked out as the average over 32 draws of the distances for each board met, so the luck of the draw is mostly out of the lessons.
+
+**Runs,** to the shared cutoff of 12 core-hours, which is about 100,000 updates with four side by side. Read at a quarter, half and all of it. Seeds 131 to 134 each:
+
+| | Why |
+|---|---|
+| Ordinary shape, 500 pieces ahead | The main one |
+| Twice the weights, as many core-hours (half the updates) | One network now has to know much more |
+| Ordinary shape, 1,000 pieces ahead | Nearer to plain pieces, harder to learn |
+
+### How it's judged
+
+New races, the same distances for everybody, 500 races a level and network, 200 at -10 and -20. Strong play only, with the app's search. Levels -20, -10, -5, -2, -1, 0, 1, 2, 5, 10, 20.
+
+1. **The dealer.** Today's player on both sides, dealt to by the new network or by today's rule with its table. Pieces to ten Tetrises, top-outs counted on. *Better* if it takes fewer above 0 and more below. At -10 and -20, where races don't end, it's Tetrises in 1,500 pieces.
+   - **It passes** if over the four networks, at 1, 2, 5, 10 and 20 together, it takes fewer by over two errors and is at no level worse by over two, and below 0 is at no level behind by more than 5%.
+2. **What the extra inputs cost.** The new network as a player at level 0, with the same search, against today's network. Also how it plays at each level under its own dealer.
+3. **Is its word true?** The two could fool each other: a dealer that trusts a wrong estimate makes it look right. So what it says every 16 pieces is set against what came in races played to the end, by level, by Tetrises to go and by coins saved, both with its own player and with today's. Off by more than 5% of the pieces to come in any group of 500 or more is written down as a fault.
+4. **Goes on** by the shared rule: how good, and how fast it still rises from half to all of the cutoff.
+
+**What can't be told from this:** whether people like the deals, and anything about other modes.
+

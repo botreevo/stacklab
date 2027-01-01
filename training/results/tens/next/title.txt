@@ -1,0 +1,14 @@
+First look, 2027-01-01 17:06 UTC. 120,000 deals from 107000000. STRETCHES=1, which decides:
+what,percent_points,se,ci95,errors
+today,1.3804,0.0034,0.0067,404.41
+taught,1.3926,0.0034,0.0067,408.72
+taught less today,0.0122,0.0039,0.0077,3.10
+The older way:
+what,percent_points,se,ci95,errors
+today,1.3814,0.0035,0.0069,392.08
+taught,1.3940,0.0035,0.0069,397.67
+taught less today,0.0123,0.0040,0.0078,3.08
+Plain (the chance column, in percent):
+plain today 120000 1.3721 se 0.01
+plain taught 120000 1.3779 se 0.01
+plain difference 120000 0.0058 se 0.0099

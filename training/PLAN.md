@@ -11333,6 +11333,7 @@ w12. The [match above](#are-small-mistakes-worth-tens-fixed-31-december-2006-utc
 - **What I expect:** 0.4 to 0.7%, as the last match's 0.71 is more likely a little high than low.
 - **Cost:** up to 78 core-hours, 39 for the first half.
 - **Checked first:** with `ten-candidate-1` as its own second network, 60 stored games came out exactly the same. With `ten-counted-1`, 250 games of each part from the stored ones only with 11 to 15 to come, where the search first reaches 11.
+- **First look, read once by the program 1 January, 17:06 UTC: the new best player, and it stops there.** 0.88 ± 0.28% more tens, 3.1 errors where 2.8 were asked. The older way gives 0.89 ± 0.29%, the plain average 0.42 ± 0.72%. [Written up](RESULTS.md#the-new-best-perfect-ten-player-has-a-fifth-of-its-small-mistakes-mended-09--03-more-tens).
 
 ### If small mistakes aren't it: three lessons to try next (written 31 December, 21:05 UTC, while that match plays; nothing is trained)
 

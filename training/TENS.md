@@ -2,7 +2,9 @@
 
 Notes to pick the work up from, 25 December, 07:00 UTC. A perfect ten is ten Tetrises in 100 pieces, the last one a perfect clear. Everything here is with even odds and the game's own ending: the last piece is an I, the second-last keeps the ten possible, and the third-last is an even draw from four types, the ones that keep it possible and others to make four, so it can still end it ([more](RESULTS.md#playing-for-a-perfect-ten)). With plain random pieces to the end, tens are 85.75 times rarer: 1.338% is about 0.0156%, 1 in 6,400.
 
-**The strongest player, 30 December, 06:20 UTC: about 1.384%, the one below with `ten-counted-1` asked instead with 11 or fewer to come, [0.49 ± 0.28% more tens](RESULTS.md#the-new-best-perfect-ten-player-asks-a-second-network-with-11-or-fewer-to-come-05-more-tens-in-the-same-time-about-1384) on fresh deals in the same time.** The rate is worked out from the gain, not measured on whole games.
+**The strongest player, 1 January, 17:06 UTC: 1.393 ± 0.007% (95%), `ten-candidate-2` in place of `ten-candidate-1` in the one below, [0.88 ± 0.28% more tens](RESULTS.md#the-new-best-perfect-ten-player-has-a-fifth-of-its-small-mistakes-mended-09--03-more-tens) (one standard error) on the same 120,000 fresh deals.** The same search, and `ten-counted-1` with 11 or fewer to come.
+
+**The one it replaces, 30 December, 06:20 UTC: about 1.384%, the one below with `ten-counted-1` asked instead with 11 or fewer to come, [0.49 ± 0.28% more tens](RESULTS.md#the-new-best-perfect-ten-player-asks-a-second-network-with-11-or-fewer-to-come-05-more-tens-in-the-same-time-about-1384) on fresh deals in the same time.** The rate is worked out from the gain, not measured on whole games.
 
 **The strongest before it, 28 December, 22:47 UTC: 1.377 ± 0.010% (95%), `deep80-12-85-t80-last` with `LASTDEEP=1`, [0.39 ± 0.15% more tens](RESULTS.md#the-new-best-perfect-ten-player-searches-to-the-end-04-more-tens-in-about-the-same-time) than the one below on the same 60,000 deals, at 1.016 times its time a move.** Its own deep search now plays the last 12 pieces too, with more replies kept.
 
@@ -192,7 +194,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 105,000,000 | w2: 3,000 games of the best player, to 105,002,999, every board on the way saved, for the hunt for blind spots (PLAN.md) |
 | 46,950,000 | w5: `ten-candidate-1` asked both ways round against itself, no search, 40,000 to 46,989,999. Practice from 46,990,000 to 46,990,499 |
 | 106,000,000 | w5: `ten-candidate-1` against twice through the played-out lessons, seed 2, at the best player's search, 240,000 whole games each, to 106,239,999. Read at half and at the end (PLAN.md, "Are small mistakes worth tens?"). The whole-games network plays the first 60,000 too. All read 1 January. Used |
-| 107,000,000 | w12: the title match, `ten-candidate-1` against twice through the played-out lessons, seed 2, both with `ten-counted-1` for the last 11 pieces, 240,000 whole games each, to 107,239,999. Read at half and at the end (PLAN.md, "The title match") |
+| 107,000,000 | w12: the title match, `ten-candidate-1` against twice through the played-out lessons, seed 2, both with `ten-counted-1` for the last 11 pieces, 240,000 whole games each, to 107,239,999. Stopped at half, read 1 January. From 107,120,000 never played (PLAN.md, "The title match") |
 
 **The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.
 

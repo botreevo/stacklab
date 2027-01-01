@@ -13799,6 +13799,25 @@ Millions of Tetrises a life at a 40.4% Tetris rate with the app's search, on the
 
 [Everything read](results/tens/next/sides.txt) · [every game's sides](results/tens/next/sides.csv.gz) · [`tensides.c`](src/tensides.c), [`tensides.py`](tools/tensides.py).
 
+## The new best perfect-ten player has a fifth of its small mistakes mended: 0.9 ± 0.3% more tens
+
+1 January, 17:06 UTC, w12. [Marks fixed beforehand](PLAN.md#the-title-match-is-the-taught-networks-player-the-best-one-fixed-1-january-1347-utc-before-any-of-its-games). The network that [won the match between single networks](#small-mistakes-do-cost-perfect-tens-mending-a-fifth-of-them-makes-07--02-more), now [`ten-candidate-2`](models/hundred/ten-candidate-2.bin), against the best player until now. Both use the full search and ask `ten-counted-1` with 11 or fewer pieces to come. 120,000 fresh deals, the same for both.
+
+| | Until now | New | More tens (± one standard error) | Errors |
+|---|---:|---:|---:|---:|
+| **Luck out, by stretches. This decides** | 1.380% | 1.393% | **0.88 ± 0.28%** | 3.1, where 2.8 ended it |
+| Luck out, the older way | 1.381% | 1.394% | 0.89 ± 0.29% | 3.1 |
+| Plain average | 1.372% | 1.378% | 0.42 ± 0.72% | 0.6 |
+
+**It's the new best player: about 1 perfect ten in 72 games.** It leads by all three counts, though the plain average couldn't show that by itself.
+
+- **The gain may be a little smaller than 0.88%.** A match that stops early because it's going well flatters the winner. The match before, on other deals, gave 0.71 ± 0.21%.
+- **Its help with the last pieces takes nothing away** that these games can show.
+- **It isn't a finished recipe.** It came in stages, each with its own script, and one seed of the last one was played. No single command makes it from random weights yet, which is now [the rule](PLAN.md#one-command-and-what-each-part-is-worth-1-january-2027-2031-utc-before-any-of-its-runs).
+- **Run it** with `SECOND=models/hundred/ten-counted-1.bin tools/tensmall.sh OUT models/hundred/ten-candidate-2.bin FIRST GAMES`, which plays both players.
+
+[Everything read](results/tens/next/title.txt) · [`tenslook.sh`](tools/tenslook.sh).
+
 ## Small mistakes do cost perfect tens: mending a fifth of them makes 0.7 ± 0.2% more
 
 1 January, 13:42 UTC, w12; match planned and built by w5, network by Turbo4. [Marks fixed beforehand](PLAN.md#are-small-mistakes-worth-tens-fixed-31-december-2006-utc-before-any-of-its-games), looked at twice as planned. `ten-candidate-1` against itself after [played-out lessons, twice through](#the-same-played-out-lessons-teach-twice-as-much-with-looser-pulls-and-more-steps-26-nearer-from-12), seed 2, which have about a fifth of its errors between good landings mended. Both play by the best player's search, one network each, on the same 240,000 fresh deals.
@@ -13811,7 +13830,7 @@ Millions of Tetrises a life at a 40.4% Tetris rate with the app's search, on the
 
 **So it's the best single network for perfect tens.** The gain is small: about one ten more in every 140. All three ways of counting lean the same way, though the plain one couldn't show it by itself.
 
-- **It isn't the best player yet.** That one asks a second network, `ten-counted-1`, for the last 11 pieces. The taught network has to beat it with the same help first.
+- **It wasn't the best player yet.** That one asks a second network, `ten-counted-1`, for the last 11 pieces. With the same help [it has since beaten it](#the-new-best-perfect-ten-player-has-a-fifth-of-its-small-mistakes-mended-09--03-more-tens).
 - **Halfway it was 0.76 ± 0.29%,** between the marks, so the second half was played. There it kept its lead.
 - **One seed.** This says that this network is better, not that such lessons always work. It had led in every earlier match, and passed its mark in none.
 - **Four fifths of those errors are still there.** If they cost as much each, mending them all would be worth about 3% more. That's a guess by proportion, not a measurement.

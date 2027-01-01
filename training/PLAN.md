@@ -11394,7 +11394,7 @@ Round one, reworked at 21:35 UTC. A machine has 4 cores, and training and timed 
 |---|---|
 | Close calls played out, from a strong network | Pairs being made. Training to follow |
 | Steering first | Round one read: 0.89 of ordinary's life at the cutoff, 0.75 at half of it |
-| Attention | On its own machine, first readings to come |
+| Attention | Seed 132 is trained to the cutoff in both shapes, and [being read](ATTENTION.md#the-runs-are-finished-seed-132) |
 | Blind spots, for perfect tens | First part read, nothing to train on. The rest has its own machine |
 | **Networks that learn by playing together** | **Never tried** |
 | **Boards the network rarely meets, sought in training** | **Never tried** |

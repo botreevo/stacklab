@@ -35,6 +35,21 @@ Large and small, seed 132, to round one's full cutoff: the computing time that 1
 
 **What's read,** at a quarter, half and all of it: Tetrises a life at 40.4% with the app's search, from the average over 1,000 updates, on the same replay seeds as the ordinary networks. Strong play at equal computing time decides, not the trainer's log.
 
+## The runs are finished (seed 132)
+
+Large reached the cutoff at 17,000 updates and small at 29,000. That took 7.7 core-hours on this machine with nothing beside it, the time that 100,000 ordinary updates cost there.
+
+Tetrises a life in strong play, with the app's search, in brackets what one reading leaves open. Only two of the cutoff's eight replay seeds are in, so nothing is decided by this:
+
+| Shape | Updates | Replay seed 181 | Replay seed 182 |
+|---|---|---|---|
+| Small | 29,000 | 11.0M (9.1 to 13.3) | 8.5M (7.1 to 10.2) |
+| Large | 17,000 | 8.8M (7.3 to 10.5) | 8.8M (7.4 to 10.6) |
+
+**How they're read:** [`tools/attread.sh`](tools/attread.sh). It first counts where the network's own forecasts of dying lie, as the levels that a life is split at only fit a network that reads risk as the ordinary ones do. Where they don't fit, the levels move, by a rule at the top of that file. This replaced plain counting for the early readings. At both cutoffs the usual levels fit.
+
+**Read next,** 4 replay seeds each, and 8 at the cutoff: small at 9,000, 16,000 and 29,000, large at 4,000, 9,000 and 17,000. Then the choice below.
+
 ## The choice
 
 1. The two shapes are compared on level and rate together, as in the shared rule. The better one gets the second seed, 133.

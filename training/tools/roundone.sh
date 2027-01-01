@@ -5,6 +5,7 @@
 #   SEEDS: 4 (replay seeds 181 to 184, for a quarter and half of the cutoff) or 8 (181 to 188, for all of it).
 # The price is found on seed 180. Everything lands in OUT/NAME: price, rates.csv, lives.csv. Finished parts are kept, so 4 seeds can become 8.
 # MORE holds extra compiler flags for another kind of network, and WIDTH, ROWF, COLF, HID its shape (16, 24, 16, 64). MORE has to turn on whatever the network was trained with.
+# LEVELS: where a life is split (tools/searchlives.py). The usual ones fit networks that read risk as the ordinary ones do. Another kind has to be checked first, as tools/attread.sh does.
 set -e; cd "$(dirname "$0")/.."; mkdir -p "$1/$2"; O=$(cd "$1" && pwd); n=$2; m=$(realpath "$3"); k=${4:-4}
 p=${m##*-}; p=${PRICE:-${p%.bin}}; w=$O/$n
 export WIDTH=${WIDTH:-16} SPATIAL=1 DELTA=2 FLAGS="-DROWF=${ROWF:-24} -DCOLF=${COLF:-16} -DHID=${HID:-64} -DSTART=-10 -DFAST=1 -mprefer-vector-width=512 -DTETRIS_ONLY=1 -DSWIFT=2${MORE:+ $MORE}" WORK=$O/work

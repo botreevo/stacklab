@@ -13676,6 +13676,25 @@ How much this is worth from an empty board isn't known. A player that thinks the
 
 [Every number](results/tens/covered/taught), [the sums for pairs](tools/coveredpairs.py). The word on wells covered at column 9 went from 0.011% to 0.25%, and games there make 1.1%.
 
+## With ordinary games only, the covered-well lesson is forgotten within five hours
+
+1 January, 04:12 UTC, w12; planned by w5, trained and played by w1. [Marks fixed beforehand](PLAN.md#hunting-blind-spots-for-perfect-tens-written-31-december-0355-utc-marks-fixed-programs-for-a-and-b-built-and-tried-0415-utc-no-result-read), part B, read once. The two networks that began half their games from covered wells trained on for 28,000 updates, as much as five hours gave before, with ordinary games only. Was it the lesson that cost them tens, or too little ordinary play after it?
+
+| Mean of the two networks | Before | After | Today's player |
+|---|---:|---:|---:|
+| Tens on covered wells, columns 1 to 8, luck out | 0.97% | **0.46 ± 0.01%** | 0.35% |
+| The network's word there before a move | 0.47% | under 0.001% | under 0.001% |
+| Tens from an empty board, against today's | 2.5 ± 0.8% fewer | **0.7 ± 0.7% fewer** | |
+
+± is one standard error. By stretches of the game it's 0.8 ± 0.7% fewer from an empty board, and the plain average says 1.3 ± 1.6% fewer. All agree.
+
+- **The lesson is gone.** Both networks call these wells lost again, as today's does. What they still make there is little more than today's player makes.
+- **Most of the lost tens seem to have come back,** but by the marks it's "can't tell": 1.05 errors behind, where one was allowed. The two differ, 1.2 ± 0.8 and 0.2 ± 0.8% fewer.
+- **So what this points to, without proving it:** this network doesn't keep both unless it's reminded. Too little ordinary play at the end wasn't the whole trouble, as more of it wiped out the lesson.
+- **What it can't say:** whether a few reminders, one game in 16, would keep the lesson for free, or a larger network would. Neither is planned, as covered wells aren't where whole games are lost.
+
+[Everything read](results/tens/covered/taught/on.txt) · [`coveredon.sh`](tools/coveredon.sh), [`coveredonread.py`](tools/coveredonread.py).
+
 ## An Endless network that scores left wells truly, and lives as long or longer (31 December, Sydney)
 
 **One network now values left and right wells as they stand, with no mirror image asked, and it's no weaker for it: 14.7M Tetrises a life against 12.5M for the app's present one, 1.18 times (1.01 to 1.37, 95%), at a 40.5 and a 40.4% rate.** It passes both [marks](PLAN.md#an-endless-network-that-knows-left-wells-fixed-30-december-0741-utc-before-any-of-its-training-but-200-updates-to-try-the-program). Andrew asked for it. Whether the app takes it is Andrew's to decide.

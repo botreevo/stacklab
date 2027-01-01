@@ -11247,6 +11247,8 @@ It hasn't been done. In [Learning from a cohort](RESULTS.md#learning-from-a-coho
 
 Anything between is reported as "can't tell", and one game in 16 is used.
 
+   - **Read 1 January, 04:12 UTC, w12: can't tell, by a hair.** Covered wells are clearly forgotten: 0.46% there, where the mark is 0.86%. The tens from an empty board are 1.05 errors behind today's, where "back" asked for one. So nearly the second row, "no room for both, or it needs reminding". [Written up](RESULTS.md#with-ordinary-games-only-the-covered-well-lesson-is-forgotten-within-five-hours). One in 16 would be the share if a lesson of this kind came. None does, as no kind passed the mark of part A.
+
 **Part C: train on what ranks highest.** From `ten-candidate-1`, search's lessons for five hours, as for covered wells, with the share B points to. Two seeds, and two controls with the same training and none of the new boards.
 - **Learnt?** On new boards of the kind, at least half of what was lost there is won back.
 - **More tens from an empty board?** 100,000 fresh deals for each pair of networks, half a seed, against the controls and against today's player, luck out, read once. **It counts if the pair is ahead of both by over two errors.** That sees about 0.7% (95% range), so 1% would show nearly always. A win is then confirmed on another 100,000 deals before anything is called a new best player.

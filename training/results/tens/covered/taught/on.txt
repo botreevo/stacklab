@@ -1,0 +1,13 @@
+Read once, 1 January 2027, 04:12 UTC, by tools/coveredonread.py. 20,000 deals from 50,000,000, 350 games a covered board and network.
+Luck out, as before (decides) ; today 1.3147%
+  the pair less today: -0.0095 +- 0.0090 points (one error), -1.05 errors; -0.72 +- 0.69% of today
+  912 less today: -0.0159 +- 0.0107 points (one error), -1.49 errors; -1.21 +- 0.81% of today
+  922 less today: -0.0030 +- 0.0100 points (one error), -0.30 errors; -0.23 +- 0.76% of today
+Luck out, by stretches ; today 1.3146%
+  the pair less today: -0.0102 +- 0.0088 points (one error), -1.17 errors; -0.78 +- 0.67% of today
+  912 less today: -0.0183 +- 0.0103 points (one error), -1.77 errors; -1.39 +- 0.79% of today
+  922 less today: -0.0012 +- 0.0098 points (one error), -0.13 errors; -0.09 +- 0.75% of today
+Plain; today 1.3300%
+  the pair less today: -0.0173 +- 0.0219 points (one error), -0.79 errors; -1.30 +- 1.64% of today
+Covered wells, columns 1 to 8, before the extra training: makes 0.974 +- 0.015% luck out, 1.002% plain; each 0.970, 0.978; says 0.468%. Column 9 makes 1.096%, says 0.258%
+Covered wells, columns 1 to 8, after: makes 0.457 +- 0.012% luck out, 0.453% plain; each 0.439, 0.476; says 0.000%. Column 9 makes 0.610%, says 0.001%

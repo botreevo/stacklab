@@ -11656,3 +11656,33 @@ They go straight to round two, [as planned](#what-can-run-side-by-side). Ordinar
 - **Twice the arithmetic** (24, 36, 24, 96) to 100,000, 200,000 and 400,000 updates. **Five times** (40, 60, 40, 160) to 100,000.
 - **Compared at equal computing** with the ordinary size at 200,000, 400,000 and 800,000, which is added, and at equal updates beside it. A larger one also takes longer a move, so a win here is a better teacher or a slower player, not a free gain.
 
+## One command, and what each part is worth (1 January 2027, 20:50 UTC, before any of its runs)
+
+Andrew: "In training, are we still caring about what recipe can reproduce the best results as simply as possible?" Yes, and from now on it's a rule:
+
+**An idea that wins isn't finished until**
+1. one command makes its result from random weights, on fresh seeds,
+2. its cost in CPU hours and its gap to our best are written down, and
+3. its parts have been taken out one at a time, to see which earn their place. A part that doesn't show its worth goes, as the shorter recipe is the better one.
+
+That holds for the networks that know the luck before the app uses one.
+
+**Endless first.** One command exists, `tools/job.sh ordinary OUT SEED`: about 11 core-hours of training from random weights, readings on top. Its four networks so far make 9.9 to 13.1M Tetrises a life, 11.2M together. The app's network makes 12.4M, but came in stages: one chosen from several short starts, 19,500 updates, then 80,000 more. Our best of that size makes 14.7M after 80,000 further, a quarter of them with a left well.
+
+**The whole recipe on fresh seeds,** 135 to 138, and the same with one part left out:
+
+| Left out | What's there instead |
+|---|---|
+| Practice near death: 16 of the 64 games begin from boards of the player's own last moments | all games are ordinary ones |
+| Random spells: now and then up to some random landings in a row | none |
+| The price on dying that finds its own level for a 40% Tetris rate | 2 million Tetrises a life from the start |
+| Risk fitted to the mean | to its logarithm |
+| The slow copy that plays and sets the targets | the network itself |
+| The extra layer before the outputs | none |
+| The first 4,000 updates on one core | 100 |
+| The average over 1,000 updates that's judged | the playing network as it is. Needs no training |
+
+- **Judged** seed by seed against the whole recipe, as [the shared rule](#how-the-new-ideas-are-judged-a-wide-first-round-then-the-best-go-on-30-december-reworked-2135-utc) reads a life. A part **earns its place** if leaving it out is worse by over two errors. It **goes** if leaving it out is no worse than 10% by the middle value and not worse by over two errors. Anything else stays, unsettled.
+- **How much four seeds can show:** differences of about 20% or more. So a part that goes may still be worth a few percent. What's left after this round is run whole, with everything that goes taken out together, on four more seeds. That run decides.
+- Passing over each batch more than once isn't among the parts: this trainer never did. I found that in the trial, where leaving it out changed nothing to the last bit.
+

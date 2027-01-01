@@ -6,6 +6,7 @@
 #   job.sh further OUT SEED FROM TO   goes on from FROM, a folder with resume-SEED.bin and log-SEED.csv, to TO updates, and reads there
 #   job.sh control OUT SEED           from the left-well network, no close pairs, 100,000 updates, then read
 #   job.sh taught OUT SEED LESSONS WEIGHT [UPDATES]   the same with close pairs, 93,000 updates, which cost the same. Fewer than that: not read
+#   job.sh raw OUT SEED SHARE         reads the playing network itself and not its average, from an ordinary job's share
 #   job.sh together OUT SEED PAIRS    reads one network that learned in pairs
 # The end is always a number of updates, never of hours, so that machines of different speed train the same network.
 set -e; cd "$(dirname "$0")/.."; what=$1; mkdir -p $2; O=$(cd $2 && pwd) s=$3; shift 3; mkdir -p $O/share
@@ -15,12 +16,13 @@ read_(){ m=$(ls $1/avg-$s-$2-1000-*.bin); tools/roundone.sh $O/read $what-$s-$2 
 state(){ cp $1/resume-$s.bin $1/log-$s.csv $O/share/; }
 case $what in
 ordinary) e=${1:-100000} q=$((e/4000*1000)) h=$((e/2000*1000)); [ -e $O/$s/ended ] || tools/endless40.sh starts $O $s
- for n in $q $h $e; do ls $O/$s/avg-$s-$n-1000-*.bin 2> /dev/null || tools/endless40.sh on $O $s $n; done; state $O/$s; read_ $O/$s $q 4; read_ $O/$s $h 4; read_ $O/$s $e 8;;
+ for n in $q $h $e; do ls $O/$s/avg-$s-$n-1000-*.bin 2> /dev/null || tools/endless40.sh on $O $s $n; done; state $O/$s; cp $O/$s/model-$s-$e-*.bin $O/share/ 2> /dev/null || cp $O/$s/final-$s-*.bin $O/share/ 2> /dev/null || true; read_ $O/$s $q 4; read_ $O/$s $h 4; read_ $O/$s $e 8;;
 steering) e=${2:-80000} h=30000; [ $e = 80000 ] || h=$((e/2000*1000)); ls $O/$s/avg-$s-$e-1000-*.bin 2> /dev/null || tools/steerfirst.sh $O $s ${1:-13000} $e; state $O/$s; read_ $O/$s $h 4; read_ $O/$s $e 8;;
 further) f=$(cd $1 && pwd) to=$2; mkdir -p $O/$s; [ -e $O/$s/resume-$s.bin ] || { cp $f/log-$s.csv $O/$s/; cp $f/resume-$s.bin $O/$s/r.part; mv $O/$s/r.part $O/$s/resume-$s.bin; }
  ls $O/$s/avg-$s-$to-1000-*.bin 2> /dev/null || tools/endless40.sh on $O $s $to; state $O/$s; read_ $O/$s $to 8;;
 control) tools/closetrain.sh train $O control-$s $s 100000; state $O/control-$s; read_ $O/control-$s 100000 8;;
 taught) n=${3:-93000}; tools/closetrain.sh train $O taught-$s $s $n $1 $2; state $O/taught-$s; for m in $O/taught-$s/avg-$s-{10000,20000,30000}-1000-*.bin; do [ ! -e $m ] || cp $m $O/share/; done; [ $n -lt 93000 ] || read_ $O/taught-$s $n 8;;
+raw) m=$(ls $1/model-$s-100000-*.bin); tools/roundone.sh $O/read raw-$s-100000 $m 8; mkdir -p $O/share/$s-100000; cp $O/read/raw-$s-100000/{price,rates.csv,lives.csv} $O/share/$s-100000/;;
 together) read_ $1 25000 4; read_ $1 50000 4; read_ $1 100000 8;;
 esac
 echo "JOB ENDED $what $s"

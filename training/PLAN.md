@@ -11731,3 +11731,42 @@ All else is the same to the last line: seeds 131 to 134, shape, inputs, updates.
 
 A part earns its place or goes by the rule above, with half a piece as the line in place of 10%.
 
+
+### Perfect tens in one command, beside its ordinary twin (1 January 2027, 21:06 UTC, before any of its runs)
+
+w12, by [the rule above](#one-command-and-what-each-part-is-worth-1-january-2027-2031-utc-before-any-of-its-runs). [The best perfect-ten player](TENS.md) came in six parts, each with its own script. Three of them make its network: self-play from random weights, lessons from its search, lessons from boards played out. Three help it: the ending taught in between, a second network for the last 11 pieces, and a pruner for the search. What does the simplest chain make by itself?
+
+**The command:** [`tools/tenone.sh`](tools/tenone.sh) `all OUT SEED...`, one core a network.
+
+| Stage | Updates | Core-hours |
+|---|---:|---:|
+| 1. Tetrises in 100 pieces, from random weights | 9,600 | about 10 with the next, when it was first done |
+| 2. Perfect tens by ordinary self-play | to 66,000 | |
+| 3. **The recipe:** lessons from what its own search works out | 26,000 more | 4.2 |
+| 3. **The ordinary twin:** stage 2 goes on instead | 56,000 more | 4.2 |
+
+- **The same to the last line but for stage 3:** each twin starts from the same network with the same seed. Seeds 135 to 138, fresh for perfect tens and the numbers that Race and Endless use.
+- **Left out on purpose:** the taught ending, played-out lessons and the second network. They come back one at a time, below.
+- **What it doesn't make itself:** the pruner, fitted to an earlier network's landings, and the search's settings. Both sides have them. So it's one command, but not yet one that needs nothing. The pruner also works during stage 3 of the recipe.
+- **Read:** 20,000 whole games a network by the best player's search, the network alone to the last piece. Deals 108,000,000 to 108,019,999, the same for all. Beside them `ten-candidate-2`, also alone, for the gap to our best, which decides nothing. By [`tenoneread.py`](tools/tenoneread.py), once, when all of it is in: luck out by stretches decides, with the older way and the plain average beside it.
+- **The error** is the larger of two: what the spread over the four seeds gives, and what the luck of the deals gives. I expect 0.4 to 0.6% of the tens.
+- **Learning from the search earns its place** if the recipe is ahead of its twin by over two errors. **It goes** if it's ahead by 1% or less and by no more than two errors, or behind. Anything else stays, unsettled.
+- **What I expect:** 2 to 3% more tens, as [earlier from another start](RESULTS.md#learning-from-the-search-helps-our-best-network-too-28-more-perfect-tens-on-two-new-seeds), and the recipe 4 to 7% behind `ten-candidate-2`.
+- **Cost:** about 90 core-hours, 60 to train eight networks and 30 to play.
+- **Checked first:** a run that was killed and went on gives the same network as one that wasn't. The games stage gives back 250 stored games each of `ten-candidate-1` and `ten-candidate-2`. The check of the well's side is right on all three networks whose side we know.
+
+**Then the parts, one at a time,** the same four seeds and deals, judged by the same rule. Marks are fixed when each is built. None is started.
+
+| Put back | What's there in the plain recipe |
+|---|---|
+| The ending taught between stages 2 and 3, about 1 core-hour | nothing |
+| Played-out lessons after stage 3 | nothing |
+| A second network for the last 11 pieces | the same network to the end |
+| A pruner fitted to the network's own landings | the one from an earlier network |
+
+| Taken out | What's there instead |
+|---|---|
+| Tetrises first | perfect tens from the start |
+| Never giving a board up | boards under 2 in a million given up, as other recipes do |
+| The average over 1,000 updates | the playing network as it is |
+

@@ -195,6 +195,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 46,950,000 | w5: `ten-candidate-1` asked both ways round against itself, no search, 40,000 to 46,989,999. Practice from 46,990,000 to 46,990,499 |
 | 106,000,000 | w5: `ten-candidate-1` against twice through the played-out lessons, seed 2, at the best player's search, 240,000 whole games each, to 106,239,999. Read at half and at the end (PLAN.md, "Are small mistakes worth tens?"). The whole-games network plays the first 60,000 too. All read 1 January. Used |
 | 107,000,000 | w12: the title match, `ten-candidate-1` against twice through the played-out lessons, seed 2, both with `ten-counted-1` for the last 11 pieces, 240,000 whole games each, to 107,239,999. Stopped at half, read 1 January. From 107,120,000 never played (PLAN.md, "The title match") |
+| 108,000,000 | w12: the recipe in one command and its ordinary twins, seeds 135 to 138, and `ten-candidate-2` alone, 20,000 whole games each, to 108,019,999. Read once (PLAN.md, "Perfect tens in one command"). The parts put back or taken out play here too |
 
 **The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.
 

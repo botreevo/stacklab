@@ -11523,6 +11523,18 @@ Training can now have more machines: 4 cores each, that only train. So machine t
 
 4,000 updates of steering in place of 13,000, which cost as much as 6,150 ordinary ones, then 92,000 of play, seeds 131 to 134. Before, one of two faster recipes was to be picked by a spare seed's first 25,000 updates. With more machines it's simpler to give this one four seeds. Steering and play mixed from the start stays open.
 
+### More seeds and longer runs, for more machines (1 January, 05:35 UTC, before any of these runs)
+
+**The close pairs' weight, on four seeds.** It rests on one so far. Seeds 76 to 78 get no pairs, .1, .3, 1, 3 and 10 (3 was the most we'd tried), and seed 70 gets 10, all to 30,000 updates. Read once, when all are in, with seed 70's networks beside them: the squared error of the gaps on calm tuning pairs, averaged over the four seeds. **3 stays unless another weight is nearer by over two errors,** the error taken from the four seeds' differences as well as from the pairs, whichever is larger. Then that one is used in new runs; those already made with 3 keep their name and are read as they are.
+- **The lesson on risk** gets the same three seeds, and is judged again by its own rule on the four seeds' average.
+- **A quarter and half of the pairs** get seeds 73 to 75 as well.
+
+**Seeds 135 to 138 for ordinary and the three new ideas** (noise, outcomes, seeking), to the first cutoff. With four seeds only a difference of about 27% is sure, with eight about 19%. Each idea is read once, seed by seed on all eight. These starts aren't picked, for any of them.
+
+**All the new ideas to twice the cutoff,** seeds 131 to 134: noise to 200,000 updates, outcomes to 184,000, seeking to 192,000, the short steering to 184,000 of play, close pairs from random weights to 186,000. The level is still judged at the first cutoff; this is for the rate. **Steering goes to four times,** 380,000 of play, as ordinary does, since it was still catching up.
+
+**Noise with the close pairs, from the strong network** (part iii of the plan): `left-wells-71` with noise of .1 after every 5,000 updates, with the pairs (93,000 updates) and without (100,000), seeds 72 to 75. Compared with each other, and with the same two without noise: calls on the test pairs, then lives.
+
 ### Ideas already closed that deserve another look (on paper, 30 December, 21:26 UTC)
 
 Were they still getting better when they stopped, or closed only for being behind at equal time? The larger networks are in the queue. The other two stay on this list for later.

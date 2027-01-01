@@ -5,6 +5,7 @@
 # FROM=both:MODEL begins from another network's weights, one seed at a time (src/steer.c, with RAMP: src/selfprice.c).
 # No survivor, no series of prices, no boards from other networks: AIM moves the price on dying by itself (src/selfprice.c), and the
 # bank fills from the player's own deaths. EDGE=1 pays 300 for a Tetris outside columns 1 and 10 during the short starts only.
+# KEEP (1,000) is how often a network and its averages are saved on the way; the last is always saved, and training is the same.
 # TRAINMORE: more compiler flags for the training programs, such as -DOUTCOMES=1 (src/outcomes.h).
 # ALL is the whole length (50,000), for a shorter finish. FALL (a quarter of ALL) is how many updates the learning rate falls over at the end. START is their length (4,000 updates). AIM (.4) is the rate to hold. LEAST and GAIN: src/selfprice.c. LOOK (.99) is the discount: .997 looks 333 pieces ahead, not 100. The shape is H/R/C/D (24/36/24/96, 115,670 weights).
 set -e
@@ -18,7 +19,7 @@ if [ ! -e "$B/ok" ]; then
 fi
 flock -u 8; exec 8>&-
 export LOSS=mean ADAPT=1 AIM=${AIM:-.4} BANK=16 BANK_FROM=own BANK_SAFE=-9 BANK_BOARDS=none
-train(){ mkdir -p "$O/$2"; ( cd "$O/$2"; exec 9>lock; flock -n 9 || { echo "$2 already running"; exit 1; }; "$1" run "$2" "$3" "$4" 1000 1200000 ${FROM:-scratch} >> out 2>&1 ); }
+train(){ mkdir -p "$O/$2"; ( cd "$O/$2"; exec 9>lock; flock -n 9 || { echo "$2 already running"; exit 1; }; "$1" run "$2" "$3" "$4" ${KEEP:-1000} 1200000 ${FROM:-scratch} >> out 2>&1 ); }
 well(){ m=$(ls -t "$O/$1"/model-$1-$2-*.bin 2> /dev/null | head -n1); [ "$m" ] || m=$(ls -t "$O/$1"/final-$1-*.bin | head -n1); v=${m##*-}; v=${v%.bin}; w=$O/$1/well-$2; mkdir -p "$w"
  TETRISES="$w/t" "$B/one/both" play "$m" "$v" 1605 300000 1000000 > "$w/out"; echo "start $1 at $2: price $((v/1200)), $(tail -n1 "$w/out" | awk -F, '{printf "Tetris rate %.1f%%, deaths %d", 400*$10/($7+2*$8+3*$9+4*$10), $5}')"
  python3 tools/tetris_columns.py "$w" "$1=$w/t" | grep "by column" || true; }

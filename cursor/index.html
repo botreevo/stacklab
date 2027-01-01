@@ -16,8 +16,9 @@ header { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; }
 h1 { font-size: 20px; margin: 0; } h2 { font-size: 16px; margin: 0 0 8px; }
 .sha { font: 600 16px ui-monospace, monospace; color: inherit; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; min-width: 0; }
-#state { font-size: 24px; font-weight: 650; line-height: 1.25; } #state.good { color: var(--good); } #state.bad { color: var(--bad); }
-#why { margin-top: 4px; color: var(--soft); white-space: pre-line; overflow-wrap: anywhere; }
+#modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; } #modes button { font-size: clamp(16px, 2.2vw, 24px); min-height: 56px; padding: 6px; } #modes [aria-pressed=true] { background: var(--ink); color: var(--card); border-color: var(--ink); }
+#lines { display: grid; gap: 8px; } .state { font-size: 24px; font-weight: 650; line-height: 1.25; } .state.good { color: var(--good); } .state.bad { color: var(--bad); }
+.why { margin-top: 4px; color: var(--soft); white-space: pre-line; overflow-wrap: anywhere; }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
 button { font: inherit; font-weight: 600; min-height: 44px; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
 button.main { background: var(--straight); border-color: var(--straight); color: var(--page); }
@@ -27,17 +28,19 @@ textarea { width: 100%; font: 13px ui-monospace, monospace; border: 1px solid va
 #join { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; }
 #code { background: #fff; width: min(420px, 80vw); height: auto; image-rendering: pixelated; display: block; border-radius: 6px; }
 ol { padding-left: 22px; margin: 0; } li { margin-bottom: 10px; }
-#pads { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+#pads { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } #pads.webrtc, #pads.server { grid-template-columns: 1fr; }
+.holder { position: relative; } .off { position: absolute; inset: 0; margin: 0; padding: 20px; display: grid; place-content: center; text-align: center; white-space: pre-line; pointer-events: none; color: var(--bad); font-weight: 600; }
 .pad { width: 100%; height: min(44vh, 420px); display: block; border: 1px solid var(--line); border-radius: 8px; background: var(--page); touch-action: none; user-select: none; -webkit-user-select: none; }
 .phone .pad { height: 46vh; }
 .straight h2 { color: var(--straight); } .relay h2 { color: var(--relay); }
 .now { font-size: 40px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; margin-top: 8px; }
 .now small { font-size: 16px; font-weight: 500; color: var(--soft); }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } td, th { text-align: left; padding: 4px 8px 4px 0; border-top: 1px solid var(--line); vertical-align: top; font-weight: 400; } td:last-child { text-align: right; padding-right: 0; } th { color: var(--soft); }
-#more { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+#more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 14px; }
 pre { margin: 0; font: 12px/1.45 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 340px; overflow-y: auto; }
 #newer { background: var(--straight); color: var(--page); border-radius: 8px; padding: 10px 14px; } #newer a { color: inherit; font-weight: 700; }
-.phone main { padding-top: 10px; gap: 10px; } .phone .card { padding: 10px; } .phone #pads { gap: 10px; } .phone #state { font-size: 20px; } .phone .now { font-size: 28px; }
+.phone .row { margin-top: 6px; } .phone .row button { padding: 8px 12px; }
+.phone main { padding-top: 10px; gap: 10px; } .phone .card { padding: 10px; } .phone #pads { gap: 10px; } .phone .state { font-size: 20px; } .phone .now { font-size: 28px; }
 @media (max-width: 760px) { #join { grid-template-columns: 1fr; } td, th { font-size: 14px; } }
 [hidden] { display: none !important; }
 </style>
@@ -47,7 +50,8 @@ pre { margin: 0; font: 12px/1.45 ui-monospace, monospace; white-space: pre-wrap;
 <div id="newer" hidden></div>
 <header><h1 id="who">Cursor test</h1><span>commit <a class="sha" id="sha"></a></span><span id="other"></span></header>
 <section class="card">
-<div id="state" role="status">Starting</div><div id="why"></div>
+<div id="modes" role="group" aria-label="Which way the dot goes"><button data-mode="webrtc">WebRTC only</button><button data-mode="server">Server only</button><button data-mode="both">Both</button></div>
+<div id="lines" role="status"></div>
 <div class="row"><button id="again">Try again</button><label id="stunbox"><input type="checkbox" id="stun" checked> Ask STUN for public addresses</label><button id="copy">Copy the log</button></div>
 </section>
 <section class="card" id="join" hidden>
@@ -66,6 +70,7 @@ pre { margin: 0; font: 12px/1.45 ui-monospace, monospace; white-space: pre-wrap;
 </section>
 <section id="pads"></section>
 <section id="more">
+<div class="card"><h2>So far, by mode</h2><table id="totals"></table></div>
 <div class="card"><h2>The phone’s touches</h2><table id="touches"></table></div>
 <div class="card"><h2>The straight line</h2><table id="line"></table></div>
 <div class="card"><h2>What happened, in seconds</h2><pre id="events"></pre></div>
@@ -164,9 +169,10 @@ const qr = (() => {
 })();
 
 'use strict';
-const COMMIT = 'd7b45a8a68cca03c1b4a676ccf0d149a0579dab4';
-// The relay's address, "wss://…/", or nothing while there isn't one.
-const RELAY = new URLSearchParams(location.search).get('relay') || '';
+const COMMIT = '033d1d7d7921d5b30956cfe816bd92c49b186563';
+// The relay's address; `?relay=` is for tests on one machine, and `?relay=off` does without.
+const asked = new URLSearchParams(location.search).get('relay');
+const RELAY = asked === 'off' ? '' : /^ws:\/\/localhost:\d+\//.test(asked ?? '') ? asked : 'wss://dev.stackery.app/cursor-demo/';
 const STUN = 'stun:stun.l.google.com:19302';
 const LATE = 50, WINDOW = 10000, GATHER = 4000;
 
@@ -176,6 +182,8 @@ const wait = ms => new Promise(done => setTimeout(done, ms));
 const ms = x => x == null || !isFinite(x) ? '–' : Math.round(x) + ' ms';
 const hash = location.hash.slice(1);
 const phone = /^[or]=/.test(hash);
+// Whether the two are brought together by the relay, or by copying and pasting: the laptop finds out.
+let byRelay = hash.startsWith('r=');
 const me = phone ? 'phone' : 'laptop', them = phone ? 'laptop' : 'phone';
 
 // ---- The log: no address goes into it, only kinds.
@@ -244,16 +252,45 @@ function unpack(text, type) {
   return { id, stun: stun === '1', sdp, list };
 }
 
+// ---- Which way the dot goes. Either device sets it for both; the later setting holds, and the laptop's of two at once.
+const MODES = { webrtc: ['WebRTC only', ['straight']], server: ['Server only', ['relay']], both: ['Both', ['straight', 'relay']] };
+let mode = { is: 'both', n: 0, by: 'laptop' };
+const uses = way => MODES[mode.is][1].includes(way);
+function setMode(to, theirs) {
+  if (!MODES[to.is] || to.n < mode.n || to.n === mode.n && !(to.by === 'laptop' && mode.by === 'phone')) return;
+  const changed = to.is !== mode.is;
+  mode = { is: to.is, n: to.n, by: to.by };
+  if (changed) { log(`${MODES[mode.is][0]}, set on ${theirs ? 'the ' + them : 'this ' + me}`); for (const w of Object.values(ways)) { w.got = []; w.seen.clear(); w.last = null; w.most = null; w.rtts = []; } pings = []; clock = clockRtt = null; burst(); }
+  if (!theirs) tell({ k: 'mode', mode });
+  show();
+}
+/** All the dots that came in each mode, by each way: it's only ever added to. */
+const tallies = {};
+function tally(way, delay, apart, sent, n) {
+  const w = ways[way], t = ((tallies[mode.is] ??= {})[way] ??= { came: 0, lost: 0, late: 0, lumps: 0, worst: null, pause: 0, delays: {} });
+  t.came++;
+  if (w.most !== null) t.lost += n > w.most ? n - w.most - 1 : -1;
+  w.most = Math.max(w.most ?? n, n);
+  if (delay !== null) { t.worst = Math.max(t.worst ?? delay, delay); if (delay > LATE) t.late++; const d = Math.min(2000, Math.round(delay)); t.delays[d] = (t.delays[d] || 0) + 1; }
+  if (apart !== null && sent < 40) t.pause = Math.max(t.pause, apart);
+  if (apart !== null && apart < 3 && sent >= 8) t.lumps++;
+}
+function middle(delays) { const k = Object.keys(delays).map(Number).sort((a, b) => a - b); let half = k.reduce((n, d) => n + delays[d], 0) / 2; for (const d of k) { half -= delays[d]; if (half <= 0) return d; } return null; }
+const totals = () => Object.fromEntries(Object.entries(tallies).map(([m, by]) => [m, Object.fromEntries(Object.entries(by).map(([way, { delays, ...t }]) => [way, { ...t, middle: middle(delays) }]))]));
+
 // ---- The two ways from the phone to the laptop.
-const line = name => ({ name, got: [], seen: new Set(), from: null, sent: 0, skipped: 0, rtts: [], numbers: null, last: null });
+const line = name => ({ name, got: [], seen: new Set(), from: null, sent: 0, skipped: 0, rtts: [], last: null, most: null });
 const ways = { straight: line('straight'), relay: line('relay') };
 let sendBy = { straight: () => false, relay: () => false };
 const say = (way, what) => sendBy[way](typeof what === 'string' ? what : JSON.stringify(what));
 /** To the other page by whichever way is sure to get there. */
 function tell(what) {
-  const text = JSON.stringify(what);
-  if (T?.notes?.readyState === 'open') T.notes.send(text); else say('relay', text);
+  const text = JSON.stringify(what), straight = T?.notes?.readyState === 'open' && T.pc.connectionState === 'connected';
+  if (what.k === 'mode') { if (straight) T.notes.send(text); say('relay', text); return; }
+  // Not by a way that the dot doesn't use, if the other is there.
+  if (straight && (uses('straight') || !canRelay())) T.notes.send(text); else say('relay', text);
 }
+const burst = () => { for (let i = 0; i < 10; i++) setTimeout(() => { for (const way of ['straight', 'relay']) if (uses(way)) say(way, ['p', now()]); }, i * 40); };
 
 // The other's clock less mine: from the quickest of the last 20 seconds' pings, over either way.
 let pings = [], clock = null, clockRtt = null;
@@ -269,15 +306,17 @@ function heard(way, text) {
   const at = now(); let m;
   try { m = JSON.parse(text); } catch { return; }
   if (Array.isArray(m)) {
-    if (m[0] === 'd') { dotCame(way, at, m); } else if (m[0] === 'p') { say(way, ['q', m[1], now()]); } else if (m[0] === 'q') { pong(way, m); }
-  } else if (m?.k === 'report') { other = m; otherAt = at; } else if (m?.k === 'log') { theirEvents.push(...m.lines); } else if (way === 'relay') { arranged(m); }
+    if (m[0] === 'd') { if (uses(way)) dotCame(way, at, m); } else if (m[0] === 'p') { say(way, ['q', m[1], now()]); } else if (m[0] === 'q') { pong(way, m); }
+  } else if (m?.k === 'report') { other = m; otherAt = at; } else if (m?.k === 'log') { theirEvents.push(...m.lines); } else if (m?.k === 'mode') { setMode(m.mode, true); } else if (way === 'relay') { arranged(m); }
 }
 /** A dot, as the phone sent it: its number, when by the phone's clock, and where. */
 function dotCame(way, at, [, n, t, x, y, down]) {
   const w = ways[way];
   if (w.seen.has(n)) return;
   w.seen.add(n); w.from ??= n;
-  w.got.push({ n, at, t, delay: clock === null ? null : at - (t - clock) });
+  const delay = clock === null ? null : at - (t - clock), before = w.got[w.got.length - 1];
+  tally(way, delay, before ? at - before.at : null, before ? t - before.t : null, n);
+  w.got.push({ n, at, t, delay });
   // One that was overtaken isn't drawn.
   if (!w.last || n > w.last.n) w.last = { n, x, y, down, at };
 }
@@ -308,7 +347,7 @@ function sendDot(x, y, down) {
   touch.x = x; touch.y = y; touch.down = down;
   const n = ++touch.n, text = JSON.stringify(['d', n, Math.round(now() * 100) / 100, +x.toFixed(4), +y.toFixed(4), down ? 1 : 0]);
   let any = false;
-  for (const way of ['straight', 'relay']) if (say(way, text)) { ways[way].sent++; any = true; }
+  for (const way of MODES[mode.is][1]) if (say(way, text)) { ways[way].sent++; any = true; }
   if (any) touch.sends.push(now());
 }
 function watchFinger() {
@@ -340,7 +379,7 @@ let frames = [];
 function measureFrames() { const gaps = frames.slice(1).map((t, i) => t - frames[i]); const span = frames.length > 1 ? frames[frames.length - 1] - frames[0] : 0; return { rate: span ? Math.round((frames.length - 1) / span * 1000) : 0, worst: gaps.length ? Math.max(...gaps) : null }; }
 
 // ---- Trying a straight line.
-let T = null, tries = 0;
+let T = null, tries = 0, other = null, otherAt = 0;
 const useStun = () => $('stun').checked;
 function start(stun) {
   if (T) { T.over = true; T.pc.close(); }
@@ -373,7 +412,7 @@ function start(stun) {
   t.dot = pc.createDataChannel('dot', { negotiated: true, id: 0, ordered: false, maxRetransmits: 0 });
   t.notes = pc.createDataChannel('notes', { negotiated: true, id: 1 });
   sendBy.straight = text => { if (t.dot.readyState !== 'open') return false; if (t.dot.bufferedAmount > 20000) { ways.straight.skipped++; return false; } t.dot.send(text); return true; };
-  t.dot.addEventListener('open', () => { if (t.over) return; t.took = now() - (t.going ?? t.at); log(`straight line open, ${ms(t.took)} after the addresses were swapped`); told = 0; for (let i = 0; i < 10; i++) setTimeout(() => say('straight', ['p', now()]), i * 40); show(); });
+  t.dot.addEventListener('open', () => { if (t.over) return; t.took = now() - (t.going ?? t.at); log(`straight line open, ${ms(t.took)} after the addresses were swapped`); if (!alone) told = Math.min(told, events.length); else told = 0; tell({ k: 'mode', mode }); burst(); show(); });
   t.dot.addEventListener('close', () => t.over || log('straight line closed'));
   t.dot.addEventListener('message', e => t.over || heard('straight', e.data));
   t.notes.addEventListener('message', e => t.over || heard('straight', e.data));
@@ -388,7 +427,7 @@ async function reach(t, list) {
     await wait(5000);
   }
 }
-const address = mark => location.origin + location.pathname + '?v=' + COMMIT.slice(0, 7) + (RELAY ? '&relay=' + encodeURIComponent(RELAY) : '') + '#' + mark;
+const address = mark => location.origin + location.pathname + '?v=' + COMMIT.slice(0, 7) + (asked ? '&relay=' + encodeURIComponent(asked) : '') + '#' + mark;
 
 async function offer() {
   const t = start(useStun());
@@ -402,7 +441,7 @@ async function offer() {
   const link = address('o=' + pack(t.pc.localDescription.sdp, t.mine, t.id, t.stun));
   log(`code ready with ${counted(t.mine)}`);
   drawCode(link);
-  $('steps').innerHTML = '<ol><li>Scan the code with your phone’s camera, and open the link.</li><li>The phone makes an answer. Copy it there.</li><li>Get it to this laptop and paste it anywhere on this page. Between an iPhone and a Mac on one Apple account, what’s copied on one can be pasted on the other.</li></ol><div class="row"><button class="main" id="paste">Paste the answer</button></div><p id="pasted" role="status"></p><textarea id="typed" rows="2" placeholder="Or paste it here" aria-label="The phone’s answer"></textarea>';
+  $('steps').innerHTML = (RELAY ? '<p>The server can’t be reached, so there’s a step more, and only the WebRTC dot.</p>' : '') + '<ol><li>Scan the code with your phone’s camera, and open the link.</li><li>The phone makes an answer. Copy it there.</li><li>Get it to this laptop and paste it anywhere on this page. Between an iPhone and a Mac on one Apple account, what’s copied on one can be pasted on the other.</li></ol><div class="row"><button class="main" id="paste">Paste the answer</button></div><p id="pasted" role="status"></p><textarea id="typed" rows="2" placeholder="Or paste it here" aria-label="The phone’s answer"></textarea>';
   $('paste').onclick = async () => { try { answered(await navigator.clipboard.readText()); } catch { $('pasted').textContent = 'This browser won’t let the button read what you copied. Paste with the keyboard instead.'; } };
   $('typed').oninput = () => answered($('typed').value);
 }
@@ -440,19 +479,37 @@ let stopped = '';
 function stop(why) { stopped = why; log(why); show(); }
 
 // ---- By the relay: the same, without any copying.
-let socket = null, room = '', alone = true;
+let socket = null, room = '', alone = true, relaySays = RELAY ? 'not tried yet' : 'switched off', relayTold = '';
+const who = [...crypto.getRandomValues(new Uint8Array(8))].map(b => 'abcdefghijklmnopqrstuvwxyz234567'[b & 31]).join('');
+const canRelay = () => socket?.readyState === 1 && !alone;
+function relayIs(what) { relaySays = what; if (what !== relayTold) { relayTold = what; log('server: ' + what); } }
+/** Whether the relay let this page in. Once in, it's joined again whenever it's lost. */
 function joinRelay() {
-  const s = socket = new WebSocket(RELAY + room), at = now();
-  s.onopen = () => log(`relay open in ${ms(now() - at)}`);
-  s.onclose = e => { sendBy.relay = () => false; log(`relay closed (${e.code})`); alone = true; if (e.code !== 4001) setTimeout(joinRelay, 2000); else stop('Two devices have this code open already.'); };
-  s.onmessage = e => heard('relay', e.data);
-  sendBy.relay = text => { if (s.readyState !== 1 || alone) return false; if (s.bufferedAmount > 20000) { ways.relay.skipped++; return false; } s.send(text); return true; };
+  return new Promise(done => {
+    const s = socket = new WebSocket(RELAY + room + '?who=' + who), at = now();
+    let opened = false;
+    const slow = setTimeout(() => { if (!opened) { relayIs('no answer'); done(false); } }, 4000);
+    s.onopen = () => { opened = true; };
+    s.onclose = e => {
+      clearTimeout(slow); alone = true;
+      relayIs(!opened ? 'can’t be reached' : e.code === 4001 ? 'two devices have this code open already; trying again' : e.code === 4005 ? 'full; trying again' : `closed (${e.code}); trying again`);
+      done(false);
+      if (byRelay) setTimeout(joinRelay, e.code === 4001 || e.code === 4005 || !opened ? 6000 : 1500);
+    };
+    s.onmessage = e => { if (e.data.startsWith('{"relay":"here"')) { clearTimeout(slow); relayIs(`open in ${ms(now() - at)}`); done(true); } heard('relay', e.data); };
+  });
 }
+sendBy.relay = text => { if (!canRelay()) return false; if (socket.bufferedAmount > 20000) { ways.relay.skipped++; return false; } socket.send(text); return true; };
+let their = '';
 async function arranged(m) {
   if (m.relay) {
     alone = m.relay === 'left' || m.relay === 'here' && !m.others;
-    log(alone ? `the ${them} isn’t at the relay` : `the ${them} is at the relay`);
-    if (!alone) { told = 0; $('join').hidden = true; if (!phone) call(); }
+    log(`the ${them} ${alone ? 'isn’t' : 'is'} at the server`);
+    if (!alone) { $('join').hidden = true; say('relay', { k: 'hi', who }); say('relay', { k: 'mode', mode }); burst(); }
+    show();
+  } else if (m.k === 'hi') {
+    // A new page there, or a line that didn't last: a new try. Otherwise the line that there is stays.
+    if (m.who !== their) { their = m.who; told = 0; theirEvents.length = 0; if (!phone) call(); } else if (!phone && T?.pc.connectionState !== 'connected') call();
   } else if (m.k === 'again' && !phone) { $('stun').checked = m.stun; call(); }
   else if (m.k === 'offer' && phone) {
     $('stun').checked = m.stun;
@@ -491,13 +548,13 @@ async function look() {
   const sum = t.pairs.map(p => `${p.mine} to ${p.theirs}: ${p.state}`).sort().join('; ');
   if (sum !== t.sum) { t.sum = sum; if (sum) log('pairs: ' + sum); }
 }
-/** Where it has got to, in a line for people, and why. */
+/** Where the straight line has got to, in a line for people, and why. */
 function verdict() {
   const t = T;
   if (stopped) return ['bad', stopped, ''];
-  if (!t) return ['', RELAY ? `Waiting for the ${them}` : 'Starting', ''];
-  if (t.dot.readyState === 'open' && t.ice !== 'disconnected' && t.ice !== 'failed') return ['good', phone && !RELAY ? 'WebRTC connected' : `WebRTC connected in ${ms(t.took)}`, (t.won ? `By my ${t.won}.` : '')];
-  if (t.took !== null) return ['bad', 'WebRTC was connected, and lost', `ICE is ${t.ice}.`];
+  if (!t) return ['', byRelay ? `WebRTC: waiting for the ${them}` : 'Starting', ''];
+  if (t.dot.readyState === 'open' && t.ice !== 'disconnected' && t.ice !== 'failed') return ['good', phone && !byRelay ? 'WebRTC connected' : `WebRTC connected in ${ms(t.took)}`, (t.won ? `By my ${t.won}.` : '')];
+  if (t.took !== null) return ['bad', 'WebRTC was connected, and lost', `The channel is ${t.dot.readyState}, and ICE says ${t.ice}.`];
   if (t.going === undefined) return ['', t.told ? 'Waiting for the phone’s answer' : 'Finding this device’s addresses', ''];
   const for_ = now() - t.going, tried = t.pairs.reduce((n, p) => n + (p.asked || 0), 0), got = t.pairs.reduce((n, p) => n + (p.got || 0), 0), came = t.pairs.reduce((n, p) => n + (p.came || 0), 0);
   const slow = for_ > 8000;
@@ -505,29 +562,44 @@ function verdict() {
   if (!t.pairs.length) why = t.theirs.every(c => kindOf(c.address, c.type) === 'hidden name') && t.theirs.length ? `No pair of addresses to try: the ${them} offers only a hidden name, and this device can’t look it up on the network.` : 'No pair of addresses to try yet.';
   else if (got) why = `The addresses work (${got} answers), but the line over them isn’t open yet. Connection: ${t.whole}.`;
   else why = `${t.pairs.length} pairs of addresses. Asked ${tried} times, no answer. ${came ? `The ${them} asked here ${came} times.` : `Nothing has come from the ${them}.`}`;
-  if (phone && !RELAY) return ['', `Waiting for the laptop (${Math.round(for_ / 1000)} s)`, 'Paste the answer there, and come back to this page.\n' + why];
+  if (phone && !byRelay) return ['', `Waiting for the laptop (${Math.round(for_ / 1000)} s)`, 'Paste the answer there, and come back to this page.\n' + why];
   if (slow) why += '\nThings that do this: a browser not allowed on the local network (on a Mac: System Settings, Privacy & Security, Local Network), a VPN, or Wi-Fi that keeps devices apart.';
-  return [slow ? 'bad' : '', slow ? `WebRTC hasn’t connected in ${Math.round(for_ / 1000)} s` : 'Connecting', why];
+  return [slow ? 'bad' : '', slow ? `WebRTC hasn’t connected in ${Math.round(for_ / 1000)} s` : 'WebRTC: connecting', why];
+}
+
+function verdictRelay() {
+  if (canRelay()) return ['good', 'Server connected', ''];
+  if (socket?.readyState === 1) return ['', `Server: waiting for the ${them}`, ''];
+  return ['bad', 'Server not connected', `The server: ${relaySays}.`];
 }
 
 // ---- Showing it.
-let other = null, otherAt = 0;
-const report = () => ({ k: 'report', sha: COMMIT, touch: phone ? measureTouch() : null, sent: { straight: ways.straight.sent, relay: ways.relay.sent, skipped: [ways.straight.skipped, ways.relay.skipped] }, ways: phone ? null : { straight: measure(ways.straight), relay: measure(ways.relay) }, frames: measureFrames(),
+const report = () => ({ k: 'report', sha: COMMIT, mode: mode.is, server: relaySays, totals: phone ? null : totals(), touch: phone ? measureTouch() : null, sent: { straight: ways.straight.sent, relay: ways.relay.sent, skipped: [ways.straight.skipped, ways.relay.skipped] }, ways: phone ? null : { straight: measure(ways.straight), relay: measure(ways.relay) }, frames: measureFrames(),
   rtc: T && { ice: T.ice, whole: T.whole, stun: T.stunSaid, offers: counted(T.mine), won: T.won, pairs: T.pairs, place: sameplace() } });
 function rows(table, list) { table.replaceChildren(...list.map(([a, b]) => { const r = document.createElement('tr'), h = document.createElement('th'), d = document.createElement('td'); h.textContent = a; d.textContent = b; r.append(h, d); return r; })); }
 const fresh = () => other && now() - otherAt < 3000;
 function show() {
-  const [look_, head, why] = verdict();
-  if ($('state').textContent !== head) $('state').textContent = head;
-  $('state').className = look_; $('why').textContent = why;
+  const said = { straight: verdict(), relay: verdictRelay() };
+  const lines = $('lines'); while (lines.children.length < 2) { const d = document.createElement('div'); d.append(document.createElement('div'), document.createElement('div')); d.children[0].className = 'state'; d.children[1].className = 'why'; lines.append(d); }
+  ['straight', 'relay'].forEach((way, i) => {
+    const d = lines.children[i], [look, head, why] = said[way]; d.hidden = !uses(way) || stopped && i;
+    if (d.children[0].textContent !== head) d.children[0].textContent = head;
+    d.children[0].className = 'state ' + look; d.children[1].textContent = why;
+    $('way-' + way).hidden = !uses(way);
+    const off = $('off-' + way); if (off) { off.textContent = look === 'good' ? '' : head + (why ? '.\n' + why.split('\n')[0] : ''); }
+  });
+  for (const b of document.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === mode.is);
+  $('pads').className = mode.is;
   if (T?.dot.readyState === 'open') { $('answer').hidden = true; $('join').hidden = true; }
   const mine = report(), its = other ?? {}, by = phone ? its.ways : mine.ways, t = phone ? mine.touch : its.touch;
   $('other').textContent = other ? `the ${them} has ${(its.sha || '?').slice(0, 7)}${its.sha !== COMMIT ? ', a different one' : ''}${fresh() ? '' : `, last heard ${Math.round((now() - otherAt) / 1000)} s ago`}` : '';
   for (const way of ['straight', 'relay']) {
     const w = by?.[way];
-    $('now-' + way).textContent = ms(w?.now ?? w?.middle);
+    $('now-' + way).textContent = ms(said[way][0] === 'good' ? w?.now ?? w?.middle : null);
     rows($('table-' + way), [['Middle, last 10 s', ms(w?.middle)], ['Worst, last 10 s', ms(w?.worst)], ['Came', w?.came ?? '–'], [`Late, over ${LATE} ms`, w?.late ?? '–'], ['Lost', w?.lost ?? '–'], ['Came in a lump', w?.lumps ?? '–'], ['Longest pause', ms(w?.pause || null)], ['There and back, middle and worst', `${ms(w?.rtt)}, ${ms(w?.rttWorst)}`]]);
   }
+  const all = Object.entries((phone ? its.totals : mine.totals) ?? {}).flatMap(([m, x]) => Object.entries(x).map(([way, t]) => [`${MODES[m][0]}${m === 'both' ? (way === 'relay' ? ', server' : ', WebRTC') : ''}`, `middle ${ms(t.middle)}, worst ${ms(t.worst)}, longest pause ${ms(t.pause || null)}, ${t.came} came, ${t.late} late, ${t.lost} lost, ${t.lumps} in lumps`]));
+  rows($('totals'), all.length ? all : [['No dots yet', '']]);
   const f = phone ? [mine.frames, its.frames] : [its.frames, mine.frames];
   const frame = x => x ? `${x.rate} a second, longest ${ms(x.worst)}` : '–';
   rows($('touches'), [['Touch events, last 10 s', t ? t.events : '–'], ['Dots sent, last 10 s', t ? t.sends + (t.auto ? ' (by itself)' : '') : '–'], ['Between touches while moving, middle and worst', t ? `${ms(t.gap)}, ${ms(t.gapWorst)}` : '–'], ['From touch to page, middle and worst', t ? `${ms(t.lag)}, ${ms(t.lagWorst)}` : '–'], ['Positions in those events', t ? t.held : '–'], ['Phone’s screen', frame(f[0])], ['Laptop’s screen', frame(f[1])]]);
@@ -537,8 +609,8 @@ function show() {
 }
 const flat = (o, by = '') => Object.entries(o ?? {}).map(([k, v]) => v && typeof v === 'object' && !Array.isArray(v) ? flat(v, by + k + '.') : `${by}${k}: ${Array.isArray(v) ? JSON.stringify(v) : typeof v === 'number' ? Math.round(v * 10) / 10 : v}`).join('\n');
 function wholeLog() {
-  const lines = list => list.map(([t, s]) => (t / 1000).toFixed(2) + '  ' + s).join('\n'), [, head, why] = verdict();
-  return [`Cursor test, ${me}'s log, commit ${COMMIT}, ${startedAt}, ${Math.round((now() - began) / 1000)} s open`, navigator.userAgent, head, why, '', `== This ${me} (last 10 s)`, flat(report()), '', `== The ${them}, as last heard`, other ? flat(other) : 'never heard from', '', `== What happened here`, lines(events), '', `== What happened at the ${them}`, lines(theirEvents) || 'not known here: copy its log too'].join('\n');
+  const lines = list => list.map(([t, s]) => (t / 1000).toFixed(2) + '  ' + s).join('\n'), [, head, why] = verdict(), [, head2, why2] = verdictRelay();
+  return [`Cursor test, ${me}'s log, commit ${COMMIT}, ${startedAt}, ${Math.round((now() - began) / 1000)} s open`, navigator.userAgent, `Mode: ${MODES[mode.is][0]}`, head, why, head2, why2, '', `== This ${me} (last 10 s)`, flat(report()), '', `== The ${them}, as last heard`, other ? flat(other) : 'never heard from', '', `== What happened here`, lines(events), '', `== What happened at the ${them}`, lines(theirEvents) || 'not known here: copy its log too'].join('\n');
 }
 $('copy').onclick = async () => {
   const text = wholeLog(), b = $('copy'), done = s => { b.textContent = s; setTimeout(() => { b.textContent = 'Copy the log'; }, 2000); };
@@ -563,7 +635,7 @@ function frame(t) {
   if (phone) {
     if ($('auto').checked) { const a = t / 1000 * 2.4; sendDot(.5 + .38 * Math.cos(a), .5 + .38 * Math.sin(a * 2) * .8, true); }
     drawDot($('finger'), '--ink', touch);
-  } else for (const way of ['straight', 'relay']) drawDot($('pad-' + way), '--' + way, ways[way].last, ways[way].last && now() - ways[way].last.at > 1000);
+  } else for (const way of MODES[mode.is][1]) drawDot($('pad-' + way), '--' + way, ways[way].last, ways[way].last && now() - ways[way].last.at > 1000);
   requestAnimationFrame(frame);
 }
 
@@ -580,8 +652,8 @@ async function newer() {
   } catch { /* Then it's this one. */ }
 }
 for (const way of ['straight', 'relay']) {
-  const s = document.createElement('section'); s.className = 'card ' + way;
-  s.innerHTML = `<h2>${way === 'straight' ? 'Straight, by WebRTC' : RELAY ? 'Through the relay' : 'Through a relay: not there yet'}</h2>${phone ? '' : `<canvas class="pad" id="pad-${way}"></canvas>`}<div class="now"><span id="now-${way}">–</span> <small>from phone to laptop</small></div><table id="table-${way}"></table>`;
+  const s = document.createElement('section'); s.className = 'card ' + way; s.id = 'way-' + way;
+  s.innerHTML = `<h2>${way === 'straight' ? 'Straight, by WebRTC' : 'Through the server'}</h2>${phone ? '' : `<div class="holder"><canvas class="pad" id="pad-${way}"></canvas><p class="off" id="off-${way}"></p></div>`}<div class="now"><span id="now-${way}">–</span> <small>from phone to laptop</small></div><table id="table-${way}"></table>`;
   $('pads').append(s);
 }
 $('sha').textContent = COMMIT.slice(0, 7); $('sha').href = 'https://github.com/botreevo/stacklab/commit/' + COMMIT;
@@ -596,25 +668,39 @@ if (handing) {
 } else {
   if (!phone) {
     const c = new BroadcastChannel('cursor');
-    c.onmessage = async e => { if (e.data.answer && !RELAY && T && await answered(e.data.answer)) c.postMessage({ taken: true }); };
+    c.onmessage = async e => { if (e.data.answer && !byRelay && T && await answered(e.data.answer)) c.postMessage({ taken: true }); };
     addEventListener('paste', e => { if (e.target.id === 'typed' || $('join').hidden) return; answered(e.clipboardData.getData('text')); });
   } else { $('touch').hidden = false; watchFinger(); }
-  $('again').onclick = () => { stopped = ''; if (RELAY && !alone) { if (phone) say('relay', { k: 'again', stun: useStun() }); else call(); } else if (!phone) offer(); else if (!RELAY) answer(hash.slice(2)); };
+  $('again').onclick = () => {
+    stopped = '';
+    if (canRelay()) { if (phone) say('relay', { k: 'again', stun: useStun() }); else call(); } else if (phone && !byRelay) answer(hash.slice(2)); else if (!phone) begin();
+  };
   $('stun').onchange = $('again').onclick;
-  // Without a relay the laptop's code says whether to ask STUN.
-  if (phone && !RELAY) $('stun').disabled = true;
-  if (RELAY) {
-    room = phone ? hash.slice(2).replace(/[^\w]/g, '') : [...crypto.getRandomValues(new Uint8Array(16))].map(b => 'abcdefghijklmnopqrstuvwxyz234567'[b & 31]).join('');
-    if (!phone) { $('join').hidden = false; $('steps').textContent = 'Scan the code with your phone’s camera, and open the link.'; drawCode(address('r=' + room)); }
-    joinRelay();
-  } else if (phone) answer(hash.slice(2)); else offer();
+  // Without the relay the laptop's code says whether to ask STUN.
+  if (phone && !byRelay) $('stun').disabled = true;
+  for (const b of document.querySelectorAll('[data-mode]')) b.onclick = () => setMode({ is: b.dataset.mode, n: mode.n + 1, by: me });
+  if (phone && byRelay) { room = hash.slice(2).replace(/[^A-Za-z0-9]/g, ''); joinRelay(); } else if (phone) answer(hash.slice(2)); else begin();
+}
+/** The laptop's start: a code for the relay, or if that can't be reached, one that needs an answer. */
+async function begin() {
+  if (RELAY && socket?.readyState !== 1) {
+    $('join').hidden = false; $('steps').textContent = 'Asking the server…';
+    room = [...crypto.getRandomValues(new Uint8Array(16))].map(b => 'abcdefghijklmnopqrstuvwxyz234567'[b & 31]).join('');
+    byRelay = false;
+    byRelay = await joinRelay();
+    if (!byRelay) socket.close();
+  }
+  if (!byRelay) { offer(); return; }
+  $('join').hidden = false; $('steps').textContent = 'Scan the code with your phone’s camera, and open the link. That’s all.'; drawCode(address('r=' + room)); show();
 }
 document.addEventListener('visibilitychange', () => log('page ' + document.visibilityState));
 newer();
-setInterval(() => { for (const way of ['straight', 'relay']) say(way, ['p', now()]); }, 250);
+setInterval(() => { for (const way of MODES[mode.is][1]) say(way, ['p', now()]); }, 250);
+// The relay lets go of one that says nothing for a minute.
+setInterval(() => { if (socket?.readyState === 1) socket.send('{"k":"here"}'); }, 20000);
 setInterval(async () => {
   await look().catch(() => {}); show();
-  if (T?.notes?.readyState === 'open' || !alone) { tell(report()); if (told < events.length) { tell({ k: 'log', lines: events.slice(told) }); told = events.length; } }
+  if (T?.notes?.readyState === 'open' || !alone) { tell(report()); if (told < events.length) { const some = events.slice(told, told + 60); tell({ k: 'log', lines: some }); told += some.length; } }
 }, 500);
 requestAnimationFrame(frame);
 

@@ -11321,7 +11321,7 @@ w12. The [match above](#are-small-mistakes-worth-tens-fixed-31-december-2006-utc
 - **Who:** the best player as it stands, `ten-candidate-1` with `ten-counted-1` for the last 11, against twice through, seed 2, with the same. The same search for both. `SECOND=` in [`tensmall.sh`](tools/tensmall.sh), `title` in [`tensjob.sh`](tools/tensjob.sh).
 - **Deals:** 240,000, the same for both, from 107,000,000 to 107,239,999, never used. In 24 parts of 10,000. Nobody reads a part by itself.
 - **Read by** `tensturdy.py` with `STRETCHES=1`, which decides. The older way and the plain average beside it, and I say if they disagree.
-- **Two looks, marks as before.** The second half is only offered to the machines after the first look.
+- **Two looks, marks as before.** A program reads the first by the table below, once all 12 parts are in, and the second half plays by itself only if the table says so ([`tenslook.sh`](tools/tenslook.sh)). On the last match's first half it gives back the 2.59 errors and the right decision.
 
 | | Halfway, 120,000 | At the end, 240,000 |
 |---|---|---|

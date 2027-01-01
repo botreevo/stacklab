@@ -11314,6 +11314,26 @@ The last line was put together after seeing the others, so it's a reason to play
 - **The end, read once 1 January, 13:42 UTC, w12: better.** 0.0097 ± 0.0028 points more, 0.71 ± 0.21% of the tens, 3.4 errors where 2 were asked. The older way gives 0.60 ± 0.21%, the plain average 0.53 ± 0.52%. [Written up](RESULTS.md#small-mistakes-do-cost-perfect-tens-mending-a-fifth-of-them-makes-07--02-more).
 - **Checked first:** 240 stored games of the two came out the same here, and the reader gives the stored match's published figures again.
 
+### The title match: is the taught network's player the best one? (fixed 1 January, 13:47 UTC, before any of its games)
+
+w12. The [match above](#are-small-mistakes-worth-tens-fixed-31-december-2006-utc-before-any-of-its-games) was between single networks. The best player also asks `ten-counted-1` with 11 or fewer pieces to come. Does the taught network still make more tens when both have that help? Part of its gain may lie in the last pieces, where both now ask the same network.
+
+- **Who:** the best player as it stands, `ten-candidate-1` with `ten-counted-1` for the last 11, against twice through, seed 2, with the same. The same search for both. `SECOND=` in [`tensmall.sh`](tools/tensmall.sh), `title` in [`tensjob.sh`](tools/tensjob.sh).
+- **Deals:** 240,000, the same for both, from 107,000,000 to 107,239,999, never used. In 24 parts of 10,000. Nobody reads a part by itself.
+- **Read by** `tensturdy.py` with `STRETCHES=1`, which decides. The older way and the plain average beside it, and I say if they disagree.
+- **Two looks, marks as before.** The second half is only offered to the machines after the first look.
+
+| | Halfway, 120,000 | At the end, 240,000 |
+|---|---|---|
+| **The new best player** | over 2.8 errors ahead: it stops there | over 2 errors ahead |
+| **The title stays** | level or behind: it stops there | anything else |
+
+- **What it can see:** the error at the end should be about 0.21% of the tens. If the gain is still 0.7%, it passes about nine times in ten; at 0.5%, two times in three.
+- **If the title stays,** the taught network is still the best single one, as that match was won by its own rules. I then give both matches' figures together, but that changes no title.
+- **What I expect:** 0.4 to 0.7%, as the last match's 0.71 is more likely a little high than low.
+- **Cost:** up to 78 core-hours, 39 for the first half.
+- **Checked first:** with `ten-candidate-1` as its own second network, 60 stored games came out exactly the same. With `ten-counted-1`, 250 games of each part from the stored ones only with 11 to 15 to come, where the search first reaches 11.
+
 ### If small mistakes aren't it: three lessons to try next (written 31 December, 21:05 UTC, while that match plays; nothing is trained)
 
 w5, asked by the boss: what could one network learn that today's doesn't know, from its own play, with a cheap test before any training? No score of the match under way was looked at.

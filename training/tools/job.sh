@@ -9,7 +9,8 @@
 #   job.sh together OUT SEED PAIRS    reads one network that learned in pairs
 # The end is always a number of updates, never of hours, so that machines of different speed train the same network.
 set -e; cd "$(dirname "$0")/.."; what=$1; mkdir -p $2; O=$(cd $2 && pwd) s=$3; shift 3; mkdir -p $O/share
-export H=16 R=24 C=16 D=64 SWIFT=1 AVERAGES=1000,3000 ALL=1000000
+case ${SIZE:-1} in 1) export H=16 R=24 C=16 D=64;; 2) export H=24 R=36 C=24 D=96;; 5) export H=40 R=60 C=40 D=160;; esac; export WIDTH=$H ROWF=$R COLF=$C HID=$D # SIZE=2 or 5 in the environment, for ordinary and further: about so many times the arithmetic
+export SWIFT=1 AVERAGES=1000,3000 ALL=1000000
 read_(){ m=$(ls $1/avg-$s-$2-1000-*.bin); tools/roundone.sh $O/read $what-$s-$2 $m $3; cp $m $O/share/; mkdir -p $O/share/$s-$2; cp $O/read/$what-$s-$2/{price,rates.csv,lives.csv} $O/share/$s-$2/; echo "read $s at $2 $(date -u +%T)"; }
 state(){ cp $1/resume-$s.bin $1/log-$s.csv $O/share/; }
 case $what in

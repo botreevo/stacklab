@@ -11629,3 +11629,30 @@ New races, the same distances for everybody, 500 races a level and network, 200 
 
 **What can't be told from this:** whether people like the deals, and anything about other modes.
 
+### Round two of the luck (written 1 January 2027, 19:25 UTC, after round one's first reading and before any run of it)
+
+[Round one](RESULTS.md#a-dealer-that-knows-the-luck-better-at-bad-luck-not-yet-at-good) left B's dealer ahead below level 0 and 1 to 3 pieces behind from +5 up, no better at the end than at a quarter of its training. Its word is true there to a piece or two, so it's the small differences between pieces and coins that are too coarse. A look at 300 races with one network: when its dealer looks a piece further, it gains 1.4 ± 0.3 pieces at +20 and 1.5 ± 0.5 at +5.
+
+**My guess:** the errors at bad luck are many times larger than at good luck, and the network spends itself on them. Each of these is B, seeds 131 to 134, 45,000 updates, the learning rate falling over the last quarter:
+
+| | Tests |
+|---|---|
+| The learning rate falls, nothing else | whether it's only noise in the weights. The control for the rest |
+| Each level's errors count by 1 over their usual size | the guess |
+| The same by 1 over its square | the guess, harder |
+| Levels from 0 up only; levels from 0 down only | what sharing one network costs |
+| 5,000 more updates from round one's networks, with the player using the app's search | the word below 0, which was a third too gloomy |
+
+- **The dealer that looks a piece further** is read for each of them too, and for round one's networks.
+- **A** gets the second of them, 80,000 updates.
+- **The mark is round one's:** ahead of today's dealer above 0 over the five levels by over two errors, at no level behind by over two, and below 0 at no level kinder by more than 5%. Among those that pass, the best above 0 counts. If only one of two halves passes, that's said.
+
+**Endless, B only.** Today's Endless network plays with the app's search. Its variant learns the Tetrises to come, each piece counting a 500th less than the one before, and a top-out ends them. So it begins at 100 pieces ahead, which is what the player's own network means, and gets to 500 by update 5,000. As it is, and with each level's errors counting by 1 over their size; 45,000 updates, the same seeds. Judged by [`src/luckawareendless.c`](src/luckawareendless.c): 100 runs of 3,000 pieces a level, Tetrises per 100 pieces against today's dealer on the same distances, top-outs beside them. The same mark, at the same levels.
+
+### Larger networks for Endless (1 January 2027, 19:25 UTC, before any of these runs)
+
+They go straight to round two, [as planned](#what-can-run-side-by-side). Ordinary training from random weights, seeds 131 to 134:
+
+- **Twice the arithmetic** (24, 36, 24, 96) to 100,000, 200,000 and 400,000 updates. **Five times** (40, 60, 40, 160) to 100,000.
+- **Compared at equal computing** with the ordinary size at 200,000, 400,000 and 800,000, which is added, and at equal updates beside it. A larger one also takes longer a move, so a win here is a better teacher or a slower player, not a free gain.
+

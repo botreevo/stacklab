@@ -13855,3 +13855,39 @@ Millions of Tetrises a life at a 40.4% Tetris rate with the app's search, on the
 - **Not known:** whether more than 3 would be better still, and whether any of this makes lives longer. Seeds 72 to 75 are for that.
 
 [Everything read](results/close/weights.txt).
+
+## A dealer that knows the luck: better at bad luck, not yet at good
+
+1 January 2027, 19:20 UTC. [Plan and marks](PLAN.md#one-network-that-knows-the-luck-written-1-january-2027-0930-utc-before-any-run-that-counts). Races to ten Tetrises. Today's network plays, with the app's search, on both sides of every comparison. The new dealer (B) is a variant of that network that learned how its games come out at each level with any coins saved, and buys by that alone. 500 races a level and network, 200 at -10 and -20, the same distances for both dealers. Four networks after 45,000 updates, 5 core-hours each. ± is one standard error.
+
+| Level | Today's dealer, pieces | New dealer | Difference |
+|---:|---:|---:|---:|
+| -5 | 413.0 | 526.6 | **+114 ± 16** |
+| -2 | 214.4 | 218.3 | +3.9 ± 4.4 |
+| -1 | 181.5 | 177.2 | -4.3 ± 2.4 |
+| +1 | 129.7 | 129.5 | -0.3 ± 0.5 |
+| +2 | 123.6 | 123.9 | +0.3 ± 0.6 |
+| +5 | 114.0 | 115.3 | **+1.3 ± 0.4** |
+| +10 | 108.6 | 109.9 | **+1.4 ± 0.3** |
+| +20 | 104.2 | 107.0 | **+2.8 ± 0.4** |
+
+At -10, 25% of races end within 1,500 pieces with the new one and 42% with today's. At -20 none do.
+
+- **It doesn't pass.** Above 0 it takes 1.1 ± 0.2 pieces more over the five levels. Below 0 it's harder on the player at -5 and -10.
+- **Tetrises in 1,500 pieces, the mark I'd fixed for -10 and -20, point the other way:** 2.9 per 100 pieces against 2.1. It lets Tetrises happen and then tops the player out before the tenth, twice as often as today's. Races ended is the fairer count, chosen after seeing this.
+- **More training didn't help above 0:** +1.2, +1.1 and +1.1 pieces at a quarter, half and all of it. Nor did looking 1,000 pieces ahead: +1.3.
+- **The deal that decides a race** it takes in 92 to 100% of the cases where it can, at every level, and today's in 65 to 95%. Nothing was built in for that.
+- **Its word is true above 0,** to within a piece or two of what came. Below it's too gloomy: 446 against 342 pieces at -5 with few coins. It learned from a player without the search, which bad luck hurts more.
+
+**One network that plays and deals (A),** 80,000 updates, 6 core-hours:
+
+- **What knowing the luck costs at level 0:** 152.9 pieces against today's network's 146.2, 6.7 ± 1.3 more.
+- **Playing for one's luck,** under its own dealer against today's player and dealer: -0.4 ± 0.4 pieces at +5, -0.3 ± 0.3 at +10, +1.4 ± 0.2 at +20. Nothing gained yet.
+- **Twice the weights** for the same computing are no better.
+
+Every race and everything they said is kept in the store.
+
+## Four networks that only play in pairs: can't tell
+
+1 January 2027, 19:20 UTC. [The rule](PLAN.md#networks-that-learn-by-playing-together-added-30-december-2123-utc-nothing-for-it-is-built-or-run). Tetrises a life at a 40.4% Tetris rate, 100,000 updates each, seeds 131 to 134 against ordinary training seed by seed: 0.89, 0.95, 1.28 and 1.17 times. **Together 1.06 times, one standard error 9%.** At a quarter of the training it was 1.02 (10%), at half 1.08 (5%). The best of four on fresh replay seeds is still to be played.
+

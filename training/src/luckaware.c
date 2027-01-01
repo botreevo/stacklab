@@ -30,7 +30,8 @@ static void tell(int spot,int k,double level,int coins){
  x[12]=g;x[13]=s;for(int j=0;j<11;j++){float d=(g-(j-5)/5.)*5;x[14+j]=expf(-.5f*d*d);}
  x[24+k]=1;x[35]=k/10.f;x[36]=s*k/10;x[37]=at[0]*k/10;x[38]=g*k/10;x[39]=at[1]*s;x[47]=1;clockKnown[0][spot]=0; // x[25] to x[34]: to go
 }
-static float says(const Board *b,int spot){Cache c;Board x=*b;x.finished=0;x.horizon=spot;return fminf(0,cached(&x,&s.target,&c));}
+static float bonus; // what a Tetris is worth besides, early in training only: see main
+static float says(const Board *b,int spot){Cache c;Board x=*b;x.finished=0;x.horizon=spot;float y=cached(&x,&s.target,&c);return bonus?y:fminf(0,y);}
 static int both;
 static float heard(const Board *b,int spot){float y=says(b,spot);if(both){Board m=flipped(*b);y=fmaxf(y,says(&m,spot));}return y;}
 // ---- the deal ----
@@ -49,7 +50,7 @@ static void ready_(Worths *w,int k,double level,int have){
  w->grid=0;if(level==0)w->coins[w->grid++]=0;else for(int i=0;i<Grid;i++){int c=(int)(have*share_[i]+.5f);if(!w->grid||c>w->coins[w->grid-1])w->coins[w->grid++]=c;}
  for(int i=0;i<w->grid;i++){int c=w->coins[i];tell(Apart*i+k,k,level,c);if(k>1)tell(Apart*i+k-1,k-1,level,c);if(k<Goal)tell(Apart*i+Goal,Goal,level,c);w->dead[i]=heard(&empty,Apart*i+Goal)-fall_;}
 }
-static float worthOf(const Worths *w,const Board *a,int k,int i){int to=k-(a->tetrises>0);return a->finished?w->dead[i]:to?heard(a,Apart*i+to):0;}
+static float worthOf(const Worths *w,const Board *a,int k,int i){int to=k-(a->tetrises>0);return a->finished?w->dead[i]:(to?heard(a,Apart*i+to):0)+(a->tetrises?bonus:0);}
 static void worths(const Board *b,int k,double level,int have,Worths *w){
  ready_(w,k,level,have);int all=w->grid-1;
  for(int p=0;p<7;p++){
@@ -105,9 +106,10 @@ static void sgd(Seen *got){
 int main(int argc,char **v){
  assert(argc==4&&!strcmp(v[1],"train"));unsigned seed=atoi(v[2]);int updates=atoi(v[3]),every=getenv("KEEP")?atoi(getenv("KEEP")):5000;init(seed);fillPool();
  t.dice.state=seed^0x1b2f77u;for(int j=0;j<Streams;j++)begin(t.on+j,j);state(seed,1);build(&s.net,&online);build(&s.target,&slow);
- char name[60];sprintf(name,"log-%u.csv",seed);FILE *out=fopen(name,"a");double t0=now()-t.seconds,saved=now();static Seen got[N];
+ double Fade=getenv("FADE")?atof(getenv("FADE")):4000,extra=getenv("BONUS")?atof(getenv("BONUS")):1,near=getenv("NEAR")?atof(getenv("NEAR")):.02;char name[60];sprintf(name,"log-%u.csv",seed);FILE *out=fopen(name,"a");double t0=now()-t.seconds,saved=now();static Seen got[N];
  while(t.up<updates){
-  t.up++;double ramp=fmin(1,fmax(0,(t.up-2000)/18000.));lookTo(exp(log(.02)+ramp*(log(1/FAR)-log(.02)))); // first 50 pieces ahead, 500 from update 20,000 on
+  t.up++;double ramp=fmin(1,fmax(0,(t.up-Fade)/(20000.-Fade)));lookTo(exp(log(near)+ramp*(log(1/FAR)-log(near)))); // first 50 pieces ahead, 500 from update 20,000 on
+  bonus=extra*fmin(1,fmax(0,(3*Fade-t.up)/(2.*Fade))); // with ten to go and none ever made, one more looks worth nothing: without a bonus it never learned to make them
   int last[Streams];memset(last,-1,sizeof last);
   for(int n=0;n<N;n++){
    int j=t.at;t.at=(t.at+1)%Streams;Game *g=t.on+j;static Worths w;float u;
@@ -122,7 +124,7 @@ int main(int argc,char **v){
    if(uniform(&t.dice)<.01&&!over)t.bank[t.banked++%Bank]=a;
    if(over){g->b=empty;g->k=Goal;last[j]=-1;if(!clean(j)||g->age>=Long)begin(g,j);}else{g->b=a;if(!g->k||g->age>=Long){last[j]=-1;begin(g,j);}}
   }
-  for(int n=N-1;n>=0;n--){if(got[n].then>=0){Seen *z=got+got[n].then;got[n].y+=keepOn*TRACE*(z->y-z->v);}got[n].y=fminf(0,got[n].y);}
+  for(int n=N-1;n>=0;n--){if(got[n].then>=0){Seen *z=got+got[n].then;got[n].y+=keepOn*TRACE*(z->y-z->v);}if(!bonus)got[n].y=fminf(0,got[n].y);}
   sgd(got);ema();t.weight=t.weight?1-.001:0;for(size_t i=0;i<sizeof(Net)/4;i++)t.mean[i]=t.weight*t.mean[i]+(1-t.weight)*((float*)&s.net)[i];if(!t.weight)t.weight=1;
   if(t.up%100==0){fprintf(out,"%d,%.0f,%.4f",t.up,now()-t0,sqrt(t.miss/(100.*N*EPOCHS)));for(int z=0;z<Kinds;z++)fprintf(out,",%.1f,%.0f",t.pieces[z]/fmax(1,t.made[z]),t.outs[z]);
    static const double ls[]={0,2,5,10,20,-2,-5,-10,-20};for(int i=0;i<9;i++)fprintf(out,",%.1f",pieces(ls[i],Goal,0));fprintf(out,",%d\n",t.most);fflush(out);memset(t.pieces,0,sizeof t.pieces);memset(t.made,0,sizeof t.made);memset(t.outs,0,sizeof t.outs);t.miss=0;t.most=0;}

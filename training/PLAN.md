@@ -11572,6 +11572,7 @@ It's short, and near its end a coin's worth from a table must be most wrong. End
 - **Levels:** -20 to +20 all at once. 15% of races at 0, the rest half above and half below, low levels more often.
 - **Coins:** what turns up in play, and in 4 of 10 practice races a pile to begin with, in 1 of 10 as much as 12,000, which is as far as today's table goes. That's far more than turns up: in a first look at six races a level by today's rule, piles stayed under 700 above level 0 and under 1,400 down to -20. In half the games boards are also messed up by a few random landings now and then, which are never taught as good.
 - **The next deal** is worked out as the average over 32 draws of the distances for each board met, so the luck of the draw is mostly out of the lessons.
+- **A bonus early on** (added 09:55 UTC, after trials of 20 minutes and before any run that counts). Without it, after 2,000 updates a Tetris still took thousands of pieces: with ten to go and none ever made, one more looks worth nothing. So each Tetris counts as much as 13 pieces saved for the first 4,000 updates, and that falls to nothing by update 12,000. With it a Tetris took 26 pieces after 1,000 updates, and 14 at levels 6 to 20.
 
 **Runs,** to the shared cutoff of 12 core-hours, which is about 100,000 updates with four side by side. Read at a quarter, half and all of it. Seeds 131 to 134 each:
 

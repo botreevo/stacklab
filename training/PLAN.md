@@ -11641,7 +11641,7 @@ New races, the same distances for everybody, 500 races a level and network, 200 
 | Each level's errors count by 1 over their usual size | the guess |
 | The same by 1 over its square | the guess, harder |
 | Levels from 0 up only; levels from 0 down only | what sharing one network costs |
-| 5,000 more updates from round one's networks, with the player using the app's search | the word below 0, which was a third too gloomy |
+| 2,000 more updates (they cost about 20 times as much) from round one's networks, with the player using the app's search | the word below 0, which was a third too gloomy |
 
 - **The dealer that looks a piece further** is read for each of them too, and for round one's networks.
 - **A** gets the second of them, 80,000 updates.

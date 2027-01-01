@@ -19,6 +19,9 @@
    FOREVER=1 with FIXED: today's Endless network plays (MODEL, and PRICE in points), and V is the Tetrises to come, 1.2 each, a top-out ending the game. Nothing is to go: that input stays at ten.
    Round two, in the environment: WEIGH=p: an error counts by the usual size of its level's errors to the power -p, so that bad luck, where all is less certain, doesn't drown out the rest. SIDE=1 or -1:
    only levels from 0 up, or down. FALL=1: the learning rate falls to a fiftieth over the last quarter. DEEP=1, for the library: the dealer looks a piece further.
+   PLAIN=1: no luck at all, every race at level 0 without coins. That's the ordinary twin of the network that knows the luck, and a recipe for the race to ten from random weights.
+   Parts of that recipe to leave out: BONUS=0 the early bonus, NEARSIGHT=0 looks all the way ahead from the start, MESS=0 no random landings, REUSE=0 no practice from boards met before,
+   FALLS=n a top-out costs n pieces besides the race that starts over (150), SHORTER=0 practice always with all ten to go.
    Build: -DCAP=99 -DINPUTS=48 -DTETRIS_ONLY=1 -DSURVIVAL=0 -DWIDTH=16 -DSPATIAL=1 -DDELTA=2 -DFAST=1 -DSWIFT=1 -DDECAY=0 -DBANDROWS=5 -DROLL=0 -DSLIDING=0 */
 #ifndef FIXED
 #define FIXED 0
@@ -35,7 +38,8 @@ enum {Own=FIXED?16:0};
 _Static_assert(CAP==99&&INPUTS==48+Own,"see the build line");
 static const double Coin=1.006;static const float q=12.9f,share_[Grid]={0,.03f,.1f,.25f,.5f,.75f,1};
 static float keepOn=1-1/(float)FAR,fall_; // fall_: a top-out besides the race that starts over
-static void lookTo(double away){keepOn=1-away;fall_=(1-pow(keepOn,150))/away/q;}
+static double part(const char *n,double usual){return getenv(n)?atof(getenv(n)):usual;} // a part of the recipe, or what's there without it
+static void lookTo(double away){keepOn=1-away;static double falls=-1;if(falls<0)falls=part("FALLS",150);fall_=(1-pow(keepOn,falls))/away/q;}
 #if FIXED
 static int told[Goal+1];static float base[Goal+1];static Net player;static Table playerTable;
 static int wide;static float risky,lostAll; // risky: a life's price, in thousands of points. lostAll: what a top-out is worth to the player
@@ -141,10 +145,11 @@ static int clean(int j){return j%2==0;} // no random landings, and always from a
 static void begin(Game *g,int j){ // a new race, by chance from a board met before
  double u=uniform(&t.dice);static int side=9;if(side==9)side=getenv("SIDE")?atoi(getenv("SIDE")):0;g->level=0;g->age=g->spell=g->saved=0;
  if(u>.15){double sum=0;for(int l=1;l<=20;l++)sum+=1./(l+4);double r=uniform(&t.dice)*sum;int l=1;for(;l<20&&(r-=1./(l+4))>0;l++);g->level=uniform(&t.dice)<.5?-l:l;if(side)g->level=side*l;}
+ static int plain=-1;if(plain<0)plain=getenv("PLAIN")!=0;if(plain)g->level=0;
  if(clean(j)){g->b=empty;g->k=Goal;return;}
  int c=coinsAt(g->level);u=uniform(&t.dice);if(c&&u>.6)g->saved=u<.9?(int)(c*40*uniform(&t.dice)):(int)exp(log(PileMost)*uniform(&t.dice));
- g->k=uniform(&t.dice)<.3||FOREVER?Goal:1+(int)(uniform(&t.dice)*Goal);g->b=empty;
- if(t.banked&&uniform(&t.dice)<.6){g->b=t.bank[(int)(uniform(&t.dice)*(t.banked<Bank?t.banked:Bank))];if(uniform(&t.dice)<.5)g->b=flipped(g->b);}
+ g->k=uniform(&t.dice)<.3||FOREVER||!part("SHORTER",1)?Goal:1+(int)(uniform(&t.dice)*Goal);g->b=empty;
+ if(t.banked&&part("REUSE",1)&&uniform(&t.dice)<.6){g->b=t.bank[(int)(uniform(&t.dice)*(t.banked<Bank?t.banked:Bank))];if(uniform(&t.dice)<.5)g->b=flipped(g->b);}
 }
 static void writeMean(unsigned seed){char n[100];sprintf(n,"law-%u-%d.part",seed,t.up);FILE *f=fopen(n,"wb");assert(f&&fwrite(t.mean,sizeof t.mean,1,f)==1&&!fclose(f));char to[100];sprintf(to,"law-%u-%d.bin",seed,t.up);assert(!rename(n,to));}
 static void state(unsigned seed,int in){
@@ -160,7 +165,7 @@ static void sgd(Seen *got){
    kernelGradient(&g,&dt);update(&g);}}
 }
 int main(int argc,char **v){
- assert(argc==4&&!strcmp(v[1],"train"));double when[3]={1000,12000,20000};if(getenv("WHEN"))assert(sscanf(getenv("WHEN"),"%lf,%lf,%lf",when,when+1,when+2)==3);unsigned seed=atoi(v[2]);int updates=atoi(v[3]),every=getenv("KEEP")?atoi(getenv("KEEP")):5000;init(seed);fillPool();
+ assert(argc==4&&!strcmp(v[1],"train"));const int mess=part("MESS",1);const double least=part("BONUS",1),sight=part("NEARSIGHT",1);double when[3]={1000,12000,20000};if(getenv("WHEN"))assert(sscanf(getenv("WHEN"),"%lf,%lf,%lf",when,when+1,when+2)==3);unsigned seed=atoi(v[2]);int updates=atoi(v[3]),every=getenv("KEEP")?atoi(getenv("KEEP")):5000;init(seed);fillPool();
 #if FIXED
  openPlayer();s.net=s.target=player;memset(&s.m,0,sizeof s.m);memset(&s.v,0,sizeof s.v);learningRate=getenv("RATE_")?atof(getenv("RATE_")):.001f;if(!getenv("WHEN")){when[0]=FOREVER?0:-2;when[1]=FOREVER?5000:-1;when[2]=FOREVER?5001:0;}
 #endif
@@ -170,7 +175,7 @@ char name[60];sprintf(name,"log-%u.csv",seed);FILE *out=fopen(name,"a");double t
  while(t.up<updates){
   // 100 pieces ahead at first, FAR from update 12,000 on. Till then a Tetris is worth q pieces more, and that falls to nothing by 20,000: with ten to go and none ever made, one more looks worth nothing,
   // and without that bonus it never learned to make them. Taken away while it looked only 50 ahead, it forgot them again. WHEN=a,b,c: other updates for the start, the end of the first and of the second
-  t.up++;double ramp=fmin(1,fmax(0,(t.up-when[0])/(when[1]-when[0])));lookTo(exp(log(.01)+ramp*(log(1/FAR)-log(.01))));bonus=fmin(1,fmax(0,(when[2]-t.up)/(when[2]-when[1])));
+  t.up++;double ramp=fmin(1,fmax(0,(t.up-when[0])/(when[1]-when[0])));lookTo(exp(log(.01)+ramp*(log(1/FAR)-log(.01))));bonus=least*fmin(1,fmax(0,(when[2]-t.up)/(when[2]-when[1])));if(!sight)lookTo(1/FAR);
   if(getenv("FALL"))learningRate=full*(t.up<updates*.75?1:.02+.98*(updates-t.up)/(updates*.25));
   if(FOREVER)bonus=1.2f;
   int last[Streams];memset(last,-1,sizeof last);
@@ -180,7 +185,7 @@ char name[60];sprintf(name,"log-%u.csv",seed);FILE *out=fopen(name,"a");double t
    tell(Apart*Grid,g->k,g->level,g->saved);got[n].v=says(&g->b,Apart*Grid);if(last[j]>=0)got[last[j]].then=n;last[j]=n;
    int have=g->saved+coinsAt(g->level);double far[7];for(int p=0;p<7;p++)far[p]=-log(uniform(&stream[j])+1e-12);Prices c=pricesOf(far);int p=dealt(&w,&c,have,g->level<0?-1:1,&u);
    Board a=w.to[p];g->saved=g->level==0?0:have-c.least[p];if(g->saved>PileMost)g->saved=PileMost;if(g->saved>t.most)t.most=g->saved;
-   if(!clean(j)){if(!g->spell&&uniform(&t.dice)<.01)g->spell=1+(int)(6*uniform(&t.dice));
+   if(!clean(j)){if(!g->spell&&uniform(&t.dice)<.01&&mess)g->spell=1+(int)(6*uniform(&t.dice));
     if(g->spell){g->spell--;Board all[MAXC];int m=landed(&g->b,p,all),live=0;for(int i=0;i<m;i++)if(!all[i].finished)all[live++]=all[i];if(live)a=all[(int)(uniform(&t.dice)*live)];last[j]=-1;}}
    else{int z=kindOf(g->level);t.pieces[z]++;t.made[z]+=a.tetrises>0;t.outs[z]+=a.finished;}
    g->age++;g->k=left_(&a,g->k);int over=a.finished;a.score=a.linesCleared=a.tetrises=a.finished=0;

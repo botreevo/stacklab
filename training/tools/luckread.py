@@ -1,5 +1,20 @@
 """readluck.py DIR TODAYDIR: pieces to ten Tetrises (or Tetrises per 100 pieces at -10, -20), plain averages, ± one standard error over networks and races"""
 import glob,os,sys,numpy as np,collections
+def rows(d,n,l,p,w):
+    a=sorted([float(x) for x in z.split(',')] for f in glob.glob(f'{d}/{n},{l},{p},{w},*') if not f.endswith(('.says','.part')) for z in open(f));return np.array(a)
+def nets(d):return sorted({os.path.basename(f).split(',')[0] for f in glob.glob(d+'/*,*')})
+def both_(x):x=np.array(x);g=x.mean(0);return x.mean(),np.hypot(g.std(ddof=1)/len(g)**.5,x.mean(1).std(ddof=1)/len(x)**.5)
+if sys.argv[1]=='twins':
+    d=sys.argv[2]
+    for l in(-20,-10,-5,-2,-1,0,1,2,5,10,20):
+        for w in('aware','today'):
+            if not l and w=='today':continue
+            q=[(rows(d,n,l,'aware',w),rows(d,n,l,'twin',w)) for n in nets(d)];x=[a[:,1]-b[:,1] for a,b in q];m,e=both_(x);fin=[100*np.mean([y[k][:,2]>=10 for y in q]) for k in(0,1)]
+            print(f'{l:4} dealer {w:5}  knows {np.mean([a[:,1].mean() for a,_ in q]):7.2f}  twin {np.mean([b[:,1].mean() for _,b in q]):7.2f}  {m:+6.2f} ± {e:.2f} pieces   ten made {fin[0]:.0f}% {fin[1]:.0f}%  seeds',' '.join(f'{y.mean():+.1f}' for y in x))
+    sys.exit()
+if sys.argv[1]=='plain':
+    A,B=sys.argv[2:4];q=[(rows(A,a,0,'aware','aware'),rows(B,b,0,'aware','aware')) for a,b in zip(nets(A),nets(B))];x=[b[:,1]-a[:,1] for a,b in q];m,e=both_(x)
+    print(f'{np.mean([a[:,1].mean() for a,_ in q]):.2f} against {np.mean([b[:,1].mean() for _,b in q]):.2f}: {m:+.2f} ± {e:.2f} pieces; seeds',' '.join(f'{y.mean():+.1f}' for y in x));sys.exit()
 D,T=sys.argv[1:3];lev=[-20,-10,-5,-2,-1,0,1,2,5,10,20]
 def load(pat):
     R=collections.defaultdict(lambda:collections.defaultdict(list))
@@ -39,3 +54,5 @@ if 'x' in sys.argv[3:]:
         for l in lev:
             o=[f'{k[2]} {np.mean([x for x,_ in v]):.0f}/{np.mean([y for _,y in v]):.0f}' for k,v in sorted(S.items()) if k[0]==p and k[1]==l and len(v)>=500]
             if o:print('says/came',p,l,'; '.join(o))
+# luckread.py twins DIR: the networks that know the luck against their ordinary twins, race by race, under the same dealer
+# luckread.py plain DIR DIR: pieces to ten at level 0 of ordinary networks, the second folder's less the first's

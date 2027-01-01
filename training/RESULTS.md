@@ -13881,8 +13881,10 @@ At -10, 25% of races end within 1,500 pieces with the new one and 42% with today
 
 **One network that plays and deals (A),** 80,000 updates, 6 core-hours:
 
-- **What knowing the luck costs at level 0:** 152.9 pieces against today's network's 146.2, 6.7 ± 1.3 more.
-- **Playing for one's luck,** under its own dealer against today's player and dealer: -0.4 ± 0.4 pieces at +5, -0.3 ± 0.3 at +10, +1.4 ± 0.2 at +20. Nothing gained yet.
+*(Note, 20:36 UTC: these compare a network trained from random weights in 6 core-hours with today's finished one. They don't say what knowing the luck costs or gains. [Its ordinary twins](PLAN.md#the-race-to-ten-from-random-weights-and-the-ordinary-twins-1-january-2027-2036-utc-before-any-of-its-runs) will.)*
+
+- **The gap to today's network at level 0:** 152.9 pieces against 146.2, 6.7 ± 1.3 more.
+- **Playing for one's luck,** under its own dealer against today's player and dealer: -0.4 ± 0.4 pieces at +5, -0.3 ± 0.3 at +10, +1.4 ± 0.2 at +20.
 - **Twice the weights** for the same computing are no better.
 
 Every race and everything they said is kept in the store.

@@ -11656,7 +11656,7 @@ They go straight to round two, [as planned](#what-can-run-side-by-side). Ordinar
 - **Twice the arithmetic** (24, 36, 24, 96) to 100,000, 200,000 and 400,000 updates. **Five times** (40, 60, 40, 160) to 100,000.
 - **Compared at equal computing** with the ordinary size at 200,000, 400,000 and 800,000, which is added, and at equal updates beside it. A larger one also takes longer a move, so a win here is a better teacher or a slower player, not a free gain.
 
-## One command, and what each part is worth (1 January 2027, 20:50 UTC, before any of its runs)
+## One command, and what each part is worth (1 January 2027, 20:31 UTC, before any of its runs)
 
 Andrew: "In training, are we still caring about what recipe can reproduce the best results as simply as possible?" Yes, and from now on it's a rule:
 
@@ -11667,7 +11667,13 @@ Andrew: "In training, are we still caring about what recipe can reproduce the be
 
 That holds for the networks that know the luck before the app uses one.
 
-**Endless first.** One command exists, `tools/job.sh ordinary OUT SEED`: about 11 core-hours of training from random weights, readings on top. Its four networks so far make 9.9 to 13.1M Tetrises a life, 11.2M together. The app's network makes 12.4M, but came in stages: one chosen from several short starts, 19,500 updates, then 80,000 more. Our best of that size makes 14.7M after 80,000 further, a quarter of them with a left well.
+**A changed recipe is measured against its ordinary twin** (Andrew: "comparing results with that other recipe rather than discarding our results simply because they underperform relative to our best ever results"): the same recipe, seeds, shape and computing, without the change. The gap to our best ever is given beside it, as information. Nothing is shelved for that gap.
+
+**The ordinary recipe comes before or beside its variants,** as it also tells how they're best trained (Andrew). So each variant starts from its ordinary recipe, with its changes listed against it. And when a part is taken out, what it does for the training is written down too, not only what it costs or gains.
+
+**The race to ten goes first,** [below](#the-race-to-ten-from-random-weights-and-the-ordinary-twins-1-january-2027-2036-utc-before-any-of-its-runs), then Endless.
+
+**Endless.** One command exists, `tools/job.sh ordinary OUT SEED`: about 11 core-hours of training from random weights, readings on top. Its four networks so far make 9.9 to 13.1M Tetrises a life, 11.2M together. The app's network makes 12.4M, but came in stages: one chosen from several short starts, 19,500 updates, then 80,000 more. Our best of that size makes 14.7M after 80,000 further, a quarter of them with a left well.
 
 **The whole recipe on fresh seeds,** 135 to 138, and the same with one part left out:
 
@@ -11685,4 +11691,42 @@ That holds for the networks that know the luck before the app uses one.
 - **Judged** seed by seed against the whole recipe, as [the shared rule](#how-the-new-ideas-are-judged-a-wide-first-round-then-the-best-go-on-30-december-reworked-2135-utc) reads a life. A part **earns its place** if leaving it out is worse by over two errors. It **goes** if leaving it out is no worse than 10% by the middle value and not worse by over two errors. Anything else stays, unsettled.
 - **How much four seeds can show:** differences of about 20% or more. So a part that goes may still be worth a few percent. What's left after this round is run whole, with everything that goes taken out together, on four more seeds. That run decides.
 - Passing over each batch more than once isn't among the parts: this trainer never did. I found that in the trial, where leaving it out changed nothing to the last bit.
+
+### The race to ten from random weights, and the ordinary twins (1 January 2027, 20:36 UTC, before any of its runs)
+
+**One command for the race,** our first from random weights: `PLAIN=1 tools/luckaware.sh train OUT 80000 SEED...`, four networks on four cores, about 6 core-hours each. Today's race network starts from a finished 340-piece one and needs another network's messy boards. This one needs nothing.
+
+**It's also the ordinary twin of A,** the network that plays and deals. What A changes against it:
+
+| | Twin | A |
+|---|---|---|
+| Level of luck in practice races | always 0 | -20 to +20, 15% at 0 |
+| Coins saved | none | what turns up, and some piles to begin with |
+| The next deal in a target | the average over the seven pieces | the average over 32 draws of the distances, by its own dealer |
+
+All else is the same to the last line: seeds 131 to 134, shape, inputs, updates. An update costs them nearly the same. Twins: 80,000 updates and 160,000, beside A's, and 80,000 with the learning rate falling at the end, beside round two's A.
+
+**What's read:** the same 500 races a level (200 at -10 and -20), A and its twin playing under the same dealer, once A's own and once today's. The twin is told no luck.
+- **At level 0:** what the extra inputs and the practice at other levels cost.
+- **At each other level:** what playing for one's luck gains. *It gains* at a level if it takes fewer pieces above 0, or below 0 too, by over two errors.
+- **Round one's "6.7 pieces behind"** was against today's finished network, so it can say neither.
+
+**B, which only deals, keeps today's dealer as its mark** for the app, as it starts from today's network on purpose. If round two falls short of that, a dealer made from a twin is tried against the same twin's own plain estimates, before the idea is judged. In Endless B's ordinary twin is the app's network itself, which plays there on both sides.
+
+**The race recipe's parts, one left out at a time,** 80,000 updates, seeds 131 to 134, judged by 2,000 races at level 0 each against the twin, seed by seed. And the whole on fresh seeds, 135 to 138.
+
+| Left out | What's there instead |
+|---|---|
+| The bonus for each Tetris early on | none |
+| Looking 100 pieces ahead at first and 500 later | 500 from the start |
+| Random landings now and then in half the games | none |
+| Practice from boards met before | from empty boards |
+| Practice with fewer than ten to go | always ten |
+| 150 pieces for a top-out, besides starting over | starting over only |
+| The slow copy that plays and sets the targets | the network itself |
+| Three passes over each batch | one |
+| Carrying later lessons back along a game | none |
+| The extra layer before the outputs | none |
+
+A part earns its place or goes by the rule above, with half a piece as the line in place of 10%.
 

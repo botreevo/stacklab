@@ -1,0 +1,14 @@
+Read once, 1 January 2027, 03:43 UTC. 60,000 deals from 106,000,000. STRETCHES=1, which decides:
+what,percent_points,se,ci95,errors
+today,1.3752,0.0048,0.0094,286.11
+whole,1.3720,0.0047,0.0093,290.02
+whole less today,-0.0032,0.0058,0.0113,-0.55
+The older way:
+what,percent_points,se,ci95,errors
+today,1.3748,0.0050,0.0098,274.72
+whole,1.3744,0.0050,0.0097,277.54
+whole less today,-0.0001,0.0059,0.0116,-0.02
+Plain (the chance column, in percent):
+plain today 60000 1.3809 se 0.0141
+plain whole 60000 1.3888 se 0.0141
+plain difference 60000 0.0079 se 0.0147

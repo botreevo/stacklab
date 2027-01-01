@@ -13779,3 +13779,21 @@ Millions of Tetrises a life at a 40.4% Tetris rate with the app's search, on the
 - **What this doesn't say:** that a network taught both sides would gain nothing. The mirrored answer is only roughly right, as the game isn't symmetric, and keeping the larger of two answers favours boards that are overrated. Both count against this stand-in. It was also played without search.
 
 [Everything read](results/tens/next/sides.txt) · [every game's sides](results/tens/next/sides.csv.gz) · [`tensides.c`](src/tensides.c), [`tensides.py`](tools/tensides.py).
+
+## Taught by whole games of the best player, the perfect-ten network makes no more tens that show
+
+1 January, 03:43 UTC, w12; lesson, programs and network by w5. [Marks fixed beforehand](PLAN.md#if-small-mistakes-arent-it-three-lessons-to-try-next-written-31-december-2105-utc-while-that-match-plays-nothing-is-trained), read once. `ten-candidate-1` was taught what 80,000 stored games by the full player, or nearly, made of their boards, from the board to the end of the game. Then both networks played the same 60,000 deals by the best player's search.
+
+| Taught less today's, 60,000 deals | Share of the tens (± one standard error) |
+|---|---:|
+| Luck out, by stretches. This decides | −0.2 ± 0.4% |
+| Luck out, the older way | 0.0 ± 0.4% |
+| Plain average | +0.6 ± 1.1% |
+
+**No gain shows, and by the rules it plays nothing more by itself.** The plain average leans the other way, but well inside its error. The 95% range is −1.1 to +0.6%, so a gain of 1% is unlikely and one of 0.3%, the low end of what was expected, isn't ruled out.
+
+- **Its forecasts did get truer.** On games kept out of the fitting, it took 3.1 ± 0.9 %² more error away than the board's shape alone does, 3.5 errors, and passed the cheap test. By itself it put right about 1.9% of a board's chance. [On the tuning games](results/tens/next/whole-tune.txt), [on the last ones](results/tens/next/whole-last.txt).
+- **So truer forecasts of its own boards again didn't show as more tens.** The lesson only sees boards the player chose, never the landing it turned down.
+- **One seed, one amount of games.** This says nothing about more of them.
+
+[Everything read](results/tens/next/whole-games.txt) · [`tenwhole.c`](src/tenwhole.c), [`tenwholefit.c`](fitted/tenwholefit.c), [`tenwhole.py`](tools/tenwhole.py).

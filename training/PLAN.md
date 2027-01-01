@@ -11311,6 +11311,7 @@ The last line was put together after seeing the others, so it's a reason to play
 - **What I expect:** a gain of 0.3 to 0.8%, and a pass about two times in three.
 - **Cost:** about 0.58 s a game on one core of four busy ones, so 78 core-hours, under 20 hours.
 - **First look, read once 1 January, 03:41 UTC, w12: looks slightly better, not proven.** That's between the marks, so the other 120,000 are played. Twice through makes 0.0104 ± 0.0040 points more, 0.76 ± 0.29% of the tens: 2.59 errors, where 2.8 would have ended it. The older way gives 0.62 ± 0.30%, the plain average 0.47 ± 0.73%. All three lean the same way. [Everything read](results/tens/next/small-mistakes-half.txt).
+- **The end, read once 1 January, 13:42 UTC, w12: better.** 0.0097 ± 0.0028 points more, 0.71 ± 0.21% of the tens, 3.4 errors where 2 were asked. The older way gives 0.60 ± 0.21%, the plain average 0.53 ± 0.52%. [Written up](RESULTS.md#small-mistakes-do-cost-perfect-tens-mending-a-fifth-of-them-makes-07--02-more).
 - **Checked first:** 240 stored games of the two came out the same here, and the reader gives the stored match's published figures again.
 
 ### If small mistakes aren't it: three lessons to try next (written 31 December, 21:05 UTC, while that match plays; nothing is trained)

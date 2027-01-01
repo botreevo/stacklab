@@ -13799,6 +13799,25 @@ Millions of Tetrises a life at a 40.4% Tetris rate with the app's search, on the
 
 [Everything read](results/tens/next/sides.txt) · [every game's sides](results/tens/next/sides.csv.gz) · [`tensides.c`](src/tensides.c), [`tensides.py`](tools/tensides.py).
 
+## Small mistakes do cost perfect tens: mending a fifth of them makes 0.7 ± 0.2% more
+
+1 January, 13:42 UTC, w12; match planned and built by w5, network by Turbo4. [Marks fixed beforehand](PLAN.md#are-small-mistakes-worth-tens-fixed-31-december-2006-utc-before-any-of-its-games), looked at twice as planned. `ten-candidate-1` against itself after [played-out lessons, twice through](#the-same-played-out-lessons-teach-twice-as-much-with-looser-pulls-and-more-steps-26-nearer-from-12), seed 2, which have about a fifth of its errors between good landings mended. Both play by the best player's search, one network each, on the same 240,000 fresh deals.
+
+| | Today's | Taught | More tens (± one standard error) | Errors |
+|---|---:|---:|---:|---:|
+| **Luck out, by stretches. This decides** | 1.369% | 1.379% | **0.71 ± 0.21%** | 3.4, where 2 were asked |
+| Luck out, the older way | 1.368% | 1.377% | 0.60 ± 0.21% | 2.8 |
+| Plain average | 1.370% | 1.377% | 0.53 ± 0.52% | 1.0 |
+
+**So it's the best single network for perfect tens.** The gain is small: about one ten more in every 140. All three ways of counting lean the same way, though the plain one couldn't show it by itself.
+
+- **It isn't the best player yet.** That one asks a second network, `ten-counted-1`, for the last 11 pieces. The taught network has to beat it with the same help first.
+- **Halfway it was 0.76 ± 0.29%,** between the marks, so the second half was played. There it kept its lead.
+- **One seed.** This says that this network is better, not that such lessons always work. It had led in every earlier match, and passed its mark in none.
+- **Four fifths of those errors are still there.** If they cost as much each, mending them all would be worth about 3% more. That's a guess by proportion, not a measurement.
+
+[The first look](results/tens/next/small-mistakes-half.txt) · [the end](results/tens/next/small-mistakes-end.txt) · [`tensmall.sh`](tools/tensmall.sh), [`tensjob.sh`](tools/tensjob.sh), [`tensturdy.py`](tools/tensturdy.py).
+
 ## Taught by whole games of the best player, the perfect-ten network makes no more tens that show
 
 1 January, 03:41 UTC, w12; lesson, programs and network by w5. [Marks fixed beforehand](PLAN.md#if-small-mistakes-arent-it-three-lessons-to-try-next-written-31-december-2105-utc-while-that-match-plays-nothing-is-trained), read once. `ten-candidate-1` was taught what 80,000 stored games by the full player, or nearly, made of their boards, from the board to the end of the game. Then both networks played the same 60,000 deals by the best player's search.

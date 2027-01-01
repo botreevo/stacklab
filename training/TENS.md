@@ -191,7 +191,7 @@ Play the same deals and take the difference of `chance`, game by game.
 | 104,000,000 | Coordinator: 8,000 games of the best player, to 104,007,999, saved at 25 to come, to confirm the networks taught from exact counts. Played on by them and by the best player with five sets of pieces, read once. Then by the networks taught 12 to 18 to come, the same sets |
 | 105,000,000 | w2: 3,000 games of the best player, to 105,002,999, every board on the way saved, for the hunt for blind spots (PLAN.md) |
 | 46,950,000 | w5: `ten-candidate-1` asked both ways round against itself, no search, 40,000 to 46,989,999. Practice from 46,990,000 to 46,990,499 |
-| 106,000,000 | w5: `ten-candidate-1` against twice through the played-out lessons, seed 2, at the best player's search, 240,000 whole games each, to 106,239,999. Read at half and at the end (PLAN.md, "Are small mistakes worth tens?"). The whole-games network plays the first 60,000 too. First look and the whole-games network read 1 January; from 106,120,000 still to be played |
+| 106,000,000 | w5: `ten-candidate-1` against twice through the played-out lessons, seed 2, at the best player's search, 240,000 whole games each, to 106,239,999. Read at half and at the end (PLAN.md, "Are small mistakes worth tens?"). The whole-games network plays the first 60,000 too. All read 1 January. Used |
 
 **The free list was 46,000,000 to 59,999,999, less the rows above and anything PLAN.md names. Add a row here before using a range.** For a new player, pair on 42,000,000 first, as today's 100,000 games are there already, then confirm on fresh deals.
 

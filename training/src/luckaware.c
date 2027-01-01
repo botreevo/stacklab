@@ -12,26 +12,51 @@
 
    V is minus what's to come, in units of q pieces: each piece counts LOOK times as much as the one before (1 - 1/500 at the end, so it stays finite where bad luck never lets a race end).
    A top-out starts the race over, coins kept, and costs as much as 150 pieces besides, or it would pay to start over rather than to clear a bad board.
+   FIXED=1 in the build, with INPUTS=64, CACHES=2 and TWOCLOCKS=340: today's network plays, and knows nothing of luck. What's learned is only how its games come out, for the dealer. MODEL and RULE in the
+   environment are that player (totens.c), its best landing at once as a search would cost ten times as much here. The dealer's network begins as the player's own weights, its base included, with 0 for
+   all it's told about luck. It looks FAR ahead from the start, needs no bonus and learns at RATE_ (.001). A board is asked about as it lies.
    Build: -DCAP=99 -DINPUTS=48 -DTETRIS_ONLY=1 -DSURVIVAL=0 -DWIDTH=16 -DSPATIAL=1 -DDELTA=2 -DFAST=1 -DSWIFT=1 -DDECAY=0 -DBANDROWS=5 -DROLL=0 -DSLIDING=0 */
+#ifndef FIXED
+#define FIXED 0
+#endif
 #include "zen.c"
 enum {Goal=10,Grid=7,Draws=32,Pool=1<<16,OutOfReach=6000,PileMost=12000,Apart=Goal+1}; // spots: Apart x (place on the grid) + to go, and the last row is for anything else
 #ifndef FAR // pieces it looks ahead: each counts 1 - 1/FAR as much as the one before
 #define FAR 500.
 #endif
-_Static_assert(CAP==99&&INPUTS==48,"see the build line");
+enum {Own=FIXED?16:0};
+_Static_assert(CAP==99&&INPUTS==48+Own,"see the build line");
 static const double Coin=1.006;static const float q=12.9f,share_[Grid]={0,.03f,.1f,.25f,.5f,.75f,1};
 static float keepOn=1-1/(float)FAR,fall_; // fall_: a top-out besides the race that starts over
 static void lookTo(double away){keepOn=1-away;fall_=(1-pow(keepOn,150))/away/q;}
+#if FIXED
+static int told[Goal+1];static float base[Goal+1];static Net player;static Table playerTable;
+static void openPlayer(void){
+ FILE *f=fopen(getenv("RULE"),"r");float each;assert(f&&fscanf(f,"%f",&each)==1&&fabsf(each-q)<.01);for(int k=1;k<=Goal;k++)assert(fscanf(f,"%d %f",told+k,base+k)==2);fclose(f);
+ f=fopen(getenv("MODEL"),"rb");long head=offsetof(Net,dense)+sizeof player.dense[0]*(Spatial+16),gap=sizeof player.dense[0]*(INPUTS-16);assert(f&&fread(&player,head,1,f)==1&&fread((char*)&player+head+gap,sizeof player-head-gap,1,f)==1&&fgetc(f)==EOF);fclose(f);
+ otherClock[1]=1;for(int k=1;k<=Goal;k++){memset(otherBasis[k],0,sizeof otherBasis[0]);clockAt(told[k],TWOCLOCKS,otherBasis[k]);}
+ cacheAt=1;build(&player,&playerTable);tabulate(&player,&playerTable);cacheAt=0;
+}
+static float playerSays(const Board *b,int k){Cache c;Board x=*b,m=flipped(*b);x.horizon=m.horizon=k;return fmaxf(cached(&x,&player,&c),cached(&m,&player,&c))-base[k];}
+#define BASE(k) base[k]
+#else
+#define BASE(k) 0
+#endif
+static int toGo[CAP+1]; // what each spot is for
 // ---- what the network is told ----
 static void tell(int spot,int k,double level,int coins){
  static __thread double was=1e9;static __thread float at[12];float *x=basis[spot];memset(x,0,sizeof basis[0]);
+#if FIXED
+ clockAt(told[k],TWOCLOCKS,x);x+=Own;
+#endif
+
  if(level!=was){was=level;double a=asinh(level/2)/asinh(10);at[0]=a;at[1]=level/20;at[2]=fabs(level)/20;for(int j=0;j<9;j++){double d=(a-(j-4)/4.)*4;at[3+j]=exp(-.5*d*d);}}
  memcpy(x,at,sizeof at);double s=log1p(coins/8.)/log1p(1500),g=level<0?-s:s;
  x[12]=g;x[13]=s;for(int j=0;j<11;j++){float d=(g-(j-5)/5.)*5;x[14+j]=expf(-.5f*d*d);}
- x[24+k]=1;x[35]=k/10.f;x[36]=s*k/10;x[37]=at[0]*k/10;x[38]=g*k/10;x[39]=at[1]*s;x[47]=1;clockKnown[0][spot]=0; // x[25] to x[34]: to go
+ x[24+k]=1;x[35]=k/10.f;x[36]=s*k/10;x[37]=at[0]*k/10;x[38]=g*k/10;x[39]=at[1]*s;x[47]=1;clockKnown[0][spot]=0;toGo[spot]=k; // x[25] to x[34]: to go
 }
 static float bonus; // what a Tetris is worth besides, early in training only: see main
-static float says(const Board *b,int spot){Cache c;Board x=*b;x.finished=0;x.horizon=spot;float y=cached(&x,&s.target,&c);return bonus?y:fminf(0,y);}
+static float says(const Board *b,int spot){Cache c;Board x=*b;x.finished=0;x.horizon=spot;float y=cached(&x,&s.target,&c)-BASE(toGo[spot]);return bonus?y:fminf(0,y);}
 static int both;
 static float heard(const Board *b,int spot){float y=says(b,spot);if(both){Board m=flipped(*b);y=fmaxf(y,says(&m,spot));}return y;}
 // ---- the deal ----
@@ -55,9 +80,15 @@ static void worths(const Board *b,int k,double level,int have,Worths *w){
  ready_(w,k,level,have);int all=w->grid-1;
  for(int p=0;p<7;p++){
   Board a[MAXC];int n=landed(b,p,a);float top=-INFINITY;int at=-1;
-  for(int i=0;i<n;i++)if(!a[i].finished){float u=worthOf(w,a+i,k,all);if(u>top)top=u,at=i;}
+  for(int i=0;i<n;i++)if(!a[i].finished){
+#if FIXED
+   int to=k-(a[i].tetrises>0);cacheAt=1;float u=to?playerSays(a+i,to):1e9;cacheAt=0;
+#else
+   float u=worthOf(w,a+i,k,all);
+#endif
+   if(u>top)top=u,at=i;}
   if(at<0){w->to[p]=*b;w->to[p].tetrises=0;w->to[p].finished=1;}else w->to[p]=a[at];
-  w->q[p][all]=at<0?w->dead[all]:top;for(int i=0;i<all;i++)w->q[p][i]=worthOf(w,w->to+p,k,i);
+  for(int i=0;i<=all;i++)w->q[p][i]=worthOf(w,w->to+p,k,i);
  }
 }
 static float at_(const Worths *w,const float *line,int coins){int i=0;if(w->grid==1)return line[0];while(i<w->grid-2&&coins>w->coins[i+1])i++;return line[i]+(line[i+1]-line[i])*(coins-w->coins[i])/(float)(w->coins[i+1]-w->coins[i]);}
@@ -100,16 +131,21 @@ static void sgd(Seen *got){
  for(int e=0;e<EPOCHS;e++){
   for(int i=0;i<N;i++){int k=i+(int)(uniform(&shuffle)*(N-i));Seen x=got[i];got[i]=got[k];got[k]=x;}
   for(int i=0;i<N;i+=MINI){static Table dt;static Net g;memset(&dt,0,sizeof dt);memset(&g,0,sizeof g);
-   for(int j=i;j<i+MINI;j++){Cache c;Board b=got[j].b;b.horizon=Apart*Grid;tell(b.horizon,got[j].k,got[j].level,got[j].saved);float d=forward(&b,&s.net,&online,&c)-got[j].y;t.miss+=d*d;d=d>2?2:d<-2?-2:d;back(&c,d,0,&g,&dt,&b);}
+   for(int j=i;j<i+MINI;j++){Cache c;Board b=got[j].b;b.horizon=Apart*Grid;tell(b.horizon,got[j].k,got[j].level,got[j].saved);float d=forward(&b,&s.net,&online,&c)-BASE(got[j].k)-got[j].y;t.miss+=d*d;d=d>2?2:d<-2?-2:d;back(&c,d,0,&g,&dt,&b);}
    kernelGradient(&g,&dt);update(&g);}}
 }
 int main(int argc,char **v){
- assert(argc==4&&!strcmp(v[1],"train"));unsigned seed=atoi(v[2]);int updates=atoi(v[3]),every=getenv("KEEP")?atoi(getenv("KEEP")):5000;init(seed);fillPool();
+ assert(argc==4&&!strcmp(v[1],"train"));double when[3]={1000,12000,20000};if(getenv("WHEN"))assert(sscanf(getenv("WHEN"),"%lf,%lf,%lf",when,when+1,when+2)==3);unsigned seed=atoi(v[2]);int updates=atoi(v[3]),every=getenv("KEEP")?atoi(getenv("KEEP")):5000;init(seed);fillPool();
+#if FIXED
+ openPlayer();s.net=s.target=player;memset(&s.m,0,sizeof s.m);memset(&s.v,0,sizeof s.v);learningRate=getenv("RATE_")?atof(getenv("RATE_")):.001f;when[0]=-2;when[1]=-1;when[2]=0;
+#endif
+
  t.dice.state=seed^0x1b2f77u;for(int j=0;j<Streams;j++)begin(t.on+j,j);state(seed,1);build(&s.net,&online);build(&s.target,&slow);
- double Fade=getenv("FADE")?atof(getenv("FADE")):4000,extra=getenv("BONUS")?atof(getenv("BONUS")):1,near=getenv("NEAR")?atof(getenv("NEAR")):.02;char name[60];sprintf(name,"log-%u.csv",seed);FILE *out=fopen(name,"a");double t0=now()-t.seconds,saved=now();static Seen got[N];
+char name[60];sprintf(name,"log-%u.csv",seed);FILE *out=fopen(name,"a");double t0=now()-t.seconds,saved=now();static Seen got[N];
  while(t.up<updates){
-  t.up++;double ramp=fmin(1,fmax(0,(t.up-Fade)/(20000.-Fade)));lookTo(exp(log(near)+ramp*(log(1/FAR)-log(near)))); // first 50 pieces ahead, 500 from update 20,000 on
-  bonus=extra*fmin(1,fmax(0,(3*Fade-t.up)/(2.*Fade))); // with ten to go and none ever made, one more looks worth nothing: without a bonus it never learned to make them
+  // 100 pieces ahead at first, FAR from update 12,000 on. Till then a Tetris is worth q pieces more, and that falls to nothing by 20,000: with ten to go and none ever made, one more looks worth nothing,
+  // and without that bonus it never learned to make them. Taken away while it looked only 50 ahead, it forgot them again. WHEN=a,b,c: other updates for the start, the end of the first and of the second
+  t.up++;double ramp=fmin(1,fmax(0,(t.up-when[0])/(when[1]-when[0])));lookTo(exp(log(.01)+ramp*(log(1/FAR)-log(.01))));bonus=fmin(1,fmax(0,(when[2]-t.up)/(when[2]-when[1])));
   int last[Streams];memset(last,-1,sizeof last);
   for(int n=0;n<N;n++){
    int j=t.at;t.at=(t.at+1)%Streams;Game *g=t.on+j;static Worths w;float u;
@@ -135,7 +171,11 @@ int main(int argc,char **v){
 #else
 // ---- for other programs. Boards as 20 rows, the left column the highest bit ----
 static Board boardOf(const uint16_t *rows){Board b={0};for(int y=0;y<20;y++)for(int x=0;x<10;x++)if(rows[y]>>(9-x)&1)flip(&b,y,x);return b;}
-void lawOpen(const char *file,int ways){init(1);fillPool();both=ways;lookTo(1/FAR);FILE *f=fopen(file,"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);build(&s.target,&slow);}
+void lawOpen(const char *file,int ways){init(1);fillPool();both=ways;lookTo(1/FAR);
+#if FIXED
+ openPlayer();both=0;
+#endif
+ FILE *f=fopen(file,"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);build(&s.target,&slow);}
 // What a board is worth, in pieces, each counted a 500th less than the one before. Less is better
 double lawSays(const uint16_t *rows,int k,double level,int saved){Board b=boardOf(rows);tell(Apart*Grid,k,level,saved);return -q*heard(&b,Apart*Grid);}
 // The piece that's dealt by these distances, with the worths worked out for just the coins that would be left

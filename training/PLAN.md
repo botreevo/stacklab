@@ -11592,6 +11592,8 @@ Andrew: "If we decide not to use luck-aware play, we'll probably at least use a 
 - **A first look after ten minutes,** 60 races a level (40 below 0), not for judging: the dealer already took every deal that could decide a race, where today's took 29 of 37 at +5 and 38 of 56 at -5. It was ahead below 0 and still behind from +5 up. A learning rate of .001 did a bit better than .0003, so that's used.
 - **A against B at each level** says what playing for one's luck is worth.
 
+**The machines are faster than I'd timed** (11:15 UTC, seen in B's log, no result read): 0.41 s an update, so B's 45,000 take about 5 core-hours and not 12. So every training is carried on to about twice its updates: 100,000 for B, 160,000 for A, 80,000 for the large one. The one nearest to 12 core-hours by its own log counts as the cutoff, and those before it as the earlier readings.
+
 ### How it's judged
 
 New races, the same distances for everybody, 500 races a level and network, 200 at -10 and -20. Strong play only, with the app's search. Levels -20, -10, -5, -2, -1, 0, 1, 2, 5, 10, 20.

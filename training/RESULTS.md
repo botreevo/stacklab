@@ -13816,3 +13816,23 @@ Millions of Tetrises a life at a 40.4% Tetris rate with the app's search, on the
 - **One seed, one amount of games.** This says nothing about more of them.
 
 [Everything read](results/tens/next/whole-games.txt) · [`tenwhole.c`](src/tenwhole.c), [`tenwholefit.c`](fitted/tenwholefit.c), [`tenwhole.py`](tools/tenwhole.py).
+
+## How much a close pair should count: 3, the most we tried
+
+1 January 2027, 05:05 UTC. [The rule was fixed beforehand](PLAN.md#how-the-close-pairs-are-taught-fixed-31-december-1849-utc-before-any-tuning-or-teaching-pair-is-played). Five networks went on from `left-wells-71` with 5,000 played-out close pairs beside their own games, each pair counting a different amount. Read on the 375 calm tuning pairs, which aren't taught. One seed. ± is one standard error.
+
+| A pair counts | Its gap is off by, 10,000 updates | 30,000 updates | Less squared error than no pairs, paired, 30,000 | Tetrises won by its calls in the next 100 pieces, 30,000 |
+|---:|---:|---:|---:|---:|
+| 0 (no pairs) | 0.0441 | 0.0483 | | 0.0182 |
+| .1 | 0.0438 | 0.0443 | 0.00037 ± 0.00015 | 0.0191 |
+| .3 | 0.0463 | not looked at | | |
+| 1 | 0.0453 | not looked at | | |
+| **3** | **0.0417** | **0.0427** | **0.00051 ± 0.00017** | 0.0187 |
+
+- **So 3 is used,** by the rule: nearest of the two that went on, and nearer than no pairs by 2.9 errors.
+- **3 against .1 isn't settled.** At 10,000 updates .3 and 1 did worse than both, and than no pairs. There's no reason for such a dip, so one network differs from another by about as much as the weights do.
+- **Truer gaps don't yet show as better calls.** The calls won 0.0005 ± 0.0008 more Tetrises than without pairs, which is nothing measurable. If every calm pair were called right it would be 0.0245 in place of 0.018, so there's little left to win here.
+- **No sign of learning the pairs by heart** at weight 3 up to 30,000 updates: off by 0.0417, then 0.0427, while the one without pairs went from 0.0441 to 0.0483.
+- **Not known:** whether more than 3 would be better still, and whether any of this makes lives longer. Seeds 72 to 75 are for that.
+
+[Everything read](results/close/weights.txt).

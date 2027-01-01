@@ -10984,6 +10984,13 @@ tools/endless40.sh on ../runs/ordinary FIRST 100000            # then the same f
 - **Are more pairs needed?** A quarter and half of the pairs, seed 72, to 30,000 updates, against the full set's average at 30,000.
 - **Cost:** about 13 core-hours of tuning, 48 for the four runs and 7 for the quarter and half, so about 17 hours on four cores, and then the games.
 
+**Read, 1 January, 05:05 UTC: a pair counts 3.** [The numbers](RESULTS.md#how-much-a-close-pair-should-count-3-the-most-we-tried). At 10,000 updates 3 and .1 came nearest, and at 30,000 3 was the nearer of the two and nearer than no pairs. Written before any run that follows from it:
+
+- **Risk** is taught with the same weight, 3, in one more network of seed 70, to 30,000 updates. [`tools/riskread.sh`](tools/riskread.sh) then reads it by point 2 above, as a job of its own. "Better" means a higher mean on high tuning pairs, and the two errors are paired, pair by pair. What it decides goes straight into all runs below, so no machine waits for anybody to read it.
+- **Taught networks:** seeds 72 to 75, 93,000 updates. A quarter and half of the pairs: seed 72, 30,000 updates.
+- **Close pairs from random weights:** seeds 131 to 134, 93,000 updates beside four pairs for every 100 boards, with the same weights for the gap and for risk. Compared seed by seed with the ordinary networks, by the shared mark. All 5,000 pairs are used from the first update, though they come from a finished network's games. The plan was to make new ones as the network grows; that's left for later, so a poor result here wouldn't close the idea. The weight was picked from a strong start and isn't tuned again.
+- **Ordinary to four times the cutoff,** all four seeds to 400,000 updates: whatever goes on to round two has to pass their curve.
+
 ### Three more ideas that go with it (added 30 December, 21:12 UTC; nothing for them is built or run)
 
 Andrew likes all three:

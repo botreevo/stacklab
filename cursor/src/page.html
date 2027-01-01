@@ -16,8 +16,9 @@ header { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; }
 h1 { font-size: 20px; margin: 0; } h2 { font-size: 16px; margin: 0 0 8px; }
 .sha { font: 600 16px ui-monospace, monospace; color: inherit; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; min-width: 0; }
-#state { font-size: 24px; font-weight: 650; line-height: 1.25; } #state.good { color: var(--good); } #state.bad { color: var(--bad); }
-#why { margin-top: 4px; color: var(--soft); white-space: pre-line; overflow-wrap: anywhere; }
+#modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; } #modes button { font-size: clamp(16px, 2.2vw, 24px); min-height: 56px; padding: 6px; } #modes [aria-pressed=true] { background: var(--ink); color: var(--card); border-color: var(--ink); }
+#lines { display: grid; gap: 8px; } .state { font-size: 24px; font-weight: 650; line-height: 1.25; } .state.good { color: var(--good); } .state.bad { color: var(--bad); }
+.why { margin-top: 4px; color: var(--soft); white-space: pre-line; overflow-wrap: anywhere; }
 .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
 button { font: inherit; font-weight: 600; min-height: 44px; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
 button.main { background: var(--straight); border-color: var(--straight); color: var(--page); }
@@ -27,17 +28,19 @@ textarea { width: 100%; font: 13px ui-monospace, monospace; border: 1px solid va
 #join { display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: start; }
 #code { background: #fff; width: min(420px, 80vw); height: auto; image-rendering: pixelated; display: block; border-radius: 6px; }
 ol { padding-left: 22px; margin: 0; } li { margin-bottom: 10px; }
-#pads { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+#pads { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } #pads.webrtc, #pads.server { grid-template-columns: 1fr; }
+.holder { position: relative; } .off { position: absolute; inset: 0; margin: 0; padding: 20px; display: grid; place-content: center; text-align: center; white-space: pre-line; pointer-events: none; color: var(--bad); font-weight: 600; }
 .pad { width: 100%; height: min(44vh, 420px); display: block; border: 1px solid var(--line); border-radius: 8px; background: var(--page); touch-action: none; user-select: none; -webkit-user-select: none; }
 .phone .pad { height: 46vh; }
 .straight h2 { color: var(--straight); } .relay h2 { color: var(--relay); }
 .now { font-size: 40px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; margin-top: 8px; }
 .now small { font-size: 16px; font-weight: 500; color: var(--soft); }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } td, th { text-align: left; padding: 4px 8px 4px 0; border-top: 1px solid var(--line); vertical-align: top; font-weight: 400; } td:last-child { text-align: right; padding-right: 0; } th { color: var(--soft); }
-#more { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+#more { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 14px; }
 pre { margin: 0; font: 12px/1.45 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 340px; overflow-y: auto; }
 #newer { background: var(--straight); color: var(--page); border-radius: 8px; padding: 10px 14px; } #newer a { color: inherit; font-weight: 700; }
-.phone main { padding-top: 10px; gap: 10px; } .phone .card { padding: 10px; } .phone #pads { gap: 10px; } .phone #state { font-size: 20px; } .phone .now { font-size: 28px; }
+.phone .row { margin-top: 6px; } .phone .row button { padding: 8px 12px; }
+.phone main { padding-top: 10px; gap: 10px; } .phone .card { padding: 10px; } .phone #pads { gap: 10px; } .phone .state { font-size: 20px; } .phone .now { font-size: 28px; }
 @media (max-width: 760px) { #join { grid-template-columns: 1fr; } td, th { font-size: 14px; } }
 [hidden] { display: none !important; }
 </style>
@@ -47,7 +50,8 @@ pre { margin: 0; font: 12px/1.45 ui-monospace, monospace; white-space: pre-wrap;
 <div id="newer" hidden></div>
 <header><h1 id="who">Cursor test</h1><span>commit <a class="sha" id="sha"></a></span><span id="other"></span></header>
 <section class="card">
-<div id="state" role="status">Starting</div><div id="why"></div>
+<div id="modes" role="group" aria-label="Which way the dot goes"><button data-mode="webrtc">WebRTC only</button><button data-mode="server">Server only</button><button data-mode="both">Both</button></div>
+<div id="lines" role="status"></div>
 <div class="row"><button id="again">Try again</button><label id="stunbox"><input type="checkbox" id="stun" checked> Ask STUN for public addresses</label><button id="copy">Copy the log</button></div>
 </section>
 <section class="card" id="join" hidden>
@@ -66,6 +70,7 @@ pre { margin: 0; font: 12px/1.45 ui-monospace, monospace; white-space: pre-wrap;
 </section>
 <section id="pads"></section>
 <section id="more">
+<div class="card"><h2>So far, by mode</h2><table id="totals"></table></div>
 <div class="card"><h2>The phone’s touches</h2><table id="touches"></table></div>
 <div class="card"><h2>The straight line</h2><table id="line"></table></div>
 <div class="card"><h2>What happened, in seconds</h2><pre id="events"></pre></div>

@@ -1,6 +1,6 @@
 # StackLab
 
-Demos from teaching small neural networks to stack, at **https://botreevo.github.io/stacklab/**. Everything is a static file and runs in your browser. No page makes a request to any other site, but for the [cursor test](cursor/), a tool of mine that isn't a demo.
+Demos from teaching small neural networks to stack, at **https://botreevo.github.io/stacklab/**. Everything is a static file and runs in your browser. No page makes a request to any other site.
 
 Clearing four lines at once is a trick.
 

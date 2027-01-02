@@ -11698,6 +11698,40 @@ New races, the same distances for everybody, 500 races a level and network, 200 
 - **How long the lead lasts:** the twin to 160,000 is running, read at 120,000 too. A levelled off by 40,000, so it isn't taken further.
 - **Not a third difference at level 0:** there both average the next deal over all seven pieces. A's 32 draws come in at the other levels only.
 
+### Learning against many dealers (2 January 2027, 06:59 UTC, before any of these runs)
+
+**Andrew's idea:** "Negative luck performance is more interesting than positive luck performance. I also feel like the obvious solution is to have a strong recipe, train many variants, and then learn to play against dealers from many variants instead of just one." So from now on the levels below 0 decide for race players, and 0 and above are a check that nothing is lost.
+
+**A first try with the dealers there are.** The player is A, told its luck, from random weights, seeds 131 to 134, the recipe as it is. All get 40,000 updates, where A had nearly levelled off. What differs is who deals in practice, and what a top-out costs besides starting over:
+
+| Kind | Who deals in practice | A top-out costs |
+|---|---|---:|
+| own (there already) | itself | 150 pieces |
+| one | one fixed dealer, `luck2-weigh` 131 | 150 |
+| **many** | one of eight, drawn for each practice race | 150 |
+| own, cheap | itself | 30 |
+| own, cheap and far | itself, and it looks 1,000 pieces ahead and not 500 | 30 |
+| **many, cheap** | the same eight | 30 |
+
+- **The eight:** A's `luck-main` and `luck2-play-weigh`, and B's `luck-dealer`, `luck-dealer-far`, `luck2-weigh` and `luck2-fall`, of the first two kinds seeds 131 and 132, of the others 131, 132, 131 and 132. The player isn't told who deals. What it learns is the average over them. At level 0 nobody deals.
+- **Kept out of all training:** today's dealer, `luck2-bad` 133 (learned at bad luck only) and `luck-far` 134 (looks 1,000 ahead). No network of these kinds is among the eight. **The verdict is on these three.** Beside them one that was met, `luck2-weigh` 131.
+- **Read** by `tools/luckaware.sh against`: levels -20, -10, -5, -2, -1, 0, 1, 5 and 20, 500 races (200 at -10 and -20), the same distances for everybody. The plain twin at 40,000 updates is read the same way, told nothing.
+
+**What counts,** always the average over the three dealers kept out, each seed against the same seed of *own*, two errors between seeds:
+1. **At -10 and -20: races finished in 1,500 pieces.** A network *gives up* at a level if it finishes under 5%. Tetrises a 100 pieces and top-outs stand beside it, but don't decide, as Tetrises add up over top-outs.
+2. **At -5, -2 and -1: pieces to ten Tetrises,** as the average of the three relative differences.
+3. **Level 0 and above:** something is lost if it's worse by over two errors.
+- **Many dealers help** if *many* beats *own* on 1 or 2 and loses on neither. They help *more than one dealer* if *many* also beats *one*. If *one* does better against the dealer it met than against the three it didn't, and *many* doesn't, that's the specialising the idea is meant to cure.
+
+**Giving up at -10: the dealers or the reward?** I worked out A's own score from the races there are: pieces to come and 150 for a top-out, each piece counting a 500th less than the one before. At -10 under its own dealer giving up costs A about 650, and playing on as the twin does, which finishes 42%, about 840. Under today's dealer it's 510 against 760. So at -10 giving up is what the score rewards, whoever deals. A race that never ends costs at most 500, and top-outs cost more than that.
+- **It's the reward** if *own, cheap* or *own, cheap and far* finishes 5% or more at -10 and *many* doesn't.
+- **It's the dealers** if *many* does and the two cheap ones with their own dealing don't.
+- **It's both** if *many, cheap* finishes more than either, by over two errors.
+- **I expect the reward.** By the same sums a top-out has to cost under about 40 pieces before playing on pays under A's own dealer, and under about 15 under today's. So 30 may cure it against some dealers only, and looking further ahead makes never finishing dearer.
+- **A cheap top-out may cost at level 0.** Without any cost nothing was learned at all. In a trial of 500 updates 30 did learn to make Tetrises.
+
+**The full one later:** the shortened recipe, if it holds, and dealers made from many variants of it, with some kept out again.
+
 ### Attention, a second start (2 January 2027, 06:30 UTC)
 
 Both shapes get seed 133 at once, not only the better one (agreed with the coordinator), as one start says too little about the idea. `tools/job.sh attention OUT 133 SHAPE`, with the updates, stops and readings of seed 132. The first 100 updates of 132 were repeated and are the same in every figure of the log but the time. More starts follow unless both seeds are behind and levelling off. [The choice](ATTENTION.md#the-choice) between the shapes is then made on both seeds.

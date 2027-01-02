@@ -9,6 +9,8 @@
             twin: another network of the same kind, TWIN=file with LIB2, a copy of the library under its own name. It's told no luck and plays as aware does
      DEALER today: by pieces still needed after the best landing of each type (the race network's second output, HONEST), 14.5 to a Tetris, and a table of what saved coins are worth (COINS, see table)
             aware: by the network that knows the luck and nothing else
+            by-NAME: by yet another network, LAWD=file with LIBD, a copy of its own library
+   QUIET=1: the player is told no luck, for networks that only know level 0
    LAW=file  that network, LIB=src/luckaware.c as a library. WAYS=0: a board is asked about as it lies, not both ways round
    SAYS=file with DEALER aware: a line every 16 pieces: race, piece, to go, coins saved, the pieces it says are to come and those that came, both with each piece counted a 500th less than the one before */
 #define main totensMain
@@ -36,12 +38,13 @@ typedef struct {int piece,go,saved;double says;} Said;
 // Of each piece: 1 if a landing makes a Tetris, 2 if none lives
 static void plain(const Board*b,int*o){for(int p=0;p<7;p++){Board c[MAXC],x=*b;x.score=x.linesCleared=x.tetrises=x.finished=0;x.horizon=100;int n=choices(&x,p,c),t=0,live=0;for(int i=0;i<n;i++)t|=c[i].tetrises>0,live|=!c[i].finished;o[p]=(t?1:0)|(live?0:2);}}
 int main(int c,char**v){
- assert(c==7);initTables();initBasis();int first=atoi(v[1]),games=atoi(v[2]),most=atoi(v[3]),mine=!strncmp(v[5],"aware",5)||!strcmp(v[5],"twin"),wide=getenv("LOOK")?atoi(getenv("LOOK")):3,aware=!strcmp(v[6],"aware");double level=atof(v[4]);if(!strcmp(v[5],"aware0"))wide=0;
+ assert(c==7);initTables();initBasis();int first=atoi(v[1]),games=atoi(v[2]),most=atoi(v[3]),mine=!strncmp(v[5],"aware",5)||!strcmp(v[5],"twin"),wide=getenv("LOOK")?atoi(getenv("LOOK")):3,other=!strncmp(v[6],"by-",3),aware=!strcmp(v[6],"aware")||other;double level=atof(v[4]);if(!strcmp(v[5],"aware0"))wide=0;
  char t[900];snprintf(t,sizeof t,"%s:%s",getenv("MODEL"),getenv("RULE"));player(t);assert(racer);both=safe=1;ahead=wide;extra=150;emptyWorth();FILE*f=fopen(getenv("HONEST"),"rb");assert(f&&fread(also,8,74,f)==74);fclose(f);if(!aware&&level)table(getenv("COINS"),level);
  double(*lawSays)(const uint16_t*,int,double,int)=0;int(*lawDeal)(const uint16_t*,int,double,int,const double*,int*)=0,(*lawMove)(const uint16_t*,int,int,double,int,int,uint16_t*)=0;
  if(mine||aware){void*h=dlopen(getenv("LIB"),RTLD_NOW|RTLD_LOCAL);if(!h)fprintf(stderr,"%s\n",dlerror());assert(h);lawSays=dlsym(h,"lawSays");lawDeal=dlsym(h,"lawDeal");lawMove=dlsym(h,"lawMove");((void(*)(const char*,int))dlsym(h,"lawOpen"))(getenv("LAW"),getenv("WAYS")?atoi(getenv("WAYS")):1);}
+ if(other){void*h=dlopen(getenv("LIBD"),RTLD_NOW|RTLD_LOCAL);if(!h)fprintf(stderr,"%s\n",dlerror());assert(h);lawSays=dlsym(h,"lawSays");lawDeal=dlsym(h,"lawDeal");((void(*)(const char*,int))dlsym(h,"lawOpen"))(getenv("LAWD"),getenv("WAYS")?atoi(getenv("WAYS")):1);}
  const int twin=!strcmp(v[5],"twin");if(twin){void*h=dlopen(getenv("LIB2"),RTLD_NOW|RTLD_LOCAL);if(!h)fprintf(stderr,"%s\n",dlerror());assert(h);lawMove=dlsym(h,"lawMove");((void(*)(const char*,int))dlsym(h,"lawOpen"))(getenv("TWIN"),1);}
- FILE*out=getenv("SAYS")?fopen(getenv("SAYS"),"w"):0;static Said said[1<<16];static double cost[1<<20];assert(most<1<<20);int way=level<0?-1:1,each_=(int)floor(fabs(level));double fall=(1-pow(keep_,150))/(1-keep_);
+ const int quiet=twin||getenv("QUIET");FILE*out=getenv("SAYS")?fopen(getenv("SAYS"),"w"):0;static Said said[1<<16];static double cost[1<<20];assert(most<1<<20);int way=level<0?-1:1,each_=(int)floor(fabs(level));double fall=(1-pow(keep_,150))/(1-keep_);
  for(int g=first;g<first+games;g++){
   Board b={0};int go=Goal,n=0,made=0,outs=0,saved=0,top=0,paid=0,changed=0,m=0,could[2]={0},did[2]={0};
   while(go&&n<most){
@@ -52,7 +55,7 @@ int main(int c,char**v){
    if(each_){int o[7];plain(&b,o);for(int z=go==1?0:1;z<2;z++){int bit=z+1,good=(z==0)==(way>0),want=0;if(!!(o[near]&bit)==good)continue;for(int p=0;p<7;p++)want|=pay[p]<=have&&pay[p]<6000&&!!(o[p]&bit)==good;if(want)could[z]++,did[z]+=!!(o[piece]&bit)==good;}}
    paid+=pay[piece];changed+=piece!=near;saved=left;if(saved>top)top=saved;
    Board a={0};int dead,tetris;
-   if(mine){uint16_t to[20];int r=lawMove(b.rows,piece,go,twin?0:level,twin?0:saved,wide,to);dead=r<0;tetris=r>0;if(!dead)for(int y=0;y<20;y++)for(int x=0;x<10;x++)if(to[y]>>(9-x)&1)flip(&a,y,x);}
+   if(mine){uint16_t to[20];int r=lawMove(b.rows,piece,go,quiet?0:level,quiet?0:saved,wide,to);dead=r<0;tetris=r>0;if(!dead)for(int y=0;y<20;y++)for(int x=0;x<10;x++)if(to[y]>>(9-x)&1)flip(&a,y,x);}
    else{best(&b,piece,go,0,&a);dead=a.finished;tetris=!dead&&a.tetrises>0;}
    cost[n]=1+(dead?keep_*fall:0);n++;
    if(dead){outs++;go=Goal;b=(Board){0};}else{made+=tetris;go-=tetris;a.score=a.linesCleared=a.tetrises=a.finished=0;b=a;}

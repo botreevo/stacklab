@@ -37,6 +37,12 @@
 #undef DRAWN
 #define DRAWN 0
 #endif
+#ifndef FALL_COST // what a top-out costs in the race besides starting over, in pieces. FALLS in the environment goes before it, but only this one is also known to a library
+#define FALL_COST 150
+#endif
+#ifndef POOL // 1: in training others deal, each practice race by one of them drawn at random. See `against`
+#define POOL 0
+#endif
 #ifndef ONTOP
 #define ONTOP 0
 #endif
@@ -52,7 +58,7 @@ _Static_assert(CAP==99&&INPUTS==48+Own,"see the build line");
 static const double Coin=1.006;static const float q=12.9f,share_[Grid]={0,.03f,.1f,.25f,.5f,.75f,1};
 static float keepOn=1-1/(float)FAR,fall_; // fall_: a top-out besides the race that starts over
 static double part(const char *n,double usual){return getenv(n)?atof(getenv(n)):usual;} // a part of the recipe, or what's there without it
-static void lookTo(double away){keepOn=1-away;static double falls=-1;if(falls<0)falls=part("FALLS",150);fall_=(1-pow(keepOn,falls))/away/q;}
+static void lookTo(double away){keepOn=1-away;static double falls=-1;if(falls<0)falls=part("FALLS",FALL_COST);fall_=(1-pow(keepOn,falls))/away/q;}
 #if FIXED
 static int told[Goal+1];static float base[Goal+1];static Net player;static Table playerTable;
 static int wide;static float risky,lostAll; // risky: a life's price, in thousands of points. lostAll: what a top-out is worth to the player
@@ -155,6 +161,24 @@ static float ahead_(const Board *b,int k,double level,int saved,Worths *w,unsign
  if(level==0&&!DRAWN)for(int p=0;p<7;p++)sum+=w->q[p][0]/7;else for(int i=0;i<Draws;i++){float u;dealt(w,pool+(from+i)%Pool,have,level<0?-1:1,&u);sum+=u/Draws;}
  return (FOREVER?0:-1/q)+keepOn*sum;
 }
+#if POOL && !defined LIBRARY
+#include <dlfcn.h>
+// The dealers: DEALERS=LIBRARY:NETWORK,... in the environment, each library a copy of this file built as that network was, under a name of its own. They deal by what they believe, and the learner values what comes.
+// It isn't told who deals. At level 0 nobody does
+typedef void (*Deals)(const uint16_t*,int,double,int,const int*,int,int*);
+static Deals deals[32];static int dealers,dealerOf[Streams];
+static void openDealers(void){
+ char *all=strdup(getenv("DEALERS"));for(char *x=strtok(all,",");x;x=strtok(0,",")){char *law=strchr(x,':');assert(law&&dealers<32);*law++=0;void *h=dlopen(x,RTLD_NOW|RTLD_LOCAL);if(!h)fprintf(stderr,"%s\n",dlerror());assert(h);
+  ((void(*)(const char*,int))dlsym(h,"lawOpen"))(law,0);deals[dealers]=(Deals)dlsym(h,"lawDeals");assert(deals[dealers]);for(int i=0;i<dealers;i++)assert(deals[i]!=deals[dealers]);dealers++;}
+ assert(dealers);
+}
+static float against(const Board *b,int k,double level,int saved,Worths *w,unsigned from,int d){
+ if(level==0)return ahead_(b,k,level,saved,w,from);
+ int have=saved+coinsAt(level),pick[Draws];worths(b,k,level,have,w);Prices c[Draws];for(int i=0;i<Draws;i++)c[i]=pool[(from+i)%Pool];
+ deals[d](b->rows,k,level,have,c[0].least,Draws,pick);float sum=0;for(int i=0;i<Draws;i++)sum+=at_(w,w->q[pick[i]],have-c[i].least[pick[i]])/Draws;
+ return (FOREVER?0:-1/q)+keepOn*sum;
+}
+#endif
 #ifndef LIBRARY
 // ---- training ----
 typedef struct {Board b;int k,saved,age,spell;double level;} Game;
@@ -166,6 +190,9 @@ static struct {int up,at;double seconds;Game on[Streams];Board bank[Bank];long b
 static int kindOf(double l){return l==0?0:l>0?l<=5?1:2:l>=-5?3:4;}
 static int clean(int j){return j%2==0;} // no random landings, and always from an empty board with ten to go: for the log
 static void begin(Game *g,int j){ // a new race, by chance from a board met before
+#if POOL
+ dealerOf[j]=(int)(uniform(&t.dice)*dealers);
+#endif
  double u=uniform(&t.dice);static int side=9;if(side==9)side=getenv("SIDE")?atoi(getenv("SIDE")):0;g->level=0;g->age=g->spell=g->saved=0;
  if(u>.15){double sum=0;for(int l=1;l<=20;l++)sum+=1./(l+4);double r=uniform(&t.dice)*sum;int l=1;for(;l<20&&(r-=1./(l+4))>0;l++);g->level=uniform(&t.dice)<.5?-l:l;if(side)g->level=side*l;}
  static int plain=-1;if(plain<0)plain=getenv("PLAIN")!=0;if(plain)g->level=0;
@@ -177,7 +204,11 @@ static void begin(Game *g,int j){ // a new race, by chance from a board met befo
 static void writeMean(unsigned seed){char n[100];sprintf(n,"law-%u-%d.part",seed,t.up);FILE *f=fopen(n,"wb");assert(f&&fwrite(t.mean,sizeof t.mean,1,f)==1&&!fclose(f));char to[100];sprintf(to,"law-%u-%d.bin",seed,t.up);assert(!rename(n,to));}
 static void state(unsigned seed,int in){
  char n[100],p[110];sprintf(n,"resume-%u.bin",seed);sprintf(p,"%s.part",n);FILE *f=fopen(in?n:p,in?"rb":"wb");if(!f){assert(in);return;}
- struct {void *at;size_t size;} all[]={{&t,sizeof t},{&s,sizeof s},{&shuffle,sizeof shuffle},{stream,sizeof stream},{usual,sizeof usual}};for(int i=0;i<5;i++)assert((in?fread(all[i].at,all[i].size,1,f):fwrite(all[i].at,all[i].size,1,f))==1||(in&&i==4)); /* the last is missing in files from before round two */ fclose(f);if(!in)assert(!rename(p,n));
+ struct {void *at;size_t size;} all[]={{&t,sizeof t},{&s,sizeof s},{&shuffle,sizeof shuffle},{stream,sizeof stream},{usual,sizeof usual}};for(int i=0;i<5;i++)assert((in?fread(all[i].at,all[i].size,1,f):fwrite(all[i].at,all[i].size,1,f))==1||(in&&i==4)); /* the last is missing in files from before round two */
+#if POOL
+ assert((in?fread(dealerOf,sizeof dealerOf,1,f):fwrite(dealerOf,sizeof dealerOf,1,f))==1);
+#endif
+ fclose(f);if(!in)assert(!rename(p,n));
 }
 static double pieces(double level,int k,int saved){tell(Apart*Grid+k,k,level,saved);return -q*says(&empty,Apart*Grid+k);}
 static void sgd(Seen *got){
@@ -193,6 +224,9 @@ int main(int argc,char **v){
  openPlayer();if(!getenv("SCRATCH"))s.net=s.target=player;if(ONTOP)memset(s.net.out,0,sizeof s.net.out),s.target=s.net;memset(&s.m,0,sizeof s.m);memset(&s.v,0,sizeof s.v);learningRate=getenv("RATE_")?atof(getenv("RATE_")):.001f;if(!getenv("WHEN")){when[0]=FOREVER?0:-2;when[1]=FOREVER?5000:-1;when[2]=FOREVER?5001:0;}
 #endif
 
+#if POOL
+ openDealers();
+#endif
  t.dice.state=seed^0x1b2f77u;for(int j=0;j<Streams;j++)begin(t.on+j,j);if(getenv("WEIGH"))weigh=atof(getenv("WEIGH"));for(int i=0;i<41;i++)usual[i]=.01;const float full=learningRate;state(seed,1);build(&s.net,&online);build(&s.target,&slow);
 char name[60];sprintf(name,"log-%u.csv",seed);FILE *out=fopen(name,"a");double t0=now()-t.seconds,saved=now();static Seen got[N];
  while(t.up<updates){
@@ -204,9 +238,18 @@ char name[60];sprintf(name,"log-%u.csv",seed);FILE *out=fopen(name,"a");double t
   int last[Streams];memset(last,-1,sizeof last);
   for(int n=0;n<N;n++){
    int j=t.at;t.at=(t.at+1)%Streams;Game *g=t.on+j;static Worths w;float u;
-   got[n]=(Seen){g->b,ahead_(&g->b,g->k,g->level,g->saved,&w,(unsigned)(uniform(&t.dice)*Pool)),0,g->level,g->k,g->saved,-1};
+#if POOL
+#define AHEAD(...) against(__VA_ARGS__,dealerOf[j])
+#else
+#define AHEAD ahead_
+#endif
+   got[n]=(Seen){g->b,AHEAD(&g->b,g->k,g->level,g->saved,&w,(unsigned)(uniform(&t.dice)*Pool)),0,g->level,g->k,g->saved,-1};
    tell(Apart*Grid,g->k,g->level,g->saved);got[n].v=says(&g->b,Apart*Grid);if(last[j]>=0)got[last[j]].then=n;last[j]=n;
-   int have=g->saved+coinsAt(g->level);double far[7];for(int p=0;p<7;p++)far[p]=-log(uniform(&stream[j])+1e-12);Prices c=pricesOf(far);int p=dealt(&w,&c,have,g->level<0?-1:1,&u);
+   int have=g->saved+coinsAt(g->level);double far[7];for(int p=0;p<7;p++)far[p]=-log(uniform(&stream[j])+1e-12);Prices c=pricesOf(far);int p;
+#if POOL
+   if(g->level!=0)deals[dealerOf[j]](g->b.rows,g->k,g->level,have,c.least,1,&p);else
+#endif
+   p=dealt(&w,&c,have,g->level<0?-1:1,&u);
    Board a=w.to[p];g->saved=g->level==0?0:have-c.least[p];if(g->saved>PileMost)g->saved=PileMost;if(g->saved>t.most)t.most=g->saved;
    if(!clean(j)){if(!g->spell&&uniform(&t.dice)<.01&&mess)g->spell=1+(int)(6*uniform(&t.dice));
     if(g->spell){g->spell--;Board all[MAXC];int m=landed(&g->b,p,all),live=0;for(int i=0;i<m;i++)if(!all[i].finished)all[live++]=all[i];if(live)a=all[(int)(uniform(&t.dice)*live)];last[j]=-1;}}
@@ -245,6 +288,12 @@ int lawDeal(const uint16_t *rows,int k,double level,int saved,const double *far,
   else{if(to){tell(Apart*Grid,to,level,rest);u=deep?ahead_(w.to+p,to,level,rest,&more,0):heard(w.to+p,Apart*Grid);}if(w.to[p].tetrises)u+=bonus;}
   u*=way;if(u>best+1e-6f||(u>best-1e-6f&&pay<c.least[pick]))best=u,pick=p;}
  *left=have-c.least[pick];return pick;
+}
+// For src/luckaware.c with POOL: the pieces it deals for n sets of prices, seven each, with `have` coins in all. What saved coins are worth is read between the amounts of the grid, as in its own training
+void lawDeals(const uint16_t *rows,int k,double level,int have,const int *least,int n,int *pick){
+ static Worths w;static uint16_t last[20];static int lastK=-1,lastHave;static double lastLevel; // the deal itself comes right after the draws for the same board
+ if(k!=lastK||have!=lastHave||level!=lastLevel||memcmp(last,rows,40)){Board b=boardOf(rows);worths(&b,k,level,have,&w);lastK=k;lastHave=have;lastLevel=level;memcpy(last,rows,40);}
+ for(int i=0;i<n;i++){Prices c;float u;memcpy(c.least,least+7*i,sizeof c.least);pick[i]=dealt(&w,&c,have,level<0?-1:1,&u);}
 }
 // Where the network puts a piece, `saved` coins left once it was dealt: of its best `wide` landings the one that's best a piece later, or with 0 the best at once. Returns 1 for a Tetris, -1 if none lives
 int lawMove(const uint16_t *rows,int piece,int k,double level,int saved,int wide,uint16_t *to){

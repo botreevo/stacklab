@@ -11743,6 +11743,15 @@ New races, the same distances for everybody, 500 races a level and network, 200 
 
 **The full one later:** the shortened recipe, if it holds, and dealers made from many variants of it, with some kept out again.
 
+### For the night of 2 January (written 11:04 UTC, before any of these runs)
+
+- **Many dealers, fresh seeds.** Starts differ by a lot, so *many* and *one* are run on seeds 135 to 138 too, against A's networks there. The verdict is on all eight seeds together, the two sets given apart.
+- **At levels above 0 `luck2-bad` doesn't count** among the dealers kept out. It never learned those levels, and deals there make no sense: A takes 404 pieces under it at +20 and 105 under today's. Seen in *own* and the twin only, before any other kind was read. Below 0 it counts as before.
+- **What should a top-out cost?** Besides 30: A with its own dealing at 10 and at 75, and at 10 looking 1,000 pieces ahead. And `luck-far` at 40,000 updates, which looks 1,000 ahead at 150. Seeds 131 to 134, read the same way. *The cost to go on with* is the dearest at which it finishes 5% or more of the races at -10 under the dealers kept out without topping out in more races at level 0 and above, by over two errors. If there's none, the cost of a top-out alone isn't the answer.
+- **The Endless dealer, shortened.** Seven parts go by the rule ([read today](RESULTS.md#the-endless-dealer-holds-on-fresh-seeds-and-most-of-its-parts-can-go)): piles, random landings, boards met before, looking less far at first, the falling learning rate, the slow copy and lessons carried back. All out together, whole, on fresh seeds 139 to 142, beside the whole recipe there. It's used if it costs at most .02 and isn't worse by over two errors, and passes the dealer's mark.
+- **The Endless recipe, shortened, ahead of its last reading.** Without practice near death, without the first 4,000 updates on one core, and with the risk fitted to its logarithm: on the three seeds that can be compared none of them is worse. The fourth, 136, isn't in. So this is provisional: if 136 makes one of them stay, this run says nothing about the recipe. Seeds 139 to 142, against the whole recipe there, judged as the parts are.
+- **Endless, plays and deals, and its twin,** on seeds 135 to 138 as well, for the same reason as many dealers. Written before the first four seeds are read.
+
 ### Attention, a second start (2 January 2027, 06:30 UTC)
 
 Both shapes get seed 133 at once, not only the better one (agreed with the coordinator), as one start says too little about the idea. `tools/job.sh attention OUT 133 SHAPE`, with the updates, stops and readings of seed 132. The first 100 updates of 132 were repeated and are the same in every figure of the log but the time. More starts follow unless both seeds are behind and levelling off. [The choice](ATTENTION.md#the-choice) between the shapes is then made on both seeds.

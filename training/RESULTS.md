@@ -14083,3 +14083,59 @@ So at this length a quarter teaches as much as all of them, and more pairs would
 - **By the rule 10 is used in new runs,** if only just. What's made with 3 stays as it is.
 - **The calls themselves** don't tell 10 from 3: +.0004 ± .0004 Tetrises.
 - **10 is again the most we tried.**
+
+## The Endless dealer holds on fresh seeds, and most of its parts can go
+
+2 January 2027, 11:04 UTC. [Plan and rule](PLAN.md#round-three-of-the-luck-written-2-january-2027-0316-utc-of-round-two-only-endless-and-the-last-stretch-with-the-search-were-read-and-nothing-of-these-runs). Tetrises per 100 pieces, today's player on both sides, +1, +2, +5, +10 and +20 together, against today's dealer. Plain averages on the same draws, ± one standard error.
+
+- **Fresh seeds 135 to 138: it passes again.** +0.164 ± 0.010, and +0.206 ± 0.010 looking a piece further. The first four had +0.159 and +0.195. At no level below 0 is it kinder.
+- **Its word at bad luck:** after 2,000 more updates with the player using the app's search it says 3.3 Tetrises at -5 where 4.1 come. It said 2.5 where 4.3 came. So it's off by less than half as much, and its deals above 0 are as good (-.001 ± .007). *Kept.*
+
+| Left out | Against the whole | By the rule |
+|---|---:|---|
+| Three passes over each batch | -.035 ± .010 | **earns its place** |
+| Beginning as a copy of today's network | +.006 ± .009 | stays: without it the dealer is 14% kinder at -10 |
+| Piles of coins to begin with | -.019 ± .010 | goes, just |
+| The falling learning rate | -.014 ± .012 | goes |
+| Boards met before | -.010 ± .012 | goes |
+| The slow copy | -.005 ± .011 | goes |
+| Looking less far ahead at first | -.002 ± .010 | goes |
+| Lessons carried back | +.004 ± .008 | goes |
+| Random landings now and then | **+.046 ± .008** | goes: it's better without |
+
+Small costs may add up. All seven out together, on fresh seeds, decides.
+
+## The luck-aware race player on dealers it never met
+
+2 January 2027, 11:04 UTC. [Rule](PLAN.md#learning-against-many-dealers-2-january-2027-0659-utc-before-any-of-these-runs). This is where the trial of many dealers starts from: the network that learned from its own dealing, 40,000 updates, seeds 131 to 134, and its ordinary twin. The average over three dealers neither met: today's, one that learned at bad luck only, and one that looks 1,000 pieces ahead.
+
+| Level | Luck-aware | Its twin | Top-outs a race |
+|---:|---:|---:|---|
+| -20 | 0% finished | 0% finished | 3.68, twin 17.10 |
+| -10 | 0% finished | 19% finished | 1.22, twin 9.82 |
+| -5 | 525.4 pieces | 1158.0 pieces | 0.36, twin 5.60 |
+| -2 | 236.4 pieces | 306.7 pieces | 0.06, twin 0.42 |
+| -1 | 198.2 pieces | 238.3 pieces | 0.03, twin 0.17 |
+| 0 | 153.9 pieces | 178.8 pieces | 0.01, twin 0.03 |
+| +1 | 133.4 pieces | 152.3 pieces | 0.01, twin 0.01 |
+| +5 | 114.4 pieces | 132.1 pieces | 0.00, twin 0.00 |
+| +20 | 105.4 pieces | 120.0 pieces | 0.00, twin 0.00 |
+
+Above 0 the one for bad luck isn't counted, as it never learned those levels. At -5 up to 13% of races are cut at 5,000 pieces.
+
+- **It doesn't specialise much on its own dealing.** From -5 up its lead over the twin holds under every dealer it never met.
+- **At -10 it gives up whoever deals:** it finishes no race, and the twin 20%. That's what its score rewards, so I expect many dealers alone not to cure it.
+- **Its lead at level 0 lasts.** Both trained to 160,000 updates: 152.5 pieces against 176.0, -23.5 ± 7.7, the same as at 80,000. The twin gained nothing from twice the training.
+
+## Ordinary Endless still gains slowly, steering doesn't overtake
+
+2 January 2027, 11:04 UTC. Tetrises a life at a 40.4% rate, in millions, seeds 131 to 134:
+
+| Ordinary, updates | 131 | 132 | 133 | 134 | Together |
+|---:|---:|---:|---:|---:|---:|
+| 100,000 | 11.3 | 13.1 | 9.9 | 10.7 | 11.2 |
+| 200,000 | 14.6 | 12.0 | 11.9 | 11.9 | 12.5 |
+| 400,000 | 14.8 | 14.2 | 13.7 | 11.6 | 13.5 |
+
+- **One command from random weights** is now ahead of the app's network (12.4) on average, at about 36 core-hours. Our best of that size makes 14.7.
+- **Steering first, at the same computing:** 12.8, 10.0 and 13.5 on 131, 132 and 134, against 14.8, 14.2 and 11.6. Seed 133 isn't in.

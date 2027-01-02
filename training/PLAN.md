@@ -11672,7 +11672,7 @@ New races, the same distances for everybody, 500 races a level and network, 200 
 
 - **Judged** by Tetrises per 100 pieces over +1, +2, +5, +10 and +20 together, each run's five levels averaged first. A part earns its place if leaving it out is worse by over two errors. It goes if leaving it out costs at most .02, an eighth of what the dealer gains, and isn't worse by over two errors. Anything else stays, unsettled. Below 0 it mustn't become kinder than today's dealer at any level by more than 5%, or the part stays. I expect an error of about .013.
 
-**3. Endless, its word at bad luck.** It says 2.5 Tetrises where 4.3 come. 2,000 more updates with the player using the app's search, as in the race. *Kept* if the word at -5 is off by half as much or less, and the deals above 0 are no worse by over two errors.
+**3. Endless, its word at bad luck.** It says 2.5 Tetrises where 4.3 come. 2,000 more updates with the player using the app's search, as in the race, but with the learning rate still falling to the end. *Kept* if the word at -5 is off by half as much or less, and the deals above 0 are no worse by over two errors.
 
 **4. Endless, one network that plays and deals (A), and its ordinary twin.** From random weights, seeds 131 to 134, 80,000 updates, all else as the race's A and its twin. What's learned is the Tetrises to come, each piece counting a 500th less than the one before, and a top-out costs 6 Tetrises besides ending the game. In a trial without that cost it never learned to stay alive, and with it a Tetris took about 30 pieces after 400 updates.
 - **Read:** both under the same dealer, A's own and today's, at every level, 100 runs of 3,000 pieces, fewer if that takes longer than a night. Tetrises per 100 pieces, top-outs beside them.

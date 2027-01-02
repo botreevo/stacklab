@@ -11728,6 +11728,7 @@ New races, the same distances for everybody, 500 races a level and network, 200 
 - **It's the dealers** if *many* does and the two cheap ones with their own dealing don't.
 - **It's both** if *many, cheap* finishes more than either, by over two errors.
 - **I expect the reward.** By the same sums a top-out has to cost under about 40 pieces before playing on pays under A's own dealer, and under about 15 under today's. So 30 may cure it against some dealers only, and looking further ahead makes never finishing dearer.
+- **The cheap top-out changes the goal, not only the cure** (added 07:02 UTC, before any reading). So at every level top-outs a race stand beside the pieces for all kinds. At level 0 and above the two cheap kinds *lose* if they top out in more races than *own* by over two errors between seeds, even when they need fewer pieces. Then 30 isn't used as it is, however well it does at -10.
 - **A cheap top-out may cost at level 0.** Without any cost nothing was learned at all. In a trial of 500 updates 30 did learn to make Tetrises.
 
 **A cohort that deals to each other** (added 07:02 UTC, before any run of it). Andrew: "If our strong player's adversarial dealing has idiosyncrasies that can be exploited, it reveals that things have been found that our strong player doesn't know. Maybe instead of playing against your own dealing we can train against adversarial dealers from a cohort with random pairing."

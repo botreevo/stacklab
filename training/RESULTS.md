@@ -14124,7 +14124,7 @@ Small costs may add up. All seven out together, on fresh seeds, decides.
 Above 0 the one for bad luck isn't counted, as it never learned those levels. At -5 up to 13% of races are cut at 5,000 pieces.
 
 - **It doesn't specialise much on its own dealing.** From -5 up its lead over the twin holds under every dealer it never met.
-- **At -10 it gives up whoever deals:** it finishes no race, and the twin 20%. That's what its score rewards, so I expect many dealers alone not to cure it.
+- **At -10 it gives up whoever deals:** it finishes no race, and the twin 19%. That's what its score rewards, so I expect many dealers alone not to cure it.
 - **Its lead at level 0 lasts.** Both trained to 160,000 updates: 152.5 pieces against 176.0, -23.5 ± 7.7, the same as at 80,000. The twin gained nothing from twice the training.
 
 ## Ordinary Endless still gains slowly, steering doesn't overtake

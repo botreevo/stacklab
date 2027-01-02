@@ -11650,6 +11650,37 @@ New races, the same distances for everybody, 500 races a level and network, 200 
 
 **Endless, B only.** Today's Endless network plays with the app's search. Its variant learns the Tetrises to come, each piece counting a 500th less than the one before, and a top-out ends them. So it begins at 100 pieces ahead, which is what the player's own network means, and gets to 500 by update 5,000. As it is, and with each level's errors counting by 1 over their size; 45,000 updates, the same seeds. Judged by [`src/luckawareendless.c`](src/luckawareendless.c): 100 runs of 3,000 pieces a level, Tetrises per 100 pieces against today's dealer on the same distances, top-outs beside them. The same mark, at the same levels.
 
+### Round three of the luck (written 2 January 2027, 03:25 UTC; of round two only Endless and the last stretch with the search were read, and nothing of these runs)
+
+**1. The race's dealer learns only what luck changes.** B began as a copy of today's network and then learned everything anew, and lost some of its sharpness about small differences. Now what today's network says of a board stays as it is, and what's learned comes on top of it, from nothing (`ONTOP=1`). Seeds 131 to 134, 45,000 updates, the learning rate falling at the end, with and without weighing each level's errors by their size. Each read as it is and looking a piece further. The mark and the control are round two's.
+
+**2. Endless, where the dealer passed: one command, and what each part is worth,** by [the rule](#one-command-and-what-each-part-is-worth-1-january-2027-2031-utc-before-any-of-its-runs). The recipe is `GAME=endless DEALER=1 FALL=1 tools/luckaware.sh train OUT 45000 SEED...`, without the weighing, which didn't show its worth. It needs today's Endless network, as that's whose games it learns.
+- **The whole on fresh seeds,** 135 to 138: it has to pass the same mark again.
+- **One part left out at a time,** seeds 131 to 134, against the whole on the same seeds:
+
+| Left out | What's there instead |
+|---|---|
+| Beginning as a copy of today's network | random weights |
+| A pile of coins to begin with in 4 of 10 practice games | none |
+| Random landings now and then in half the games | none |
+| Practice from boards met before | from empty boards |
+| Looking 100 pieces ahead at first and 500 later | 500 from the start |
+| The learning rate falling at the end | it stays |
+| The slow copy that sets the targets | the network itself |
+| Three passes over each batch | one |
+| Carrying later lessons back along a game | none |
+
+- **Judged** by Tetrises per 100 pieces over +1, +2, +5, +10 and +20 together, each run's five levels averaged first. A part earns its place if leaving it out is worse by over two errors. It goes if leaving it out costs at most .02, an eighth of what the dealer gains, and isn't worse by over two errors. Anything else stays, unsettled. Below 0 it mustn't become kinder than today's dealer at any level by more than 5%, or the part stays. I expect an error of about .013.
+
+**3. Endless, its word at bad luck.** It says 2.5 Tetrises where 4.3 come. 2,000 more updates with the player using the app's search, as in the race. *Kept* if the word at -5 is off by half as much or less, and the deals above 0 are no worse by over two errors.
+
+**4. Endless, one network that plays and deals (A), and its ordinary twin.** From random weights, seeds 131 to 134, 80,000 updates, all else as the race's A and its twin. What's learned is the Tetrises to come, each piece counting a 500th less than the one before, and a top-out costs 6 Tetrises besides ending the game. In a trial without that cost it never learned to stay alive, and with it a Tetris took about 30 pieces after 400 updates.
+- **Read:** both under the same dealer, A's own and today's, at every level, 100 runs of 3,000 pieces, fewer if that takes longer than a night. Tetrises per 100 pieces, top-outs beside them.
+- **At level 0:** what knowing the luck costs or gains. **At the other levels:** it gains if it makes more Tetrises than its twin by over two errors.
+- **Not a life at a 40.4% Tetris rate:** neither has a price on dying to set. So it can't be put beside those figures, and the gap to today's network is given as information only.
+
+**5. Controls for the shortened recipes,** which come when the parts are read: the whole race recipe and the whole Endless recipe on fresh seeds 139 to 142.
+
 ### Larger networks for Endless (1 January 2027, 19:25 UTC, before any of these runs)
 
 They go straight to round two, [as planned](#what-can-run-side-by-side). Ordinary training from random weights, seeds 131 to 134:

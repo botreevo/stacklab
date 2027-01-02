@@ -15,10 +15,11 @@
    FIXED=1 in the build, with INPUTS=64, CACHES=2 and TWOCLOCKS=340: today's network plays, and knows nothing of luck. What's learned is only how its games come out, for the dealer. MODEL and RULE in the
    environment are that player (totens.c), its best landing at once as a search would cost ten times as much here. The dealer's network begins as the player's own weights, its base included, with 0 for
    all it's told about luck. It looks FAR ahead from the start, needs no bonus and learns at RATE_ (.001). A board is asked about as it lies.
+   ONTOP=1 in the build, with FIXED: what today's network says of a board stays as it is, and only what luck and coins change about it is learned, on top of it. It begins as nothing.
    WIDE=3 in the environment: that player judges its 3 best landings a piece further, as the app does. Ten times slower, so for a last stretch from a network that's already trained.
-   FOREVER=1 with FIXED: today's Endless network plays (MODEL, and PRICE in points), and V is the Tetrises to come, 1.2 each, a top-out ending the game. Nothing is to go: that input stays at ten.
+   FOREVER=1: Endless. With FIXED today's Endless network plays (MODEL, and PRICE in points), without it the network itself. V is the Tetrises to come, 1.2 each, a top-out ending the game. Nothing is to go: that input stays at ten.
    Round two, in the environment: WEIGH=p: an error counts by the usual size of its level's errors to the power -p, so that bad luck, where all is less certain, doesn't drown out the rest. SIDE=1 or -1:
-   only levels from 0 up, or down. FALL=1: the learning rate falls to a fiftieth over the last quarter. DEEP=1, for the library: the dealer looks a piece further.
+   only levels from 0 up, or down. FALL=1: the learning rate falls to a fiftieth over the last quarter. PILES=0: no coins saved to begin with. SCRATCH=1, with FIXED: from random weights and not from the player's. DEEP=1, for the library: the dealer looks a piece further.
    PLAIN=1: no luck at all, every race at level 0 without coins. That's the ordinary twin of the network that knows the luck, and a recipe for the race to ten from random weights.
    Parts of that recipe to leave out: BONUS=0 the early bonus, NEARSIGHT=0 looks all the way ahead from the start, MESS=0 no random landings, REUSE=0 no practice from boards met before,
    FALLS=n a top-out costs n pieces besides the race that starts over (150), SHORTER=0 practice always with all ten to go.
@@ -29,11 +30,16 @@
 #ifndef FOREVER
 #define FOREVER 0
 #endif
+#ifndef ONTOP
+#define ONTOP 0
+#endif
+_Static_assert(!ONTOP||FIXED&&!FOREVER,"ONTOP is for the race's dealer");
 #include "zen.c"
 enum {Goal=10,Grid=7,Draws=32,Pool=1<<16,OutOfReach=6000,PileMost=12000,Apart=Goal+1}; // spots: Apart x (place on the grid) + to go, and the last row is for anything else
 #ifndef FAR // pieces it looks ahead: each counts 1 - 1/FAR as much as the one before
 #define FAR 500.
 #endif
+#define LOST (FOREVER&&!FIXED?-7.2f:0) // Endless: what a top-out costs a network that plays itself, besides ending the game. Six Tetrises, about what 150 pieces bring, as in the race. Without it it never learned to stay alive, and so never met a Tetris
 enum {Own=FIXED?16:0};
 _Static_assert(CAP==99&&INPUTS==48+Own,"see the build line");
 static const double Coin=1.006;static const float q=12.9f,share_[Grid]={0,.03f,.1f,.25f,.5f,.75f,1};
@@ -66,9 +72,18 @@ static int playerMove(const Board *a,int n,int k){
   float v=0;int to=FOREVER?k:k-(a[i].tetrises>0);for(int p=0;p<7;p++)v+=playerBest(a+i,p,to)/7;v=FOREVER?.99f*v+(a[i].tetrises?1.2f:0):v-1/q;if(v>top)top=v,first=i;}
  return first;
 }
-#define BASE(k) (FOREVER?0:base[k])
+#define BASE(k) (FOREVER||ONTOP?0:base[k])
+#if ONTOP // what today's network says of a board by itself, both ways round. What's learned comes on top. The same board is asked about with several amounts of coins, so the last answers are kept
+static float under(const Board *b,int k){
+ static struct {uint16_t rows[20];int k;float y;} kept[8];static int at;for(int i=0;i<8;i++)if(kept[i].k==k&&!memcmp(kept[i].rows,b->rows,40))return kept[i].y;
+ Board x=*b;x.finished=0;int was=cacheAt;cacheAt=1;float y=playerSays(&x,k);cacheAt=was;at=(at+1)%8;memcpy(kept[at].rows,b->rows,40);kept[at].k=k;return kept[at].y=y;
+}
+#endif
 #else
 #define BASE(k) 0
+#endif
+#if !ONTOP
+#define under(b,k) 0
 #endif
 static int toGo[CAP+1]; // what each spot is for
 // ---- what the network is told ----
@@ -84,7 +99,7 @@ static void tell(int spot,int k,double level,int coins){
  x[24+k]=1;x[35]=k/10.f;x[36]=s*k/10;x[37]=at[0]*k/10;x[38]=g*k/10;x[39]=at[1]*s;x[47]=1;clockKnown[0][spot]=0;toGo[spot]=k; // x[25] to x[34]: to go
 }
 static float bonus; // what a Tetris is worth besides, early in training only: see main
-static float says(const Board *b,int spot){Cache c;Board x=*b;x.finished=0;x.horizon=spot;float y=cached(&x,&s.target,&c)-BASE(toGo[spot]);return bonus?y:fminf(0,y);}
+static float says(const Board *b,int spot){Cache c;Board x=*b;x.finished=0;x.horizon=spot;float y=cached(&x,&s.target,&c)-BASE(toGo[spot])+under(b,toGo[spot]);return bonus?y:fminf(0,y);}
 static int both;
 static float heard(const Board *b,int spot){float y=says(b,spot);if(both){Board m=flipped(*b);y=fmaxf(y,says(&m,spot));}return y;}
 // ---- the deal ----
@@ -101,7 +116,7 @@ static const Board empty;
 // Ready for boards with k to go, and for k - 1, and for an empty one with all to go
 static void ready_(Worths *w,int k,double level,int have){
  w->grid=0;if(level==0)w->coins[w->grid++]=0;else for(int i=0;i<Grid;i++){int c=(int)(have*share_[i]+.5f);if(!w->grid||c>w->coins[w->grid-1])w->coins[w->grid++]=c;}
- for(int i=0;i<w->grid;i++){int c=w->coins[i];tell(Apart*i+k,k,level,c);if(k>1&&!FOREVER)tell(Apart*i+k-1,k-1,level,c);if(k<Goal)tell(Apart*i+Goal,Goal,level,c);w->dead[i]=FOREVER?0:heard(&empty,Apart*i+Goal)-fall_;}
+ for(int i=0;i<w->grid;i++){int c=w->coins[i];tell(Apart*i+k,k,level,c);if(k>1&&!FOREVER)tell(Apart*i+k-1,k-1,level,c);if(k<Goal)tell(Apart*i+Goal,Goal,level,c);w->dead[i]=FOREVER?LOST:heard(&empty,Apart*i+Goal)-fall_;}
 }
 static int left_(const Board *a,int k){return FOREVER?k:k-(a->tetrises>0);} // to go after a landing
 static float worthOf(const Worths *w,const Board *a,int k,int i){int to=left_(a,k);return a->finished?w->dead[i]:(to?heard(a,Apart*i+to):0)+(a->tetrises?bonus:0);}
@@ -147,7 +162,7 @@ static void begin(Game *g,int j){ // a new race, by chance from a board met befo
  if(u>.15){double sum=0;for(int l=1;l<=20;l++)sum+=1./(l+4);double r=uniform(&t.dice)*sum;int l=1;for(;l<20&&(r-=1./(l+4))>0;l++);g->level=uniform(&t.dice)<.5?-l:l;if(side)g->level=side*l;}
  static int plain=-1;if(plain<0)plain=getenv("PLAIN")!=0;if(plain)g->level=0;
  if(clean(j)){g->b=empty;g->k=Goal;return;}
- int c=coinsAt(g->level);u=uniform(&t.dice);if(c&&u>.6)g->saved=u<.9?(int)(c*40*uniform(&t.dice)):(int)exp(log(PileMost)*uniform(&t.dice));
+ int c=coinsAt(g->level);u=uniform(&t.dice);if(c&&u>.6&&part("PILES",1))g->saved=u<.9?(int)(c*40*uniform(&t.dice)):(int)exp(log(PileMost)*uniform(&t.dice));
  g->k=uniform(&t.dice)<.3||FOREVER||!part("SHORTER",1)?Goal:1+(int)(uniform(&t.dice)*Goal);g->b=empty;
  if(t.banked&&part("REUSE",1)&&uniform(&t.dice)<.6){g->b=t.bank[(int)(uniform(&t.dice)*(t.banked<Bank?t.banked:Bank))];if(uniform(&t.dice)<.5)g->b=flipped(g->b);}
 }
@@ -161,13 +176,13 @@ static void sgd(Seen *got){
  for(int e=0;e<EPOCHS;e++){
   for(int i=0;i<N;i++){int k=i+(int)(uniform(&shuffle)*(N-i));Seen x=got[i];got[i]=got[k];got[k]=x;}
   for(int i=0;i<N;i+=MINI){static Table dt;static Net g;memset(&dt,0,sizeof dt);memset(&g,0,sizeof g);
-   for(int j=i;j<i+MINI;j++){Cache c;Board b=got[j].b;b.horizon=Apart*Grid;tell(b.horizon,got[j].k,got[j].level,got[j].saved);float d=forward(&b,&s.net,&online,&c)-BASE(got[j].k)-got[j].y;t.miss+=d*d;if(weigh){double *z=usual+(int)got[j].level+20;*z+=.0005*(d*d+1e-5-*z);}d=d>2?2:d<-2?-2:d;d*=counts(got[j].level);back(&c,d,0,&g,&dt,&b);}
+   for(int j=i;j<i+MINI;j++){Cache c;Board b=got[j].b;b.horizon=Apart*Grid;tell(b.horizon,got[j].k,got[j].level,got[j].saved);float d=forward(&b,&s.net,&online,&c)-BASE(got[j].k)+under(&got[j].b,got[j].k)-got[j].y;t.miss+=d*d;if(weigh){double *z=usual+(int)got[j].level+20;*z+=.0005*(d*d+1e-5-*z);}d=d>2?2:d<-2?-2:d;d*=counts(got[j].level);back(&c,d,0,&g,&dt,&b);}
    kernelGradient(&g,&dt);update(&g);}}
 }
 int main(int argc,char **v){
  assert(argc==4&&!strcmp(v[1],"train"));const int mess=part("MESS",1);const double least=part("BONUS",1),sight=part("NEARSIGHT",1);double when[3]={1000,12000,20000};if(getenv("WHEN"))assert(sscanf(getenv("WHEN"),"%lf,%lf,%lf",when,when+1,when+2)==3);unsigned seed=atoi(v[2]);int updates=atoi(v[3]),every=getenv("KEEP")?atoi(getenv("KEEP")):5000;init(seed);fillPool();
 #if FIXED
- openPlayer();s.net=s.target=player;memset(&s.m,0,sizeof s.m);memset(&s.v,0,sizeof s.v);learningRate=getenv("RATE_")?atof(getenv("RATE_")):.001f;if(!getenv("WHEN")){when[0]=FOREVER?0:-2;when[1]=FOREVER?5000:-1;when[2]=FOREVER?5001:0;}
+ openPlayer();if(!getenv("SCRATCH"))s.net=s.target=player;if(ONTOP)memset(s.net.out,0,sizeof s.net.out),s.target=s.net;memset(&s.m,0,sizeof s.m);memset(&s.v,0,sizeof s.v);learningRate=getenv("RATE_")?atof(getenv("RATE_")):.001f;if(!getenv("WHEN")){when[0]=FOREVER?0:-2;when[1]=FOREVER?5000:-1;when[2]=FOREVER?5001:0;}
 #endif
 
  t.dice.state=seed^0x1b2f77u;for(int j=0;j<Streams;j++)begin(t.on+j,j);if(getenv("WEIGH"))weigh=atof(getenv("WEIGH"));for(int i=0;i<41;i++)usual[i]=.01;const float full=learningRate;state(seed,1);build(&s.net,&online);build(&s.target,&slow);
@@ -206,8 +221,9 @@ static Board boardOf(const uint16_t *rows){Board b={0};for(int y=0;y<20;y++)for(
 static int deep;
 void lawOpen(const char *file,int ways){init(1);fillPool();both=ways;lookTo(1/FAR);
 #if FIXED
- openPlayer();both=0;if(FOREVER)bonus=1.2f;
+ openPlayer();both=0;
 #endif
+ if(FOREVER)bonus=1.2f;
  if(getenv("DEEP"))deep=atoi(getenv("DEEP"));
  FILE *f=fopen(file,"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);build(&s.target,&slow);}
 // What a board is worth, in pieces, each counted a 500th less than the one before. Less is better
@@ -217,17 +233,17 @@ int lawDeal(const uint16_t *rows,int k,double level,int saved,const double *far,
  Board b=boardOf(rows);static Worths w;int have=saved+coinsAt(level),way=level<0?-1:1,pick=-1;Prices c=pricesOf(far);if(level==0){for(int p=0;p<7;p++)if(!c.least[p])pick=p;*left=0;return pick;}
  worths(&b,k,level,have,&w);float best=-INFINITY;
  for(int p=0;p<7;p++){int pay=c.least[p],to=left_(w.to+p,k);if(pay>have||pay>=OutOfReach)continue;int rest=have-pay;float u=0;static Worths more;
-  if(w.to[p].finished){if(!FOREVER){tell(Apart*Grid,Goal,level,rest);u=(deep?ahead_(&empty,Goal,level,rest,&more,0):heard(&empty,Apart*Grid))-fall_;}}
+  if(w.to[p].finished){if(!FOREVER){tell(Apart*Grid,Goal,level,rest);u=(deep?ahead_(&empty,Goal,level,rest,&more,0):heard(&empty,Apart*Grid))-fall_;}else u=LOST;}
   else{if(to){tell(Apart*Grid,to,level,rest);u=deep?ahead_(w.to+p,to,level,rest,&more,0):heard(w.to+p,Apart*Grid);}if(w.to[p].tetrises)u+=bonus;}
   u*=way;if(u>best+1e-6f||(u>best-1e-6f&&pay<c.least[pick]))best=u,pick=p;}
  *left=have-c.least[pick];return pick;
 }
 // Where the network puts a piece, `saved` coins left once it was dealt: of its best `wide` landings the one that's best a piece later, or with 0 the best at once. Returns 1 for a Tetris, -1 if none lives
 int lawMove(const uint16_t *rows,int piece,int k,double level,int saved,int wide,uint16_t *to){
- Board b=boardOf(rows),a[MAXC];int n=landed(&b,piece,a),pick=-1;float u[MAXC],top=-INFINITY;tell(Apart*Grid,k,level,saved);if(k>1)tell(Apart*Grid+1,k-1,level,saved);
- for(int i=0;i<n;i++){int made=a[i].tetrises>0;u[i]=a[i].finished?-INFINITY:k==made?0:heard(a+i,Apart*Grid+made);if(u[i]>top)top=u[i],pick=i;}
+ Board b=boardOf(rows),a[MAXC];int n=landed(&b,piece,a),pick=-1;float u[MAXC],top=-INFINITY;tell(Apart*Grid,k,level,saved);if(k>1||FOREVER)tell(Apart*Grid+1,FOREVER?k:k-1,level,saved);
+ for(int i=0;i<n;i++){int made=a[i].tetrises>0;u[i]=a[i].finished?-INFINITY:FOREVER?heard(a+i,Apart*Grid)+made*1.2f:k==made?0:heard(a+i,Apart*Grid+made);if(u[i]>top)top=u[i],pick=i;}
  if(pick<0)return -1;
- if(wide>1&&!(k==1&&a[pick].tetrises)){static Worths w;top=-INFINITY;int first=pick;for(int c=0;c<wide;c++){int i=-1;for(int j=0;j<n;j++)if(u[j]>-INFINITY&&(i<0||u[j]>u[i]))i=j;if(i<0)break;u[i]=-INFINITY;float v=ahead_(a+i,k-(a[i].tetrises>0),level,saved,&w,0);if(v>top)top=v,first=i;}pick=first;}
+ if(wide>1&&(FOREVER||!(k==1&&a[pick].tetrises))){static Worths w;top=-INFINITY;int first=pick;for(int c=0;c<wide;c++){int i=-1;for(int j=0;j<n;j++)if(u[j]>-INFINITY&&(i<0||u[j]>u[i]))i=j;if(i<0)break;u[i]=-INFINITY;float v=ahead_(a+i,left_(a+i,k),level,saved,&w,0)+(FOREVER&&a[i].tetrises?1.2f:0);if(v>top)top=v,first=i;}pick=first;}
  memcpy(to,a[pick].rows,40);return a[pick].tetrises>0;
 }
 #endif

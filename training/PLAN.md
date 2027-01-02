@@ -11730,6 +11730,16 @@ New races, the same distances for everybody, 500 races a level and network, 200 
 - **I expect the reward.** By the same sums a top-out has to cost under about 40 pieces before playing on pays under A's own dealer, and under about 15 under today's. So 30 may cure it against some dealers only, and looking further ahead makes never finishing dearer.
 - **A cheap top-out may cost at level 0.** Without any cost nothing was learned at all. In a trial of 500 updates 30 did learn to make Tetrises.
 
+**A cohort that deals to each other** (added 07:02 UTC, before any run of it). Andrew: "If our strong player's adversarial dealing has idiosyncrasies that can be exploited, it reveals that things have been found that our strong player doesn't know. Maybe instead of playing against your own dealing we can train against adversarial dealers from a cohort with random pairing."
+- **Eight learn together,** seeds 131 to 138, from random weights, 40,000 updates, a top-out at 150 as in *own*. Every practice race of a member is dealt by another member drawn at random, never by itself. They take each other's newest networks every 500 updates. `COHORT=1 tools/luckaware.sh train`. A run that's stopped and carried on is the same to the last bit.
+- **The control** is *own* on the same eight seeds, A's networks at 40,000 updates: as many networks, updates and lessons. Each practises the same spread of levels, so varied practice isn't what's measured. The cohort's updates cost about twice as much, as another network deals, and that's said beside it.
+- **Two verdicts, kept apart,** each seed against its own, two errors between seeds:
+  1. **Below 0,** on the three dealers nobody trained against, by points 1 and 2 above.
+  2. **At level 0, where nobody deals:** fewer pieces to ten Tetrises. Only this says it's a stronger player in general.
+- **The same two verdicts are read for *many* and *one*.**
+
+**What did it find?** (the plan, to be built next) Where a player trained against the strong dealer does clearly better than that dealer forecast, the boards are played on at level 0 by both players, on the same pieces. If the new one is better there too, it knows something about stacking that the strong one doesn't. If it's only better under that dealer, it's a flaw in the dealing. First with the Endless players of 29 December, which need no training: `minus5-A1` and `-A2` against `steady-value`, whose judgement dealt to them. The exact marks come before any board is played.
+
 **The full one later:** the shortened recipe, if it holds, and dealers made from many variants of it, with some kept out again.
 
 ### Attention, a second start (2 January 2027, 06:30 UTC)

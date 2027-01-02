@@ -163,10 +163,27 @@ static float ahead_(const Board *b,int k,double level,int saved,Worths *w,unsign
 }
 #if POOL && !defined LIBRARY
 #include <dlfcn.h>
+#include <unistd.h>
 // The dealers: DEALERS=LIBRARY:NETWORK,... in the environment, each library a copy of this file built as that network was, under a name of its own. They deal by what they believe, and the learner values what comes.
 // It isn't told who deals. At level 0 nobody does
 typedef void (*Deals)(const uint16_t*,int,double,int,const int*,int,int*);
 static Deals deals[32];static int dealers,dealerOf[Streams];
+/* A cohort that learns together: COHORT=SEED,... in the environment, its members side by side, each its own program in a folder of its own, and COHORT_LIBRARY=x for x0.so, x1.so ... , a copy of this file's library for
+   each. Every practice race of a member is dealt by another one drawn at random, never by itself. Every Fresh updates all leave a copy of the network they play by in ../mates and take the others'. They wait for each other
+   there, so a run is the same each time and can be stopped and carried on */
+enum {Fresh_=500,Back_=6000};
+static unsigned mate[32];static int mates,mateMe=-1;static void (*mateLoad[32])(const char*);
+static void mateName(char *x,unsigned seed,int up){sprintf(x,"../mates/mate-%u-%d.bin",seed,up);}
+static void meet(int up,int began){
+ if(!mates||(up%Fresh_&&!began))return;
+ char x[90],y[100];if(up%Fresh_==0){mateName(x,mate[mateMe],up);sprintf(y,"%s.part",x);FILE *f=fopen(y,"wb");assert(f&&fwrite(&s.target,sizeof(Net),1,f)==1&&!fclose(f)&&!rename(y,x));if(up>=Back_){mateName(x,mate[mateMe],up-Back_);remove(x);}}
+ up-=up%Fresh_;int d=0;for(int i=0;i<mates;i++)if(i!=mateMe){mateName(x,mate[i],up);FILE *f;while(!(f=fopen(x,"rb")))usleep(5000);fclose(f);mateLoad[d++](x);}
+}
+static void openCohort(unsigned seed){
+ char *all=strdup(getenv("COHORT"));for(char *x=strtok(all,",");x;x=strtok(0,",")){assert(mates<32);mate[mates]=strtoul(x,0,10);if(mate[mates]==seed)mateMe=mates;mates++;}assert(mateMe>=0&&mates>1);
+ for(;dealers<mates-1;dealers++){char x[900];snprintf(x,sizeof x,"%s%d.so",getenv("COHORT_LIBRARY"),dealers);void *h=dlopen(x,RTLD_NOW|RTLD_LOCAL);if(!h)fprintf(stderr,"%s\n",dlerror());assert(h);
+  ((void(*)(const char*,int))dlsym(h,"lawOpen"))("",0);deals[dealers]=(Deals)dlsym(h,"lawDeals");mateLoad[dealers]=(void(*)(const char*))dlsym(h,"lawLoad");assert(deals[dealers]&&mateLoad[dealers]);}
+}
 static void openDealers(void){
  char *all=strdup(getenv("DEALERS"));for(char *x=strtok(all,",");x;x=strtok(0,",")){char *law=strchr(x,':');assert(law&&dealers<32);*law++=0;void *h=dlopen(x,RTLD_NOW|RTLD_LOCAL);if(!h)fprintf(stderr,"%s\n",dlerror());assert(h);
   ((void(*)(const char*,int))dlsym(h,"lawOpen"))(law,0);deals[dealers]=(Deals)dlsym(h,"lawDeals");assert(deals[dealers]);for(int i=0;i<dealers;i++)assert(deals[i]!=deals[dealers]);dealers++;}
@@ -225,11 +242,17 @@ int main(int argc,char **v){
 #endif
 
 #if POOL
- openDealers();
+ if(getenv("COHORT"))openCohort(seed);else openDealers();
 #endif
  t.dice.state=seed^0x1b2f77u;for(int j=0;j<Streams;j++)begin(t.on+j,j);if(getenv("WEIGH"))weigh=atof(getenv("WEIGH"));for(int i=0;i<41;i++)usual[i]=.01;const float full=learningRate;state(seed,1);build(&s.net,&online);build(&s.target,&slow);
 char name[60];sprintf(name,"log-%u.csv",seed);FILE *out=fopen(name,"a");double t0=now()-t.seconds,saved=now();static Seen got[N];
+#if POOL
+ meet(t.up,1);int met=t.up;
+#endif
  while(t.up<updates){
+#if POOL
+  if(t.up!=met)meet(t.up,0);
+#endif
   // 100 pieces ahead at first, FAR from update 12,000 on. Till then a Tetris is worth q pieces more, and that falls to nothing by 20,000: with ten to go and none ever made, one more looks worth nothing,
   // and without that bonus it never learned to make them. Taken away while it looked only 50 ahead, it forgot them again. WHEN=a,b,c: other updates for the start, the end of the first and of the second
   t.up++;double ramp=fmin(1,fmax(0,(t.up-when[0])/(when[1]-when[0])));lookTo(exp(log(.01)+ramp*(log(1/FAR)-log(.01))));bonus=least*fmin(1,fmax(0,(when[2]-t.up)/(when[2]-when[1])));if(!sight)lookTo(1/FAR);
@@ -270,13 +293,16 @@ char name[60];sprintf(name,"log-%u.csv",seed);FILE *out=fopen(name,"a");double t
 // ---- for other programs. Boards as 20 rows, the left column the highest bit ----
 static Board boardOf(const uint16_t *rows){Board b={0};for(int y=0;y<20;y++)for(int x=0;x<10;x++)if(rows[y]>>(9-x)&1)flip(&b,y,x);return b;}
 static int deep;
+static int lastK=-1;
+// Another network of the same kind in its place
+void lawLoad(const char *file){FILE *f=fopen(file,"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);build(&s.target,&slow);lastK=-1;}
 void lawOpen(const char *file,int ways){init(1);fillPool();both=ways;lookTo(1/FAR);
 #if FIXED
  openPlayer();both=0;
 #endif
  if(FOREVER)bonus=1.2f;
  if(getenv("DEEP"))deep=atoi(getenv("DEEP"));
- FILE *f=fopen(file,"rb");assert(f&&fread(&s.target,sizeof(Net),1,f)==1&&fgetc(f)==EOF);fclose(f);build(&s.target,&slow);}
+ if(*file)lawLoad(file);}
 // What a board is worth, in pieces, each counted a 500th less than the one before. Less is better
 double lawSays(const uint16_t *rows,int k,double level,int saved){Board b=boardOf(rows);tell(Apart*Grid,k,level,saved);return FOREVER?heard(&b,Apart*Grid)/1.2:-q*heard(&b,Apart*Grid);}
 // The piece that's dealt by these distances, with the worths worked out for just the coins that would be left
@@ -291,7 +317,7 @@ int lawDeal(const uint16_t *rows,int k,double level,int saved,const double *far,
 }
 // For src/luckaware.c with POOL: the pieces it deals for n sets of prices, seven each, with `have` coins in all. What saved coins are worth is read between the amounts of the grid, as in its own training
 void lawDeals(const uint16_t *rows,int k,double level,int have,const int *least,int n,int *pick){
- static Worths w;static uint16_t last[20];static int lastK=-1,lastHave;static double lastLevel; // the deal itself comes right after the draws for the same board
+ static Worths w;static uint16_t last[20];static int lastHave;static double lastLevel; // the deal itself comes right after the draws for the same board
  if(k!=lastK||have!=lastHave||level!=lastLevel||memcmp(last,rows,40)){Board b=boardOf(rows);worths(&b,k,level,have,&w);lastK=k;lastHave=have;lastLevel=level;memcpy(last,rows,40);}
  for(int i=0;i<n;i++){Prices c;float u;memcpy(c.least,least+7*i,sizeof c.least);pick[i]=dealt(&w,&c,have,level<0?-1:1,&u);}
 }

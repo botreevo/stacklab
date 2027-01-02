@@ -4,13 +4,14 @@ def rows(d,n,l,p,w):
     a=sorted([float(x) for x in z.split(',')] for f in glob.glob(f'{d}/{n},{l},{p},{w},*') if not f.endswith(('.says','.part')) for z in open(f));return np.array(a)
 def nets(d):return sorted({os.path.basename(f).split(',')[0] for f in glob.glob(d+'/*,*')})
 def both_(x):x=np.array(x);g=x.mean(0);return x.mean(),np.hypot(g.std(ddof=1)/len(g)**.5,x.mean(1).std(ddof=1)/len(x)**.5)
+def ended(a,l):return a[:,1]<(1500 if l<=-10 else 5000) # Tetrises made count on over top-outs, so they don't say it
 if sys.argv[1]=='twins':
     d=sys.argv[2]
     for l in(-20,-10,-5,-2,-1,0,1,2,5,10,20):
         for w in('aware','today'):
             if not l and w=='today':continue
-            q=[(rows(d,n,l,'aware',w),rows(d,n,l,'twin',w)) for n in nets(d)];x=[a[:,1]-b[:,1] for a,b in q];m,e=both_(x);fin=[100*np.mean([y[k][:,2]>=10 for y in q]) for k in(0,1)]
-            print(f'{l:4} dealer {w:5}  knows {np.mean([a[:,1].mean() for a,_ in q]):7.2f}  twin {np.mean([b[:,1].mean() for _,b in q]):7.2f}  {m:+6.2f} ± {e:.2f} pieces   ten made {fin[0]:.0f}% {fin[1]:.0f}%  seeds',' '.join(f'{y.mean():+.1f}' for y in x))
+            q=[(rows(d,n,l,'aware',w),rows(d,n,l,'twin',w)) for n in nets(d)];x=[a[:,1]-b[:,1] for a,b in q];m,e=both_(x);fin=[100*np.mean([ended(y[k],l).mean() for y in q]) for k in(0,1)]
+            print(f'{l:4} dealer {w:5}  knows {np.mean([a[:,1].mean() for a,_ in q]):7.2f}  twin {np.mean([b[:,1].mean() for _,b in q]):7.2f}  {m:+6.2f} ± {e:.2f} pieces   ended {fin[0]:.0f}% {fin[1]:.0f}%  seeds',' '.join(f'{y.mean():+.1f}' for y in x))
     sys.exit()
 if sys.argv[1]=='plain':
     A,B=sys.argv[2:4];q=[(rows(A,a,0,'aware','aware'),rows(B,b,0,'aware','aware')) for a,b in zip(nets(A),nets(B))];x=[b[:,1]-a[:,1] for a,b in q];m,e=both_(x)
@@ -24,7 +25,9 @@ def load(pat):
         n,l,p,d,i=b.split(',');R[(p,d,int(l))][n]+=[[float(x) for x in z.split(',')] for z in open(f)]
     return R
 t=load(T);r=load(D)
-val=lambda a,l:100*a[:,2]/a[:,1] if l<=-10 else a[:,1]
+endless='endless' in sys.argv[3:]
+val=lambda a,l:100*a[:,2]/a[:,1] if endless or l<=-10 else a[:,1]
+def outs(a):a=np.array(a);return 1e4*a[:,3].sum()/a[:,1].sum()
 base={}
 for l in lev:
     a=np.array(t['today','today',l]['today']);a=a[a[:,0].argsort()];base[l]=(a,val(a,l))
@@ -39,9 +42,11 @@ for l in lev:
         for n in sorted(r[k]):
             b=np.array(r[k][n]);b=b[b[:,0].argsort()];w=val(b,l);m.append(w.mean());d.append(w-v[:len(w)])
         d=np.array(d);g=d.mean(0);se=np.hypot(g.std(ddof=1)/len(g)**.5,d.mean(1).std(ddof=1)/len(d)**.5);s+=f'  {np.mean(m):7.2f} ({g.mean():+6.2f}±{se:5.2f}) '+'/'.join(f'{x:.1f}' for x in d.mean(1))
-        if p=='today' and l in(1,2,5,10,20):pool.append((g.mean(),se))
+        if p=='today' and l in(1,2,5,10,20):pool.append(d)
+    if endless and l and ('today','aware',l) in r:s+='   top-outs in 10,000 pieces %.2f today, new %.2f'%(outs(base[l][0]),outs(sum(r['today','aware',l].values(),[])))
+    elif l and ('today','aware',l) in r:s+='   ended %.0f%% today, new %.0f%%'%(100*ended(base[l][0],l).mean(),100*ended(np.array(sum(r['today','aware',l].values(),[])),l).mean())
     print(s)
-if pool:print('above 0 together: %+.2f ± %.2f pieces'%(np.mean([x for x,_ in pool]),sum(y*y for _,y in pool)**.5/len(pool)))
+if pool:print('above 0 together: %+.3f ± %.3f'%both_(sum(pool)/len(pool)),'Tetrises per 100 pieces' if endless else 'pieces') # level by level the same distances, so averaged race by race first
 if 'x' in sys.argv[3:]:
     for l in lev:
         def c(a):a=np.array(a);return ' '.join(f'{100*a[:,8+2*j+1].sum()/max(1,a[:,8+2*j].sum()):5.1f}% of {int(a[:,8+2*j].sum())}' for j in(0,1)) if a.shape[1]>8 else ''
@@ -56,3 +61,4 @@ if 'x' in sys.argv[3:]:
             if o:print('says/came',p,l,'; '.join(o))
 # luckread.py twins DIR: the networks that know the luck against their ordinary twins, race by race, under the same dealer
 # luckread.py plain DIR DIR: pieces to ten at level 0 of ordinary networks, the second folder's less the first's
+# luckread.py DIR TODAYDIR endless: the same for Endless, Tetrises per 100 pieces at every level, top-outs beside them. Above 0 more is better, below 0 fewer

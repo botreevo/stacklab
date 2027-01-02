@@ -13912,3 +13912,60 @@ Every race and everything they said is kept in the store.
 
 1 January 2027, 19:20 UTC. [The rule](PLAN.md#networks-that-learn-by-playing-together-added-30-december-2123-utc-nothing-for-it-is-built-or-run). Tetrises a life at a 40.4% Tetris rate, 100,000 updates each, seeds 131 to 134 against ordinary training seed by seed: 0.89, 0.95, 1.28 and 1.17 times. **Together 1.06 times, one standard error 9%.** At a quarter of the training it was 1.02 (10%), at half 1.08 (5%). The best of four on fresh replay seeds is still to be played.
 
+## In Endless, a dealer that knows the luck beats today's. In the race it doesn't yet
+
+2 January 2027, 03:10 UTC. [Plan and marks](PLAN.md#round-two-of-the-luck-written-1-january-2027-1925-utc-after-round-ones-first-reading-and-before-any-run-of-it). As [in round one](#a-dealer-that-knows-the-luck-better-at-bad-luck-not-yet-at-good), today's player with the app's search plays on both sides, and only the dealer differs. All figures are plain averages on the same distances for both dealers. No other correction for luck was made. ± is one standard error, over networks and runs.
+
+**Endless:** Tetrises per 100 pieces, 100 runs of 3,000 pieces a level and network, four networks (seeds 131 to 134).
+
+| Level | Today's dealer | New | New, looking a piece further |
+|---:|---:|---:|---:|
+| -20 | 0.06 | 0.03 (-0.03 ± 0.01) | 0.01 (-0.05 ± 0.00) |
+| -10 | 0.27 | 0.25 (-0.02 ± 0.01) | 0.18 (-0.08 ± 0.01) |
+| -5 | 0.95 | 0.88 (-0.07 ± 0.03) | 0.78 (-0.17 ± 0.03) |
+| -2 | 1.98 | 1.95 (-0.03 ± 0.03) | 1.86 (-0.11 ± 0.03) |
+| -1 | 2.64 | 2.55 (-0.09 ± 0.03) | 2.53 (-0.11 ± 0.03) |
+| +1 | 5.40 | 5.43 (+0.03 ± 0.03) | 5.42 (+0.02 ± 0.03) |
+| +2 | 5.94 | 6.02 (+0.08 ± 0.03) | 6.05 (+0.10 ± 0.03) |
+| +5 | 6.98 | 7.11 (+0.13 ± 0.02) | 7.16 (+0.18 ± 0.02) |
+| +10 | 7.98 | 8.18 (+0.21 ± 0.02) | 8.23 (+0.25 ± 0.02) |
+| +20 | 8.94 | 9.30 (+0.35 ± 0.01) | 9.37 (+0.42 ± 0.02) |
+| **The five above 0** | | **+0.159 ± 0.012** | **+0.195 ± 0.011** |
+
+- **It passes,** in all four versions: ahead above 0 by far more than two errors, behind at no level, and at no level below 0 kinder. So coins buy more good luck at plus levels and more bad luck at minus ones, without a table of what saved coins are worth.
+- **Looking a piece further** adds 0.036 ± 0.007. What it costs in time in the app isn't measured.
+- **Weighing each level's errors by their size** doesn't show its worth: +0.004 ± 0.013, and +0.019 ± 0.012 looking further. That version, looking further, has the highest average, +0.214 ± 0.012, so by the mark it's the one that counts. By the rule on parts the weighing would go.
+- **Top-outs:** almost none from -2 up. At -5 and -10 there are more with the new dealer: at -10, 2.1 in 10,000 pieces against 0.9. At -20 fewer, 1.0 against 13.2: it starves the player of Tetrises and ends fewer games.
+- **Its word is too gloomy at bad luck:** at -5 it says 2.5 Tetrises are to come, each piece counting a 500th less than the one before, and 4.3 came. From +5 up it's within 4%. It learned from the player without the search.
+- **Not known:** whether people like the deals.
+
+**The race:** pieces to ten Tetrises, fewer is better above 0. What round two has finished so far, beside round one's.
+
+| Dealer | The five levels above 0, against today's | Races ended at -10 (today's 42%) |
+|---|---:|---:|
+| Round one, 45,000 updates | +1.11 ± 0.21 | 25% |
+| The same, looking a piece further | +0.26 ± 0.20 | 20% |
+| Round two: 2,000 more updates with the player using the app's search | +1.08 ± 0.20 | 25% |
+| The same, looking a piece further | +0.23 ± 0.20 | 14% |
+| Round one, looking 1,000 pieces ahead, 45,000 updates | +1.33 ± 0.20 | |
+| The same, 100,000 updates | +1.22 ± 0.23 | 16% |
+
+- **None passes.** Looking a piece further wins back 0.85 ± 0.13 pieces, nearly all of the gap on average, but at +20 it's still 1.6 ± 0.2 behind.
+- **Learning from the player with its search** mended the word at -5, with few coins saved 347 pieces said and 338 came, where it was 438 and 335, but not the deals: -0.03 ± 0.13 pieces above 0. At -10 the word is still about twice too gloomy.
+- **Twice the training doesn't help:** -0.11 ± 0.15 pieces.
+- **Still to come:** the falling learning rate alone, the two weighings, and one network for each side.
+
+**The network that plays and deals (A), twice the training:** at level 0 it takes 152.5 pieces after 160,000 updates and 152.9 after 80,000, a difference of -0.3 ± 0.9. It has levelled off. As a dealer for today's player it's 0.79 ± 0.27 pieces behind today's dealer, and was 0.66 ± 0.20. What knowing the luck costs at level 0 waits for its twin.
+
+**The race recipe from random weights:** the whole recipe on fresh seeds 135 to 138 takes 179.0 ± 8.1 pieces at level 0, 2,000 races each: 180.7, 201.3, 167.1 and 166.8. Four of the ten runs with one part left out are read as well, on seeds 131 to 134:
+
+| Left out | Pieces |
+|---|---:|
+| The early bonus | 162.3 ± 2.4 |
+| The random landings | 159.9 ± 7.8 |
+| Boards met before | 187.1 ± 8.8 |
+| The slow copy | 184.7 ± 0.6 |
+
+**They can't be judged yet.** The rule compares them seed by seed with the twin on the same four seeds, and that's still training. The networks differ by about 35 pieces from seed to seed, so four seeds will often leave a part unsettled.
+
+*(Two corrections to the tool, 03:05 UTC: the five levels share their distances, so they're now averaged race by race before the error is taken. Round one's 1.1 ± 0.2 stays. And "ended" counts races that ended, not races with ten Tetrises, which add up over top-outs.)*

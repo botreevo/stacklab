@@ -33,6 +33,10 @@
 #ifndef BLIND // 1: practises at every level of luck like the others but is never told the level or the coins. It still deals, by what it can tell, so it doesn't know what a coin is worth
 #define BLIND 0
 #endif
+#if !defined DRAWN || defined LIBRARY // 1: in training the next deal at level 0 is the mean over Draws deals too, as at the other levels, and not over the seven pieces. Play isn't changed
+#undef DRAWN
+#define DRAWN 0
+#endif
 #ifndef ONTOP
 #define ONTOP 0
 #endif
@@ -148,7 +152,7 @@ static int coinsAt(double level){return (int)floor(fabs(level));}
 // What the board is worth before its piece is dealt, by what comes next: the mean over Draws deals
 static float ahead_(const Board *b,int k,double level,int saved,Worths *w,unsigned from){
  int have=saved+coinsAt(level);worths(b,k,level,have,w);float sum=0;
- if(level==0)for(int p=0;p<7;p++)sum+=w->q[p][0]/7;else for(int i=0;i<Draws;i++){float u;dealt(w,pool+(from+i)%Pool,have,level<0?-1:1,&u);sum+=u/Draws;}
+ if(level==0&&!DRAWN)for(int p=0;p<7;p++)sum+=w->q[p][0]/7;else for(int i=0;i<Draws;i++){float u;dealt(w,pool+(from+i)%Pool,have,level<0?-1:1,&u);sum+=u/Draws;}
  return (FOREVER?0:-1/q)+keepOn*sum;
 }
 #ifndef LIBRARY

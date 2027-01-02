@@ -11557,6 +11557,12 @@ Training can now have more machines: 4 cores each, that only train. So machine t
 
 **Noise with the close pairs, from the strong network** (part iii of the plan): `left-wells-71` with noise of .1 after every 5,000 updates, with the pairs (93,000 updates) and without (100,000), seeds 72 to 75. Compared with each other, and with the same two without noise: calls on the test pairs, then lives.
 
+**Seen early, against the rule** (written 2 January, 06:34 UTC). Noise, outcomes and seeking were to be read once, on all eight seeds. At 06:20 UTC I worked out their lives against ordinary on the seeds that were in: noise 131 to 135, outcomes 131 to 133, seeking 132 to 134. The runs, their seeds and the rule were fixed before and haven't changed because of it. They're still judged once, on all eight.
+
+**The close pairs' weight, read 06:34 UTC: 10 in new runs.** [The numbers](RESULTS.md#more-close-pairs-wouldnt-help-and-each-may-count-more). Written before any run that follows:
+- **New starts for the lives:** seeds 76 to 79, taught with weight 10 (93,000 updates) and controls (100,000), from `left-wells-71`, read with 8 replay seeds. Close pairs *make lives longer* if the eight taught networks of both sets together are ahead of their controls by over two errors between seeds. The new four are given apart too, as their weight differs.
+- **No new pairs are made,** as a quarter of them taught as much as all.
+
 ### Ideas already closed that deserve another look (on paper, 30 December, 21:26 UTC)
 
 Were they still getting better when they stopped, or closed only for being behind at equal time? The larger networks are in the queue. The other two stay on this list for later.
@@ -11686,6 +11692,7 @@ New races, the same distances for everybody, 500 races a level and network, 200 
 [It beats its ordinary twin by 23 ± 8 pieces at ordinary luck](RESULTS.md#knowing-the-luck-makes-a-much-better-race-player-from-random-weights), which I didn't expect. Three questions, all in the race and with the recipe as it is unless said:
 
 1. **Is it the practice or the knowledge?** One more kind: it practises at all levels of luck, but its inputs for level and coins are always 0 (`-DBLIND=1`). Same seeds 131 to 134 and 80,000 updates. It deals for itself like A, but can't know what a coin is worth, so its deals are cruder. That can't be avoided without a second network. At level 0, under no dealer: as good as A means it's the practice, as the twin means it's being told. In between by over two errors from both means each has a part.
+   - **And the 32 draws?** (added 06:34 UTC, before any of these runs) In training the next deal is a mean over 32 draws at every level but 0, and over the seven pieces at 0. That makes A's lessons noisier than its twin's, and noise could be what shakes a network loose. So one more twin, at level 0 only, with the 32 draws there too (`-DDRAWN=1`). Better than the twin by over two errors: the draws have a part in it. Play isn't changed.
 2. **Is the lead real?** A on seeds 135 to 138, against the twin's networks on those seeds, which are there. The mark is the same: fewer pieces at level 0 by over two errors. Both seed sets together are given beside it.
 3. **Is the twin held back by its recipe?** Six parts go by the rule, and leaving out some made the twin better by up to 18 pieces. So the whole shortened recipe (`BONUS=0 NEARSIGHT=0 MESS=0 SHORTER=0`, one pass, no extra layer) is run on fresh seeds 139 to 142, both as the ordinary twin and as A. The twin against the whole recipe on those seeds decides whether it's used: it is if it's no more than half a piece worse and not worse by over two errors. A against the twin, both shortened, is the fair measure of what knowing the luck gains.
 - **How long the lead lasts:** the twin to 160,000 is running, read at 120,000 too. A levelled off by 40,000, so it isn't taken further.

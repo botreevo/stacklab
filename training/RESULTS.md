@@ -14055,3 +14055,31 @@ Each cell: A, its twin, the difference.
 - **With noise in the weights** every 5,000 updates, the calls without pairs get worse, by .0011 ± .0003. With pairs and noise they're .0006 ± .0005 better than the controls, so less than with pairs alone. Lives are 0.74 and 0.68 times as long. So noise hurts a strong network.
 - **From random weights** the same pairs show no gain in lives: 0.95 times ordinary training, one error 5%, four seeds.
 - **Next:** whether more pairs, or another weight, would win more. Those networks are trained and not read yet.
+
+## More close pairs wouldn't help, and each may count more
+
+2 January 2027, 06:34 UTC. [Plan](PLAN.md#more-seeds-and-longer-runs-for-more-machines-1-january-0535-utc-before-any-of-these-runs). All networks go on from `left-wells-71` for 30,000 updates.
+
+**How many pairs,** on the 1,000 test pairs, four networks each (seeds 72 to 75):
+
+| Pairs taught | Tetrises won by its calls | Less the full set, paired |
+|---|---:|---:|
+| all 5,000 | .01695 | |
+| half | .01722 | +.00028 ± .00026 |
+| a quarter | .01719 | +.00025 ± .00031 |
+
+So at this length a quarter teaches as much as all of them, and more pairs wouldn't win more. Whether that holds over 93,000 updates isn't known.
+
+**How much a pair counts,** on the 375 calm tuning pairs, four networks each (seeds 70, 76, 77, 78). Squared error of the gaps less weight 3's. ± is the larger of what the pairs and the seeds give.
+
+| Weight | Less weight 3's | Errors apart |
+|---:|---:|---:|
+| no pairs | +.00027 ± .00010 | 2.6 worse |
+| .1 | +.00041 ± .00012 | 3.4 worse |
+| .3 | +.00019 ± .00009 | 2.3 worse |
+| 1 | +.00016 ± .00007 | 2.2 worse |
+| **10** | **-.00012 ± .00006** | **2.02 better** |
+
+- **By the rule 10 is used in new runs,** if only just. What's made with 3 stays as it is.
+- **The calls themselves** don't tell 10 from 3: +.0004 ± .0004 Tetrises.
+- **10 is again the most we tried.**

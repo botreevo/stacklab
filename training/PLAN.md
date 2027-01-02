@@ -4779,7 +4779,7 @@ The second would have passed the first one's gate alone. It tops out more often 
 [Races](results/grown-dial/search-2.csv), [replays](results/grown-dial/lives-search-2.csv), [direct play](results/grown-dial/lives-search-direct-2.csv), [rate table](results/grown-dial/rate-table-leg-2-2.csv), [log](results/grown-dial/log-leg-2-2.csv).
 
 **The first start's lives:**
-- **Lives with search, 06:50 UTC: no longer than the larger dial's.** At 60% the regrown dial makes 129,000 Tetrises a life (117,000–142,000) against 127,000 (115,000–140,000), both by replays. At 64.0%, direct play of 40 million pieces saw 100 deaths, 25,600 Tetrises a life (21,000–31,400), against 30,500 (24,600–38,000) from 84 deaths; replays say 27,300 and 24,400. So the parent's long life at 40% didn't carry over, and nothing here says the regrown dial dies more often either. ([Replays](results/grown-dial/lives-search.csv), [direct play](results/grown-dial/lives-search-direct.csv).)
+- **Lives with search, 06:30 UTC: no longer than the larger dial's.** At 60% the regrown dial makes 129,000 Tetrises a life (117,000–142,000) against 127,000 (115,000–140,000), both by replays. At 64.0%, direct play of 40 million pieces saw 100 deaths, 25,600 Tetrises a life (21,000–31,400), against 30,500 (24,600–38,000) from 84 deaths; replays say 27,300 and 24,400. So the parent's long life at 40% didn't carry over, and nothing here says the regrown dial dies more often either. ([Replays](results/grown-dial/lives-search.csv), [direct play](results/grown-dial/lives-search-direct.csv).)
 
 ## Spending the faster code on wider search for the larger dial (fixed 24 December, 04:00 UTC, before any of its races)
 
@@ -11650,7 +11650,7 @@ New races, the same distances for everybody, 500 races a level and network, 200 
 
 **Endless, B only.** Today's Endless network plays with the app's search. Its variant learns the Tetrises to come, each piece counting a 500th less than the one before, and a top-out ends them. So it begins at 100 pieces ahead, which is what the player's own network means, and gets to 500 by update 5,000. As it is, and with each level's errors counting by 1 over their size; 45,000 updates, the same seeds. Judged by [`src/luckawareendless.c`](src/luckawareendless.c): 100 runs of 3,000 pieces a level, Tetrises per 100 pieces against today's dealer on the same distances, top-outs beside them. The same mark, at the same levels.
 
-### Round three of the luck (written 2 January 2027, 03:25 UTC; of round two only Endless and the last stretch with the search were read, and nothing of these runs)
+### Round three of the luck (written 2 January 2027, 03:16 UTC; of round two only Endless and the last stretch with the search were read, and nothing of these runs)
 
 **1. The race's dealer learns only what luck changes.** B began as a copy of today's network and then learned everything anew, and lost some of its sharpness about small differences. Now what today's network says of a board stays as it is, and what's learned comes on top of it, from nothing (`ONTOP=1`). Seeds 131 to 134, 45,000 updates, the learning rate falling at the end, with and without weighing each level's errors by their size. Each read as it is and looking a piece further. The mark and the control are round two's.
 
@@ -11681,7 +11681,7 @@ New races, the same distances for everybody, 500 races a level and network, 200 
 
 **5. Controls for the shortened recipes,** which come when the parts are read: the whole race recipe and the whole Endless recipe on fresh seeds 139 to 142.
 
-### What the luck-aware player gains from (2 January 2027, 06:50 UTC, before any of these runs; the first two pairs were read)
+### What the luck-aware player gains from (2 January 2027, 06:30 UTC, before any of these runs; the first two pairs were read)
 
 [It beats its ordinary twin by 23 ± 8 pieces at ordinary luck](RESULTS.md#knowing-the-luck-makes-a-much-better-race-player-from-random-weights), which I didn't expect. Three questions, all in the race and with the recipe as it is unless said:
 
@@ -11691,15 +11691,15 @@ New races, the same distances for everybody, 500 races a level and network, 200 
 - **How long the lead lasts:** the twin to 160,000 is running, read at 120,000 too. A levelled off by 40,000, so it isn't taken further.
 - **Not a third difference at level 0:** there both average the next deal over all seven pieces. A's 32 draws come in at the other levels only.
 
-### Attention, a second start (2 January 2027, 06:50 UTC)
+### Attention, a second start (2 January 2027, 06:30 UTC)
 
 Both shapes get seed 133 at once, not only the better one (agreed with the coordinator), as one start says too little about the idea. `tools/job.sh attention OUT 133 SHAPE`, with the updates, stops and readings of seed 132. The first 100 updates of 132 were repeated and are the same in every figure of the log but the time. More starts follow unless both seeds are behind and levelling off. [The choice](ATTENTION.md#the-choice) between the shapes is then made on both seeds.
 
-### Eight networks that play in pairs (2 January 2027, 06:50 UTC, before the run)
+### Eight networks that play in pairs (2 January 2027, 06:30 UTC, before the run)
 
 Eight were agreed at first and only four were run. Now seeds 135 to 142, 100,000 updates, all else [as with four](#playing-in-pairs-the-exact-design-31-december-2108-utc-before-any-run-that-counts-waiting-for-a-machine). Each has an ordinary network on the same seed for control. Compared seed by seed, and the best of each eight, picked on replay seeds 181 to 188, on 189 to 196. *It helped* if the mean is ahead by over two errors between seeds. With eight seeds that takes about 19%. Level or slower but still rising isn't held against it. Sixteen come next, unless eight have plainly levelled off behind.
 
-### Dropout while learning (2 January 2027, 06:50 UTC, before any run)
+### Dropout while learning (2 January 2027, 06:30 UTC, before any run)
 
 **Andrew's idea,** put under "left for later" on 31 December. While it learns, a share of the 64 sums before the outputs is left out at random, drawn anew for every board and batch, and the rest count for more (`-DDROPOUT=p`, [`src/spatial.h`](src/spatial.h)). Play, targets and every game that judges use the whole network. Without it the training is the same to the last bit.
 
@@ -11749,7 +11749,7 @@ That holds for the networks that know the luck before the app uses one.
 - **How much four seeds can show:** differences of about 20% or more. So a part that goes may still be worth a few percent. What's left after this round is run whole, with everything that goes taken out together, on four more seeds. That run decides.
 - Passing over each batch more than once isn't among the parts: this trainer never did. I found that in the trial, where leaving it out changed nothing to the last bit.
 
-**When no price gives a 40.4% Tetris rate** (fixed 2 January 2027, 03:20 UTC, before any life of such a network is read). Two readings stopped there, `without-price-136` and `without-spells-136`, both the first one, at 25,000 updates. I've seen some of the prices they tried and the rates those gave, nothing else. One had been at 40.8%, and only ran out of its 8 tries. The other made 1 to 5% at the four lowest prices, and less the lower the price, where the search for a price expects more. This holds for every network, whatever was left out:
+**When no price gives a 40.4% Tetris rate** (fixed 2 January 2027, 03:06 UTC, before any life of such a network is read). Two readings stopped there, `without-price-136` and `without-spells-136`, both the first one, at 25,000 updates. I've seen some of the prices they tried and the rates those gave, nothing else. One had been at 40.8%, and only ran out of its 8 tries. The other made 1 to 5% at the four lowest prices, and less the lower the price, where the search for a price expects more. This holds for every network, whatever was left out:
 1. **The first 8 tries stay as they are,** so all earlier readings stand.
 2. **Then up to 16 more.** If one price gives more than 40.4% and a higher one less, the search goes on between those two, the pair with the highest prices if there are several. If they're within 3% of each other, the price between them counts. If all give more, the price goes up.
 3. **If none reaches 40.4%,** it looks for the price with the highest Tetris rate: twice and half the price, as far as the best one is at an edge, up to 64 times either way of the first try, then 1.4 times either side of the best. The network is read there, and marked **"doesn't reach 40.4%"** with the rate it makes.

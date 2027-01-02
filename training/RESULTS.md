@@ -13914,7 +13914,7 @@ Every race and everything they said is kept in the store.
 
 ## In Endless, a dealer that knows the luck beats today's. In the race it doesn't yet
 
-2 January 2027, 03:10 UTC. [Plan and marks](PLAN.md#round-two-of-the-luck-written-1-january-2027-1925-utc-after-round-ones-first-reading-and-before-any-run-of-it). As [in round one](#a-dealer-that-knows-the-luck-better-at-bad-luck-not-yet-at-good), today's player with the app's search plays on both sides, and only the dealer differs. All figures are plain averages on the same distances for both dealers. No other correction for luck was made. ± is one standard error, over networks and runs.
+2 January 2027, 03:04 UTC. [Plan and marks](PLAN.md#round-two-of-the-luck-written-1-january-2027-1925-utc-after-round-ones-first-reading-and-before-any-run-of-it). As [in round one](#a-dealer-that-knows-the-luck-better-at-bad-luck-not-yet-at-good), today's player with the app's search plays on both sides, and only the dealer differs. All figures are plain averages on the same distances for both dealers. No other correction for luck was made. ± is one standard error, over networks and runs.
 
 **Endless:** Tetrises per 100 pieces, 100 runs of 3,000 pieces a level and network, four networks (seeds 131 to 134).
 
@@ -13953,7 +13953,7 @@ Every race and everything they said is kept in the store.
 - **None passes.** Looking a piece further wins back 0.85 ± 0.13 pieces, nearly all of the gap on average, but at +20 it's still 1.6 ± 0.2 behind.
 - **Learning from the player with its search** mended the word at -5, with few coins saved 347 pieces said and 338 came, where it was 438 and 335, but not the deals: -0.03 ± 0.13 pieces above 0. At -10 the word is still about twice too gloomy.
 - **Twice the training doesn't help:** -0.11 ± 0.15 pieces.
-- **Still to come:** the falling learning rate alone, the two weighings, and one network for each side. *(Read at 06:25 UTC but for one weighing, [below](#knowing-the-luck-makes-a-much-better-race-player-from-random-weights), with A's twin and the recipe's parts.)*
+- **Still to come:** the falling learning rate alone, the two weighings, and one network for each side. *(Read at 06:20 UTC but for one weighing, [below](#knowing-the-luck-makes-a-much-better-race-player-from-random-weights), with A's twin and the recipe's parts.)*
 
 **The network that plays and deals (A), twice the training:** at level 0 it takes 152.5 pieces after 160,000 updates and 152.9 after 80,000, a difference of -0.3 ± 0.9. It has levelled off. As a dealer for today's player it's 0.79 ± 0.27 pieces behind today's dealer, and was 0.66 ± 0.20. What knowing the luck costs at level 0 waits for its twin.
 
@@ -13972,7 +13972,7 @@ Every race and everything they said is kept in the store.
 
 ## Knowing the luck makes a much better race player, from random weights
 
-2 January 2027, 06:25 UTC. [Plan and marks](PLAN.md#the-race-to-ten-from-random-weights-and-the-ordinary-twins-1-january-2027-2036-utc-before-any-of-its-runs). Races to ten Tetrises, fewer pieces is better. Two kinds of network start from the same random weights, seeds 131 to 134, and get 80,000 updates, about 6 core-hours each. One practises at all levels of luck, is told the level and the coins, and deals for itself (A). Its ordinary twin practises at level 0 and is told nothing. Here both are judged on the same draws under the same dealer, with the same search. Plain averages, ± one standard error over networks and races. There's no luck-out figure for these.
+2 January 2027, 06:20 UTC. [Plan and marks](PLAN.md#the-race-to-ten-from-random-weights-and-the-ordinary-twins-1-january-2027-2036-utc-before-any-of-its-runs). Races to ten Tetrises, fewer pieces is better. Two kinds of network start from the same random weights, seeds 131 to 134, and get 80,000 updates, about 6 core-hours each. One practises at all levels of luck, is told the level and the coins, and deals for itself (A). Its ordinary twin practises at level 0 and is told nothing. Here both are judged on the same draws under the same dealer, with the same search. Plain averages, ± one standard error over networks and races. There's no luck-out figure for these.
 
 Each cell: A, its twin, the difference.
 
@@ -13993,7 +13993,7 @@ Each cell: A, its twin, the difference.
 - **From -5 up it's better at every level,** under either dealer. Under its own at -5 that's only 1.8 errors.
 - **At -10 and -20 it's worse.** It finishes no race at -10, where the twin finishes 42% under the same dealer, and makes hardly any Tetrises. My guess: a top-out costs 150 pieces, and at such bad luck it has learned that not trying is cheaper. At -20 nobody finishes.
 - **Why it gains at level 0 isn't known.** The twins differ a lot from seed to seed (165 to 199 pieces), A's networks hardly (151 to 154). Perhaps the practice at many levels keeps a network from getting stuck. Whether it's that practice or being told the luck, this can't say.
-- **The lead is there early and stays** (added 06:55 UTC). At level 0, the same 500 races each:
+- **The lead is there early and stays** (added 06:32 UTC). At level 0, the same 500 races each:
 
 | Updates | A | Twin | Twin, seeds 131 to 134 | Difference |
 |---:|---:|---:|---|---:|
@@ -14002,7 +14002,7 @@ Each cell: A, its twin, the difference.
 | 80,000 | 152.9 | 176.0 | 180, 196, 164, 163 | -23.1 ± 7.9 |
 
   Both have all but levelled off at a quarter of the training, and each twin stays near where it was. So they look stuck, each at its own level, rather than slow. Fresh seeds of the same ordinary training did no better: 181, 201, 167 and 167.
-- **Part of the lead may be the recipe.** Leaving out some of its parts makes the twin up to 18 pieces better, below. None of those ten versions reaches A. [Both on the shortened recipe](PLAN.md#what-the-luck-aware-player-gains-from-2-january-2027-0650-utc-before-any-of-these-runs-the-first-two-pairs-were-read) is the fair test, and it's on the list.
+- **Part of the lead may be the recipe.** Leaving out some of its parts makes the twin up to 18 pieces better, below. None of those ten versions reaches A. [Both on the shortened recipe](PLAN.md#what-the-luck-aware-player-gains-from-2-january-2027-0630-utc-before-any-of-these-runs-the-first-two-pairs-were-read) is the fair test, and it's on the list.
 - **The second pair says the same:** A with each level's errors counting by 1 over their size, both with the learning rate falling at the end, 151.1 against 176.0 at level 0, -24.9 ± 8.7.
 - **Today's finished race network takes 146.2 pieces there,** given as information. It had far more training, in stages.
 
@@ -14038,7 +14038,7 @@ Each cell: A, its twin, the difference.
 
 ## Taught close calls, a strong network chooses better on ones it never saw
 
-2 January 2027, 06:50 UTC. [Plan and marks](PLAN.md#how-the-close-pairs-are-taught-fixed-31-december-1849-utc-before-any-tuning-or-teaching-pair-is-played), on the 1,000 test pairs, read once. `left-wells-71` trained on with 5,000 played-out close pairs beside its own games, or without (the controls), seeds 72 to 75, the same computing. A call wins half the measured gap if it picks the better board, and loses half if not. Calm pairs, asked through the network's search. Tetrises in the next 100 pieces.
+2 January 2027, 06:31 UTC. [Plan and marks](PLAN.md#how-the-close-pairs-are-taught-fixed-31-december-1849-utc-before-any-tuning-or-teaching-pair-is-played), on the 1,000 test pairs, read once. `left-wells-71` trained on with 5,000 played-out close pairs beside its own games, or without (the controls), seeds 72 to 75, the same computing. A call wins half the measured gap if it picks the better board, and loses half if not. Calm pairs, asked through the network's search. Tetrises in the next 100 pieces.
 
 | Seed | Without pairs | Taught | Right where it's clear |
 |---:|---:|---:|---|

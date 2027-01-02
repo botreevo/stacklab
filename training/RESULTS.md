@@ -13993,6 +13993,16 @@ Each cell: A, its twin, the difference.
 - **From -5 up it's better at every level,** under either dealer. Under its own at -5 that's only 1.8 errors.
 - **At -10 and -20 it's worse.** It finishes no race at -10, where the twin finishes 42% under the same dealer, and makes hardly any Tetrises. My guess: a top-out costs 150 pieces, and at such bad luck it has learned that not trying is cheaper. At -20 nobody finishes.
 - **Why it gains at level 0 isn't known.** The twins differ a lot from seed to seed (165 to 199 pieces), A's networks hardly (151 to 154). Perhaps the practice at many levels keeps a network from getting stuck. Whether it's that practice or being told the luck, this can't say.
+- **The lead is there early and stays** (added 06:55 UTC). At level 0, the same 500 races each:
+
+| Updates | A | Twin | Twin, seeds 131 to 134 | Difference |
+|---:|---:|---:|---|---:|
+| 20,000 | 156.9 | 180.2 | 182, 204, 168, 167 | -23.2 ± 7.6 |
+| 40,000 | 153.9 | 178.8 | 182, 200, 166, 167 | -24.8 ± 8.3 |
+| 80,000 | 152.9 | 176.0 | 180, 196, 164, 163 | -23.1 ± 7.9 |
+
+  Both have all but levelled off at a quarter of the training, and each twin stays near where it was. So they look stuck, each at its own level, rather than slow. Fresh seeds of the same ordinary training did no better: 181, 201, 167 and 167.
+- **Part of the lead may be the recipe.** Leaving out some of its parts makes the twin up to 18 pieces better, below. None of those ten versions reaches A. [Both on the shortened recipe](PLAN.md#what-the-luck-aware-player-gains-from-2-january-2027-0650-utc-before-any-of-these-runs-the-first-two-pairs-were-read) is the fair test, and it's on the list.
 - **The second pair says the same:** A with each level's errors counting by 1 over their size, both with the learning rate falling at the end, 151.1 against 176.0 at level 0, -24.9 ± 8.7.
 - **Today's finished race network takes 146.2 pieces there,** given as information. It had far more training, in stages.
 

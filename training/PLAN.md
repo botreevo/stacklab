@@ -11681,6 +11681,31 @@ New races, the same distances for everybody, 500 races a level and network, 200 
 
 **5. Controls for the shortened recipes,** which come when the parts are read: the whole race recipe and the whole Endless recipe on fresh seeds 139 to 142.
 
+### What the luck-aware player gains from (2 January 2027, 06:50 UTC, before any of these runs; the first two pairs were read)
+
+[It beats its ordinary twin by 23 ± 8 pieces at ordinary luck](RESULTS.md#knowing-the-luck-makes-a-much-better-race-player-from-random-weights), which I didn't expect. Three questions, all in the race and with the recipe as it is unless said:
+
+1. **Is it the practice or the knowledge?** One more kind: it practises at all levels of luck, but its inputs for level and coins are always 0 (`-DBLIND=1`). Same seeds 131 to 134 and 80,000 updates. It deals for itself like A, but can't know what a coin is worth, so its deals are cruder. That can't be avoided without a second network. At level 0, under no dealer: as good as A means it's the practice, as the twin means it's being told. In between by over two errors from both means each has a part.
+2. **Is the lead real?** A on seeds 135 to 138, against the twin's networks on those seeds, which are there. The mark is the same: fewer pieces at level 0 by over two errors. Both seed sets together are given beside it.
+3. **Is the twin held back by its recipe?** Six parts go by the rule, and leaving out some made the twin better by up to 18 pieces. So the whole shortened recipe (`BONUS=0 NEARSIGHT=0 MESS=0 SHORTER=0`, one pass, no extra layer) is run on fresh seeds 139 to 142, both as the ordinary twin and as A. The twin against the whole recipe on those seeds decides whether it's used: it is if it's no more than half a piece worse and not worse by over two errors. A against the twin, both shortened, is the fair measure of what knowing the luck gains.
+- **How long the lead lasts:** the twin to 160,000 is running, read at 120,000 too. A levelled off by 40,000, so it isn't taken further.
+- **Not a third difference at level 0:** there both average the next deal over all seven pieces. A's 32 draws come in at the other levels only.
+
+### Attention, a second start (2 January 2027, 06:50 UTC)
+
+Both shapes get seed 133 at once, not only the better one (agreed with the coordinator), as one start says too little about the idea. `tools/job.sh attention OUT 133 SHAPE`, with the updates, stops and readings of seed 132. The first 100 updates of 132 were repeated and are the same in every figure of the log but the time. More starts follow unless both seeds are behind and levelling off. [The choice](ATTENTION.md#the-choice) between the shapes is then made on both seeds.
+
+### Eight networks that play in pairs (2 January 2027, 06:50 UTC, before the run)
+
+Eight were agreed at first and only four were run. Now seeds 135 to 142, 100,000 updates, all else [as with four](#playing-in-pairs-the-exact-design-31-december-2108-utc-before-any-run-that-counts-waiting-for-a-machine). Each has an ordinary network on the same seed for control. Compared seed by seed, and the best of each eight, picked on replay seeds 181 to 188, on 189 to 196. *It helped* if the mean is ahead by over two errors between seeds. With eight seeds that takes about 19%. Level or slower but still rising isn't held against it. Sixteen come next, unless eight have plainly levelled off behind.
+
+### Dropout while learning (2 January 2027, 06:50 UTC, before any run)
+
+**Andrew's idea,** put under "left for later" on 31 December. While it learns, a share of the 64 sums before the outputs is left out at random, drawn anew for every board and batch, and the rest count for more (`-DDROPOUT=p`, [`src/spatial.h`](src/spatial.h)). Play, targets and every game that judges use the whole network. Without it the training is the same to the last bit.
+
+- **How much, by a rule fixed now, as for noise:** ordinary network 132 at 100,000 updates trains 5,000 more with .05, .1 or .2. The largest is used whose clean play over the last 1,000 makes at least 97% as many Tetrises a piece as the same without, with a price on dying of at least 80%. If none has, .02. [`tools/dropoutpick.py`](tools/dropoutpick.py) picks it, so no machine waits.
+- **The runs:** random weights, seeds 131 to 134, 100,000 updates, which cost the same as ordinary ones. Read and judged by the shared mark, seed by seed against ordinary.
+
 ### Larger networks for Endless (1 January 2027, 19:25 UTC, before any of these runs)
 
 They go straight to round two, [as planned](#what-can-run-side-by-side). Ordinary training from random weights, seeds 131 to 134:

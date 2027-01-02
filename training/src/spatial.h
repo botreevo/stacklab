@@ -128,6 +128,14 @@ static void addSeen(const Board *b,const Net *net,Cache *c,float *h){
 #endif
 // Sums before activation, kept so that a nearby board can be valued by its differences.
 typedef struct {Board b;float rows[18*R],cols[10*C],h[D];} Base;
+#ifndef DROPOUT // DROPOUT=p in the build: while it learns, each of the D sums before the outputs is left out with chance p, and the others count 1/(1-p) as much. Which ones is drawn anew for every board and update. Play and targets use the whole network
+#define DROPOUT 0
+#endif
+static long dropAt; // one more with every batch
+static inline const float *dropped(const Board *b){ // the same for the same board and update, whichever core asks
+ static __thread float m[D];uint64_t z=dropAt*0x9E3779B97F4A7C15ull;for(int y=0;y<20;y++)z=(z^b->rows[y])*0xBF58476D1CE4E5B9ull,z^=z>>29;
+ for(int j=0;j<D;j++){z+=0x9E3779B97F4A7C15ull;uint64_t u=z;u=(u^u>>30)*0xBF58476D1CE4E5B9ull;u=(u^u>>27)*0x94D049BB133111EBull;u^=u>>31;m[j]=(u>>11)*0x1p-53<(double)(DROPOUT)?0:1/(1-(double)(DROPOUT));}return m;
+}
 static float finish(const Net *net,const float *h,Cache *c){
  activate(D,h,c->h);
 #if RESIDUAL
@@ -181,7 +189,9 @@ static void prepare(const Board *b,const Net *net,const Table *table,Base *z,Cac
 static float forward(const Board *b,const Net *net,const Table *table,Cache *c){
  if(b->finished)return 0;
  Base z;prepare(b,net,table,&z,c);
- return finish(net,z.h,c);
+ float v=finish(net,z.h,c);
+ if(DROPOUT>0&&net==&s.net){const float *m=dropped(b);v=net->out[D];for(int j=0;j<D;j++){c->sum[j]*=m[j];v+=c->sum[j]*net->out[j];}}
+ return v;
 }
 #if !DEEP
 // Value b, which has the base's horizon, by the windows in which it differs from the base.
@@ -504,6 +514,7 @@ static void backBoth(Cache *c,float e,float d,Net *g,Table *dt,const Board *b){
   dh[j]+=pull[j];
 #endif
  }
+ if(DROPOUT>0){const float *m=dropped(b);for(int j=0;j<D;j++)dh[j]*=m[j];}
  backSum(c,dh,g,dt,b);
 }
 static void back(Cache *c,float e,float label,Net *g,Table *dt,const Board *b){

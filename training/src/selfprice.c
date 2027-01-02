@@ -88,7 +88,7 @@ static void blur(float *w,int n,Pieces *dice){ // normal noise of `noise` times 
 static void damage(unsigned seed,long update){
  Pieces dice={mix64(mix64(seed+0xb1a5ull)+update)};
 #define LAYER(x,spared) blur((float*)&s.net.x,sizeof s.net.x/sizeof(float)-(spared),&dice);
-#if SPATIAL && !SEES
+#if SPATIAL && !SEES && !ATTENTION
  LAYER(kernel,0)LAYER(conv,0)LAYER(rows,0)LAYER(cols,0)LAYER(dense,0)LAYER(residual,0)LAYER(out,1)LAYER(win,1)
 #else
  assert(!"NOISE is for the ordinary rows-and-columns network");
@@ -389,6 +389,9 @@ int main(int argc,char **argv){
   long r=++p.update,left=updates-r;learningRate=rate*(left>=fall?1:.03+.97*left/fall);if(r<ramp)learningRate*=(double)r/ramp;
   if(risky)jump();
   if(starts)sendOff(seed,r);
+#ifdef DROPOUT
+  dropAt=r*1000; // so that a run that was stopped draws the same
+#endif
   if(noise&&r>1&&(r-1)%noiseEvery==0)damage(seed,r);
 #if TANDEM
   tandemStep=(r-1)*N;tandemMeet(r-1);

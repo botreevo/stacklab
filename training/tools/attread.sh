@@ -8,7 +8,8 @@
 set -e; net=$2; s=$3; n=$4; cd "$(dirname "$0")/.."; mkdir -p "$1/$net-$s-$n"; O=$(cd "$1" && pwd); N=$net-$s-$n; w=$O/$N; m=$(realpath "$5"); k=${6:-4}; p=${m##*-}; p=${p%.bin}
 export MORE="-DATTENTION=2"; [ "$net" = large ] || MORE="$MORE -DKNOWS=16 -DHEADS=4 -DWORK=32"
 export WIDTH=16 SPATIAL=1 DELTA=2 FLAGS="-DROWF=24 -DCOLF=16 -DHID=64 -DSTART=-10 -DFAST=1 -mprefer-vector-width=512 -DTETRIS_ONLY=1 -DSWIFT=2 $MORE" WORK=$O/work
-[ -s $w/price ] || { SEEDS=180 NEAR=.3 START=1.58 python3 tools/endless_price.py $w/rates.csv $m $p 3@-99 40.4 | tail -1 > $w/price.part; mv $w/price.part $w/price; }
+! grep -q @ $w/price 2> /dev/null || rm $w/price # as in tools/roundone.sh
+[ -s $w/price ] || { PEAK=1 SEEDS=180 NEAR=.3 START=1.58 python3 tools/endless_price.py $w/rates.csv $m $p 3@-99 40.4 > $w/tries.part; grep ^unreached $w/tries.part > $w/unreached || rm -f $w/unreached; mv $w/tries.part $w/tries; tail -1 $w/tries > $w/price.part; mv $w/price.part $w/price; }
 b=$(python3 -c "
 import os
 print('runs-live/build-doom'+''.join(x if x.isalnum() else '-' for x in 'WIDTH=16SPATIAL=1DELTA=2'+os.environ['FLAGS'])+'/doomboth')")

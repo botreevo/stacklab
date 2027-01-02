@@ -30,6 +30,9 @@
 #ifndef FOREVER
 #define FOREVER 0
 #endif
+#ifndef BLIND // 1: practises at every level of luck like the others but is never told the level or the coins. It still deals, by what it can tell, so it doesn't know what a coin is worth
+#define BLIND 0
+#endif
 #ifndef ONTOP
 #define ONTOP 0
 #endif
@@ -96,7 +99,8 @@ static void tell(int spot,int k,double level,int coins){
  if(level!=was){was=level;double a=asinh(level/2)/asinh(10);at[0]=a;at[1]=level/20;at[2]=fabs(level)/20;for(int j=0;j<9;j++){double d=(a-(j-4)/4.)*4;at[3+j]=exp(-.5*d*d);}}
  memcpy(x,at,sizeof at);double s=log1p(coins/8.)/log1p(1500),g=level<0?-s:s;
  x[12]=g;x[13]=s;for(int j=0;j<11;j++){float d=(g-(j-5)/5.)*5;x[14+j]=expf(-.5f*d*d);}
- x[24+k]=1;x[35]=k/10.f;x[36]=s*k/10;x[37]=at[0]*k/10;x[38]=g*k/10;x[39]=at[1]*s;x[47]=1;clockKnown[0][spot]=0;toGo[spot]=k; // x[25] to x[34]: to go
+ if(BLIND)memset(x,0,24*sizeof *x),x[36]=x[37]=x[38]=x[39]=0;
+ x[24+k]=1;x[35]=k/10.f;if(!BLIND)x[36]=s*k/10,x[37]=at[0]*k/10,x[38]=g*k/10,x[39]=at[1]*s;x[47]=1;clockKnown[0][spot]=0;toGo[spot]=k; // x[25] to x[34]: to go
 }
 static float bonus; // what a Tetris is worth besides, early in training only: see main
 static float says(const Board *b,int spot){Cache c;Board x=*b;x.finished=0;x.horizon=spot;float y=cached(&x,&s.target,&c)-BASE(toGo[spot])+under(b,toGo[spot]);return bonus?y:fminf(0,y);}

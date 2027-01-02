@@ -899,7 +899,11 @@ _Pragma("omp for schedule(static)") for(int j=0;j<(int)(sizeof(Net)/4);j++)to[j]
     float *into=(float*)dts,*of=(float*)(dts+k);
 _Pragma("omp for schedule(static)") for(int j=0;j<(int)(sizeof(Table)/4);j++)into[j]+=of[j];
    }DONE
-   kernelGradient(gs,dts);update(gs);continue;
+   kernelGradient(gs,dts);update(gs);
+#ifdef DROPOUT
+   dropAt++;
+#endif
+   continue;
 #endif
    Table dt={0};Net g={0};
 #if SPREAD
@@ -934,6 +938,9 @@ _Pragma("omp for schedule(static)") for(int j=0;j<(int)(sizeof(Table)/4);j++)int
    teachLabels(&g,&dt);
 #endif
    kernelGradient(&g,&dt);update(&g);
+#ifdef DROPOUT
+   dropAt++;
+#endif
 #if SPREAD
    float rate=learningRate;learningRate*=HEADRATE;
    for(int j=0;j<=D;j++)for(int a=0;a<Atoms;a++)step(&spread.net.w[j][a],&spread.m.w[j][a],&spread.v.w[j][a],gs.w[j][a]);

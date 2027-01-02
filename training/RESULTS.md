@@ -13953,7 +13953,7 @@ Every race and everything they said is kept in the store.
 - **None passes.** Looking a piece further wins back 0.85 ± 0.13 pieces, nearly all of the gap on average, but at +20 it's still 1.6 ± 0.2 behind.
 - **Learning from the player with its search** mended the word at -5, with few coins saved 347 pieces said and 338 came, where it was 438 and 335, but not the deals: -0.03 ± 0.13 pieces above 0. At -10 the word is still about twice too gloomy.
 - **Twice the training doesn't help:** -0.11 ± 0.15 pieces.
-- **Still to come:** the falling learning rate alone, the two weighings, and one network for each side.
+- **Still to come:** the falling learning rate alone, the two weighings, and one network for each side. *(Read at 06:25 UTC but for one weighing, [below](#knowing-the-luck-makes-a-much-better-race-player-from-random-weights), with A's twin and the recipe's parts.)*
 
 **The network that plays and deals (A), twice the training:** at level 0 it takes 152.5 pieces after 160,000 updates and 152.9 after 80,000, a difference of -0.3 ± 0.9. It has levelled off. As a dealer for today's player it's 0.79 ± 0.27 pieces behind today's dealer, and was 0.66 ± 0.20. What knowing the luck costs at level 0 waits for its twin.
 
@@ -13969,3 +13969,59 @@ Every race and everything they said is kept in the store.
 **They can't be judged yet.** The rule compares them seed by seed with the twin on the same four seeds, and that's still training. The networks differ by about 35 pieces from seed to seed, so four seeds will often leave a part unsettled.
 
 *(Two corrections to the tool, 03:05 UTC: the five levels share their distances, so they're now averaged race by race before the error is taken. Round one's 1.1 ± 0.2 stays. And "ended" counts races that ended, not races with ten Tetrises, which add up over top-outs.)*
+
+## Knowing the luck makes a much better race player, from random weights
+
+2 January 2027, 06:25 UTC. [Plan and marks](PLAN.md#the-race-to-ten-from-random-weights-and-the-ordinary-twins-1-january-2027-2036-utc-before-any-of-its-runs). Races to ten Tetrises, fewer pieces is better. Two kinds of network start from the same random weights, seeds 131 to 134, and get 80,000 updates, about 6 core-hours each. One practises at all levels of luck, is told the level and the coins, and deals for itself (A). Its ordinary twin practises at level 0 and is told nothing. Here both are judged on the same draws under the same dealer, with the same search. Plain averages, ± one standard error over networks and races. There's no luck-out figure for these.
+
+Each cell: A, its twin, the difference.
+
+| Level | A deals | Today's dealer deals |
+|---:|---|---|
+| -10 | 0% finished, 42% | 0% finished, 14% |
+| -5 | 468.1, 610.8, **-142.7 ± 78.0** | 370.5, 826.3, **-455.8 ± 109.0** |
+| -2 | 238.9, 288.2, **-49.3 ± 21.8** | 233.1, 299.4, **-66.3 ± 16.1** |
+| -1 | 196.8, 237.3, **-40.5 ± 17.0** | 194.7, 237.0, **-42.3 ± 14.7** |
+| 0 | 152.9, 176.0, **-23.1 ± 7.9** |  |
+| +1 | 132.0, 152.0, **-20.0 ± 5.7** | 131.4, 150.0, **-18.6 ± 5.3** |
+| +2 | 124.4, 143.8, **-19.4 ± 4.5** | 124.2, 141.3, **-17.1 ± 4.5** |
+| +5 | 113.6, 131.7, **-18.2 ± 2.6** | 114.0, 128.4, **-14.4 ± 3.8** |
+| +10 | 108.3, 124.1, **-15.8 ± 1.7** | 108.3, 119.0, **-10.7 ± 2.8** |
+| +20 | 105.5, 118.8, **-13.3 ± 1.1** | 104.5, 112.4, **-7.9 ± 2.3** |
+
+- **At ordinary luck A needs 23 ± 8 fewer pieces,** on all four seeds (26, 44, 11 and 12). So knowing the luck costs nothing there, it gains. I'd expected a small loss.
+- **From -5 up it's better at every level,** under either dealer. Under its own at -5 that's only 1.8 errors.
+- **At -10 and -20 it's worse.** It finishes no race at -10, where the twin finishes 42% under the same dealer, and makes hardly any Tetrises. My guess: a top-out costs 150 pieces, and at such bad luck it has learned that not trying is cheaper. At -20 nobody finishes.
+- **Why it gains at level 0 isn't known.** The twins differ a lot from seed to seed (165 to 199 pieces), A's networks hardly (151 to 154). Perhaps the practice at many levels keeps a network from getting stuck. Whether it's that practice or being told the luck, this can't say.
+- **The second pair says the same:** A with each level's errors counting by 1 over their size, both with the learning rate falling at the end, 151.1 against 176.0 at level 0, -24.9 ± 8.7.
+- **Today's finished race network takes 146.2 pieces there,** given as information. It had far more training, in stages.
+
+**The race's dealer, round two.** Today's network plays, and the five levels above 0 are compared with today's dealer.
+
+| Dealer | As it is | Looking a piece further | At +20, looking further |
+|---|---:|---:|---:|
+| The learning rate falls at the end (the control) | +1.06 ± 0.19 | +0.26 ± 0.19 | |
+| Each level's errors count by 1 over their size | +0.44 ± 0.19 | **-0.36 ± 0.20** | +1.07 ± 0.21 |
+| Levels from 0 up only | -0.32 ± 0.17 | **-0.87 ± 0.18** | +0.36 ± 0.23 |
+| Levels from 0 down only | +27.7 ± 1.8 | +24.9 ± 3.0 | |
+
+- **None passes as one network for all levels.** Weighing the levels helps, as I'd guessed, and with a further look it's ahead on average, but not by two errors, and it's behind at +20.
+- **Trained at good luck only it passes the half above 0.** So what sharing one network with bad luck costs is real. It's a test of the cause, not something for the app. The network for bad luck only does about as well below 0 as the shared one.
+- **Still going:** the harder weighing, and a dealer that only learns what comes on top of today's network.
+
+**The race recipe's parts,** 2,000 races at level 0 a network, seed by seed against the whole, which takes 177.8 pieces. Plus means worse without it.
+
+| Left out | Pieces more | By the rule |
+|---|---:|---|
+| The cost of a top-out | no race finished | **earns its place** |
+| Boards met before | +9.3 ± 15.1 | stays, unsettled |
+| The slow copy | +6.9 ± 7.8 | stays, unsettled |
+| Lessons carried back | +6.7 ± 14.0 | stays, unsettled |
+| The extra layer | -5.7 ± 12.8 | goes |
+| Practice with fewer to go | -10.2 ± 9.6 | goes |
+| Looking 100 pieces ahead at first | -11.4 ± 18.0 | goes |
+| The early bonus | -15.5 ± 7.0 | goes |
+| Random landings now and then | -18.0 ± 13.4 | goes |
+| Three passes over each batch | -18.0 ± 8.4 | goes |
+
+- **Six of ten go, but the errors are large.** Seed 132 was a bad draw for the whole recipe (199 pieces), and every version beats it there. So part of these gains is probably that seed. The shortened recipe, whole on fresh seeds, decides.

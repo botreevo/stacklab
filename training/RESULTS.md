@@ -14025,3 +14025,23 @@ Each cell: A, its twin, the difference.
 | Three passes over each batch | -18.0 ± 8.4 | goes |
 
 - **Six of ten go, but the errors are large.** Seed 132 was a bad draw for the whole recipe (199 pieces), and every version beats it there. So part of these gains is probably that seed. The shortened recipe, whole on fresh seeds, decides.
+
+## Taught close calls, a strong network chooses better on ones it never saw
+
+2 January 2027, 06:50 UTC. [Plan and marks](PLAN.md#how-the-close-pairs-are-taught-fixed-31-december-1849-utc-before-any-tuning-or-teaching-pair-is-played), on the 1,000 test pairs, read once. `left-wells-71` trained on with 5,000 played-out close pairs beside its own games, or without (the controls), seeds 72 to 75, the same computing. A call wins half the measured gap if it picks the better board, and loses half if not. Calm pairs, asked through the network's search. Tetrises in the next 100 pieces.
+
+| Seed | Without pairs | Taught | Right where it's clear |
+|---:|---:|---:|---|
+| 72 | .01526 | **.01625** | 81.6%, taught 83.5% |
+| 73 | .01566 | **.01650** | 82.5%, taught 84.2% |
+| 74 | .01500 | **.01710** | 80.9%, taught 85.9% |
+| 75 | .01588 | **.01761** | 82.5%, taught 87.1% |
+| Together | | **+.00142 ± .00050** | |
+
+- **It passes:** all four are ahead of their controls, and the mean by 2.8 errors. The error is over the pairs.
+- **Its gaps are truer too:** the squared error is smaller by .00051 ± .00009.
+- **Lives are 1.10 times as long,** one error 6%. By itself that isn't sure. Seeds: 1.00, 0.99, 1.25 and 1.19 times.
+- **High stacks:** who lives longer isn't called better, -.0001 ± .0011.
+- **With noise in the weights** every 5,000 updates, the calls without pairs get worse, by .0011 ± .0003. With pairs and noise they're .0006 ± .0005 better than the controls, so less than with pairs alone. Lives are 0.74 and 0.68 times as long. So noise hurts a strong network.
+- **From random weights** the same pairs show no gain in lives: 0.95 times ordinary training, one error 5%, four seeds.
+- **Next:** whether more pairs, or another weight, would win more. Those networks are trained and not read yet.

@@ -11693,6 +11693,13 @@ That holds for the networks that know the luck before the app uses one.
 - **How much four seeds can show:** differences of about 20% or more. So a part that goes may still be worth a few percent. What's left after this round is run whole, with everything that goes taken out together, on four more seeds. That run decides.
 - Passing over each batch more than once isn't among the parts: this trainer never did. I found that in the trial, where leaving it out changed nothing to the last bit.
 
+**When no price gives a 40.4% Tetris rate** (fixed 2 January 2027, 03:20 UTC, before any life of such a network is read). Two readings stopped there, `without-price-136` and `without-spells-136`, both the first one, at 25,000 updates. I've seen some of the prices they tried and the rates those gave, nothing else. One had been at 40.8%, and only ran out of its 8 tries. The other made 1 to 5% at the four lowest prices, and less the lower the price, where the search for a price expects more. This holds for every network, whatever was left out:
+1. **The first 8 tries stay as they are,** so all earlier readings stand.
+2. **Then up to 16 more.** If one price gives more than 40.4% and a higher one less, the search goes on between those two, the pair with the highest prices if there are several. If they're within 3% of each other, the price between them counts. If all give more, the price goes up.
+3. **If none reaches 40.4%,** it looks for the price with the highest Tetris rate: twice and half the price, as far as the best one is at an edge, up to 64 times either way of the first try, then 1.4 times either side of the best. The network is read there, and marked **"doesn't reach 40.4%"** with the rate it makes.
+4. **What its life then says:** a life at a lower rate is usually longer, so it flatters the network. It's taken as the most it could be. It's never pooled unmarked with the others, and the rate always stands beside it.
+5. **In judging a part at the last reading:** if the recipe without it is worse even so, by over two errors, the part earns its place. Otherwise, if any network without it doesn't reach 40.4%, the part stays, unsettled, and never goes. If it's the whole recipe's network that doesn't reach it, that seed is left out of that comparison, and it's said. Earlier readings decide nothing and are only marked.
+
 ### The race to ten from random weights, and the ordinary twins (1 January 2027, 20:36 UTC, before any of its runs)
 
 **One command for the race,** our first from random weights: `PLAIN=1 tools/luckaware.sh train OUT 80000 SEED...`, four networks on four cores, about 6 core-hours each. Today's race network starts from a finished 340-piece one and needs another network's messy boards. This one needs nothing.
